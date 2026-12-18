@@ -2537,7 +2537,7 @@ class _player_world:
 class player:
     """
     Действия и условия игрока: player.send_message(...), player.is_sneaking().
-    Группы (набери `player.<группа>.`):
+    Группы (`player.<группа>.`):
       appearance - Внешний вид
       communication - Коммуникация
       if_item - Предметные условия
@@ -5473,7 +5473,7 @@ class _entity_settings:
 class entity:
     """
     Действия и условия сущности.
-    Группы (набери `entity.<группа>.`):
+    Группы (`entity.<группа>.`):
       appearance - Внешний вид
       conditions - Условия
       display_entity - Сущности-визуализаторы
@@ -7843,7 +7843,7 @@ class _world_web:
 class world:
     """
     Действия и условия игры (мира): блоки, сущности, события, табло.
-    Группы (набери `world.<группа>.`):
+    Группы (`world.<группа>.`):
       block - Действия с блоками
       conditions - Условия
       dialog - Диалоговые окна
@@ -13187,7 +13187,7 @@ class _variable_world:
 class variable:
     """
     Действия с переменными (результат - в переменную: x = variable.add(a, b)) и их условия.
-    Группы (набери `variable.<группа>.`):
+    Группы (`variable.<группа>.`):
       block - None
       cell - Действия над ячейками
       component - Операции над стилизуемым текстом
@@ -14003,7 +14003,7 @@ class _select_filter:
 class select:
     """
     Выбор целей: select.last_entity(), select.entity_by_conditional(<условие>).
-    Группы (набери `select.<группа>.`):
+    Группы (`select.<группа>.`):
       add - Добавление в выборку
       creation - Создание выборки
       filter - Фильтрация выборки
@@ -16555,7 +16555,7 @@ class _value_world:
 class value:
     """
     Игровые значения: value.location(), value.location(select="victim_entity").
-    Группы (набери `value.<группа>.`):
+    Группы (`value.<группа>.`):
       event - Событие
       info - Информация
       item - Предмет

@@ -125,8 +125,12 @@ def is_empty(v) -> bool:
 
 
 class Decompiler:
-    def __init__(self, data: dict, return_types=True):
+    def __init__(self, data: dict, return_types=True, split="handler"):
+        if split not in SPLIT_LEVELS:
+            raise ValueError(f"уровень разделения: {', '.join(SPLIT_LEVELS)}")
+        self.split = split  # handler: каждая строка кода - свой файл; group: по префиксу имени
         self.return_types = return_types  # -> number у функций, где тип результата ясен из мира
+        self.event_path = {eid: f"{cat}.{py}" for cat, g in meta().event_groups.items() for py, eid in g.items()}
         self.inferred = False
         self.m = meta()
         self.data = data
@@ -1426,7 +1430,8 @@ class Decompiler:
                 k += 1
             self.def_names.add(d)
             if isinstance(ev, str) and ev in self.m.events and py_ident(ev):
-                head = [f"@event.{ev}" + (f"({', '.join(dec)})" if dec else ""), f"def {d}():"]
+                path = self.event_path.get(ev, ev)  # по категориям: @event.player.join
+                head = [f"@event.{path}" + (f"({', '.join(dec)})" if dec else ""), f"def {d}():"]
             else:
                 head = [f"@event({', '.join([py_lit(ev)] + dec)})", f"def {d}():"]
         elif t in ("function", "process"):
@@ -1528,6 +1533,10 @@ class Decompiler:
                 return "/".join(self._file_part(x) for x in parts)
         t = h.get("type")
         name = h.get("name")
+        if self.split == "handler":
+            folder = {"function": "functions", "process": "processes"}.get(t, "events")
+            own = name if t in ("function", "process") else h.get("event")
+            return f"{folder}/{self._file_part(own)}" if isinstance(own, str) and own else folder
         if t in ("function", "process") and isinstance(name, str):
             pre = re.split(r"[$.:/]", name, maxsplit=1)
             if len(pre) == 2 and pre[0]:
@@ -1586,10 +1595,10 @@ class Decompiler:
             self._refs, self._used_decl = set(), set()
             body = []
             before = set(self._emitted)
-            for h in hs:
-                body.append("")
+            for h in hs:  # между строками кода - одна пустая строка
+                if body:
+                    body.append("")
                 body.extend(self.handler(h, expected, file_cd))
-                body.append("")
                 if isinstance(h.get("position"), int):
                     expected = h["position"] + 1
             for d in self._emitted - before:
@@ -1648,9 +1657,9 @@ class Decompiler:
         hs = sorted(self.handlers, key=lambda h: (h.get("position") if isinstance(h.get("position"), int) else 0))
         expected = 0
         for h in hs:
-            out.append("")
+            if out[-1] != "":
+                out.append("")
             out.extend(self.handler(h, expected))
-            out.append("")
             if isinstance(h.get("position"), int):
                 expected = h["position"] + 1
         return "\n".join(out).rstrip() + "\n"
@@ -1668,21 +1677,28 @@ def decompile(data: dict, trust_source=False) -> str:
     return _best(data, lambda d: {"main.py": d.run()})["main.py"]
 
 
-def decompile_split(data: dict, trust_source=False) -> dict[str, str]:
-    """Код мира по файлам: {"путь/файл.py": исходник}. Исходник из мира, если он совпадает со строками."""
+SPLIT_LEVELS = ("handler", "group")
+
+
+def decompile_split(data: dict, trust_source=False, split="handler") -> dict[str, str]:
+    """Код мира по файлам: {"путь/файл.py": исходник}. Исходник из мира, если он совпадает со строками.
+    split: "handler" - каждая строка кода в своём файле (events/player_join.py, functions/имя.py),
+    "group" - файл на префикс имени функции (action$a, action$b -> action.py) и общий events.py."""
     if not isinstance(data, dict):
         raise ValueError("код мира: ожидался JSON-объект с handlers")
     from .embed import source_of
     files, data = source_of(data, trust_source)
     if files:
         return files
-    return _best(data, lambda d: d.run_split())
+    if split not in SPLIT_LEVELS:
+        raise ValueError(f"уровень разделения: {', '.join(SPLIT_LEVELS)}")
+    return _best(data, lambda d: d.run_split(), split)
 
 
-def _best(data, run) -> dict[str, str]:
+def _best(data, run, split="handler") -> dict[str, str]:
     """Перевод с удобствами (тип результата функций, короткие имена переменных), если он собирается в тот же
     мир; иначе - без них. Удобства проверяются сборкой: оба зависят от разбора всего файла."""
-    d = Decompiler(data)
+    d = Decompiler(data, split=split)
     plain = run(d)
     nice = {k: alias_vars(v) for k, v in plain.items()}
     if nice == plain and not d.inferred:
@@ -1691,7 +1707,7 @@ def _best(data, run) -> dict[str, str]:
         return nice
     if nice != plain and (not d.inferred or _same(plain, data)):
         return plain
-    return run(Decompiler(data, return_types=False))
+    return run(Decompiler(data, return_types=False, split=split))
 
 
 _ALIAS_MIN = 2  # имя в скобках, которое встречается в файле столько раз, получает объявление
@@ -1712,8 +1728,8 @@ def _alias_base(expr) -> str | None:
 
 
 def alias_vars(src: str) -> str:
-    """game[f"team{n}$score"], встреченное в файле не меньше _ALIAS_MIN раз, -> объявление вверху
-    файла `score: game[f"team{n}$score"]` и короткое имя в коде. Сборка подставляет запись
+    """game[f"team{n}$score"] или game["%player%_kills"], встреченное в файле не меньше _ALIAS_MIN раз, ->
+    объявление вверху файла `score: game[f"team{n}$score"]` и короткое имя в коде. Сборка подставляет запись
     обратно на место имени, поэтому смысл тот же."""
     import builtins
     import io
@@ -1765,8 +1781,19 @@ def alias_vars(src: str) -> str:
         | RESERVED | set(SCOPES)
     decls, spans = [], []
     for (scope, _), spots in sorted(uses.items(), key=lambda kv: kv[1][0][0]):
-        base = _alias_base(spots[0][3])
+        expr, text = spots[0][3], spots[0][2]
+        base = _alias_base(expr)
         if base is None:
+            continue
+        # Pylance читает обычную строку в аннотации как имя типа и разбирает её как код - поэтому f-строка.
+        # Строка внутри вставки f-строки (local['class']) разбиралась бы так же - такое имя остаётся в скобках
+        if isinstance(expr, ast.JoinedStr):
+            if any(isinstance(x, ast.Constant) and isinstance(x.value, str)
+                   for v in expr.values if isinstance(v, ast.FormattedValue) for x in ast.walk(v)):
+                continue
+        elif text[:1] in "'\"":
+            text = "f" + text.replace("{", "{{").replace("}", "}}")
+        else:
             continue
         alias, n = base, 1
         while (not py_ident(alias) or alias in taken) and n < 100:
@@ -1775,7 +1802,7 @@ def alias_vars(src: str) -> str:
         if not py_ident(alias) or alias in taken:
             continue
         taken.add(alias)
-        decls.append(f"{alias}: {scope}[{spots[0][2]}]")
+        decls.append(f"{alias}: {scope}[{text}]")
         spans += [(st, en, alias) for st, en, _, _ in spots]
     keep, end = [], -1
     for st, en, alias in sorted(spans, key=lambda x: (x[0], -x[1])):  # вложенное в заменённое - не трогать
@@ -1788,7 +1815,7 @@ def alias_vars(src: str) -> str:
     at = (first.decorator_list[0].lineno if first.decorator_list else first.lineno) - 1
     shift = sum(en - st - len(alias) for st, en, alias in keep if st < offs[at])
     cut = offs[at] - shift
-    return out[:cut].rstrip("\n") + "\n" + "\n".join(decls) + "\n\n\n" + out[cut:]
+    return out[:cut].rstrip("\n") + "\n" + "\n".join(decls) + "\n\n" + out[cut:]
 
 
 def _same(files: dict[str, str], data: dict) -> bool:

@@ -147,7 +147,7 @@ def gen():
         out.append(f"\nclass {cls}:\n")
         gl = [NS_DOC.get(cls, "")]
         if groups:
-            gl.append("Группы (набери `" + cls + ".<группа>.`):")
+            gl.append("Группы (`" + cls + ".<группа>.`):")
             for g, ga in sorted(groups.items()):
                 title, _ = group_title(m, ga[0])
                 gl.append(f"  {g} - {title}")
@@ -186,7 +186,7 @@ def gen():
             out.append(value_method(vid, "    "))
     out.append("\nclass value:\n")
     gl = ["Игровые значения: value.location(), value.location(select=\"victim_entity\").",
-          "Группы (набери `value.<группа>.`):"]
+          "Группы (`value.<группа>.`):"]
     for g, ids in sorted(m.value_groups.items()):
         cat = m.values[next(iter(ids.values()))]["category"]
         gl.append(f"  {g} - {m.ru.get(f'menu.game_values.{cat}.title', cat)}")

@@ -1,7 +1,7 @@
 """Командная строка jmcpy.
 
     python -m jmcpy decompile world.json [-o world.py] [-f] [--trust-source]
-    python -m jmcpy decompile world.json --split [-o папка] [-f]   # по файлам, как в студии
+    python -m jmcpy decompile world.json --split [group] [-o папка] [-f]   # по файлам
     python -m jmcpy compile world.py|папка [-o world.json] [--pretty] [--no-source] [-O] [--compile-time]
     python -m jmcpy optimize world.json [-o out.json]       # оптимизировать готовый JSON
     python -m jmcpy roundtrip world.json [--split]           # JSON -> py -> JSON, сравнение по смыслу
@@ -17,7 +17,7 @@ import sys
 from pathlib import Path
 
 from .compiler import CompileError, Compiler, compile_project
-from .decompiler import decompile, decompile_split
+from .decompiler import SPLIT_LEVELS, decompile, decompile_split
 from .normalize import diff, normalize
 
 
@@ -76,7 +76,9 @@ def _main(argv=None):
     d = sub.add_parser("decompile", help="JSON -> .py")
     d.add_argument("input")
     d.add_argument("-o", "--output")
-    d.add_argument("--split", action="store_true", help="разложить по файлам (папка)")
+    d.add_argument("--split", nargs="?", const="handler", choices=SPLIT_LEVELS,
+                   help="разложить по файлам (папка): handler - каждая строка кода в своём файле (по умолчанию), "
+                        "group - файл на префикс имени функции")
     d.add_argument("-f", "--force", action="store_true", help="перезаписывать изменённые .py")
     d.add_argument("--trust-source", action="store_true",
                    help="проверить и исходник с @compile_time из мира (выполнит Python из мира)")
@@ -94,7 +96,7 @@ def _main(argv=None):
     o.add_argument("-o", "--output")
     r = sub.add_parser("roundtrip", help="проверить JSON -> .py -> JSON")
     r.add_argument("input", nargs="+")
-    r.add_argument("--split", action="store_true")
+    r.add_argument("--split", nargs="?", const="handler", choices=SPLIT_LEVELS)
     u = sub.add_parser("update", help="скачать свежие действия/события/описания и перегенерировать api.py")
     u.add_argument("--check", action="store_true", help="только проверить (код выхода 1 - есть обновление)")
     u.add_argument("--assets", help="локальная копия justmc-assets вместо скачивания")
@@ -125,7 +127,7 @@ def _main(argv=None):
             print(f"{root}: всё уже есть")
         return 0
     if a.cmd == "decompile" and a.split:
-        files = decompile_split(load_world(a.input), a.trust_source)
+        files = decompile_split(load_world(a.input), a.trust_source, a.split)
         inp = Path(a.input)
         root = Path(a.output) if a.output else (inp.with_suffix("") if inp.suffix else inp.with_name(inp.name + "_py"))
         base = root.resolve()
@@ -191,7 +193,7 @@ def _main(argv=None):
             data = extract(load_world(f))[1]  # без вложенного исходника: его custom_data - не код
             try:
                 if a.split:
-                    back, _ = compile_project(list(decompile_split(data).items()))
+                    back, _ = compile_project(list(decompile_split(data, split=a.split).items()))
                 else:
                     back = Compiler(decompile(data), f).run()
             except CompileError as e:

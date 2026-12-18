@@ -8,8 +8,8 @@ sys.path.insert(0, str(ROOT))
 import json  # noqa: E402
 from contextlib import contextmanager  # noqa: E402
 
-from jmcpy.compiler import CompileError, compile_source  # noqa: E402
-from jmcpy.decompiler import decompile  # noqa: E402
+from jmcpy.compiler import CompileError, compile_project, compile_source  # noqa: E402
+from jmcpy.decompiler import decompile, decompile_split  # noqa: E402
 from jmcpy.normalize import diff, normalize  # noqa: E402
 
 
@@ -418,8 +418,6 @@ def test_review_fixes():
                                                                                "number": "%math(b>0?%var(k):1)"}}]}]}]}
     assert diff(normalize(data), normalize(compile_source(decompile(data)))) is None
     # исходник в мире при -O
-    from jmcpy.compiler import compile_project
-    from jmcpy.decompiler import decompile_split
     src = "from jmcpy import *\n# комментарий\n@event.player_join\ndef j():\n    x = 1\n    x += 1\n    x += 2\n"
     d, _ = compile_project([("main.py", src)], embed_source=True, optimize=True)
     assert decompile_split(d) == {"main.py": src}
@@ -680,9 +678,36 @@ def g():
             pass
     # декомпилятор заводит объявления для повторяющихся имён
     out = decompile(b)
-    assert "kills_2: game['%player%_kills']" in out and "score: game[f'team{local.teamId}$score']" in out, out
+    assert "kills_2: game[f'%player%_kills']" in out and "score: game[f'team{local.teamId}$score']" in out, out
     assert "kills_2 += 1" in out, out  # имя kills уже занято
     assert diff(normalize(compile_source(out)), normalize(b)) is None
+
+
+def test_split_levels():
+    src = """from jmcpy import *
+@event.player_join
+def j():
+    shop_buy(1)
+@function("shop$buy")
+def shop_buy(n: number):
+    player.send_message(f"{n}")
+@function("shop$sell")
+def shop_sell():
+    shop_buy(2)
+@process
+def tick():
+    code.wait(1)
+"""
+    d = compile_source(src)
+    each = decompile_split(d)
+    assert sorted(each) == ["events/player_join.py", "functions/shop_buy.py", "functions/shop_sell.py",
+                            "processes/tick.py"], sorted(each)
+    assert "from .shop_buy import shop_buy" in each["functions/shop_sell.py"]
+    group = decompile_split(d, split="group")
+    assert sorted(group) == ["events.py", "processes.py", "shop.py"], sorted(group)
+    for files in (each, group):
+        back, _ = compile_project(list(files.items()))
+        assert diff(normalize(back), normalize(d)) is None
 
 
 if __name__ == "__main__":

@@ -22,8 +22,11 @@ jmcpy - компилятор и декомпилятор кода JustMC Creativ
 ```bash
 git clone https://github.com/realDosed/jmcpy
 cd jmcpy
-pip install -e .
+pip install -e . --config-settings editable_mode=compat
 ```
+
+Параметр `editable_mode=compat` подключает папку пакета обычным путём. Без него pip подключает пакет через
+загрузчик, который не видит Pylance: в редакторе пропадают подсказки и описания jmcpy.
 
 После установки доступна команда `jmcpy` (равнозначна `python -m jmcpy`). Если система не находит команду,
 используйте `python -m jmcpy` или добавьте в `PATH` папку `Scripts`, которую указал `pip`.
@@ -65,7 +68,7 @@ jmcpy decompile world.json --split -o world
 |:--|:--|
 | `jmcpy compile <файл или папка> [-o world.json]` | Собрать файл или проект из нескольких файлов в JSON |
 | `jmcpy decompile <world.json> [-o world.py]` | Перевести код мира в один файл Python |
-| `jmcpy decompile <world.json> --split [-o папка]` | Разложить код мира по файлам, как в студии |
+| `jmcpy decompile <world.json> --split [group] [-o папка]` | Разложить код мира по файлам: каждый обработчик, функция и процесс в своём файле; `group` - файл на группу функций |
 | `jmcpy roundtrip <world.json> [--split]` | Проверить, что JSON → Python → JSON даёт тот же код |
 | `jmcpy optimize <world.json> [-o out.json]` | Убрать лишние блоки из готового JSON |
 | `jmcpy init [папка]` | Создать настройки редактора и файл `main.py` |
@@ -133,7 +136,7 @@ jmcpy update                # загрузить обновления и пер�
 ```
 
 Команда `update` изменяет файлы пакета и работает только в копии исходников, установленной через
-`pip install -e .`.
+`pip install -e`.
 
 ## Разработка
 
