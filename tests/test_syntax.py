@@ -1,0 +1,623 @@
+"""Компиляция написанного вручную кода: каждая конструкция даёт ожидаемый JSON."""
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
+
+import json  # noqa: E402
+from contextlib import contextmanager  # noqa: E402
+
+from jmcpy.compiler import CompileError, compile_source  # noqa: E402
+from jmcpy.decompiler import decompile  # noqa: E402
+from jmcpy.normalize import diff, normalize  # noqa: E402
+
+
+@contextmanager
+def raises(exc):
+    try:
+        yield
+    except exc:
+        return
+    raise AssertionError(f"ожидалось {exc.__name__}")
+
+
+def ops(src):
+    return compile_source("from jmcpy import *\n" + src)["handlers"][0]["operations"]
+
+
+def ev(body):
+    return "@event.player_join\ndef f():\n" + "".join("    " + l + "\n" for l in body.strip().splitlines())
+
+
+def V(name, scope="line"):
+    return {"type": "variable", "variable": name, "scope": scope}
+
+
+def test_assign_line_and_scopes():
+    o = ops("x: game\n" + ev("y = 'hi'\nx = 5\nsave['a b'] = y"))
+    assert o[0] == {"action": "set_variable_value", "values": [
+        {"name": "variable", "value": V("y")}, {"name": "value", "value": {"type": "text", "text": "hi", "parsing": "plain"}}]}
+    assert o[1]["values"][0]["value"] == V("x", "game")
+    assert o[2]["values"][0]["value"] == V("a b", "save")
+
+
+def test_action_plural_and_select():
+    o = ops(ev("player.send_message('a', 'b', merging='CONCATENATION', select='all_players')"))[0]
+    assert o["action"] == "player_send_message"
+    assert o["selection"] == {"type": "all_players"}
+    vals = {x["name"]: x["value"] for x in o["values"]}
+    assert vals["messages"]["values"][1] == {"type": "text", "text": "b", "parsing": "plain"}
+    assert vals["merging"] == {"type": "enum", "enum": "CONCATENATION"}
+
+
+def test_if_elif_else_and_nested_else_if():
+    o = ops(ev("if x == 1:\n    pass\nelif not player.is_sneaking():\n    pass\nelse:\n    pass"))
+    assert [x["action"] for x in o] == ["if_variable_equals", "else", "else"]
+    assert o[1]["conditional"] == {"action": "if_player_is_sneaking", "is_inverted": True}
+    assert "conditional" not in o[2]
+    o = ops(ev("if x == 1:\n    pass\nelse:\n    if x == 2:\n        pass"))
+    assert len(o) == 2 and o[1]["operations"][0]["action"] == "if_variable_equals"
+
+
+def test_loops_and_returns():
+    o = ops(ev("for i in repeat.multi_times(3):\n    break\nwhile x > 1:\n    continue\nwhile True:\n    return"))
+    assert o[0]["action"] == "repeat_multi_times" and o[0]["values"][0] == {"name": "variable", "value": V("i")}
+    assert o[0]["operations"][0]["action"] == "control_stop_repeat"
+    assert o[1]["action"] == "repeat_while" and o[1]["conditional"]["action"] == "if_variable_greater"
+    assert o[2]["action"] == "repeat_forever"
+
+
+def test_returning_action_and_multi_assign():
+    o = ops(ev("x = variable.add(1, 2)\na, b = 1, 2\ncx, _, cz = variable.get_all_coordinates(p)"))
+    assert o[0]["values"][0] == {"name": "variable", "value": V("x")}
+    assert o[1]["action"] == "set_variable_multiple"
+    names = [v["name"] for v in o[2]["values"]]
+    assert "x" in names and "z" in names and "y" not in names
+
+
+def test_functions_params_calls():
+    d = compile_source("from jmcpy import *\n"
+                       "def f(out: var, n: number = 2):\n    out = n\n"
+                       "@process\ndef p():\n    f(out=r, n=1)\n    start(p(), target_mode='NO_TARGET')\n")
+    f, p = d["handlers"]
+    params = {x["name"]: x["value"] for x in f["values"]}["parameters"]["values"]
+    assert params[0]["value_type"] == "variable" and params[0]["is_required"] == "true"
+    assert params[1]["default_value"] == '{"type":"number","number":2}' and params[1]["is_required"] == "false"
+    assert p["type"] == "process"
+    assert p["operations"][0]["action"] == "call_function"
+    assert p["operations"][1]["action"] == "start_process"
+
+
+def test_errors():
+    with raises(CompileError):
+        ops(ev("while a == 1:\n    player.set_slot(n=1 if a else 2)"))
+    with raises(CompileError):
+        ops(ev("for i in range(0, 10, s):\n    pass"))
+    with raises(CompileError):
+        ops(ev("player.is_sneaking()"))
+    with raises(CompileError):
+        ops(ev("x = True"))
+
+
+def test_example_file_roundtrip():
+    src = (ROOT / "examples" / "hello.py").read_text(encoding="utf-8")
+    data = compile_source(src)
+    back = compile_source(decompile(data))
+    assert diff(normalize(data), normalize(back)) is None
+
+
+def test_groups_enums_raw_forms():
+    a = ops(ev("player.communication.send_message('x', merging=enums.merging.CONCATENATION)"))[0]
+    b = ops(ev("player.send_message('x', merging='CONCATENATION')"))[0]
+    assert a == b
+    v1 = ops(ev("x = value.statistic.current_health()"))[0]
+    v2 = ops(ev("x = value.current_health()"))[0]
+    v3 = ops(ev("x = value('current_health')"))[0]
+    assert v1 == v2 == v3
+    r1 = ops(ev("action('player_send_message', messages=['x'])"))[0]
+    assert r1 == ops(ev("player.send_message('x')"))[0]
+    d1 = compile_source("from jmcpy import *\n@event.player.join\ndef f():\n    pass\n")
+    d2 = compile_source("from jmcpy import *\n@event('player_join')\ndef f():\n    pass\n")
+    assert d1 == d2 and d1["handlers"][0]["event"] == "player_join"
+    with raises(CompileError):
+        ops(ev("player.movement.send_message('x')"))
+    with raises(CompileError):
+        ops(ev("player.send_message('x', merging=enums.merging.NOPE)"))
+
+
+def test_unknown_data_roundtrip():
+    data = {"handlers": [{"type": "event", "event": "some_future_event", "position": 0, "operations": [
+        {"action": "player_future_action", "values": [{"name": "a", "value": {"type": "game_value",
+         "game_value": "future_value", "selection": '{"type":"current"}'}}]}]}]}
+    src = decompile(data)
+    assert '@event(' in src and 'action(' in src and "value('future_value'" in src
+    assert diff(normalize(data), normalize(compile_source(src))) is None
+
+
+
+def acts(o):
+    """Действия по порядку, со вложенными."""
+    out = []
+    for x in o:
+        out.append(x["action"])
+        out.extend(acts(x.get("operations", [])))
+    return out
+
+
+def test_conditions_sugar():
+    o = ops(ev("if a == 1 and b == 2:\n    player.send_message('x')"))
+    assert acts(o) == ["if_variable_equals", "if_variable_equals", "player_send_message"]
+    o = ops(ev("if a == 1 or b == 2:\n    player.send_message('x')\nelse:\n    player.send_message('y')"))
+    assert acts(o)[:3] == ["set_variable_value", "if_variable_equals", "set_variable_value"]
+    assert o[-1]["action"] == "else" and o[-2]["action"] == "if_variable_equals"
+    o = ops(ev("if x:\n    pass"))
+    assert o[0]["action"] == "if_variable_not_equals"
+    o = ops(ev("if not x in [1, 2]:\n    pass"))
+    assert o[0]["action"] == "if_variable_equals" and o[0]["is_inverted"] is True
+    assert len(o[0]["values"][1]["value"]["values"]) == 2
+    o = ops(ev("if 1 <= x <= 5:\n    pass"))
+    assert o[0]["action"] == "if_variable_in_range"
+    o = ops(ev("if 'a' in m.keys():\n    pass\nif v in l:\n    pass"))
+    assert acts(o) == ["if_variable_map_has_key", "if_variable_list_contains_value"]
+    o = ops("DEBUG = False\n" + ev("if DEBUG:\n    player.send_message('d')\nplayer.send_message(f'{DEBUG}')"))
+    assert acts(o) == ["player_send_message"]
+    o = ops(ev("while x > 0 and y > 0:\n    x -= 1"))
+    assert o[0]["action"] == "repeat_forever"
+
+
+def test_values_sugar():
+    o = ops(ev("x = l[0]\ny = m['k']\nl[1] = 5\nm['k'] = 2\nl[0] += 1"))
+    assert acts(o)[:4] == ["set_variable_get_list_value", "set_variable_get_map_value",
+                           "set_variable_set_list_value", "set_variable_set_map_value"]
+    assert acts(o)[4:] == ["set_variable_get_list_value", "set_variable_increment", "set_variable_set_list_value"]
+    o = ops(ev("a, b = l[0, 1]\nc, d = m['c', 'd']\ne, f = l"))
+    assert acts(o) == ["set_variable_get_list_value_multiple", "set_variable_get_map_value",
+                       "set_variable_destructure_list"]
+    o = ops(ev("x *= 2\nx /= 3\nx %= 4"))
+    assert acts(o) == ["set_variable_multiply", "set_variable_divide", "set_variable_remainder"]
+    o = ops(ev("x = 'a' if y else 'b'"))
+    assert acts(o) == ["if_variable_not_equals", "set_variable_value", "else", "set_variable_value",
+                       "set_variable_value"]
+
+
+def test_loops_sugar():
+    o = ops(ev("for _ in range(3):\n    pass\nfor i in range(1, 10, 2):\n    pass\nfor i in range(n):\n    pass"))
+    assert o[0]["action"] == "repeat_multi_times"
+    assert o[1]["action"] == "repeat_on_range" and o[1]["values"][2]["value"] == {"type": "number", "number": 9}
+    assert o[2]["values"][2]["value"]["number"] == "%math(n-1)"
+    o = ops(ev("for v in l:\n    pass\nfor i, v in enumerate(l):\n    pass\nfor k, v in m.items():\n    pass"))
+    assert acts(o) == ["repeat_for_each_in_list", "repeat_for_each_in_list", "repeat_for_each_map_entry"]
+
+
+def test_return_values():
+    d = compile_source("from jmcpy import *\n@function\ndef sq(n: number):\n    return n * n\n"
+                       "@event.player_join\ndef j():\n    x = sq(3)\n    player.send_message(f'{sq(2) + sq(4)}')\n")
+    f, j = d["handlers"]
+    assert acts(f["operations"]) == ["set_variable_value", "control_return_function"]
+    assert f["operations"][0]["values"][0]["value"] == V("__jmcpy_r_sq", "local")
+    assert acts(j["operations"]) == ["call_function", "set_variable_value", "call_function", "set_variable_value",
+                                     "call_function", "set_variable_value", "player_send_message"]
+    assert j["operations"][2]["values"][1]["value"]["values"]
+
+
+def test_targets():
+    a = ops(ev("player.send_message('x', select=target.all_players)"))[0]
+    assert a == ops(ev("player.send_message('x', select='all_players')"))[0]
+    o = ops(ev("with target.killer_player:\n    player.send_message('x')\n    x = 1"))
+    assert o[0]["selection"] == {"type": "killer_player"} and "selection" not in o[1]
+    v = ops(ev("x = value.current_health(select=target.victim_player)"))[0]
+    assert '"victim_player"' in v["values"][1]["value"]["selection"]
+    with raises(CompileError):
+        ops(ev("player.send_message('x', select=target.nope)"))
+
+
+
+def test_source_in_world():
+    src = "from jmcpy import *\n\nBONUS = 5  # постоянная\n\n\n@event.player_join\ndef f():\n    # привет\n" \
+          "    player.send_message(f'+{BONUS}')\n"
+    d = compile_source(src, "main.py", embed_source=True)
+    assert all(len(h["custom_data"]) <= 256 for h in d["handlers"])
+    assert decompile(d) == src
+    d["handlers"][0]["operations"][0]["values"][0]["value"]["values"][0]["text"] = "+6"  # правка в мире
+    out = decompile(d)
+    assert "# привет" not in out and "__jmcpy_src" not in out and "+6" in out
+
+
+
+def test_scope_after_blocks():
+    """Строчная переменная, созданная в if, видна после блока, и при разрезе длинной строки тоже."""
+    tail = "".join(f"    player.send_message('a{i}')\n" for i in range(40))
+    inner = "".join(f"        player.send_message('b{i}')\n" for i in range(30))
+    src = ("from jmcpy import *\n@event.player_join\ndef f():\n    if value.current_health() > 5:\n"
+           "        found = 1\n" + inner + "    else:\n        found = 0\n" + tail +
+           "    player.send_message(f'found={found}')\n")
+    d = compile_source(src)
+    assert len(d["handlers"]) == 2
+    main, hidden = d["handlers"]
+    call = [o for o in main["operations"] if o["action"] == "call_function"][0]
+    assert '"found"' in json.dumps(call)  # found передаётся в скрытую функцию
+    ps = {p["name"]: p for p in hidden["values"][1]["value"]["values"]}
+    # пишется в скрытой функции и нужна после - ссылкой; иначе только читается там
+    assert ps["found"]["value_type"] == "variable" or "%var_line(found)" in json.dumps(hidden, ensure_ascii=False)
+    assert "%var_line(found)" in json.dumps(main, ensure_ascii=False) or "%var_line(found)" in json.dumps(hidden)
+    assert diff(normalize(d), normalize(compile_source(decompile(d)))) is None
+
+
+def test_wrap_exits_and_refs():
+    """Длинная строка с return/break и записью нужных дальше переменных всё равно делится (флаг и ссылки)."""
+    body = "".join(f"        x += 1\n        player.send_message(f'{{x}} {i}')\n        if x > {i}:\n"
+                   f"            {'break' if i % 2 else 'continue'}\n" for i in range(30))
+    src = ("from jmcpy import *\n@event.player_join\ndef f():\n    x = 0\n    for _ in range(3):\n" + body +
+           "    if x > 100:\n        return\n    player.send_message(x)\n")
+    d = compile_source(src)
+    from jmcpy.wrap import handler_width
+    assert all(handler_width(h) <= 67 for h in d["handlers"]) and len(d["handlers"]) > 1
+    hidden = [h for h in d["handlers"] if h.get("name", "").startswith("player_join.")]
+    params = [p for h in hidden for p in h["values"][1]["value"]["values"]]
+    assert any(p["name"] == "x" and p["value_type"] == "variable" for p in params)
+    assert any(p["name"] == "__jmcpyexit" and p["value_type"] == "variable" for p in params)
+    assert diff(normalize(d), normalize(compile_source(decompile(d)))) is None
+
+
+def test_classes():
+    src = """from jmcpy import *
+class Point:
+    x = 0
+    y = 0
+    def __init__(self, x, y=0):
+        self.x = x
+        self.y = y
+    def move(self, dx):
+        self.x += dx
+    def length(self):
+        return sqrt(self.x ** 2 + self.y ** 2)
+class Point3(Point):
+    z = 0
+@event.player_join
+def j():
+    p = Point(3, 4)
+    p.move(1)
+    q = Point3(1)
+    q.z = 5
+    player.send_message(f"{p.length()} {q.x}")
+"""
+    d = compile_source(src)
+    names = [h.get("name") for h in d["handlers"]]
+    assert names == ["Point.__init__", "Point.move", "Point.length", None]
+    init = d["handlers"][0]
+    ps = {x["name"]: x["value"] for x in init["values"]}["parameters"]["values"]
+    assert ps[0]["name"] == "self" and ps[0]["value_type"] == "variable"
+    j = d["handlers"][3]["operations"]
+    assert j[0]["values"][1]["value"]["type"] == "map"
+    args = j[4]["values"][1]["value"]["values"]
+    assert args['{"type":"text","text":"y","parsing":"plain"}'] == {}  # необязательный передаётся пустым
+    assert args['{"type":"text","text":"self","parsing":"plain"}'] == V("q")
+    # в методе поле берётся действием, а не плейсхолдером по ссылке
+    ln = d["handlers"][2]["operations"]
+    assert ln[0]["action"] == "set_variable_get_map_value" and "%entry" not in json.dumps(ln)
+    with raises(CompileError):
+        compile_source(src.replace("q = Point3(1)", "q = Point3()"))
+    with raises(CompileError):
+        compile_source(src.replace("p.move(1)", "p.jump(1)"))
+    assert diff(normalize(d), normalize(compile_source(decompile(d)))) is None
+
+
+
+ALL_VALUES = [
+    {"type": "text", "text": "a %player% b", "parsing": "plain"},
+    {"type": "text", "text": "&aзелёный", "parsing": "legacy"},
+    {"type": "text", "text": "<red>к</red>", "parsing": "minimessage"},
+    {"type": "text", "text": '{"text":"j"}', "parsing": "json"},
+    {"type": "localized_text", "data": '{"translations":{"ru_ru":"Привет","en_us":"Hi"}}'},
+    {"type": "number", "number": 5}, {"type": "number", "number": -1.25}, {"type": "number", "number": "%math(a+1)"},
+    {"type": "location", "x": 1.5, "y": 64.0, "z": -3.25, "yaw": 90.0, "pitch": -10.0},
+    {"type": "vector", "x": 0.0, "y": 1.0, "z": 0.5},
+    {"type": "block", "block": "minecraft:oak_stairs[facing=north]"},
+    {"type": "sound", "sound": "minecraft:entity.player.levelup", "pitch": 1.5, "volume": 0.5,
+     "variation": "2", "source": "PLAYERS"},
+    {"type": "sound", "sound": "minecraft:block.note_block.pling", "pitch": 1.0, "volume": 1.0, "variation": "",
+     "source": "MASTER"},
+    {"type": "potion", "potion": "minecraft:speed", "amplifier": 1, "duration": 200},
+    {"type": "particle", "particle_type": "DUST", "count": 3, "first_spread": 0.5, "second_spread": 0.25,
+     "x_motion": 0.1, "y_motion": 0.2, "z_motion": 0.3, "color": -65536, "size": 2.0},
+    {"type": "particle", "particle_type": "DUST_COLOR_TRANSITION", "count": 1, "first_spread": 0, "second_spread": 0,
+     "color": -65536, "to_color": -16776961, "size": 1.0},
+    {"type": "particle", "particle_type": "BLOCK", "count": 8, "first_spread": 1, "second_spread": 1,
+     "material": "STONE", "x_offset": 1, "y_offset": 0, "z_offset": 0},
+    {"type": "particle", "particle_type": "DRAGON_BREATH", "count": 1, "first_spread": 0, "second_spread": 0,
+     "burst_impulse": 0.5},
+    {"type": "cell", "cell": "slot_1"}, {"type": "cell", "cell": "c", "global": "true", "storage": "s",
+                                          "storage_path": "p/q"},
+    {"type": "enum", "enum": "ADD"}, {"type": "variable", "variable": "v x", "scope": "save"},
+    {"type": "game_value", "game_value": "current_health", "selection": '{"type":"killer_player"}'},
+    {"type": "array", "values": [{"type": "number", "number": 1}, {"type": "text", "text": "t", "parsing": "plain"}]},
+    {"type": "array", "values": [], "custom_name": "Пустой"},
+    {"type": "map", "values": {'{"type":"text","text":"k","parsing":"plain"}': {"type": "number", "number": 2}},
+     "custom_name": "Словарь"},
+    {"type": "item", "item": "H4sIAAAAAAAA/+NiYOBkYM5MYWDJTcxMZmBNSc1NBQDKqUNgEgAAAA=="},
+]
+
+
+def test_all_value_types():
+    """Каждый тип значения сервера со всеми полями проходит JSON -> Python -> JSON без raw()."""
+    for v in ALL_VALUES:
+        data = {"handlers": [{"type": "event", "event": "player_join", "position": 0, "operations": [
+            {"action": "set_variable_value", "values": [{"name": "variable", "value": V("x")},
+                                                        {"name": "value", "value": v}]}]}]}
+        src = decompile(data)
+        assert "raw(" not in src, (v, src)
+        back = compile_source(src)
+        assert diff(normalize(data), normalize(back)) is None, (v, src, diff(normalize(data), normalize(back)))
+
+
+
+def test_optimizer():
+    from jmcpy.optimize import optimize
+    src = ev("x = 1\nx = x\nx += 2\nx += 3\ny = 2 * 3 + 1\nif x > 1:\n    pass\n"
+             "if x > 2:\n    player.send_message('a')\nelse:\n    pass\n"
+             "while True:\n    code.wait(1)\n    break\n    player.send_message('мёртвый')\n"
+             "return\nplayer.send_message('после return')")
+    d = compile_source("from jmcpy import *\n" + src)
+    o, st = optimize(d)
+    got = acts(o["handlers"][0]["operations"])
+    assert got == ["set_variable_value", "set_variable_increment", "set_variable_value", "if_variable_greater",
+                   "player_send_message", "repeat_forever", "control_wait", "control_stop_repeat",
+                   "control_return_function"], got
+    ops_ = o["handlers"][0]["operations"]
+    assert ops_[1]["values"][1]["value"] == {"type": "number", "number": 5}
+    assert ops_[2]["values"][1]["value"] == {"type": "number", "number": 7}
+    assert optimize(o)[0] == o
+
+
+
+def calls_of(o, name):
+    return [x for x in walk_ops(o) if x["action"] == "call_function"
+            and x["values"][0]["value"]["text"] == name]
+
+
+def walk_ops(o):
+    for x in o:
+        yield x
+        yield from walk_ops(x.get("operations", []))
+
+
+def test_review_fixes():
+    F = "from jmcpy import *\ndef f(a: number):\n    return a\n"
+    # elif: у каждого вызова своя временная переменная
+    d = compile_source(F + "@event.player_join\ndef j():\n    x = 1\n    if x == 2:\n        pass\n"
+                           "    elif f(1) > f(2):\n        pass\n")
+    cond = [x for x in walk_ops(d["handlers"][1]["operations"]) if x["action"] == "if_variable_greater"][0]
+    assert cond["values"][0]["value"] != cond["values"][1]["value"]
+    # elif с полями объекта
+    compile_source("from jmcpy import *\nclass P:\n    x = 0\n    y = 0\n@event.player_join\ndef j():\n"
+                   "    p = P()\n    if p.x == 5:\n        pass\n    elif p.y == 3:\n        pass\n")
+    # тернарный с вызовами: вызывается только одна ветка; цепочка - один вызов
+    d = compile_source(F + "@event.player_join\ndef j():\n    x = f(1) if a > 0 else f(2)\n"
+                           "    if 0 < f(3) < 10:\n        pass\n")
+    o = d["handlers"][1]["operations"]
+    assert o[0]["action"] == "if_variable_greater" and len(calls_of(o[:1], "f")) == 1
+    assert len(calls_of(o, "f")) == 3
+    # постоянные-выражения в f-строке
+    o = ops("NEG = -5\nMUL = 2 * 3\n" + ev("player.send_message(f'{NEG} {MUL}')"))
+    assert o[0]["values"][0]["value"]["values"][0]["text"] == "-5 6"
+    with raises(CompileError):
+        ops("MAX = 5\n" + ev("MAX = 6"))
+    # имя Python у параметра с param(name=...)
+    d = compile_source("from jmcpy import *\ndef g(a: number = param(1, name='Amount')):\n    pass\n"
+                       "@event.player_join\ndef j():\n    g(a=3)\n    g(Amount=4)\n")
+    for op in d["handlers"][1]["operations"]:
+        assert list(op["values"][1]["value"]["values"]) == ['{"type":"text","text":"Amount","parsing":"plain"}']
+    with raises(CompileError):
+        compile_source("from jmcpy import *\ndef g(a: number = 1):\n    pass\n@event.player_join\n"
+                       "def j():\n    g(b=3)\n")
+    # %math с ?: и game['k'] - круг без изменений
+    data = {"handlers": [{"type": "event", "event": "player_join", "position": 0, "operations": [
+        {"action": "set_variable_value", "values": [{"name": "variable", "value": V("y")},
+                                                    {"name": "value", "value": {"type": "number",
+                                                                               "number": "%math(b>0?%var(k):1)"}}]}]}]}
+    assert diff(normalize(data), normalize(compile_source(decompile(data)))) is None
+    # исходник в мире при -O
+    from jmcpy.compiler import compile_project
+    from jmcpy.decompiler import decompile_split
+    src = "from jmcpy import *\n# комментарий\n@event.player_join\ndef j():\n    x = 1\n    x += 1\n    x += 2\n"
+    d, _ = compile_project([("main.py", src)], embed_source=True, optimize=True)
+    assert decompile_split(d) == {"main.py": src}
+
+
+
+def test_var_methods():
+    src = ev("l = [1, 2]\nl.append_value(5)\nl.append_value(6, 7)\nn = l.get_list_length()\n"
+             "game['names'].sort_any_list()")
+    o = ops(src)
+    assert [x["action"] for x in o] == ["set_variable_value", "set_variable_append_value",
+                                        "set_variable_append_value", "set_variable_get_list_length",
+                                        "set_variable_sort_any_list"]
+    d = compile_source("from jmcpy import *\n" + src)
+    assert "l.append_value(6, 7)" in decompile(d) and "names.sort_any_list()" in decompile(d)
+    assert diff(normalize(d), normalize(compile_source(decompile(d)))) is None
+
+
+
+def test_var_types():
+    head = ("from jmcpy import *\nhp: game[number]\nname: save[text]\nprices: game[map]\n"
+            "def heal(n: number):\n    pass\n@event.player_join\ndef j():\n")
+
+    def build(body):
+        return compile_source(head + "".join("    " + x + "\n" for x in body.split("\n")))
+
+    build("x: number = 5\nx = 6\nx += 1\ny: text = f'{x}'\nhp = x * 2\nname = 'a'\nheal(hp)\nl: list = [1]")
+    for bad in ["x: number = 5\nx = 'a'", "s: text = 'a'\ns += 1", "hp = 'a'", "heal(name)", "y = name + 1",
+                "x: number = 1\nx: text = 'a'", "game['hp'] = 'a'", "player.teleport(name)", "x: int = f'a'"]:
+        with raises(CompileError):
+            build(bad)
+    with raises(CompileError):
+        compile_source("from jmcpy import *\ndef g() -> number:\n    return 'a'\n")
+    # ключ типа text / основа типа map - словарь, а не номер в списке
+    o = build("k: text = 'a'\nv = prices[k]\nw = prices[hp]")["handlers"][1]["operations"]
+    assert [x["action"] for x in o][-2:] == ["set_variable_get_map_value", "set_variable_get_map_value"]
+
+
+
+def test_compile_time():
+    import os
+    src = ("import math\nfrom jmcpy import *\n@compile_time\ndef ring(n):\n"
+           "    return [location(i, 64, round(math.sqrt(i), 2)) for i in range(n)]\n"
+           "PTS = ring(3)\nP = {k: v * 2 for k, v in {'a': 1}.items()}\n@event.player_join\ndef j():\n"
+           "    player.teleport(PTS[1])\n    x = ring(2)\n    y = P['a']\n"
+           "    player.send_message(f'{len(ring(4))}')\n")
+    with raises(CompileError):  # по умолчанию выключено
+        compile_source(src)
+    o = compile_source(src, compile_time=True)["handlers"][0]["operations"]
+    assert o[0]["values"][0]["value"] == {"type": "location", "x": 1, "y": 64, "z": 1, "yaw": 0, "pitch": 0} \
+        or o[0]["values"][0]["value"]["x"] == 1
+    assert len(o[1]["values"][1]["value"]["values"]) == 2
+    assert o[2]["values"][1]["value"]["number"] == 2
+    assert o[3]["values"][0]["value"]["values"][0]["text"] == "4"
+    os.environ["JMCPY_COMPILE_TIME"] = "0"
+    try:
+        with raises(CompileError):
+            compile_source(src, compile_time=True)
+    finally:
+        del os.environ["JMCPY_COMPILE_TIME"]
+    with raises(CompileError):  # аргумент - переменная кода
+        compile_source("from jmcpy import *\n@compile_time\ndef f(a):\n    return a\n@event.player_join\n"
+                       "def j():\n    y = 1\n    x = f(y)\n", compile_time=True)
+    with raises(CompileError):  # значение, которое не записать в мир
+        compile_source("from jmcpy import *\n@compile_time\ndef f():\n    return object()\nX = f()\n",
+                       compile_time=True)
+
+
+def test_compile_time_review():
+    H = "from jmcpy import *\n"
+
+    def ct(src):
+        return compile_source(H + src, compile_time=True)["handlers"][-1]["operations"]
+
+    comps = "components={'custom_data': {'t': True, 'b': byte(5), 'f': float32(1.5), 'a': int_array([1, 2])}}"
+    o = ct(f"@compile_time\ndef f():\n    return item('stone', {comps})\n@event.player_join\ndef j():\n"
+           f"    x = f()\n    y = item('stone', {comps})\n")
+    assert o[0]["values"][1]["value"] == o[1]["values"][1]["value"]  # NBT-типы те же
+    o = ops("L = [1, 2, 3]\nD = {'a': 5}\n" + ev("player.send_message(f'{L[0]} {len(L)} {D[\"a\"]}')"))
+    assert o[0]["values"][0]["value"]["values"][0]["text"] == "1 3 5"
+    o = ct("@compile_time\ndef f():\n    a = array([1], name='L')\n    a.append(2)\n    return a\n"
+           "@event.player_join\ndef j():\n    x = f()\n")
+    assert len(o[0]["values"][1]["value"]["values"]) == 2
+    for bad in ["@compile_time\ndef f():\n    return sqrt(16)\nX = f()\n",       # формула сервера, не Python
+                "N = 4\n@compile_time\ndef f(n):\n    return n\ndef g(N: number):\n    x = f(N)\n"]:
+        with raises(CompileError):
+            compile_source(H + bad, compile_time=True)
+    # флаг не ломает файлы без @compile_time
+    compile_source(H + "hp: game\nX = hp\nclass P:\n    a = 0\nY = P()\n@event.player_join\ndef j():\n"
+                   "    y = X\n", compile_time=True)
+
+
+def test_legacy_exports():
+    """Старые выгрузки: текст без parsing (= legacy), is_inverted строкой, conditional строкой, позиция 0.0."""
+    msg = {"action": "player_send_message", "values": [{"name": "messages", "value": {
+        "type": "array", "values": [{"type": "text", "text": "&aПривет"}]}}]}
+    cond = {"action": "if_variable_equals", "is_inverted": "true", "values": [
+        {"name": "value", "value": V("x")}, {"name": "compare", "value": {"type": "array", "values": [
+            {"type": "number", "number": 1}]}}], "operations": [msg]}
+    sel = {"action": "select_player_by_conditional", "conditional": {"action": "if_player_is_sneaking",
+                                                                      "is_inverted": "false"}, "values": []}
+    d = {"handlers": [{"type": "event", "event": "player_join", "position": 0.0, "operations": [cond, sel]}]}
+    src = decompile(d)
+    assert "raw(" not in src and "action(" not in src, src
+    assert "if not x == 1:" in src
+    assert diff(normalize(d), normalize(compile_source(src))) is None
+    # is_inverted: "false" - не инверсия (как читает сервер)
+    d2 = {"handlers": [{"type": "event", "event": "player_join", "position": 0,
+                        "operations": [dict(cond, is_inverted="false")]}]}
+    assert "if x == 1:" in decompile(d2)
+
+
+def test_update_properties():
+    from jmcpy.update import read_properties
+    t = ("creative_plus.action.a.name=\\u00A7a\u041f\\: x\ncreative_plus.action.b.name = x \\\n    y\n"
+         "# c\nother.x=1\n")
+    assert read_properties(t) == {"action.a.name": "\u00a7a\u041f: x", "action.b.name": "x y"}
+    t2 = ("\ufeffcreative_plus.action.k\ncreative_plus.action.c = \\ lead \ncreative_plus.action.e=\\uD83D\\uDE00\n"
+          "creative_plus.action.d=x\u2028y\n")
+    assert read_properties(t2) == {"action.k": "", "action.c": " lead ", "action.e": "\U0001F600",
+                                   "action.d": "x\u2028y"}
+
+
+
+def test_review_fixes_2():
+    from jmcpy.compiler import compile_project
+    from jmcpy.decompiler import decompile_split
+    F = "from jmcpy import *\ndef f():\n    return 5\n@event.player_join\ndef j():\n    ok = 0\n"
+    # цепочка с вызовом внутри and: вызов один и только под if ok == 1
+    o = compile_source(F + "    if ok == 1 and 0 < f() < 10:\n        pass\n")["handlers"][1]["operations"]
+    assert not any(x["action"] == "call_function" for x in o)  # не до if ok == 1
+    assert len(calls_of(o, "f")) == 1
+    # (a or b) and (c or d) ...: размер растёт линейно
+    sizes = []
+    for n in (3, 6):
+        cond = " and ".join(f"(a{i} == 1 or b{i} == 1)" for i in range(n))
+        o = compile_source(F + f"    if {cond}:\n        pass\n")["handlers"][1]["operations"]
+        sizes.append(len(list(walk_ops(o))))
+    assert sizes[1] < sizes[0] * 3
+    # строчная/параметр x - не игровая x того же имени
+    compile_source("from jmcpy import *\nx: game[number]\n@event.player_join\ndef j():\n    x: line\n    x = 'a'\n")
+    compile_source("from jmcpy import *\nhp: game[number]\ndef f(hp: text):\n    hp = 'abc'\n")
+    # параметр text не делает l[i] словарём (декомпилированный код собирается как был)
+    d = compile_source("from jmcpy import *\ndef f(idx: text):\n    x = variable.get_list_value([1, 2], idx)\n")
+    assert diff(normalize(d), normalize(compile_source(decompile(d)))) is None
+    # постоянные: текст-выражение и ссылка на себя
+    o = ops("S = 'a' + 'b'\n" + ev("x = S"))
+    assert o[0]["values"][1]["value"]["text"] == "ab"
+    with raises(CompileError):
+        ops("A = B\nB = A\n" + ev("x = A"))
+    # метод класса у переменной без типа
+    with raises(CompileError):
+        compile_source("from jmcpy import *\nclass C:\n    n = 0\n    def log(self):\n        pass\n"
+                       "@event.player_join\ndef j():\n    for c in [C()]:\n        c.log()\n")
+
+    def world(*ops_):
+        return {"handlers": [{"type": "event", "event": "player_join", "position": 0, "operations": list(ops_)}]}
+
+    def setx(v):
+        return {"action": "set_variable_value", "values": [{"name": "variable", "value": V("x")},
+                                                           {"name": "value", "value": v}]}
+
+    # %math из одних чисел, 1_000, NaN/Infinity - круг без изменений
+    for d in (world(setx({"type": "text", "text": "a %math(2*3)", "parsing": "plain"})),
+              world(setx({"type": "number", "number": "1_000"})),
+              world(setx({"type": "number", "number": float("nan")})),
+              world(setx({"type": "number", "number": float("-inf")}))):
+        assert diff(normalize(d), normalize(compile_source(decompile(d)))) is None
+    # файлы с одинаковым именем в разном регистре не теряются
+    fn = [{"type": "function", "name": n, "position": 0, "values": [], "operations": []}
+          for n in ("foo.a", "Foo.b", "Foo_2.c")]
+    assert len({k.lower() for k in decompile_split({"handlers": fn})}) == 3
+    # путь из мира вне папки - исходник не берётся
+    d, _ = compile_project([("../escaped.py", "from jmcpy import *\n@event.player_join\ndef j():\n    x = 1\n")],
+                           embed_source=True)
+    assert all(".." not in k for k in decompile_split(d))
+
+
+def test_review9_fixes():
+    from jmcpy.optimize import optimize
+    F = "from jmcpy import *\ndef f():\n    return 1\n@event.player_join\ndef j():\n"
+    # l[f()] += f(): индекс, чтение элемента, потом правая часть (как в Python)
+    o = compile_source(F + "    l = [1]\n    l[f()] += f()\n")["handlers"][-1]["operations"]
+    acts = [x["action"] for x in o]
+    assert acts.index("set_variable_get_list_value") < acts.index("call_function", acts.index("set_variable_get_list_value")), acts
+    # оптимизатор не склеивает прибавления к имени с плейсхолдером (каждое обращение - своя переменная)
+    inc = {"action": "set_variable_increment", "values": [
+        {"name": "variable", "value": V("x%random(1,9)%", "game")},
+        {"name": "number", "value": {"type": "number", "number": 1}}]}
+    d = {"handlers": [{"type": "event", "event": "player_join", "position": 0, "operations": [inc, inc]}]}
+    assert len(optimize(d)[0]["handlers"][0]["operations"]) == 2
+    # number(...) - не конструктор: понятная ошибка, а не сбой
+    with raises(CompileError):
+        compile_source(F + "    x = number(5)\n")
+
+
+if __name__ == "__main__":
+    for name, fn in list(globals().items()):
+        if name.startswith("test_") and callable(fn):
+            fn()
+            print("OK", name)

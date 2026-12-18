@@ -1,0 +1,26 @@
+__pycache__/
+*.pyc
+*.opt.json
+# чужие миры для теста круга (в них есть токены вебхуков) и локальная задача
+json_examples/
+TASK.md
+.claude/
+*.tmp
+*.tmp.*
+.venv/
+venv/
+.pytest_cache/
+dist/
+build/
+*.egg-info/
+
+# редакторы, кэши, системные
+.idea/
+.vscode/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+*.bak
+Thumbs.db
+.DS_Store

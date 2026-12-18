@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "jmcpy"
+dynamic = ["version"]
+description = "Python-синтаксис для кода JustMC Creative+: компилятор и декомпилятор JSON"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.15"
+dependencies = []
+keywords = ["justmc", "minecraft", "compiler", "decompiler"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.15",
+    "Development Status :: 3 - Alpha",
+    "Natural Language :: Russian",
+    "Operating System :: OS Independent",
+    "Topic :: Software Development :: Compilers",
+]
+
+[project.urls]
+Repository = "https://github.com/realDosed/jmcpy"
+Issues = "https://github.com/realDosed/jmcpy/issues"
+
+[project.scripts]
+jmcpy = "jmcpy.__main__:main"
+
+[tool.setuptools.packages.find]
+include = ["jmcpy*"]
+
+[tool.setuptools.dynamic]
+version = { attr = "jmcpy.__version__" }
+
+[tool.setuptools.package-data]
+jmcpy = ["data/*.json"]
