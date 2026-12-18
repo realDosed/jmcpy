@@ -4,6 +4,7 @@ __pycache__/
 # чужие миры для теста круга (в них есть токены вебхуков) и локальная задача
 json_examples/
 TASK.md
+docs/
 .claude/
 *.tmp
 *.tmp.*
