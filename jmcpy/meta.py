@@ -41,7 +41,7 @@ TEXT_PARSINGS = ["plain", "legacy", "minimessage", "json"]
 CONSTRUCTORS = {"text", "num", "enum", "location", "vector", "item", "block", "sound", "particle", "potion",
                 "cell", "raw", "array", "map", "enum_element", "localized_text"}
 TYPES = {"number", "var", "any", "plural"}
-DSL_FUNCS = {"event", "function", "process", "call", "start", "action", "config", "param", "enums", "compile_time",
+DSL_FUNCS = {"event", "function", "process", "call", "action", "config", "param", "enums", "compile_time",
              "byte", "short", "long", "float32", "byte_array", "int_array", "long_array", "empty_list"}
 
 # Имена, которые переменная не может носить без line["..."]: области видимости и пустое место.

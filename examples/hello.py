@@ -24,7 +24,7 @@ def on_join():
     player.send_message(f"Бонус: {floor(bonus / 3)}, онлайн: {value.player_count()}")
     give_kit(3)                                    # аргументы по позиции
     player.send_message(f"Удвоено: {double(bonus)}")  # функция со значением прямо в тексте
-    start(ticker(msg="Готовься"), local_variables_mode="COPY")
+    call(ticker(msg="Готовься"), local_variables_mode="COPY")
     if DEBUG:
         player.send_message("отладка")
 

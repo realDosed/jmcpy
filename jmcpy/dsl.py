@@ -12,7 +12,7 @@ __all__ = [
     "text", "num", "enum", "location", "vector", "item", "block", "sound", "potion", "particle", "cell", "raw",
     "localized_text",
     "array", "map", "number", "var", "any", "plural", "enum_element", "param",
-    "line", "local", "game", "save", "config", "function", "process", "call", "start", "action",
+    "line", "local", "game", "save", "config", "function", "process", "call", "action",
     "byte", "short", "long", "float32", "byte_array", "int_array", "long_array", "empty_list",
     # формулы (%math) и плейсхолдеры
     "sqrt", "cbrt", "root", "ceil", "floor", "sin", "cos", "sinr", "cosr", "asin", "acos", "atan2", "atanyx",
@@ -327,21 +327,23 @@ def function(name: Any = None, *, position: int | None = None, hidden: bool = Fa
 def process(name: Any = None, *, position: int | None = None, hidden: bool = False,
             description: list | None = None, icon: item | None = None, custom_data: str | None = None,
             extra: dict | None = None):
-    """Процесс (параллельная функция): @process. Запуск: start(proc(x=1))."""
+    """Процесс (параллельная функция): @process. Запуск: proc(x=1), с настройками - call(proc(x=1), ...).
+    В call(process("имя", x=1)) - процесс по имени-значению."""
     if callable(name):
         return name
     return lambda f: f
 
 
-def call(function_name: Any, **args: Any) -> None:
-    """Вызов функции по имени-значению: call("Имя %var(x)", a=1). Обычно функция вызывается как f(a=1)."""
+def call(target: Any, *, target_mode: Literal["CURRENT_TARGET", "CURRENT_SELECTION", "NO_TARGET",
+         "FOR_EACH_IN_SELECTION"] | None = None,
+         local_variables_mode: Literal["DONT_COPY", "COPY", "SHARE"] | None = None,
+         select: _Selection | None = None, **args: Any) -> None:
+    """Вызов с уточнениями. Обычно функция и процесс вызываются по имени: f(a=1), p(a=1).
 
-
-def start(process_call: Any, *, target_mode: Literal["CURRENT_TARGET", "CURRENT_SELECTION", "NO_TARGET",
-          "FOR_EACH_IN_SELECTION"] = "CURRENT_TARGET",
-          local_variables_mode: Literal["DONT_COPY", "COPY", "SHARE"] = "DONT_COPY",
-          select: _Selection | None = None) -> None:
-    """Запуск процесса: start(my_process(a=1), local_variables_mode="COPY") или start(call("имя"))."""
+    call(p(a=1), target_mode=..., local_variables_mode=..., select=...) - запуск процесса с настройками.
+    call("Имя %var(x)", a=1) - вызов функции по имени-значению.
+    call(process("Имя %var(x)", a=1), ...) - запуск процесса по имени-значению.
+    """
 
 
 def action(action_id: str, *, select: _Selection | None = None, _inverted: bool = False,

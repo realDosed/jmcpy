@@ -972,7 +972,7 @@ class Decompiler:
         return [pad + self.call_text(act, values, select)], 1
 
     METH_NOT = {"player", "entity", "world", "variable", "select", "repeat", "controller", "code", "value",
-                "target", "enums", "event", "placeholder", "action", "call", "start", "line", "local", "game", "save"}
+                "target", "enums", "event", "placeholder", "action", "call", "line", "local", "game", "save"}
 
     def meth_base(self, v):
         """Переменная как основа x.действие(...) или None (имя занято функцией и т.п.)."""
@@ -1246,7 +1246,8 @@ class Decompiler:
         pn = values.get("process_name")
         ps = self.proc_params.get(pn["text"]) if self.is_name_text(pn) else None
         args = self.fn_args(values.get("args"), ps)
-        ref = self.fn_ref(pn, self.proc_names)
+        # p(...) - только процесс из этого мира: вызов неизвестного имени сборка считает функцией
+        ref = self.fn_ref(pn, self.proc_names) if self.is_name_text(pn) and pn["text"] in self.proc_names else None
         if ref is not None and ps is not None and not self.full_args(values.get("args"), ps[0]):
             if "args" not in values:
                 raise Unrepresentable("start_process without args")
@@ -1254,14 +1255,16 @@ class Decompiler:
         if ref is not None:
             inner = f"{ref}({', '.join(args)})"
         else:
-            inner = f"call({', '.join([self.name_value(values['process_name'])] + args)})"
+            inner = f"process({', '.join([self.name_value(values['process_name'])] + args)})"
         parts = [inner]
         for k in ("target_mode", "local_variables_mode"):
             if k in values and not is_empty(values[k]):
                 parts.append(f"{k}={self.value(values[k], act.arg(k))}")
         if select is not None:
             parts.append(f"select={self.sel_text(select)}")
-        return f"start({', '.join(parts)})"
+        if len(parts) == 1 and ref is not None:
+            return inner  # p(...) - запуск с настройками по умолчанию
+        return f"call({', '.join(parts)})"
 
     # ---------- обработчики ----------
 
@@ -1700,7 +1703,7 @@ def _best(data, run, split="handler") -> dict[str, str]:
     мир; иначе - без них. Удобства проверяются сборкой: оба зависят от разбора всего файла."""
     d = Decompiler(data, split=split)
     plain = run(d)
-    nice = {k: alias_vars(v) for k, v in plain.items()}
+    nice = {k: polish(v) for k, v in plain.items()}
     if nice == plain and not d.inferred:
         return plain
     if _same(nice, data):
@@ -1727,61 +1730,76 @@ def _alias_base(expr) -> str | None:
     return "v_" + base if base[0].isdigit() else base
 
 
-def alias_vars(src: str) -> str:
-    """game[f"team{n}$score"] или game["%player%_kills"], встреченное в файле не меньше _ALIAS_MIN раз, ->
-    объявление вверху файла `score: game[f"team{n}$score"]` и короткое имя в коде. Сборка подставляет запись
-    обратно на место имени, поэтому смысл тот же."""
-    import builtins
-    import io
-    import tokenize
+def polish(src: str) -> str:
+    """Удобства перевода за один разбор файла:
+    - game[f"team{n}$score"] или game["%player%_kills"], встреченное в файле не меньше _ALIAS_MIN раз, ->
+      объявление вверху файла `score: game[f"team{n}$score"]` и короткое имя в коде;
+    - `global x, y` в начале функции, которая меняет переменные из объявлений вверху файла: для сборки это
+      ничего не меняет, а редактор без неё считает такое имя переменной функции (подсказка "Unbound")."""
     try:
-        toks = list(tokenize.generate_tokens(io.StringIO(src).readline))
         tree = ast.parse(src)
-    except (SyntaxError, tokenize.TokenError):
+    except SyntaxError:
         return src
+    funcs = [n for n in tree.body if isinstance(n, ast.FunctionDef)]
     first = next((n for n in tree.body if isinstance(n, (ast.FunctionDef, ast.ClassDef))), None)
     if first is None:
         return src
-    lines = src.splitlines(keepends=True)
+    declared = {st.target.id for st in tree.body if isinstance(st, ast.AnnAssign) and st.value is None
+                and isinstance(st.target, ast.Name)}
+    raw = src.encode("utf-8")  # позиции ast - в байтах строки
     offs = [0]
-    for ln in lines:
+    for ln in raw.splitlines(keepends=True):
         offs.append(offs[-1] + len(ln))
 
-    def pos(rc):
-        return offs[rc[0] - 1] + rc[1]
+    def pos(line, col):
+        return offs[line - 1] + col
 
-    uses: dict[tuple, list] = defaultdict(list)  # (область, разбор имени) -> [(начало, конец, текст имени, expr)]
-    for k in range(len(toks) - 1):
-        a, b = toks[k], toks[k + 1]
-        if not (a.type == tokenize.NAME and a.string in SCOPES and b.type == tokenize.OP and b.string == "["
-                and not (k and toks[k - 1].string == ".")):
-            continue
-        depth, m = 0, k + 1
-        while m < len(toks):
-            if toks[m].type == tokenize.OP and toks[m].string in "[]":
-                depth += 1 if toks[m].string == "[" else -1
-                if depth == 0:
-                    break
-            m += 1
-        if m >= len(toks):
-            continue
-        inner = src[pos(b.end):pos(toks[m].start)]
-        try:
-            expr = ast.parse(inner.strip(), mode="eval").body
-        except SyntaxError:
-            continue
-        if not (isinstance(expr, ast.JoinedStr) or isinstance(expr, ast.Constant) and isinstance(expr.value, str)):
-            continue
-        uses[(a.string, ast.dump(expr))].append((pos(a.start), pos(toks[m].end), inner.strip(), expr))
+    want_alias = len(re.findall(r"\b(?:line|local|game|save)\[", src)) >= _ALIAS_MIN
+    uses: dict[tuple, list] = defaultdict(list)  # (область, текст имени) -> [(начало, конец, expr)]
+    stores: dict[int, list] = defaultdict(list)  # функция -> [(позиция, имя или (область, текст имени))]
+    params: dict[int, set] = {}
+    taken = set(RESERVED) | set(SCOPES)
+    owner = {}
+    for fn in funcs:
+        a = fn.args
+        params[id(fn)] = {x.arg for x in a.posonlyargs + a.args + a.kwonlyargs + [a.vararg, a.kwarg] if x}
+        owner[id(fn)] = fn
+    for top in tree.body:
+        fid = id(top) if id(top) in owner else None
+        for x in ast.walk(top):
+            if isinstance(x, ast.Name):
+                taken.add(x.id)
+                if fid is not None and isinstance(x.ctx, ast.Store) and x.id in declared \
+                        and x.id not in params[fid]:
+                    stores[fid].append(((x.lineno, x.col_offset), x.id))
+            elif isinstance(x, (ast.FunctionDef, ast.ClassDef)):
+                taken.add(x.name)
+            elif isinstance(x, ast.arg):
+                taken.add(x.arg)
+            elif isinstance(x, ast.Attribute):
+                taken.add(x.attr)
+            elif isinstance(x, ast.keyword) and x.arg:
+                taken.add(x.arg)
+            elif isinstance(x, ast.alias):
+                taken.add(x.asname or x.name)
+            elif want_alias and isinstance(x, ast.Subscript) and isinstance(x.value, ast.Name) \
+                    and x.value.id in SCOPES:
+                e = x.slice
+                if isinstance(e, ast.JoinedStr) or isinstance(e, ast.Constant) and isinstance(e.value, str):
+                    text = raw[pos(e.lineno, e.col_offset):pos(e.end_lineno, e.end_col_offset)].decode("utf-8")
+                    key = (x.value.id, text)
+                    uses[key].append((pos(x.lineno, x.col_offset), pos(x.end_lineno, x.end_col_offset), e))
+                    if fid is not None and isinstance(x.ctx, ast.Store):
+                        stores[fid].append(((x.lineno, x.col_offset), key))
     uses = {k: v for k, v in uses.items() if len(v) >= _ALIAS_MIN}
-    if not uses:
-        return src
-    from . import dsl
-    taken = {t.string for t in toks if t.type == tokenize.NAME} | set(dir(builtins)) | set(dir(dsl)) \
-        | RESERVED | set(SCOPES)
+    names: dict[tuple, str] = {}
     decls, spans = [], []
-    for (scope, _), spots in sorted(uses.items(), key=lambda kv: kv[1][0][0]):
-        expr, text = spots[0][3], spots[0][2]
+    if uses:
+        import builtins
+        from . import dsl
+        taken |= set(dir(builtins)) | set(dir(dsl))
+    for (scope, text), spots in sorted(uses.items(), key=lambda kv: min(sp[0] for sp in kv[1])):
+        expr = min(spots, key=lambda sp: sp[0])[2]
         base = _alias_base(expr)
         if base is None:
             continue
@@ -1791,8 +1809,9 @@ def alias_vars(src: str) -> str:
             if any(isinstance(x, ast.Constant) and isinstance(x.value, str)
                    for v in expr.values if isinstance(v, ast.FormattedValue) for x in ast.walk(v)):
                 continue
+            decl_text = text
         elif text[:1] in "'\"":
-            text = "f" + text.replace("{", "{{").replace("}", "}}")
+            decl_text = "f" + text.replace("{", "{{").replace("}", "}}")
         else:
             continue
         alias, n = base, 1
@@ -1802,20 +1821,33 @@ def alias_vars(src: str) -> str:
         if not py_ident(alias) or alias in taken:
             continue
         taken.add(alias)
-        decls.append(f"{alias}: {scope}[{text}]")
-        spans += [(st, en, alias) for st, en, _, _ in spots]
-    keep, end = [], -1
+        names[(scope, text)] = alias
+        decls.append(f"{alias}: {scope}[{decl_text}]")
+        spans += [(st, en, alias) for st, en, _ in spots]
+    edits = []  # (начало, конец, новый текст) в байтах
+    end = -1
     for st, en, alias in sorted(spans, key=lambda x: (x[0], -x[1])):  # вложенное в заменённое - не трогать
         if st >= end:
-            keep.append((st, en, alias))
+            edits.append((st, en, alias))
             end = en
-    out = src
-    for st, en, alias in reversed(keep):
-        out = out[:st] + alias + out[en:]
-    at = (first.decorator_list[0].lineno if first.decorator_list else first.lineno) - 1
-    shift = sum(en - st - len(alias) for st, en, alias in keep if st < offs[at])
-    cut = offs[at] - shift
-    return out[:cut].rstrip("\n") + "\n" + "\n".join(decls) + "\n\n" + out[cut:]
+    for fn in funcs:
+        got = [nm if isinstance(nm, str) else names.get(nm) for _, nm in sorted(stores.get(id(fn), []))]
+        got = list(dict.fromkeys(g for g in got if g))
+        if got:
+            b = fn.body[0]
+            at = offs[b.lineno - 1]
+            edits.append((at, at, " " * b.col_offset + "global " + ", ".join(got) + "\n"))
+    if decls:
+        line = (first.decorator_list[0].lineno if first.decorator_list else first.lineno) - 1
+        at = offs[line]
+        head_end = len(raw[:at].rstrip(b"\n"))
+        edits.append((head_end, at, "\n" + "\n".join(decls) + "\n\n"))
+    if not edits:
+        return src
+    out = raw
+    for st, en, txt in sorted(edits, key=lambda x: (x[0], x[1]), reverse=True):
+        out = out[:st] + txt.encode("utf-8") + out[en:]
+    return out.decode("utf-8")
 
 
 def _same(files: dict[str, str], data: dict) -> bool:

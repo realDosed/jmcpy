@@ -25,7 +25,7 @@ def on_death():
     save["%player%_stats"] = s
     game["alive"] -= 1
     if game["alive"] <= 1:
-        start(finish())
+        finish()
 
 
 @process

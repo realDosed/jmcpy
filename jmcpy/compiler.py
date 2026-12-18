@@ -66,21 +66,92 @@ class CompileError(Exception):
 
 # x.items() / .keys() / .values() - циклы по словарю, не действия
 NOT_METHODS = {"items", "keys", "values"}
-NOT_VALUES = set(CLASSES) | {"value", "target", "enums", "event", "placeholder", "action", "call", "start"}
+NOT_VALUES = set(CLASSES) | {"value", "target", "enums", "event", "placeholder", "action", "call"}
 
 
-class _ScopeAttrs(ast.NodeTransformer):
+def _replace_in(root, pick):
+    """Заменить в дереве узлы, для которых pick(узел) даёт новый узел; в новые узлы не заходить.
+    Обход ast.walk быстрее NodeTransformer: подстановки редки, а дерево большое."""
+    for parent in ast.walk(root):
+        for field, value in ast.iter_fields(parent):
+            if isinstance(value, ast.AST):
+                new = pick(value)
+                if new is not None:
+                    setattr(parent, field, new)
+            elif isinstance(value, list):
+                for k, x in enumerate(value):
+                    if isinstance(x, ast.AST):
+                        new = pick(x)
+                        if new is not None:
+                            value[k] = new
+
+
+def _clone_at(node, at):
+    """Копия выражения с позицией узла at (быстрее deepcopy: в выражении нет общих частей)."""
+    if isinstance(node, list):
+        return [_clone_at(x, at) for x in node]
+    if not isinstance(node, ast.AST):
+        return node
+    new = type(node)(**{f: _clone_at(v, at) for f, v in ast.iter_fields(node)})
+    return ast.copy_location(new, at)
+
+
+_BLOCKS = ("body", "orelse", "finalbody", "handlers", "cases")
+
+
+def _replace_where(stmts: list, lines: list[str], rx, pick):
+    """_replace_in только в инструкциях, в тексте которых rx что-то находит; в блоки - по одной инструкции."""
+    for st in stmts:
+        lo, hi = getattr(st, "lineno", None), getattr(st, "end_lineno", None)
+        if lo is not None and hi is not None and not rx.search("".join(lines[lo - 1:hi])):
+            continue
+        blocks = [getattr(st, f) for f in _BLOCKS if isinstance(getattr(st, f, None), list)]
+        if not blocks or isinstance(st, (ast.FunctionDef, ast.ClassDef)):
+            _replace_in(st, pick)
+            continue
+        for f, v in ast.iter_fields(st):  # условие, итератор, with-элементы
+            if f in _BLOCKS:
+                continue
+            if isinstance(v, ast.AST):
+                holder = ast.Expr(value=v)
+                _replace_in(holder, pick)
+                setattr(st, f, holder.value)
+            elif isinstance(v, list):
+                for k, x in enumerate(v):
+                    if isinstance(x, ast.AST):
+                        holder = ast.Expr(value=x) if isinstance(x, ast.expr) else x
+                        _replace_in(holder, pick)
+                        if holder is not x:
+                            v[k] = holder.value
+        for b in blocks:
+            for x in b:
+                if isinstance(x, (ast.excepthandler, ast.match_case)):
+                    _replace_where(x.body, lines, rx, pick)
+                    if isinstance(x, ast.excepthandler) and x.type is not None:
+                        holder = ast.Expr(value=x.type)
+                        _replace_in(holder, pick)
+                        x.type = holder.value
+            _replace_where([x for x in b if isinstance(x, ast.stmt)], lines, rx, pick)
+
+
+_SCOPE_DOT = re.compile(r"\b(?:line|local|game|save)\s*\.")
+
+
+def _scope_attrs(tree, source):
     """local.x -> local["x"]: запись через точку - то же, что в скобках (имя-идентификатор)."""
+    if not _SCOPE_DOT.search(source):
+        return tree
 
-    def visit_Attribute(self, n):
-        self.generic_visit(n)
-        if isinstance(n.value, ast.Name) and n.value.id in SCOPES:
+    def pick(n):
+        if isinstance(n, ast.Attribute) and isinstance(n.value, ast.Name) and n.value.id in SCOPES:
             return ast.copy_location(ast.Subscript(value=n.value, slice=ast.copy_location(ast.Constant(n.attr), n),
                                                    ctx=n.ctx), n)
-        return n
+        return None
+    _replace_where(tree.body, source.splitlines(keepends=True), _SCOPE_DOT, pick)
+    return tree
 
 
-class _Aliases(ast.NodeTransformer):
+class _Aliases:
     """Объявление с другим именем: `kills: game["%player%_kills"]` - дальше `kills` значит game["%player%_kills"].
     Вверху файла - для всего файла, в функции - для этой функции; параметр функции закрывает имя файла."""
 
@@ -118,7 +189,8 @@ class _Aliases(ast.NodeTransformer):
             out.append(st)
         return out
 
-    def run(self, tree):
+    def run(self, tree, source=""):
+        self.lines = source.splitlines(keepends=True)
         aliases: dict = {}
         tree.body = self.collect(tree.body, aliases, top=True)
         for st in tree.body:  # короткое имя не должно совпадать с функцией, классом или постоянной
@@ -129,13 +201,42 @@ class _Aliases(ast.NodeTransformer):
                     raise CompileError(f"{nm}: имя уже объявлено как переменная {ast.unparse(aliases[nm])}", st,
                                        self.filename)
         self.stack = [aliases]
-        return self.visit(tree)
+        for st in tree.body:
+            if isinstance(st, ast.FunctionDef):
+                self.visit_FunctionDef(st)
+            elif isinstance(st, ast.ClassDef):
+                for m in st.body:
+                    if isinstance(m, ast.FunctionDef):
+                        self.visit_FunctionDef(m)
+            elif aliases:
+                self.subst(st, aliases)
+        tree.jmcpy_aliases = set(aliases)
+        return tree
+
+    def subst(self, node, active):
+        if not active:
+            return
+
+        def pick(n):
+            a = active.get(n.id) if isinstance(n, ast.Name) else None
+            if a is None:
+                return None
+            new = _clone_at(a, n)
+            new.ctx = n.ctx
+            return new
+        if isinstance(node, ast.stmt) and self.lines:
+            rx = re.compile(r"\b(?:" + "|".join(map(re.escape, active)) + r")\b")
+            _replace_where([node], self.lines, rx, pick)
+        else:
+            _replace_in(node, pick)
 
     def visit_FunctionDef(self, n):
         if any(isinstance(d, ast.Name) and d.id == "compile_time" for d in n.decorator_list):
             return n  # обычный Python при сборке: имена в нём - имена Python
         own: dict = {}
         n.body = self.collect(n.body, own) or [ast.copy_location(ast.Pass(), n)]
+        if not own and not self.stack[-1]:
+            return n
         params = {a.arg for a in n.args.posonlyargs + n.args.args + n.args.kwonlyargs}
         clash = params & set(own)
         if clash:
@@ -148,22 +249,12 @@ class _Aliases(ast.NodeTransformer):
                        and st.annotation.value.id in SCOPES)}  # x: local в функции закрывает имя файла
         active = {k: v for k, v in self.stack[-1].items() if k not in params and k not in redecl}
         active.update(own)
-        self.stack.append(active)
-        n.args = self.visit(n.args)  # значения по умолчанию - в области файла
-        n.body = [self.visit(x) for x in n.body]
-        self.stack.pop()
+        for d in n.args.defaults + [d for d in n.args.kw_defaults if d is not None]:  # в области файла
+            self.subst(d, self.stack[-1])
+        if active:
+            for st in n.body:
+                self.subst(st, active)
         return n
-
-    def visit_Name(self, n):
-        a = self.stack[-1].get(n.id) if self.stack else None
-        if a is None:
-            return n
-        import copy
-        new = copy.deepcopy(a)
-        new.ctx = n.ctx
-        for x in ast.walk(new):
-            ast.copy_location(x, n)
-        return new
 
 
 _SIGS: dict = {}
@@ -277,7 +368,8 @@ class Compiler:
         self.src = source
         self.src_lines = source.splitlines(keepends=True)
         self.filename = filename
-        self.tree = _Aliases(filename).run(_ScopeAttrs().visit(ast.parse(source, filename)))
+        self.tree = _Aliases(filename).run(_scope_attrs(ast.parse(source, filename), source), source)
+        self.file_aliases = self.tree.jmcpy_aliases
         self.parsing = "plain"
         self.decl: dict[str, str] = {}
         self.local_decl: dict[str, str] = {}
@@ -1572,6 +1664,11 @@ class Compiler:
     def _stmt(self, s) -> list:
         if isinstance(s, ast.Pass):
             return []
+        if isinstance(s, ast.Global):  # для редактора: имя из объявления вверху файла
+            for nm in s.names:
+                if nm not in self.decl and nm not in self.file_aliases:
+                    raise self.err(f"global {nm}: переменная должна быть объявлена вверху файла (`{nm}: game`)", s)
+            return []
         if isinstance(s, ast.Expr):
             if isinstance(s.value, ast.Constant) and isinstance(s.value.value, str):
                 return []
@@ -1992,7 +2089,7 @@ class Compiler:
 
     def fn_args_map(self, node: ast.Call, skip=(), obj=None):
         vals = {}
-        if node.args and isinstance(node.func, ast.Name) and node.func.id not in ("call",):
+        if node.args and isinstance(node.func, ast.Name) and node.func.id not in ("call", "process"):
             params = self.fn_params.get(node.func.id)
             if params is None:
                 raise self.err(f"аргументы {node.func.id}: функции нет в файлах - передавайте по имени", node)
@@ -2058,10 +2155,25 @@ class Compiler:
                 return text(self.str_value(n), "plain")
             return self.value(n)
         other, kind = (self.funcs, "функция") if table is self.procs else (self.procs, "процесс")
-        if f.id not in table and f.id in other:  # p() у процесса, start(f()) у функции
-            raise self.err(f"{f.id} - {kind}: " + ("вызов процесса - start(p(...))" if kind == "процесс"
-                                                   else "функцию вызывают f(...), не start"), node)
+        if f.id not in table and f.id in other:  # p() как значение, call(f(), настройки)
+            raise self.err(f"{f.id} - {kind}: " + ("процесс не возвращает значение" if kind == "процесс"
+                                                   else "настройки запуска есть только у процесса"), node)
         return text(table.get(f.id, f.id), "plain")
+
+    def start_op(self, name, inner: ast.Call, keywords):
+        """Запуск процесса: p(...) или call(p(...), target_mode=..., local_variables_mode=..., select=...)."""
+        act = self.m.actions["start_process"]
+        vals = [{"name": "process_name", "value": name},
+                {"name": "args", "value": self.fn_args_map(inner)}]
+        sel = None
+        for k in keywords:
+            if k.arg == "select":
+                sel = self.sel(k.value)
+            elif k.arg in ("target_mode", "local_variables_mode"):
+                vals.append({"name": k.arg, "value": self.value(k.value, act.arg(k.arg))})
+            else:
+                raise self.err(f"call: неизвестная настройка запуска {k.arg}", k.value)
+        return self.make_op("start_process", vals, sel)
 
     def call_stmt(self, node: ast.Call):
         f = node.func
@@ -2090,23 +2202,23 @@ class Compiler:
             raise self.err(f"неизвестный вызов {ast.unparse(f)}", node)
         if f.id == "action":
             return self.generic(node)
-        if f.id == "start":
-            if len(node.args) != 1 or not isinstance(node.args[0], ast.Call):
-                raise self.err("start(процесс(...)): нужен вызов процесса", node)
+        if f.id == "call" and node.args and isinstance(node.args[0], ast.Call):  # call(p(...), настройки)
+            if len(node.args) != 1:
+                raise self.err("call(p(...), ...): настройки запуска только по имени", node)
             inner = node.args[0]
-            name = self.fn_name(inner, self.procs, "процесса")
-            act = self.m.actions["start_process"]
-            vals = [{"name": "process_name", "value": name},
-                    {"name": "args", "value": self.fn_args_map(inner)}]
-            sel = None
-            for k in node.keywords:
-                if k.arg == "select":
-                    sel = self.sel(k.value)
-                elif k.arg in ("target_mode", "local_variables_mode"):
-                    vals.append({"name": k.arg, "value": self.value(k.value, act.arg(k.arg))})
-                else:
-                    raise self.err(f"start: неизвестный аргумент {k.arg}", k.value)
-            return self.make_op("start_process", vals, sel)
+            g = inner.func
+            if isinstance(g, ast.Name) and g.id == "process":  # call(process("имя", a=1), ...)
+                if len(inner.args) != 1:
+                    raise self.err("process(\"имя\", a=1): имя процесса и аргументы по имени", inner)
+                return self.start_op(self.fn_name(ast.Call(func=ast.Name("call"), args=inner.args, keywords=[]),
+                                                  self.procs, "процесса"), inner, node.keywords)
+            if isinstance(g, ast.Name) and g.id in self.procs:
+                return self.start_op(self.fn_name(inner, self.procs, "процесса"), inner, node.keywords)
+            if node.keywords:
+                raise self.err("настройки запуска есть только у процесса", node)
+            return self.call_stmt(inner)
+        if isinstance(f, ast.Name) and f.id in self.procs and f.id not in self.funcs:
+            return self.start_op(self.fn_name(node, self.procs, "процесса"), node, [])
         if f.id in CONSTRUCTORS or f.id in TYPES or f.id in ("config", "event", "function", "process", "param"):
             raise self.err(f"{f.id}(...) не действие", node)
         name = self.fn_name(node, self.funcs, "функции")

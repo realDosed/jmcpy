@@ -38,7 +38,7 @@ def on_start():
     alive = 0
     scores = {}
     top = Fighter("никто")
-    start(wave_loop())
+    wave_loop()
 
 
 @process

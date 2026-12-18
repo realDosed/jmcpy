@@ -79,7 +79,7 @@ def test_returning_action_and_multi_assign():
 def test_functions_params_calls():
     d = compile_source("from jmcpy import *\n"
                        "def f(out: var, n: number = 2):\n    out = n\n"
-                       "@process\ndef p():\n    f(out=r, n=1)\n    start(p(), target_mode='NO_TARGET')\n")
+                       "@process\ndef p():\n    f(out=r, n=1)\n    call(p(), target_mode='NO_TARGET')\n")
     f, p = d["handlers"]
     params = {x["name"]: x["value"] for x in f["values"]}["parameters"]["values"]
     assert params[0]["value_type"] == "variable" and params[0]["is_required"] == "true"
@@ -681,6 +681,20 @@ def g():
     assert "kills_2: game[f'%player%_kills']" in out and "score: game[f'team{local.teamId}$score']" in out, out
     assert "kills_2 += 1" in out, out  # имя kills уже занято
     assert diff(normalize(compile_source(out)), normalize(b)) is None
+
+
+def test_global():
+    a = compile_source("from jmcpy import *\nx: game\nk: save[f'a b']\ndef f(n: number):\n"
+                       "    global x, k\n    x = n\n    k += 1\n")
+    b = compile_source("from jmcpy import *\nx: game\ndef f(n: number):\n    x = n\n    save['a b'] += 1\n")
+    assert a == b
+    try:
+        compile_source("from jmcpy import *\ndef f():\n    global y\n    y = 1\n")
+        raise AssertionError("global без объявления должен давать ошибку")
+    except CompileError:
+        pass
+    out = decompile(b)
+    assert "    global x\n" in out, out
 
 
 def test_split_levels():
