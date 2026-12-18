@@ -120,7 +120,9 @@ jmcpy decompile world.json --split -o world
 jmcpy init папка
 ```
 
-Команда создаёт `pyrightconfig.json` и `ruff.toml`. `decompile --split` добавляет их автоматически.
+Команда записывает настройки Pylance и Ruff в `.vscode/settings.json`; если файл уже есть, в него добавляются
+только недостающие ключи. `decompile --split` делает то же автоматически, если настроек нет в выходной папке
+или в папках выше.
 Корректность кода проверяет `jmcpy compile`.
 
 ## Данные

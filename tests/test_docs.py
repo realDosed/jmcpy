@@ -89,20 +89,26 @@ def test_links():
 
 
 def test_editor_config(tmp_path=None):
-    """jmcpy init: настройки редактора и main.py; существующие файлы не трогаются, JSON без комментариев читается."""
-    import json
+    """jmcpy init: .vscode/settings.json и main.py; свой settings.json дополняется, вложенная папка - без копии."""
     import tempfile
     from jmcpy.__main__ import main
-    from jmcpy.editor import PYRIGHTCONFIG
+    from jmcpy.editor import SETTINGS, has_config, read_settings, write_config
     folder = Path(tmp_path or tempfile.mkdtemp()) / "proj"
     assert main(["init", str(folder)]) == 0
-    assert {p.name for p in folder.iterdir()} == {"pyrightconfig.json", "ruff.toml", "main.py"}
+    assert {p.name for p in folder.iterdir()} == {".vscode", "main.py"}
     compile_source((folder / "main.py").read_text(encoding="utf-8"))
-    (folder / "ruff.toml").write_text("# свой", encoding="utf-8")
-    assert main(["init", str(folder)]) == 0
-    assert (folder / "ruff.toml").read_text(encoding="utf-8") == "# свой"
-    body = "\n".join(ln for ln in PYRIGHTCONFIG.splitlines() if not ln.strip().startswith("//"))
-    assert json.loads(body)["typeCheckingMode"] == "off"
+    settings = folder / ".vscode" / "settings.json"
+    assert read_settings(settings) == SETTINGS
+    assert main(["init", str(folder)]) == 0 and read_settings(settings) == SETTINGS
+    assert has_config(folder / "sub") and write_config(folder / "sub", inherit=True) == []
+    own = Path(tempfile.mkdtemp()) / "own"
+    (own / ".vscode").mkdir(parents=True)
+    (own / ".vscode" / "settings.json").write_text('{\n    // своё\n    "editor.tabSize": 2 // отступ\n}\n',
+                                                   encoding="utf-8")
+    write_config(own)
+    got = read_settings(own / ".vscode" / "settings.json")
+    assert got["editor.tabSize"] == 2 and all(got[k] == v for k, v in SETTINGS.items()), got
+    assert "// своё" in (own / ".vscode" / "settings.json").read_text(encoding="utf-8")
 
 
 if __name__ == "__main__":

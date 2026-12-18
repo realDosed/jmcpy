@@ -117,12 +117,16 @@ def _main(argv=None):
     if a.cmd == "init":
         from .editor import STARTER, write_config
         root = Path(a.folder)
-        made = write_config(root)
+        try:
+            made = write_config(root)
+        except ValueError as e:
+            print(f"ошибка: {e}", file=sys.stderr)
+            return 1
         if not any(project_files(root)):
             (root / "main.py").write_text(STARTER, encoding="utf-8")
             made.append(root / "main.py")
         for p in made:
-            print(f"создан {p}")
+            print(f"записан {p}")
         if not made:
             print(f"{root}: всё уже есть")
         return 0
@@ -139,8 +143,12 @@ def _main(argv=None):
         for rel, src in files.items():
             write(root / rel, src)
         from .editor import write_config
-        made = write_config(root)  # чтобы VS Code не подчёркивал то, что в jmcpy правильно
-        print(f"{root}: {len(files)} файлов" + (", настройки редактора: " + ", ".join(p.name for p in made)
+        try:  # чтобы VS Code не подчёркивал то, что в jmcpy правильно; если настройки есть выше - не нужно
+            made = write_config(root, inherit=True)
+        except ValueError as e:
+            print(f"предупреждение: {e}", file=sys.stderr)
+            made = []
+        print(f"{root}: {len(files)} файлов" + (", настройки редактора: " + ", ".join(str(p) for p in made)
                                                  if made else ""))
         return 0
     if a.cmd == "decompile":
