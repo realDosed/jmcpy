@@ -13,11 +13,11 @@ import json
 import re
 from dataclasses import dataclass
 
+from .consts import EMPTY_DESC, TEMP
 from .meta import meta
 
 WIDEST = 67
 PARAM_SLOTS = 27  # ячейки параметров 0..26, описаний 27..53 (до 9 - как в студии: 0..8 и 9..17)
-from .consts import EMPTY_DESC, TEMP
 LEAVES = {"control_return_function", "control_end_thread", "control_break_label", "control_call_exception"}
 LOOP_LEAVES = {"control_stop_repeat", "control_skip_iteration"}
 _WORD = re.compile(r"\w+")

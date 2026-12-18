@@ -125,7 +125,9 @@ def is_empty(v) -> bool:
 
 
 class Decompiler:
-    def __init__(self, data: dict):
+    def __init__(self, data: dict, return_types=True):
+        self.return_types = return_types  # -> number у функций, где тип результата ясен из мира
+        self.inferred = False
         self.m = meta()
         self.data = data
         self.handlers = data.get("handlers", [])
@@ -206,6 +208,37 @@ class Decompiler:
     def _is_plain(op, aid):
         return isinstance(op, dict) and op.get("action") == aid and set(op) <= {"action", "values"} \
             and not op.get("values")
+
+    RET_TYPES = {"number", "text", "location", "vector", "item", "block", "sound", "particle", "potion",
+                 "array", "map"}
+
+    def return_type(self, h) -> str | None:
+        """Тип результата функции: все записи в её переменную-результат - значения одного известного типа."""
+        if h.get("name") not in self.returning:
+            return None
+        res = {"type": "variable", "variable": RESULT + str(h.get("name")), "scope": "local"}
+        types = set()
+
+        def walk(ops):
+            for op in ops or []:
+                if not isinstance(op, dict):
+                    return False
+                vals = {x.get("name"): x.get("value") for x in op.get("values") or [] if isinstance(x, dict)}
+                if res in vals.values():
+                    if op.get("action") != "set_variable_value" or vals.get("variable") != res:
+                        return False  # результат пишет другое действие или читается - тип неясен
+                    v = vals.get("value")
+                    t = v.get("type") if isinstance(v, dict) else None
+                    if t not in self.RET_TYPES:
+                        return False
+                    types.add(t)
+                if not walk(op.get("operations")):
+                    return False
+            return True
+
+        if not walk(h.get("operations")) or len(types) != 1:
+            return None
+        return types.pop()
 
     def _find_returning(self):
         def walk(ops, fname):
@@ -316,10 +349,11 @@ class Decompiler:
         if scope == "line":
             if py_ident(name) and name not in RESERVED and name not in self.decl:
                 return name
-            return f"line[{self.pr.str_lit(name)}]"
-        if self.decl.get(name) == scope:
+        elif self.decl.get(name) == scope:
             self._used_decl.add(name)
             return name
+        if py_ident(name):
+            return f"{scope}.{name}"  # local.item: имя занято или без объявления
         return f"{scope}[{self.pr.str_lit(name)}]"
 
     def _ph_var(self, scope, name_code, name_text) -> str:
@@ -735,7 +769,6 @@ class Decompiler:
         ops = ops or []
         i = 0
         while i < len(ops):
-            op = ops[i]
             lines, used = self.stmt(ops, i, depth)
             out.extend(lines)
             i += used
@@ -971,7 +1004,8 @@ class Decompiler:
 
     def sugar(self, aid, act, values, op):
         """Python-сахар для отдельных действий: строка, (заголовок цикла,) или None."""
-        V = lambda k: self.value(values[k], act.arg(k))
+        def V(k):
+            return self.value(values[k], act.arg(k))
         keys = {k for k, v in values.items() if not is_empty(v)}
         has_ops = "operations" in op
         if not has_ops and set(op) - {"action", "values", "selection"}:
@@ -1056,7 +1090,7 @@ class Decompiler:
     @staticmethod
     def item_base(code: str) -> str:
         """Значение перед [..]: имя или game['x'] как есть, иначе в скобках."""
-        if py_ident(code) or re.fullmatch(r"(line|local|game|save)\[[^\[\]]*\]", code):
+        if py_ident(code) or re.fullmatch(r"(line|local|game|save)(\[[^\[\]]*\]|\.\w+)", code):
             return code
         return f"({code})"
 
@@ -1452,7 +1486,10 @@ class Decompiler:
                 head = ["@process"]
             else:
                 head = []
-            head.append(f"def {d}({', '.join(params)}):")
+            rt = self.return_type(h) if t == "function" and self.return_types else None
+            if rt:
+                self.inferred = True
+            head.append(f"def {d}({', '.join(params)})" + (f" -> {rt}" if rt else "") + ":")
         else:
             raise ValueError(f"неизвестный тип обработчика: {t}")
         self.loop_depth = 0
@@ -1628,7 +1665,11 @@ def decompile(data: dict, trust_source=False) -> str:
     files, data = source_of(data, trust_source)
     if files and len(files) == 1:
         return next(iter(files.values()))
-    return Decompiler(data).run()
+    d = Decompiler(data)
+    out = d.run()
+    if d.inferred and not _same({"main.py": out}, data):
+        out = Decompiler(data, return_types=False).run()
+    return out
 
 
 def decompile_split(data: dict, trust_source=False) -> dict[str, str]:
@@ -1639,4 +1680,19 @@ def decompile_split(data: dict, trust_source=False) -> dict[str, str]:
     files, data = source_of(data, trust_source)
     if files:
         return files
-    return Decompiler(data).run_split()
+    d = Decompiler(data)
+    out = d.run_split()
+    if d.inferred and not _same(out, data):
+        out = Decompiler(data, return_types=False).run_split()
+    return out
+
+
+def _same(files: dict[str, str], data: dict) -> bool:
+    """Код с выведенными типами результата собирается в тот же мир (тип влияет на проверки и на l[f()])."""
+    from .compiler import CompileError, compile_project
+    from .normalize import diff, normalize
+    try:
+        back, _ = compile_project(list(files.items()))
+    except (CompileError, SyntaxError, ValueError):
+        return False
+    return diff(normalize(back), normalize(data)) is None

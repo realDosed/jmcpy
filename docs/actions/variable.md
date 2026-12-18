@@ -37,9 +37,9 @@
 x = variable.hadamard_vector_product(vector(0, 1, 0))
 ```
 
-Другие формы: `variable.vector_group.hadamard_vector_product` · `action("set_variable_hadamard_vector_product", ...)`.
+Другие формы записи: `variable.vector_group.hadamard_vector_product` · `action("set_variable_hadamard_vector_product", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `vector_1` | вектор | Первый вектор |
@@ -53,9 +53,9 @@ x = variable.hadamard_vector_product(vector(0, 1, 0))
 x = variable.vector_cross_product(vector(0, 1, 0))
 ```
 
-Другие формы: `variable.vector_group.vector_cross_product` · `action("set_variable_vector_cross_product", ...)`.
+Другие формы записи: `variable.vector_group.vector_cross_product` · `action("set_variable_vector_cross_product", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `vector_1` | вектор | Первый вектор |
@@ -69,9 +69,9 @@ x = variable.vector_cross_product(vector(0, 1, 0))
 x = variable.align_to_axis_vector(vector(0, 1, 0))
 ```
 
-Другие формы: `variable.vector_group.align_to_axis_vector` · `action("set_variable_align_to_axis_vector", ...)`.
+Другие формы записи: `variable.vector_group.align_to_axis_vector` · `action("set_variable_align_to_axis_vector", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `vector` | вектор | Вектор для выравнивания |
@@ -85,9 +85,9 @@ x = variable.align_to_axis_vector(vector(0, 1, 0))
 x = variable.divide_vector(vector(0, 1, 0))
 ```
 
-Другие формы: `variable.vector_group.divide_vector` · `action("set_variable_divide_vector", ...)`.
+Другие формы записи: `variable.vector_group.divide_vector` · `action("set_variable_divide_vector", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `vector` | вектор | Вектор для изменения |
@@ -101,9 +101,9 @@ x = variable.divide_vector(vector(0, 1, 0))
 x = variable.reflect_vector_product(vector(0, 1, 0))
 ```
 
-Другие формы: `variable.vector_group.reflect_vector_product` · `action("set_variable_reflect_vector_product", ...)`.
+Другие формы записи: `variable.vector_group.reflect_vector_product` · `action("set_variable_reflect_vector_product", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `vector_1` | вектор | Исходный вектор |
@@ -118,9 +118,9 @@ x = variable.reflect_vector_product(vector(0, 1, 0))
 x = variable.rotate_vector_around_vector(vector(0, 1, 0))
 ```
 
-Другие формы: `variable.vector_group.rotate_vector_around_vector` · `action("set_variable_rotate_vector_around_vector", ...)`.
+Другие формы записи: `variable.vector_group.rotate_vector_around_vector` · `action("set_variable_rotate_vector_around_vector", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `rotating_vector` | вектор | Вектор для изменения |
@@ -136,9 +136,9 @@ x = variable.rotate_vector_around_vector(vector(0, 1, 0))
 x = variable.rotate_vector_around_axis(vector(0, 1, 0))
 ```
 
-Другие формы: `variable.vector_group.rotate_vector_around_axis` · `action("set_variable_rotate_vector_around_axis", ...)`.
+Другие формы записи: `variable.vector_group.rotate_vector_around_axis` · `action("set_variable_rotate_vector_around_axis", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `vector` | вектор | Вектор для изменения |
@@ -154,9 +154,9 @@ x = variable.rotate_vector_around_axis(vector(0, 1, 0))
 x, y, z = variable.get_vector_all_components(vector(0, 1, 0))
 ```
 
-Другие формы: `variable.vector_group.get_vector_all_components` · `action("set_variable_get_vector_all_components", ...)`.
+Другие формы записи: `variable.vector_group.get_vector_all_components` · `action("set_variable_get_vector_all_components", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `vector` | вектор | Вектор для получения значений |
 | `x` | результат: переменная | Координата X |
@@ -171,9 +171,9 @@ x, y, z = variable.get_vector_all_components(vector(0, 1, 0))
 x = variable.get_vector_length(vector(0, 1, 0))
 ```
 
-Другие формы: `variable.vector_group.get_vector_length` · `action("set_variable_get_vector_length", ...)`.
+Другие формы записи: `variable.vector_group.get_vector_length` · `action("set_variable_get_vector_length", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `vector` | вектор | Вектор для получения длины |
@@ -187,9 +187,9 @@ x = variable.get_vector_length(vector(0, 1, 0))
 x = variable.get_vector_component(vector(0, 1, 0))
 ```
 
-Другие формы: `variable.vector_group.get_vector_component` · `action("set_variable_get_vector_component", ...)`.
+Другие формы записи: `variable.vector_group.get_vector_component` · `action("set_variable_get_vector_component", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `vector` | вектор | Вектор для получения значения |
@@ -203,9 +203,9 @@ x = variable.get_vector_component(vector(0, 1, 0))
 x = variable.vector_to_direction_name(vector(0, 1, 0))
 ```
 
-Другие формы: `variable.vector_group.vector_to_direction_name` · `action("set_variable_vector_to_direction_name", ...)`.
+Другие формы записи: `variable.vector_group.vector_to_direction_name` · `action("set_variable_vector_to_direction_name", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `vector` | вектор | Вектор для получения |
@@ -218,9 +218,9 @@ x = variable.vector_to_direction_name(vector(0, 1, 0))
 x = variable.get_angle_between_vectors(vector(0, 1, 0))
 ```
 
-Другие формы: `variable.vector_group.get_angle_between_vectors` · `action("set_variable_get_angle_between_vectors", ...)`.
+Другие формы записи: `variable.vector_group.get_angle_between_vectors` · `action("set_variable_get_angle_between_vectors", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `vector_1` | вектор | Первый вектор |
@@ -235,9 +235,9 @@ x = variable.get_angle_between_vectors(vector(0, 1, 0))
 x = variable.get_midpoint_between_vectors(vector(0, 1, 0))
 ```
 
-Другие формы: `variable.vector_group.get_midpoint_between_vectors` · `action("set_variable_get_midpoint_between_vectors", ...)`.
+Другие формы записи: `variable.vector_group.get_midpoint_between_vectors` · `action("set_variable_get_midpoint_between_vectors", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `vector_1` | вектор | Первый вектор |
@@ -251,9 +251,9 @@ x = variable.get_midpoint_between_vectors(vector(0, 1, 0))
 x = variable.subtract_vectors(vector(0, 1, 0), vector(0, 1, 0))
 ```
 
-Другие формы: `variable.vector_group.subtract_vectors` · `action("set_variable_subtract_vectors", ...)`.
+Другие формы записи: `variable.vector_group.subtract_vectors` · `action("set_variable_subtract_vectors", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `vectors` | вектор, до 21 | Векторы для получения разницы |
@@ -266,9 +266,9 @@ x = variable.subtract_vectors(vector(0, 1, 0), vector(0, 1, 0))
 x = variable.vector_dot_product(vector(0, 1, 0))
 ```
 
-Другие формы: `variable.vector_group.vector_dot_product` · `action("set_variable_vector_dot_product", ...)`.
+Другие формы записи: `variable.vector_group.vector_dot_product` · `action("set_variable_vector_dot_product", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `vector_1` | вектор | Первый вектор |
@@ -282,9 +282,9 @@ x = variable.vector_dot_product(vector(0, 1, 0))
 x = variable.vector(1)
 ```
 
-Другие формы: `variable.vector_group.vector` · `action("set_variable_vector", ...)`.
+Другие формы записи: `variable.vector_group.vector` · `action("set_variable_vector", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `x` | число | Координата X |
@@ -299,9 +299,9 @@ x = variable.vector(1)
 x = variable.get_vector_from_block_face("Привет")
 ```
 
-Другие формы: `variable.vector_group.get_vector_from_block_face` · `action("set_variable_get_vector_from_block_face", ...)`.
+Другие формы записи: `variable.vector_group.get_vector_from_block_face` · `action("set_variable_get_vector_from_block_face", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `block_face` | текст | Кардинальное направление |
@@ -314,9 +314,9 @@ x = variable.get_vector_from_block_face("Привет")
 x = variable.get_vector_between_locations(location(0, 64, 0))
 ```
 
-Другие формы: `variable.vector_group.get_vector_between_locations` · `action("set_variable_get_vector_between_locations", ...)`.
+Другие формы записи: `variable.vector_group.get_vector_between_locations` · `action("set_variable_get_vector_between_locations", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `start_location` | местоположение | Конечное местоположение |
@@ -330,9 +330,9 @@ x = variable.get_vector_between_locations(location(0, 64, 0))
 x = variable.get_random_vector(enums.normalize.TRUE)
 ```
 
-Другие формы: `variable.vector_group.get_random_vector` · `action("set_variable_get_random_vector", ...)`.
+Другие формы записи: `variable.vector_group.get_random_vector` · `action("set_variable_get_random_vector", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `normalize` | [вариант](../enums.md#enumsnormalize) | Нормализация:<br>`TRUE` Включено<br>`FALSE` Выключено<br>по умолчанию `TRUE` |
@@ -345,9 +345,9 @@ x = variable.get_random_vector(enums.normalize.TRUE)
 x = variable.add_vectors(vector(0, 1, 0), vector(0, 1, 0))
 ```
 
-Другие формы: `variable.vector_group.add_vectors` · `action("set_variable_add_vectors", ...)`.
+Другие формы записи: `variable.vector_group.add_vectors` · `action("set_variable_add_vectors", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `vectors` | вектор, до 21 | Векторы для суммирования |
@@ -360,9 +360,9 @@ x = variable.add_vectors(vector(0, 1, 0), vector(0, 1, 0))
 x = variable.multiply_vector(vector(0, 1, 0))
 ```
 
-Другие формы: `variable.vector_group.multiply_vector` · `action("set_variable_multiply_vector", ...)`.
+Другие формы записи: `variable.vector_group.multiply_vector` · `action("set_variable_multiply_vector", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `vector` | вектор | Вектор для изменения |
@@ -376,9 +376,9 @@ x = variable.multiply_vector(vector(0, 1, 0))
 x = variable.set_vector_length(vector(0, 1, 0))
 ```
 
-Другие формы: `variable.vector_group.set_vector_length` · `action("set_variable_set_vector_length", ...)`.
+Другие формы записи: `variable.vector_group.set_vector_length` · `action("set_variable_set_vector_length", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `vector` | вектор | Вектор для изменения |
@@ -392,9 +392,9 @@ x = variable.set_vector_length(vector(0, 1, 0))
 x = variable.set_vector_component(vector(0, 1, 0))
 ```
 
-Другие формы: `variable.vector_group.set_vector_component` · `action("set_variable_set_vector_component", ...)`.
+Другие формы записи: `variable.vector_group.set_vector_component` · `action("set_variable_set_vector_component", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `vector` | вектор | Вектор для изменения |
@@ -413,9 +413,9 @@ x = variable.set_vector_component(vector(0, 1, 0))
 x = variable.get_player_head_value(location(0, 64, 0))
 ```
 
-Другие формы: `variable.world.get_player_head_value` · `action("set_variable_get_player_head_value", ...)`.
+Другие формы записи: `variable.world.get_player_head_value` · `action("set_variable_get_player_head_value", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `location` | местоположение | Местоположение головы |
@@ -431,9 +431,9 @@ x = variable.get_player_head_value(location(0, 64, 0))
 x = variable.get_vault_next_state_update_time(location(0, 64, 0))
 ```
 
-Другие формы: `variable.world.get_vault_next_state_update_time` · `action("set_variable_get_vault_next_state_update_time", ...)`.
+Другие формы записи: `variable.world.get_vault_next_state_update_time` · `action("set_variable_get_vault_next_state_update_time", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `location` | местоположение | Местоположение сокровищницы |
@@ -446,9 +446,9 @@ x = variable.get_vault_next_state_update_time(location(0, 64, 0))
 x = variable.get_all_block_data(location(0, 64, 0))
 ```
 
-Другие формы: `variable.world.get_all_block_data` · `action("set_variable_get_all_block_data", ...)`.
+Другие формы записи: `variable.world.get_all_block_data` · `action("set_variable_get_all_block_data", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `location` | местоположение | Местоположение блока |
@@ -464,9 +464,9 @@ x = variable.get_all_block_data(location(0, 64, 0))
 x = variable.get_block_data(location(0, 64, 0))
 ```
 
-Другие формы: `variable.world.get_block_data` · `action("set_variable_get_block_data", ...)`.
+Другие формы записи: `variable.world.get_block_data` · `action("set_variable_get_block_data", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `location` | местоположение | Местоположение блока |
@@ -480,9 +480,9 @@ x = variable.get_block_data(location(0, 64, 0))
 x = variable.get_container_lock(location(0, 64, 0))
 ```
 
-Другие формы: `variable.world.get_container_lock` · `action("set_variable_get_container_lock", ...)`.
+Другие формы записи: `variable.world.get_container_lock` · `action("set_variable_get_container_lock", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `location` | местоположение | Местоположение блока |
@@ -495,9 +495,9 @@ x = variable.get_container_lock(location(0, 64, 0))
 x = variable.get_lectern_book(location(0, 64, 0))
 ```
 
-Другие формы: `variable.world.get_lectern_book` · `action("set_variable_get_lectern_book", ...)`.
+Другие формы записи: `variable.world.get_lectern_book` · `action("set_variable_get_lectern_book", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `location` | местоположение | Местоположение кафедры |
@@ -510,9 +510,9 @@ x = variable.get_lectern_book(location(0, 64, 0))
 x = variable.get_container_name(location(0, 64, 0))
 ```
 
-Другие формы: `variable.world.get_container_name` · `action("set_variable_get_container_name", ...)`.
+Другие формы записи: `variable.world.get_container_name` · `action("set_variable_get_container_name", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `location` | местоположение | Местоположение контейнера |
@@ -527,9 +527,9 @@ x = variable.get_container_name(location(0, 64, 0))
 x = variable.get_vault_displayed_item(location(0, 64, 0))
 ```
 
-Другие формы: `variable.world.get_vault_displayed_item` · `action("set_variable_get_vault_displayed_item", ...)`.
+Другие формы записи: `variable.world.get_vault_displayed_item` · `action("set_variable_get_vault_displayed_item", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `location` | местоположение | Местоположение сокровищницы |
@@ -542,9 +542,9 @@ x = variable.get_vault_displayed_item(location(0, 64, 0))
 x = variable.get_brushable_block_item(location(0, 64, 0))
 ```
 
-Другие формы: `variable.world.get_brushable_block_item` · `action("set_variable_get_brushable_block_item", ...)`.
+Другие формы записи: `variable.world.get_brushable_block_item` · `action("set_variable_get_brushable_block_item", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `location` | местоположение | Местоположение блока |
@@ -557,9 +557,9 @@ x = variable.get_brushable_block_item(location(0, 64, 0))
 hit_location, hit_block_location, hit_block_face, hit_entity_uuid = variable.raycast_result(location(0, 64, 0))
 ```
 
-Другие формы: `variable.world.raycast_result` · `action("set_variable_raycast_result", ...)`.
+Другие формы записи: `variable.world.raycast_result` · `action("set_variable_raycast_result", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `start` | местоположение | Начало луча |
 | `distance` | число | Длина луча |
@@ -584,9 +584,9 @@ hit_location, hit_block_location, hit_block_face, hit_entity_uuid = variable.ray
 x = variable.get_custom_recipes(enums.is_vanilla_recipes.TRUE)
 ```
 
-Другие формы: `variable.world.get_custom_recipes` · `action("set_variable_get_custom_recipes", ...)`.
+Другие формы записи: `variable.world.get_custom_recipes` · `action("set_variable_get_custom_recipes", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `is_vanilla_recipes` | [вариант](../enums.md#enumsis_vanilla_recipes) | Тип рецептов:<br>`TRUE` Ванильные<br>`FALSE` Кастомные<br>по умолчанию `FALSE` |
@@ -599,9 +599,9 @@ x = variable.get_custom_recipes(enums.is_vanilla_recipes.TRUE)
 x = variable.get_block_power(location(0, 64, 0))
 ```
 
-Другие формы: `variable.world.get_block_power` · `action("set_variable_get_block_power", ...)`.
+Другие формы записи: `variable.world.get_block_power` · `action("set_variable_get_block_power", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `location` | местоположение | Местоположение блока |
@@ -614,9 +614,9 @@ x = variable.get_block_power(location(0, 64, 0))
 x = variable.get_container_contents(location(0, 64, 0))
 ```
 
-Другие формы: `variable.world.get_container_contents` · `action("set_variable_get_container_contents", ...)`.
+Другие формы записи: `variable.world.get_container_contents` · `action("set_variable_get_container_contents", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `location` | местоположение | Местоположение контейнера |
@@ -630,9 +630,9 @@ x = variable.get_container_contents(location(0, 64, 0))
 x = variable.get_lectern_page(location(0, 64, 0))
 ```
 
-Другие формы: `variable.world.get_lectern_page` · `action("set_variable_get_lectern_page", ...)`.
+Другие формы записи: `variable.world.get_lectern_page` · `action("set_variable_get_lectern_page", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `location` | местоположение | Местоположение кафедры |
@@ -645,9 +645,9 @@ x = variable.get_lectern_page(location(0, 64, 0))
 x = variable.get_sign_text(location(0, 64, 0))
 ```
 
-Другие формы: `variable.world.get_sign_text` · `action("set_variable_get_sign_text", ...)`.
+Другие формы записи: `variable.world.get_sign_text` · `action("set_variable_get_sign_text", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `location` | местоположение | Местоположение таблички |
@@ -662,9 +662,9 @@ x = variable.get_sign_text(location(0, 64, 0))
 x = variable.get_block_material(location(0, 64, 0))
 ```
 
-Другие формы: `variable.world.get_block_material` · `action("set_variable_get_block_material", ...)`.
+Другие формы записи: `variable.world.get_block_material` · `action("set_variable_get_block_material", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `location` | местоположение | Местоположение блока |
@@ -678,9 +678,9 @@ x = variable.get_block_material(location(0, 64, 0))
 x = variable.get_decorate_pot_sherd(location(0, 64, 0))
 ```
 
-Другие формы: `variable.world.get_decorate_pot_sherd` · `action("set_variable_get_decorate_pot_sherd", ...)`.
+Другие формы записи: `variable.world.get_decorate_pot_sherd` · `action("set_variable_get_decorate_pot_sherd", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `location` | местоположение | Местоположение вазы |
@@ -694,9 +694,9 @@ x = variable.get_decorate_pot_sherd(location(0, 64, 0))
 x = variable.get_sculk_shrieker_warning_level(location(0, 64, 0))
 ```
 
-Другие формы: `variable.world.get_sculk_shrieker_warning_level` · `action("set_variable_get_sculk_shrieker_warning_level", ...)`.
+Другие формы записи: `variable.world.get_sculk_shrieker_warning_level` · `action("set_variable_get_sculk_shrieker_warning_level", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `location` | местоположение | Местоположение скалк-крикуна |
@@ -709,9 +709,9 @@ x = variable.get_sculk_shrieker_warning_level(location(0, 64, 0))
 x = variable.get_light_level(location(0, 64, 0))
 ```
 
-Другие формы: `variable.world.get_light_level` · `action("set_variable_get_light_level", ...)`.
+Другие формы записи: `variable.world.get_light_level` · `action("set_variable_get_light_level", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `location` | местоположение | Местоположение для получения значения |
@@ -725,9 +725,9 @@ x = variable.get_light_level(location(0, 64, 0))
 x = variable.get_block_growth(location(0, 64, 0))
 ```
 
-Другие формы: `variable.world.get_block_growth` · `action("set_variable_get_block_growth", ...)`.
+Другие формы записи: `variable.world.get_block_growth` · `action("set_variable_get_block_growth", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `location` | местоположение | Местоположение блока |
@@ -745,9 +745,9 @@ x = variable.get_block_growth(location(0, 64, 0))
 replaced_value, x2 = variable.put_map_value({"a": 1})
 ```
 
-Другие формы: `variable.map.put_map_value` · `action("set_variable_put_map_value", ...)`.
+Другие формы записи: `variable.map.put_map_value` · `action("set_variable_put_map_value", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `replaced_value` | результат: переменная | Переменная для присвоения прошлого значения |
 | `variable` | результат: переменная | Переменная для присвоения |
@@ -763,9 +763,9 @@ replaced_value, x2 = variable.put_map_value({"a": 1})
 x = variable.append_maps({"a": 1})
 ```
 
-Другие формы: `variable.map.append_maps` · `action("set_variable_append_maps", ...)`.
+Другие формы записи: `variable.map.append_maps` · `action("set_variable_append_maps", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `maps` | словарь | Словари |
@@ -778,9 +778,9 @@ x = variable.append_maps({"a": 1})
 x = variable.reverse_map({"a": 1})
 ```
 
-Другие формы: `variable.map.reverse_map` · `action("set_variable_reverse_map", ...)`.
+Другие формы записи: `variable.map.reverse_map` · `action("set_variable_reverse_map", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `map` | словарь | Словарь |
@@ -793,9 +793,9 @@ x = variable.reverse_map({"a": 1})
 variable_key, variable_value = variable.get_map_entry_by_index({"a": 1})
 ```
 
-Другие формы: `variable.map.get_map_entry_by_index` · `action("set_variable_get_map_entry_by_index", ...)`.
+Другие формы записи: `variable.map.get_map_entry_by_index` · `action("set_variable_get_map_entry_by_index", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable_key` | результат: переменная | Переменная для присвоения ключа |
 | `variable_value` | результат: переменная | Переменная для присвоения значения |
@@ -812,9 +812,9 @@ variable_key, variable_value = variable.get_map_entry_by_index({"a": 1})
 x = variable.get_map_value_single({"a": 1})
 ```
 
-Другие формы: `variable.map.get_map_value_single` · `action("set_variable_get_map_value_single", ...)`.
+Другие формы записи: `variable.map.get_map_value_single` · `action("set_variable_get_map_value_single", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `map` | словарь | Словарь |
@@ -829,9 +829,9 @@ x = variable.get_map_value_single({"a": 1})
 x = variable.get_map_value({"a": 1})
 ```
 
-Другие формы: `variable.map.get_map_value` · `action("set_variable_get_map_value", ...)`.
+Другие формы записи: `variable.map.get_map_value` · `action("set_variable_get_map_value", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `map` | словарь | Словарь |
 | `variable` | результат: переменная, до 15 | Переменные для присвоения |
@@ -846,9 +846,9 @@ x = variable.get_map_value({"a": 1})
 x = variable.get_map_keys_by_value({"a": 1})
 ```
 
-Другие формы: `variable.map.get_map_keys_by_value` · `action("set_variable_get_map_keys_by_value", ...)`.
+Другие формы записи: `variable.map.get_map_keys_by_value` · `action("set_variable_get_map_keys_by_value", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `map` | словарь | Словарь |
@@ -864,9 +864,9 @@ x = variable.get_map_keys_by_value({"a": 1})
 x = variable.get_map_size({"a": 1})
 ```
 
-Другие формы: `variable.map.get_map_size` · `action("set_variable_get_map_size", ...)`.
+Другие формы записи: `variable.map.get_map_size` · `action("set_variable_get_map_size", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `map` | словарь | Словарь |
@@ -879,9 +879,9 @@ x = variable.get_map_size({"a": 1})
 variable_key, variable_value = variable.get_map_random_entry({"a": 1})
 ```
 
-Другие формы: `variable.map.get_map_random_entry` · `action("set_variable_get_map_random_entry", ...)`.
+Другие формы записи: `variable.map.get_map_random_entry` · `action("set_variable_get_map_random_entry", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable_key` | результат: переменная | Переменная для присвоения ключа |
 | `variable_value` | результат: переменная | Переменная для присвоения значения |
@@ -895,9 +895,9 @@ variable_key, variable_value = variable.get_map_random_entry({"a": 1})
 x = variable.get_map_values({"a": 1})
 ```
 
-Другие формы: `variable.map.get_map_values` · `action("set_variable_get_map_values", ...)`.
+Другие формы записи: `variable.map.get_map_values` · `action("set_variable_get_map_values", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `map` | словарь | Словарь для получения значения |
@@ -910,9 +910,9 @@ x = variable.get_map_values({"a": 1})
 x = variable.get_map_keys({"a": 1})
 ```
 
-Другие формы: `variable.map.get_map_keys` · `action("set_variable_get_map_keys", ...)`.
+Другие формы записи: `variable.map.get_map_keys` · `action("set_variable_get_map_keys", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `map` | словарь | Словарь для получения значения |
@@ -925,9 +925,9 @@ x = variable.get_map_keys({"a": 1})
 x = variable.randomize_map_order({"a": 1})
 ```
 
-Другие формы: `variable.map.randomize_map_order` · `action("set_variable_randomize_map_order", ...)`.
+Другие формы записи: `variable.map.randomize_map_order` · `action("set_variable_randomize_map_order", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `map` | словарь | Словарь |
@@ -942,9 +942,9 @@ x = variable.randomize_map_order({"a": 1})
 x = variable.create_map([1, 2])
 ```
 
-Другие формы: `variable.map.create_map` · `action("set_variable_create_map", ...)`.
+Другие формы записи: `variable.map.create_map` · `action("set_variable_create_map", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `keys` | список | Список ключей |
@@ -960,9 +960,9 @@ x = variable.create_map([1, 2])
 x = variable.create_map_from_values("Привет", "Привет")
 ```
 
-Другие формы: `variable.map.create_map_from_values` · `action("set_variable_create_map_from_values", ...)`.
+Другие формы записи: `variable.map.create_map_from_values` · `action("set_variable_create_map_from_values", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `keys` | любое, до 15 | Ключи |
@@ -976,9 +976,9 @@ x = variable.create_map_from_values("Привет", "Привет")
 x = variable.sort_any_map({"a": 1})
 ```
 
-Другие формы: `variable.map.sort_any_map` · `action("set_variable_sort_any_map", ...)`.
+Другие формы записи: `variable.map.sort_any_map` · `action("set_variable_sort_any_map", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `map` | словарь | Словарь для сортировки |
@@ -993,9 +993,9 @@ x = variable.sort_any_map({"a": 1})
 removed_value, x2 = variable.remove_map_entry({"a": 1})
 ```
 
-Другие формы: `variable.map.remove_map_entry` · `action("set_variable_remove_map_entry", ...)`.
+Другие формы записи: `variable.map.remove_map_entry` · `action("set_variable_remove_map_entry", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `removed_value` | результат: переменная | Удалённое значение |
 | `variable` | результат: переменная | Переменная для присвоения |
@@ -1011,9 +1011,9 @@ removed_value, x2 = variable.remove_map_entry({"a": 1})
 x = variable.set_map_value({"a": 1})
 ```
 
-Другие формы: `variable.map.set_map_value` · `action("set_variable_set_map_value", ...)`.
+Другие формы записи: `variable.map.set_map_value` · `action("set_variable_set_map_value", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `map` | словарь | Словарь для изменения |
@@ -1032,9 +1032,9 @@ x = variable.set_map_value({"a": 1})
 x = variable.insert_list_value([1, 2])
 ```
 
-Другие формы: `variable.list.insert_list_value` · `action("set_variable_insert_list_value", ...)`.
+Другие формы записи: `variable.list.insert_list_value` · `action("set_variable_insert_list_value", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `list` | список | Список |
@@ -1049,9 +1049,9 @@ x = variable.insert_list_value([1, 2])
 variable.append_value(x)
 ```
 
-Другие формы: `variable.list.append_value` · `action("set_variable_append_value", ...)`.
+Другие формы записи: `variable.list.append_value` · `action("set_variable_append_value", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | переменная | Список |
 | `values` | любое, до 21 | Значения |
@@ -1064,9 +1064,9 @@ variable.append_value(x)
 x = variable.trim_list([1, 2])
 ```
 
-Другие формы: `variable.list.trim_list` · `action("set_variable_trim_list", ...)`.
+Другие формы записи: `variable.list.trim_list` · `action("set_variable_trim_list", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `list` | список | Список |
@@ -1081,9 +1081,9 @@ x = variable.trim_list([1, 2])
 x = variable.append_lists([1, 2])
 ```
 
-Другие формы: `variable.list.append_lists` · `action("set_variable_append_lists", ...)`.
+Другие формы записи: `variable.list.append_lists` · `action("set_variable_append_lists", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `lists` | список | Списки |
@@ -1098,9 +1098,9 @@ x = variable.append_lists([1, 2])
 x = variable.sort_any_list([1, 2])
 ```
 
-Другие формы: `variable.list.sort_any_list` · `action("set_variable_sort_any_list", ...)`.
+Другие формы записи: `variable.list.sort_any_list` · `action("set_variable_sort_any_list", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `list` | список | Список |
@@ -1114,9 +1114,9 @@ x = variable.sort_any_list([1, 2])
 x = variable.reverse_list([1, 2])
 ```
 
-Другие формы: `variable.list.reverse_list` · `action("set_variable_reverse_list", ...)`.
+Другие формы записи: `variable.list.reverse_list` · `action("set_variable_reverse_list", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `list` | список | Список |
@@ -1129,9 +1129,9 @@ x = variable.reverse_list([1, 2])
 x = variable.get_list_value([1, 2])
 ```
 
-Другие формы: `variable.list.get_list_value` · `action("set_variable_get_list_value", ...)`.
+Другие формы записи: `variable.list.get_list_value` · `action("set_variable_get_list_value", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `list` | список | Список |
@@ -1146,9 +1146,9 @@ x = variable.get_list_value([1, 2])
 x = variable.get_list_value_multiple([1, 2])
 ```
 
-Другие формы: `variable.list.get_list_value_multiple` · `action("set_variable_get_list_value_multiple", ...)`.
+Другие формы записи: `variable.list.get_list_value_multiple` · `action("set_variable_get_list_value_multiple", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `list` | список | Список |
 | `variable` | результат: переменная, до 15 | Переменные для присвоения |
@@ -1163,9 +1163,9 @@ x = variable.get_list_value_multiple([1, 2])
 x = variable.get_list_index_of_value([1, 2])
 ```
 
-Другие формы: `variable.list.get_list_index_of_value` · `action("set_variable_get_list_index_of_value", ...)`.
+Другие формы записи: `variable.list.get_list_index_of_value` · `action("set_variable_get_list_index_of_value", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `list` | список | Список |
@@ -1180,9 +1180,9 @@ x = variable.get_list_index_of_value([1, 2])
 x = variable.get_list_length([1, 2])
 ```
 
-Другие формы: `variable.list.get_list_length` · `action("set_variable_get_list_length", ...)`.
+Другие формы записи: `variable.list.get_list_length` · `action("set_variable_get_list_length", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `list` | список | Список |
@@ -1195,9 +1195,9 @@ x = variable.get_list_length([1, 2])
 x = variable.get_list_random_value([1, 2])
 ```
 
-Другие формы: `variable.list.get_list_random_value` · `action("set_variable_get_list_random_value", ...)`.
+Другие формы записи: `variable.list.get_list_random_value` · `action("set_variable_get_list_random_value", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `list` | список | Список |
@@ -1210,9 +1210,9 @@ x = variable.get_list_random_value([1, 2])
 x = variable.destructure_list([1, 2])
 ```
 
-Другие формы: `variable.list.destructure_list` · `action("set_variable_destructure_list", ...)`.
+Другие формы записи: `variable.list.destructure_list` · `action("set_variable_destructure_list", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variables` | результат: переменная, до 21 | Переменные для присвоения |
 | `list` | список | Список для распаковки |
@@ -1225,9 +1225,9 @@ x = variable.destructure_list([1, 2])
 x = variable.randomize_list_order([1, 2])
 ```
 
-Другие формы: `variable.list.randomize_list_order` · `action("set_variable_randomize_list_order", ...)`.
+Другие формы записи: `variable.list.randomize_list_order` · `action("set_variable_randomize_list_order", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `list` | список | Список |
@@ -1240,9 +1240,9 @@ x = variable.randomize_list_order([1, 2])
 x = variable.flatten_list([1, 2])
 ```
 
-Другие формы: `variable.list.flatten_list` · `action("set_variable_flatten_list", ...)`.
+Другие формы записи: `variable.list.flatten_list` · `action("set_variable_flatten_list", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `list` | список | Список |
@@ -1258,9 +1258,9 @@ x = variable.flatten_list([1, 2])
 x = variable.create_list("Привет", "Привет")
 ```
 
-Другие формы: `variable.list.create_list` · `action("set_variable_create_list", ...)`.
+Другие формы записи: `variable.list.create_list` · `action("set_variable_create_list", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `values` | любое, до 21 | Значения |
@@ -1273,9 +1273,9 @@ x = variable.create_list("Привет", "Привет")
 x = variable.remove_list_value([1, 2])
 ```
 
-Другие формы: `variable.list.remove_list_value` · `action("set_variable_remove_list_value", ...)`.
+Другие формы записи: `variable.list.remove_list_value` · `action("set_variable_remove_list_value", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `list` | список | Список |
@@ -1290,9 +1290,9 @@ x = variable.remove_list_value([1, 2])
 removed_value, x2 = variable.remove_list_value_at_index([1, 2])
 ```
 
-Другие формы: `variable.list.remove_list_value_at_index` · `action("set_variable_remove_list_value_at_index", ...)`.
+Другие формы записи: `variable.list.remove_list_value_at_index` · `action("set_variable_remove_list_value_at_index", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `removed_value` | результат: переменная | Удалённое значение |
 | `variable` | результат: переменная | Переменная для присвоения |
@@ -1307,9 +1307,9 @@ removed_value, x2 = variable.remove_list_value_at_index([1, 2])
 x = variable.remove_list_duplicates([1, 2])
 ```
 
-Другие формы: `variable.list.remove_list_duplicates` · `action("set_variable_remove_list_duplicates", ...)`.
+Другие формы записи: `variable.list.remove_list_duplicates` · `action("set_variable_remove_list_duplicates", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `list` | список | Список |
@@ -1322,9 +1322,9 @@ x = variable.remove_list_duplicates([1, 2])
 x = variable.set_list_value([1, 2])
 ```
 
-Другие формы: `variable.list.set_list_value` · `action("set_variable_set_list_value", ...)`.
+Другие формы записи: `variable.list.set_list_value` · `action("set_variable_set_list_value", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `list` | список | Список |
@@ -1339,9 +1339,9 @@ x = variable.set_list_value([1, 2])
 x = variable.chunk_list([1, 2])
 ```
 
-Другие формы: `variable.list.chunk_list` · `action("set_variable_chunk_list", ...)`.
+Другие формы записи: `variable.list.chunk_list` · `action("set_variable_chunk_list", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `list` | список | Фрагментируемый список |
@@ -1359,9 +1359,9 @@ x = variable.chunk_list([1, 2])
 x = variable.get_particle_offset(particle("FLAME"))
 ```
 
-Другие формы: `variable.particle.get_particle_offset` · `action("set_variable_get_particle_offset", ...)`.
+Другие формы записи: `variable.particle.get_particle_offset` · `action("set_variable_get_particle_offset", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `particle` | частица | Частица для получения значения |
@@ -1374,9 +1374,9 @@ x = variable.get_particle_offset(particle("FLAME"))
 x = variable.get_particle_amount(particle("FLAME"))
 ```
 
-Другие формы: `variable.particle.get_particle_amount` · `action("set_variable_get_particle_amount", ...)`.
+Другие формы записи: `variable.particle.get_particle_amount` · `action("set_variable_get_particle_amount", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `particle` | частица | Частица для получения значения |
@@ -1389,9 +1389,9 @@ x = variable.get_particle_amount(particle("FLAME"))
 x = variable.get_particle_material(particle("FLAME"))
 ```
 
-Другие формы: `variable.particle.get_particle_material` · `action("set_variable_get_particle_material", ...)`.
+Другие формы записи: `variable.particle.get_particle_material` · `action("set_variable_get_particle_material", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `particle` | частица | Частица для получения значения |
@@ -1404,9 +1404,9 @@ x = variable.get_particle_material(particle("FLAME"))
 x = variable.get_particle_spread(particle("FLAME"))
 ```
 
-Другие формы: `variable.particle.get_particle_spread` · `action("set_variable_get_particle_spread", ...)`.
+Другие формы записи: `variable.particle.get_particle_spread` · `action("set_variable_get_particle_spread", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `particle` | частица | Частица для получения значения |
@@ -1420,9 +1420,9 @@ x = variable.get_particle_spread(particle("FLAME"))
 x = variable.get_particle_size(particle("FLAME"))
 ```
 
-Другие формы: `variable.particle.get_particle_size` · `action("set_variable_get_particle_size", ...)`.
+Другие формы записи: `variable.particle.get_particle_size` · `action("set_variable_get_particle_size", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `particle` | частица | Частица для получения значения |
@@ -1435,9 +1435,9 @@ x = variable.get_particle_size(particle("FLAME"))
 x = variable.get_particle_type(particle("FLAME"))
 ```
 
-Другие формы: `variable.particle.get_particle_type` · `action("set_variable_get_particle_type", ...)`.
+Другие формы записи: `variable.particle.get_particle_type` · `action("set_variable_get_particle_type", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `particle` | частица | Частица для получения значения |
@@ -1450,9 +1450,9 @@ x = variable.get_particle_type(particle("FLAME"))
 x = variable.get_particle_color(particle("FLAME"))
 ```
 
-Другие формы: `variable.particle.get_particle_color` · `action("set_variable_get_particle_color", ...)`.
+Другие формы записи: `variable.particle.get_particle_color` · `action("set_variable_get_particle_color", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `particle` | частица | Частица для получения значения |
@@ -1466,9 +1466,9 @@ x = variable.get_particle_color(particle("FLAME"))
 x = variable.set_particle_offset(particle("FLAME"))
 ```
 
-Другие формы: `variable.particle.set_particle_offset` · `action("set_variable_set_particle_offset", ...)`.
+Другие формы записи: `variable.particle.set_particle_offset` · `action("set_variable_set_particle_offset", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `particle` | частица | Частица для изменения |
@@ -1482,9 +1482,9 @@ x = variable.set_particle_offset(particle("FLAME"))
 x = variable.set_particle_amount(particle("FLAME"))
 ```
 
-Другие формы: `variable.particle.set_particle_amount` · `action("set_variable_set_particle_amount", ...)`.
+Другие формы записи: `variable.particle.set_particle_amount` · `action("set_variable_set_particle_amount", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `particle` | частица | Частица для изменения |
@@ -1498,9 +1498,9 @@ x = variable.set_particle_amount(particle("FLAME"))
 x = variable.set_particle_material(particle("FLAME"))
 ```
 
-Другие формы: `variable.particle.set_particle_material` · `action("set_variable_set_particle_material", ...)`.
+Другие формы записи: `variable.particle.set_particle_material` · `action("set_variable_set_particle_material", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `particle` | частица | Частица для изменения |
@@ -1514,9 +1514,9 @@ x = variable.set_particle_material(particle("FLAME"))
 x = variable.set_particle_spread(particle("FLAME"))
 ```
 
-Другие формы: `variable.particle.set_particle_spread` · `action("set_variable_set_particle_spread", ...)`.
+Другие формы записи: `variable.particle.set_particle_spread` · `action("set_variable_set_particle_spread", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `particle` | частица | Частица для изменения |
@@ -1531,9 +1531,9 @@ x = variable.set_particle_spread(particle("FLAME"))
 x = variable.set_particle_size(particle("FLAME"))
 ```
 
-Другие формы: `variable.particle.set_particle_size` · `action("set_variable_set_particle_size", ...)`.
+Другие формы записи: `variable.particle.set_particle_size` · `action("set_variable_set_particle_size", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `particle` | частица | Частица для изменения |
@@ -1547,9 +1547,9 @@ x = variable.set_particle_size(particle("FLAME"))
 x = variable.set_particle_type(particle("FLAME"))
 ```
 
-Другие формы: `variable.particle.set_particle_type` · `action("set_variable_set_particle_type", ...)`.
+Другие формы записи: `variable.particle.set_particle_type` · `action("set_variable_set_particle_type", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `particle` | частица | Частица для изменения |
@@ -1563,9 +1563,9 @@ x = variable.set_particle_type(particle("FLAME"))
 x = variable.set_particle_color(particle("FLAME"))
 ```
 
-Другие формы: `variable.particle.set_particle_color` · `action("set_variable_set_particle_color", ...)`.
+Другие формы записи: `variable.particle.set_particle_color` · `action("set_variable_set_particle_color", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `particle` | частица | Частица для изменения |
@@ -1587,9 +1587,9 @@ x = variable.set_particle_color(particle("FLAME"))
 x = variable.cell_unload_all()
 ```
 
-Другие формы: `variable.cell.cell_unload_all` · `action("set_variable_cell_unload_all", ...)`.
+Другие формы записи: `variable.cell.cell_unload_all` · `action("set_variable_cell_unload_all", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `status` | результат: переменная | Статус выполнения |
 
@@ -1605,9 +1605,9 @@ x = variable.cell_unload_all()
 x = variable.cell_unload(cell("ячейка"))
 ```
 
-Другие формы: `variable.cell.cell_unload` · `action("set_variable_cell_unload", ...)`.
+Другие формы записи: `variable.cell.cell_unload` · `action("set_variable_cell_unload", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `status` | результат: переменная | Статус выполнения |
 | `cell` | ячейка | Ячейка |
@@ -1625,9 +1625,9 @@ x = variable.cell_unload(cell("ячейка"))
 x = variable.cell_load_all(cell("ячейка"))
 ```
 
-Другие формы: `variable.cell.cell_load_all` · `action("set_variable_cell_load_all", ...)`.
+Другие формы записи: `variable.cell.cell_load_all` · `action("set_variable_cell_load_all", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `status` | результат: переменная | Статус выполнения |
 | `cell` | ячейка | Ячейка |
@@ -1645,9 +1645,9 @@ x = variable.cell_load_all(cell("ячейка"))
 status, variables = variable.cell_load(cell("ячейка"))
 ```
 
-Другие формы: `variable.cell.cell_load` · `action("set_variable_cell_load", ...)`.
+Другие формы записи: `variable.cell.cell_load` · `action("set_variable_cell_load", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `status` | результат: переменная | Статус выполнения |
 | `cell` | ячейка | Ячейка |
@@ -1665,9 +1665,9 @@ status, variables = variable.cell_load(cell("ячейка"))
 status, x2 = variable.cell_get_variables(cell("ячейка"))
 ```
 
-Другие формы: `variable.cell.cell_get_variables` · `action("set_variable_cell_get_variables", ...)`.
+Другие формы записи: `variable.cell.cell_get_variables` · `action("set_variable_cell_get_variables", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `status` | результат: переменная | Статус выполнения |
 | `variable` | результат: переменная | Переменная для присвоения |
@@ -1686,9 +1686,9 @@ status, x2 = variable.cell_get_variables(cell("ячейка"))
 x = variable.cell_save(cell("ячейка"))
 ```
 
-Другие формы: `variable.cell.cell_save` · `action("set_variable_cell_save", ...)`.
+Другие формы записи: `variable.cell.cell_save` · `action("set_variable_cell_save", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `status` | результат: переменная | Статус выполнения |
 | `cell` | ячейка | Ячейка |
@@ -1706,9 +1706,9 @@ x = variable.cell_save(cell("ячейка"))
 x = variable.cell_delete(cell("ячейка"))
 ```
 
-Другие формы: `variable.cell.cell_delete` · `action("set_variable_cell_delete", ...)`.
+Другие формы записи: `variable.cell.cell_delete` · `action("set_variable_cell_delete", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `status` | результат: переменная | Статус выполнения |
 | `cell` | ячейка | Ячейка |
@@ -1726,9 +1726,9 @@ x = variable.cell_delete(cell("ячейка"))
 x = variable.face_location(location(0, 64, 0))
 ```
 
-Другие формы: `variable.location.face_location` · `action("set_variable_face_location", ...)`.
+Другие формы записи: `variable.location.face_location` · `action("set_variable_face_location", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `location` | местоположение | Местоположения для установки |
@@ -1742,9 +1742,9 @@ x = variable.face_location(location(0, 64, 0))
 x = variable.clamp_location(location(0, 64, 0))
 ```
 
-Другие формы: `variable.location.clamp_location` · `action("set_variable_clamp_location", ...)`.
+Другие формы записи: `variable.location.clamp_location` · `action("set_variable_clamp_location", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `location` | местоположение | Местоположение |
@@ -1760,9 +1760,9 @@ x = variable.clamp_location(location(0, 64, 0))
 x = variable.align_location(location(0, 64, 0))
 ```
 
-Другие формы: `variable.location.align_location` · `action("set_variable_align_location", ...)`.
+Другие формы записи: `variable.location.align_location` · `action("set_variable_align_location", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `location` | местоположение | Местоположение |
@@ -1778,9 +1778,9 @@ x = variable.align_location(location(0, 64, 0))
 x = variable.find_nearest_location(location(0, 64, 0))
 ```
 
-Другие формы: `variable.location.find_nearest_location` · `action("set_variable_find_nearest_location", ...)`.
+Другие формы записи: `variable.location.find_nearest_location` · `action("set_variable_find_nearest_location", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `location` | местоположение | Местоположение |
@@ -1796,9 +1796,9 @@ x = variable.find_nearest_location(location(0, 64, 0))
 x, y, z, yaw, pitch = variable.get_all_coordinates(location(0, 64, 0))
 ```
 
-Другие формы: `variable.location.get_all_coordinates` · `action("set_variable_get_all_coordinates", ...)`.
+Другие формы записи: `variable.location.get_all_coordinates` · `action("set_variable_get_all_coordinates", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `location` | местоположение | Местоположение для получения |
 | `x` | результат: переменная | Координата X |
@@ -1815,9 +1815,9 @@ x, y, z, yaw, pitch = variable.get_all_coordinates(location(0, 64, 0))
 x = variable.get_coordinate(location(0, 64, 0))
 ```
 
-Другие формы: `variable.location.get_coordinate` · `action("set_variable_get_coordinate", ...)`.
+Другие формы записи: `variable.location.get_coordinate` · `action("set_variable_get_coordinate", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `location` | местоположение | Местоположение для получения значения |
@@ -1831,9 +1831,9 @@ x = variable.get_coordinate(location(0, 64, 0))
 x = variable.get_location_direction(location(0, 64, 0))
 ```
 
-Другие формы: `variable.location.get_location_direction` · `action("set_variable_get_location_direction", ...)`.
+Другие формы записи: `variable.location.get_location_direction` · `action("set_variable_get_location_direction", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `location` | местоположение | Местоположение для получения |
@@ -1846,9 +1846,9 @@ x = variable.get_location_direction(location(0, 64, 0))
 x = variable.location_relative(location(0, 64, 0))
 ```
 
-Другие формы: `variable.location.location_relative` · `action("set_variable_location_relative", ...)`.
+Другие формы записи: `variable.location.location_relative` · `action("set_variable_location_relative", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `location` | местоположение | Относительное местоположение |
@@ -1863,9 +1863,9 @@ x = variable.location_relative(location(0, 64, 0))
 x = variable.locations_distance(location(0, 64, 0))
 ```
 
-Другие формы: `variable.location.locations_distance` · `action("set_variable_locations_distance", ...)`.
+Другие формы записи: `variable.location.locations_distance` · `action("set_variable_locations_distance", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `location_1` | местоположение | Первое местоположение |
@@ -1880,9 +1880,9 @@ x = variable.locations_distance(location(0, 64, 0))
 x = variable.random_location(location(0, 64, 0))
 ```
 
-Другие формы: `variable.location.random_location` · `action("set_variable_random_location", ...)`.
+Другие формы записи: `variable.location.random_location` · `action("set_variable_random_location", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `location_1` | местоположение | Первый угол региона |
@@ -1897,9 +1897,9 @@ x = variable.random_location(location(0, 64, 0))
 x = variable.center_location(location(0, 64, 0), location(0, 64, 0))
 ```
 
-Другие формы: `variable.location.center_location` · `action("set_variable_center_location", ...)`.
+Другие формы записи: `variable.location.center_location` · `action("set_variable_center_location", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `locations` | местоположение, до 21 | Местоположения для установки |
@@ -1912,9 +1912,9 @@ x = variable.center_location(location(0, 64, 0), location(0, 64, 0))
 x = variable.shift_all_coordinates(location(0, 64, 0))
 ```
 
-Другие формы: `variable.location.shift_all_coordinates` · `action("set_variable_shift_all_coordinates", ...)`.
+Другие формы записи: `variable.location.shift_all_coordinates` · `action("set_variable_shift_all_coordinates", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `location` | местоположение | Местоположение для сдвига |
@@ -1932,9 +1932,9 @@ x = variable.shift_all_coordinates(location(0, 64, 0))
 x = variable.shift_coordinate(location(0, 64, 0))
 ```
 
-Другие формы: `variable.location.shift_coordinate` · `action("set_variable_shift_coordinate", ...)`.
+Другие формы записи: `variable.location.shift_coordinate` · `action("set_variable_shift_coordinate", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `location` | местоположение | Местоположение для сдвига |
@@ -1949,9 +1949,9 @@ x = variable.shift_coordinate(location(0, 64, 0))
 x = variable.shift_location_in_direction(location(0, 64, 0))
 ```
 
-Другие формы: `variable.location.shift_location_in_direction` · `action("set_variable_shift_location_in_direction", ...)`.
+Другие формы записи: `variable.location.shift_location_in_direction` · `action("set_variable_shift_location_in_direction", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `location` | местоположение | Местоположение для сдвига |
@@ -1966,9 +1966,9 @@ x = variable.shift_location_in_direction(location(0, 64, 0))
 x = variable.shift_location_on_vector(location(0, 64, 0))
 ```
 
-Другие формы: `variable.location.shift_location_on_vector` · `action("set_variable_shift_location_on_vector", ...)`.
+Другие формы записи: `variable.location.shift_location_on_vector` · `action("set_variable_shift_location_on_vector", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `location` | местоположение | Местоположение для сдвига |
@@ -1983,9 +1983,9 @@ x = variable.shift_location_on_vector(location(0, 64, 0))
 x = variable.shift_location_towards_location(location(0, 64, 0))
 ```
 
-Другие формы: `variable.location.shift_location_towards_location` · `action("set_variable_shift_location_towards_location", ...)`.
+Другие формы записи: `variable.location.shift_location_towards_location` · `action("set_variable_shift_location_towards_location", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `location_from` | местоположение | Местоположение для сдвига |
@@ -2000,9 +2000,9 @@ x = variable.shift_location_towards_location(location(0, 64, 0))
 x = variable.set_all_coordinates(1)
 ```
 
-Другие формы: `variable.location.set_all_coordinates` · `action("set_variable_set_all_coordinates", ...)`.
+Другие формы записи: `variable.location.set_all_coordinates` · `action("set_variable_set_all_coordinates", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `x` | число | Координата X |
@@ -2019,9 +2019,9 @@ x = variable.set_all_coordinates(1)
 x = variable.set_coordinate(location(0, 64, 0))
 ```
 
-Другие формы: `variable.location.set_coordinate` · `action("set_variable_set_coordinate", ...)`.
+Другие формы записи: `variable.location.set_coordinate` · `action("set_variable_set_coordinate", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `location` | местоположение | Местоположение для установки |
@@ -2036,9 +2036,9 @@ x = variable.set_coordinate(location(0, 64, 0))
 x = variable.set_location_direction(location(0, 64, 0))
 ```
 
-Другие формы: `variable.location.set_location_direction` · `action("set_variable_set_location_direction", ...)`.
+Другие формы записи: `variable.location.set_location_direction` · `action("set_variable_set_location_direction", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `location` | местоположение | Местоположение для установки |
@@ -2056,9 +2056,9 @@ x = variable.set_location_direction(location(0, 64, 0))
 x = variable.set_item_attribute(item("stone"))
 ```
 
-Другие формы: `variable.item.set_item_attribute` · `action("set_variable_set_item_attribute", ...)`.
+Другие формы записи: `variable.item.set_item_attribute` · `action("set_variable_set_item_attribute", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `item` | предмет | Предмет |
@@ -2076,9 +2076,9 @@ x = variable.set_item_attribute(item("stone"))
 x = variable.add_item_enchantment(item("stone"))
 ```
 
-Другие формы: `variable.item.add_item_enchantment` · `action("set_variable_add_item_enchantment", ...)`.
+Другие формы записи: `variable.item.add_item_enchantment` · `action("set_variable_add_item_enchantment", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `item` | предмет | Предмет |
@@ -2094,9 +2094,9 @@ x = variable.add_item_enchantment(item("stone"))
 x = variable.add_item_potion_effects(item("stone"))
 ```
 
-Другие формы: `variable.item.add_item_potion_effects` · `action("set_variable_add_item_potion_effects", ...)`.
+Другие формы записи: `variable.item.add_item_potion_effects` · `action("set_variable_add_item_potion_effects", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `item` | предмет | Предмет |
@@ -2113,9 +2113,9 @@ x = variable.add_item_potion_effects(item("stone"))
 x = variable.edit_item_custom_model_data(item("stone"))
 ```
 
-Другие формы: `variable.item.edit_item_custom_model_data` · `action("set_variable_edit_item_custom_model_data", ...)`.
+Другие формы записи: `variable.item.edit_item_custom_model_data` · `action("set_variable_edit_item_custom_model_data", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `item` | предмет | Предмет |
@@ -2131,9 +2131,9 @@ x = variable.edit_item_custom_model_data(item("stone"))
 x = variable.set_bundle_items(item("stone"))
 ```
 
-Другие формы: `variable.item.set_bundle_items` · `action("set_variable_set_bundle_items", ...)`.
+Другие формы записи: `variable.item.set_bundle_items` · `action("set_variable_set_bundle_items", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `bundle` | предмет | Мешок |
@@ -2148,9 +2148,9 @@ x = variable.set_bundle_items(item("stone"))
 x = variable.set_item_glint_override(item("stone"))
 ```
 
-Другие формы: `variable.item.set_item_glint_override` · `action("set_variable_set_item_glint_override", ...)`.
+Другие формы записи: `variable.item.set_item_glint_override` · `action("set_variable_set_item_glint_override", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `item` | предмет | Предмет |
@@ -2164,9 +2164,9 @@ x = variable.set_item_glint_override(item("stone"))
 x = variable.get_item_nbt_tags(item("stone"))
 ```
 
-Другие формы: `variable.item.get_item_nbt_tags` · `action("set_variable_get_item_nbt_tags", ...)`.
+Другие формы записи: `variable.item.get_item_nbt_tags` · `action("set_variable_get_item_nbt_tags", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `item` | предмет | Предмет |
@@ -2180,9 +2180,9 @@ x = variable.get_item_nbt_tags(item("stone"))
 x = variable.get_item_attribute(item("stone"))
 ```
 
-Другие формы: `variable.item.get_item_attribute` · `action("set_variable_get_item_attribute", ...)`.
+Другие формы записи: `variable.item.get_item_attribute` · `action("set_variable_get_item_attribute", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `item` | предмет | Предмет |
@@ -2198,9 +2198,9 @@ x = variable.get_item_attribute(item("stone"))
 x = variable.get_item_destroyable_blocks(item("stone"))
 ```
 
-Другие формы: `variable.item.get_item_destroyable_blocks` · `action("set_variable_get_item_destroyable_blocks", ...)`.
+Другие формы записи: `variable.item.get_item_destroyable_blocks` · `action("set_variable_get_item_destroyable_blocks", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `item` | предмет | Предмет |
@@ -2213,9 +2213,9 @@ x = variable.get_item_destroyable_blocks(item("stone"))
 x = variable.get_item_placeable_blocks(item("stone"))
 ```
 
-Другие формы: `variable.item.get_item_placeable_blocks` · `action("set_variable_get_item_placeable_blocks", ...)`.
+Другие формы записи: `variable.item.get_item_placeable_blocks` · `action("set_variable_get_item_placeable_blocks", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `item` | предмет | Предмет |
@@ -2228,9 +2228,9 @@ x = variable.get_item_placeable_blocks(item("stone"))
 x = variable.get_blocks_by_tag("Привет")
 ```
 
-Другие формы: `variable.item.get_blocks_by_tag` · `action("set_variable_get_blocks_by_tag", ...)`.
+Другие формы записи: `variable.item.get_blocks_by_tag` · `action("set_variable_get_blocks_by_tag", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `namespace` | текст | Minecraft-тег |
@@ -2244,9 +2244,9 @@ x = variable.get_blocks_by_tag("Привет")
 x = variable.get_player_head_owner(item("stone"))
 ```
 
-Другие формы: `variable.item.get_player_head_owner` · `action("set_variable_get_player_head_owner", ...)`.
+Другие формы записи: `variable.item.get_player_head_owner` · `action("set_variable_get_player_head_owner", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `head` | предмет | Голова игрока |
@@ -2260,9 +2260,9 @@ x = variable.get_player_head_owner(item("stone"))
 x = variable.get_player_head("Привет")
 ```
 
-Другие формы: `variable.item.get_player_head` · `action("set_variable_get_player_head", ...)`.
+Другие формы записи: `variable.item.get_player_head` · `action("set_variable_get_player_head", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `name_or_uuid` | текст | Значение |
@@ -2276,9 +2276,9 @@ x = variable.get_player_head("Привет")
 x = variable.get_item_swing_animation(item("stone"))
 ```
 
-Другие формы: `variable.item.get_item_swing_animation` · `action("set_variable_get_item_swing_animation", ...)`.
+Другие формы записи: `variable.item.get_item_swing_animation` · `action("set_variable_get_item_swing_animation", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `item` | предмет | Предмет |
@@ -2292,9 +2292,9 @@ x = variable.get_item_swing_animation(item("stone"))
 x = variable.obtain_item_custom_model_data(item("stone"))
 ```
 
-Другие формы: `variable.item.obtain_item_custom_model_data` · `action("set_variable_obtain_item_custom_model_data", ...)`.
+Другие формы записи: `variable.item.obtain_item_custom_model_data` · `action("set_variable_obtain_item_custom_model_data", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `item` | предмет | Предмет |
@@ -2308,9 +2308,9 @@ x = variable.obtain_item_custom_model_data(item("stone"))
 x = variable.get_item_enchantment(item("stone"))
 ```
 
-Другие формы: `variable.item.get_item_enchantment` · `action("set_variable_get_item_enchantment", ...)`.
+Другие формы записи: `variable.item.get_item_enchantment` · `action("set_variable_get_item_enchantment", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `item` | предмет | Предмет |
@@ -2325,9 +2325,9 @@ x = variable.get_item_enchantment(item("stone"))
 x = variable.get_item_enchantments(item("stone"))
 ```
 
-Другие формы: `variable.item.get_item_enchantments` · `action("set_variable_get_item_enchantments", ...)`.
+Другие формы записи: `variable.item.get_item_enchantments` · `action("set_variable_get_item_enchantments", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `item` | предмет | Предмет |
@@ -2341,9 +2341,9 @@ x = variable.get_item_enchantments(item("stone"))
 x = variable.get_item_break_sound(item("stone"))
 ```
 
-Другие формы: `variable.item.get_item_break_sound` · `action("set_variable_get_item_break_sound", ...)`.
+Другие формы записи: `variable.item.get_item_break_sound` · `action("set_variable_get_item_break_sound", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `item` | предмет | Предмет |
@@ -2356,9 +2356,9 @@ x = variable.get_item_break_sound(item("stone"))
 x = variable.get_item_food_properties(item("stone"))
 ```
 
-Другие формы: `variable.item.get_item_food_properties` · `action("set_variable_get_item_food_properties", ...)`.
+Другие формы записи: `variable.item.get_item_food_properties` · `action("set_variable_get_item_food_properties", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `item` | предмет | Предмет |
@@ -2372,9 +2372,9 @@ x = variable.get_item_food_properties(item("stone"))
 x = variable.get_item_weapon(item("stone"))
 ```
 
-Другие формы: `variable.item.get_item_weapon` · `action("set_variable_get_item_weapon", ...)`.
+Другие формы записи: `variable.item.get_item_weapon` · `action("set_variable_get_item_weapon", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `item` | предмет | Предмет |
@@ -2388,9 +2388,9 @@ x = variable.get_item_weapon(item("stone"))
 x = variable.get_item_name(item("stone"))
 ```
 
-Другие формы: `variable.item.get_item_name` · `action("set_variable_get_item_name", ...)`.
+Другие формы записи: `variable.item.get_item_name` · `action("set_variable_get_item_name", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `item` | предмет | Предмет |
@@ -2403,9 +2403,9 @@ x = variable.get_item_name(item("stone"))
 x = variable.get_item_custom_tags(item("stone"))
 ```
 
-Другие формы: `variable.item.get_item_custom_tags` · `action("set_variable_get_item_custom_tags", ...)`.
+Другие формы записи: `variable.item.get_item_custom_tags` · `action("set_variable_get_item_custom_tags", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `item` | предмет | Предмет |
@@ -2418,9 +2418,9 @@ x = variable.get_item_custom_tags(item("stone"))
 x = variable.get_item_custom_tag(item("stone"))
 ```
 
-Другие формы: `variable.item.get_item_custom_tag` · `action("set_variable_get_item_custom_tag", ...)`.
+Другие формы записи: `variable.item.get_item_custom_tag` · `action("set_variable_get_item_custom_tag", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `item` | предмет | Предмет |
@@ -2435,9 +2435,9 @@ x = variable.get_item_custom_tag(item("stone"))
 x = variable.get_item_amount(item("stone"))
 ```
 
-Другие формы: `variable.item.get_item_amount` · `action("set_variable_get_item_amount", ...)`.
+Другие формы записи: `variable.item.get_item_amount` · `action("set_variable_get_item_amount", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `item` | предмет | Предмет |
@@ -2450,9 +2450,9 @@ x = variable.get_item_amount(item("stone"))
 x = variable.get_item_component(item("stone"))
 ```
 
-Другие формы: `variable.item.get_item_component` · `action("set_variable_get_item_component", ...)`.
+Другие формы записи: `variable.item.get_item_component` · `action("set_variable_get_item_component", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `item` | предмет | Предмет |
@@ -2466,9 +2466,9 @@ x = variable.get_item_component(item("stone"))
 x = variable.get_item_max_stack_size(item("stone"))
 ```
 
-Другие формы: `variable.item.get_item_max_stack_size` · `action("set_variable_get_item_max_stack_size", ...)`.
+Другие формы записи: `variable.item.get_item_max_stack_size` · `action("set_variable_get_item_max_stack_size", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `item` | предмет | Предмет |
@@ -2481,9 +2481,9 @@ x = variable.get_item_max_stack_size(item("stone"))
 x = variable.get_compass_lodestone(item("stone"))
 ```
 
-Другие формы: `variable.item.get_compass_lodestone` · `action("set_variable_get_compass_lodestone", ...)`.
+Другие формы записи: `variable.item.get_compass_lodestone` · `action("set_variable_get_compass_lodestone", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `item` | предмет | Намагниченный компас |
@@ -2496,9 +2496,9 @@ x = variable.get_compass_lodestone(item("stone"))
 x = variable.get_item_minimum_attack_charge(item("stone"))
 ```
 
-Другие формы: `variable.item.get_item_minimum_attack_charge` · `action("set_variable_get_item_minimum_attack_charge", ...)`.
+Другие формы записи: `variable.item.get_item_minimum_attack_charge` · `action("set_variable_get_item_minimum_attack_charge", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `item` | предмет | Предмет |
@@ -2511,9 +2511,9 @@ x = variable.get_item_minimum_attack_charge(item("stone"))
 x = variable.get_item_model_data(item("stone"))
 ```
 
-Другие формы: `variable.item.get_item_model_data` · `action("set_variable_get_item_model_data", ...)`.
+Другие формы записи: `variable.item.get_item_model_data` · `action("set_variable_get_item_model_data", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `item` | предмет | Предмет |
@@ -2526,9 +2526,9 @@ x = variable.get_item_model_data(item("stone"))
 x = variable.get_item_lore(item("stone"))
 ```
 
-Другие формы: `variable.item.get_item_lore` · `action("set_variable_get_item_lore", ...)`.
+Другие формы записи: `variable.item.get_item_lore` · `action("set_variable_get_item_lore", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `item` | предмет | Предмет |
@@ -2543,9 +2543,9 @@ x = variable.get_item_lore(item("stone"))
 x = variable.get_item_effective_name(item("stone"))
 ```
 
-Другие формы: `variable.item.get_item_effective_name` · `action("set_variable_get_item_effective_name", ...)`.
+Другие формы записи: `variable.item.get_item_effective_name` · `action("set_variable_get_item_effective_name", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `item` | предмет | Предмет |
@@ -2558,9 +2558,9 @@ x = variable.get_item_effective_name(item("stone"))
 x = variable.get_item_use_remainder(item("stone"))
 ```
 
-Другие формы: `variable.item.get_item_use_remainder` · `action("set_variable_get_item_use_remainder", ...)`.
+Другие формы записи: `variable.item.get_item_use_remainder` · `action("set_variable_get_item_use_remainder", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `item` | предмет | Предмет |
@@ -2573,9 +2573,9 @@ x = variable.get_item_use_remainder(item("stone"))
 x = variable.get_items_by_tag("Привет")
 ```
 
-Другие формы: `variable.item.get_items_by_tag` · `action("set_variable_get_items_by_tag", ...)`.
+Другие формы записи: `variable.item.get_items_by_tag` · `action("set_variable_get_items_by_tag", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `namespace` | текст | Minecraft-тег |
@@ -2589,9 +2589,9 @@ x = variable.get_items_by_tag("Привет")
 x = variable.get_item_durability(item("stone"))
 ```
 
-Другие формы: `variable.item.get_item_durability` · `action("set_variable_get_item_durability", ...)`.
+Другие формы записи: `variable.item.get_item_durability` · `action("set_variable_get_item_durability", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `item` | предмет | Предмет |
@@ -2605,9 +2605,9 @@ x = variable.get_item_durability(item("stone"))
 x = variable.get_item_attack_range(item("stone"))
 ```
 
-Другие формы: `variable.item.get_item_attack_range` · `action("set_variable_get_item_attack_range", ...)`.
+Другие формы записи: `variable.item.get_item_attack_range` · `action("set_variable_get_item_attack_range", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `item` | предмет | Предмет |
@@ -2621,9 +2621,9 @@ x = variable.get_item_attack_range(item("stone"))
 x = variable.get_item_rarity(item("stone"))
 ```
 
-Другие формы: `variable.item.get_item_rarity` · `action("set_variable_get_item_rarity", ...)`.
+Другие формы записи: `variable.item.get_item_rarity` · `action("set_variable_get_item_rarity", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `item` | предмет | Предмет |
@@ -2636,9 +2636,9 @@ x = variable.get_item_rarity(item("stone"))
 x = variable.get_block_material_property(block("minecraft:stone"))
 ```
 
-Другие формы: `variable.item.get_block_material_property` · `action("set_variable_get_block_material_property", ...)`.
+Другие формы записи: `variable.item.get_block_material_property` · `action("set_variable_get_block_material_property", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `block` | блок | Блок для получения |
@@ -2652,9 +2652,9 @@ x = variable.get_block_material_property(block("minecraft:stone"))
 x = variable.get_bundle_items(item("stone"))
 ```
 
-Другие формы: `variable.item.get_bundle_items` · `action("set_variable_get_bundle_items", ...)`.
+Другие формы записи: `variable.item.get_bundle_items` · `action("set_variable_get_bundle_items", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `bundle` | предмет | Мешок |
@@ -2667,9 +2667,9 @@ x = variable.get_bundle_items(item("stone"))
 x = variable.get_item_contents(item("stone"))
 ```
 
-Другие формы: `variable.item.get_item_contents` · `action("set_variable_get_item_contents", ...)`.
+Другие формы записи: `variable.item.get_item_contents` · `action("set_variable_get_item_contents", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `item` | предмет | Предмет |
@@ -2682,9 +2682,9 @@ x = variable.get_item_contents(item("stone"))
 x = variable.get_item_sprite(item("stone"))
 ```
 
-Другие формы: `variable.item.get_item_sprite` · `action("set_variable_get_item_sprite", ...)`.
+Другие формы записи: `variable.item.get_item_sprite` · `action("set_variable_get_item_sprite", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `item` | предмет | Предмет |
@@ -2697,9 +2697,9 @@ x = variable.get_item_sprite(item("stone"))
 x = variable.get_item_tooltip_style(item("stone"))
 ```
 
-Другие формы: `variable.item.get_item_tooltip_style` · `action("set_variable_get_item_tooltip_style", ...)`.
+Другие формы записи: `variable.item.get_item_tooltip_style` · `action("set_variable_get_item_tooltip_style", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `item` | предмет | Предмет |
@@ -2712,9 +2712,9 @@ x = variable.get_item_tooltip_style(item("stone"))
 x = variable.get_item_lore_line(item("stone"))
 ```
 
-Другие формы: `variable.item.get_item_lore_line` · `action("set_variable_get_item_lore_line", ...)`.
+Другие формы записи: `variable.item.get_item_lore_line` · `action("set_variable_get_item_lore_line", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `item` | предмет | Предмет |
@@ -2728,9 +2728,9 @@ x = variable.get_item_lore_line(item("stone"))
 x = variable.get_book_text(item("stone"))
 ```
 
-Другие формы: `variable.item.get_book_text` · `action("set_variable_get_book_text", ...)`.
+Другие формы записи: `variable.item.get_book_text` · `action("set_variable_get_book_text", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `book` | предмет | Книга для получения значения |
@@ -2744,9 +2744,9 @@ x = variable.get_book_text(item("stone"))
 x = variable.get_item_type(item("stone"))
 ```
 
-Другие формы: `variable.item.get_item_type` · `action("set_variable_get_item_type", ...)`.
+Другие формы записи: `variable.item.get_item_type` · `action("set_variable_get_item_type", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `type` | предмет | Предмет |
@@ -2762,9 +2762,9 @@ x = variable.get_item_type(item("stone"))
 x = variable.get_item_color(item("stone"))
 ```
 
-Другие формы: `variable.item.get_item_color` · `action("set_variable_get_item_color", ...)`.
+Другие формы записи: `variable.item.get_item_color` · `action("set_variable_get_item_color", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `item` | предмет | Предмет |
@@ -2777,9 +2777,9 @@ x = variable.get_item_color(item("stone"))
 x = variable.get_item_potion_effects(item("stone"))
 ```
 
-Другие формы: `variable.item.get_item_potion_effects` · `action("set_variable_get_item_potion_effects", ...)`.
+Другие формы записи: `variable.item.get_item_potion_effects` · `action("set_variable_get_item_potion_effects", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `item` | предмет | Предмет |
@@ -2792,9 +2792,9 @@ x = variable.get_item_potion_effects(item("stone"))
 x = variable.set_item_hidden_tooltip(item("stone"))
 ```
 
-Другие формы: `variable.item.set_item_hidden_tooltip` · `action("set_variable_set_item_hidden_tooltip", ...)`.
+Другие формы записи: `variable.item.set_item_hidden_tooltip` · `action("set_variable_set_item_hidden_tooltip", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `item` | предмет | Предмет |
@@ -2808,9 +2808,9 @@ x = variable.set_item_hidden_tooltip(item("stone"))
 x = variable.hide_item_components(item("stone"))
 ```
 
-Другие формы: `variable.item.hide_item_components` · `action("set_variable_hide_item_components", ...)`.
+Другие формы записи: `variable.item.hide_item_components` · `action("set_variable_hide_item_components", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `item` | предмет | Предмет |
@@ -2825,9 +2825,9 @@ x = variable.hide_item_components(item("stone"))
 x = variable.remove_item_attribute(item("stone"))
 ```
 
-Другие формы: `variable.item.remove_item_attribute` · `action("set_variable_remove_item_attribute", ...)`.
+Другие формы записи: `variable.item.remove_item_attribute` · `action("set_variable_remove_item_attribute", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `item` | предмет | Предмет |
@@ -2842,9 +2842,9 @@ x = variable.remove_item_attribute(item("stone"))
 x = variable.remove_enchantment(item("stone"))
 ```
 
-Другие формы: `variable.item.remove_enchantment` · `action("set_variable_remove_enchantment", ...)`.
+Другие формы записи: `variable.item.remove_enchantment` · `action("set_variable_remove_enchantment", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `item` | предмет | Предмет |
@@ -2859,9 +2859,9 @@ x = variable.remove_enchantment(item("stone"))
 x = variable.remove_item_custom_tags(item("stone"))
 ```
 
-Другие формы: `variable.item.remove_item_custom_tags` · `action("set_variable_remove_item_custom_tags", ...)`.
+Другие формы записи: `variable.item.remove_item_custom_tags` · `action("set_variable_remove_item_custom_tags", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `item` | предмет | Предмет |
@@ -2874,9 +2874,9 @@ x = variable.remove_item_custom_tags(item("stone"))
 x = variable.remove_item_custom_tag(item("stone"))
 ```
 
-Другие формы: `variable.item.remove_item_custom_tag` · `action("set_variable_remove_item_custom_tag", ...)`.
+Другие формы записи: `variable.item.remove_item_custom_tag` · `action("set_variable_remove_item_custom_tag", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `item` | предмет | Предмет |
@@ -2890,9 +2890,9 @@ x = variable.remove_item_custom_tag(item("stone"))
 x = variable.unset_item_components(item("stone"))
 ```
 
-Другие формы: `variable.item.unset_item_components` · `action("set_variable_unset_item_components", ...)`.
+Другие формы записи: `variable.item.unset_item_components` · `action("set_variable_unset_item_components", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `item` | предмет | Предмет |
@@ -2906,9 +2906,9 @@ x = variable.unset_item_components(item("stone"))
 x = variable.remove_compass_lodestone(item("stone"))
 ```
 
-Другие формы: `variable.item.remove_compass_lodestone` · `action("set_variable_remove_compass_lodestone", ...)`.
+Другие формы записи: `variable.item.remove_compass_lodestone` · `action("set_variable_remove_compass_lodestone", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `item` | предмет | Намагниченный компас |
@@ -2921,9 +2921,9 @@ x = variable.remove_compass_lodestone(item("stone"))
 x = variable.remove_item_lore_line(item("stone"))
 ```
 
-Другие формы: `variable.item.remove_item_lore_line` · `action("set_variable_remove_item_lore_line", ...)`.
+Другие формы записи: `variable.item.remove_item_lore_line` · `action("set_variable_remove_item_lore_line", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `item` | предмет | Предмет |
@@ -2937,9 +2937,9 @@ x = variable.remove_item_lore_line(item("stone"))
 x = variable.remove_item_potion_effects(item("stone"))
 ```
 
-Другие формы: `variable.item.remove_item_potion_effects` · `action("set_variable_remove_item_potion_effects", ...)`.
+Другие формы записи: `variable.item.remove_item_potion_effects` · `action("set_variable_remove_item_potion_effects", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `item` | предмет | Предмет |
@@ -2953,9 +2953,9 @@ x = variable.remove_item_potion_effects(item("stone"))
 x = variable.set_item_swing_animation(item("stone"))
 ```
 
-Другие формы: `variable.item.set_item_swing_animation` · `action("set_variable_set_item_swing_animation", ...)`.
+Другие формы записи: `variable.item.set_item_swing_animation` · `action("set_variable_set_item_swing_animation", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `item` | предмет | Предмет |
@@ -2970,9 +2970,9 @@ x = variable.set_item_swing_animation(item("stone"))
 x = variable.set_armor_trim(item("stone"))
 ```
 
-Другие формы: `variable.item.set_armor_trim` · `action("set_variable_set_armor_trim", ...)`.
+Другие формы записи: `variable.item.set_armor_trim` · `action("set_variable_set_armor_trim", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `armor` | предмет | Броня |
@@ -2987,9 +2987,9 @@ x = variable.set_armor_trim(item("stone"))
 x = variable.set_item_enchantments(item("stone"))
 ```
 
-Другие формы: `variable.item.set_item_enchantments` · `action("set_variable_set_item_enchantments", ...)`.
+Другие формы записи: `variable.item.set_item_enchantments` · `action("set_variable_set_item_enchantments", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `item` | предмет | Предмет |
@@ -3004,9 +3004,9 @@ x = variable.set_item_enchantments(item("stone"))
 x = variable.set_item_break_sound(item("stone"))
 ```
 
-Другие формы: `variable.item.set_item_break_sound` · `action("set_variable_set_item_break_sound", ...)`.
+Другие формы записи: `variable.item.set_item_break_sound` · `action("set_variable_set_item_break_sound", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `item` | предмет | Предмет |
@@ -3020,9 +3020,9 @@ x = variable.set_item_break_sound(item("stone"))
 x = variable.set_texture_to_map(item("stone"))
 ```
 
-Другие формы: `variable.item.set_texture_to_map` · `action("set_variable_set_texture_to_map", ...)`.
+Другие формы записи: `variable.item.set_texture_to_map` · `action("set_variable_set_texture_to_map", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `map` | предмет | Карта для установки |
@@ -3036,9 +3036,9 @@ x = variable.set_texture_to_map(item("stone"))
 x = variable.set_item_name(item("stone"))
 ```
 
-Другие формы: `variable.item.set_item_name` · `action("set_variable_set_item_name", ...)`.
+Другие формы записи: `variable.item.set_item_name` · `action("set_variable_set_item_name", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `item` | предмет | Предмет |
@@ -3052,9 +3052,9 @@ x = variable.set_item_name(item("stone"))
 x = variable.set_item_custom_tag(item("stone"))
 ```
 
-Другие формы: `variable.item.set_item_custom_tag` · `action("set_variable_set_item_custom_tag", ...)`.
+Другие формы записи: `variable.item.set_item_custom_tag` · `action("set_variable_set_item_custom_tag", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `item` | предмет | Предмет |
@@ -3069,9 +3069,9 @@ x = variable.set_item_custom_tag(item("stone"))
 x = variable.set_item_amount(item("stone"))
 ```
 
-Другие формы: `variable.item.set_item_amount` · `action("set_variable_set_item_amount", ...)`.
+Другие формы записи: `variable.item.set_item_amount` · `action("set_variable_set_item_amount", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `item` | предмет | Предмет |
@@ -3088,9 +3088,9 @@ x = variable.set_item_amount(item("stone"))
 x = variable.set_item_max_stack_size(item("stone"))
 ```
 
-Другие формы: `variable.item.set_item_max_stack_size` · `action("set_variable_set_item_max_stack_size", ...)`.
+Другие формы записи: `variable.item.set_item_max_stack_size` · `action("set_variable_set_item_max_stack_size", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная |
 | `item` | предмет | Предмет |
@@ -3104,9 +3104,9 @@ x = variable.set_item_max_stack_size(item("stone"))
 x = variable.set_compass_lodestone(item("stone"))
 ```
 
-Другие формы: `variable.item.set_compass_lodestone` · `action("set_variable_set_compass_lodestone", ...)`.
+Другие формы записи: `variable.item.set_compass_lodestone` · `action("set_variable_set_compass_lodestone", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `item` | предмет | Компас |
@@ -3121,9 +3121,9 @@ x = variable.set_compass_lodestone(item("stone"))
 x = variable.set_item_minimum_attack_charge(item("stone"))
 ```
 
-Другие формы: `variable.item.set_item_minimum_attack_charge` · `action("set_variable_set_item_minimum_attack_charge", ...)`.
+Другие формы записи: `variable.item.set_item_minimum_attack_charge` · `action("set_variable_set_item_minimum_attack_charge", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `item` | предмет | Предмет |
@@ -3137,9 +3137,9 @@ x = variable.set_item_minimum_attack_charge(item("stone"))
 x = variable.set_item_model_data(item("stone"))
 ```
 
-Другие формы: `variable.item.set_item_model_data` · `action("set_variable_set_item_model_data", ...)`.
+Другие формы записи: `variable.item.set_item_model_data` · `action("set_variable_set_item_model_data", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `item` | предмет | Предмет |
@@ -3153,9 +3153,9 @@ x = variable.set_item_model_data(item("stone"))
 x = variable.set_item_unbreakable(item("stone"))
 ```
 
-Другие формы: `variable.item.set_item_unbreakable` · `action("set_variable_set_item_unbreakable", ...)`.
+Другие формы записи: `variable.item.set_item_unbreakable` · `action("set_variable_set_item_unbreakable", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `item` | предмет | Предмет |
@@ -3171,9 +3171,9 @@ x = variable.set_item_unbreakable(item("stone"))
 x = variable.set_item_lore("Привет", "Привет")
 ```
 
-Другие формы: `variable.item.set_item_lore` · `action("set_variable_set_item_lore", ...)`.
+Другие формы записи: `variable.item.set_item_lore` · `action("set_variable_set_item_lore", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `lore` | текст, до 21 | Новое описание |
@@ -3187,9 +3187,9 @@ x = variable.set_item_lore("Привет", "Привет")
 x = variable.set_item_use_remainder(item("stone"))
 ```
 
-Другие формы: `variable.item.set_item_use_remainder` · `action("set_variable_set_item_use_remainder", ...)`.
+Другие формы записи: `variable.item.set_item_use_remainder` · `action("set_variable_set_item_use_remainder", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `item` | предмет | Предмет |
@@ -3203,9 +3203,9 @@ x = variable.set_item_use_remainder(item("stone"))
 x = variable.set_item_destroyable_blocks(item("stone"))
 ```
 
-Другие формы: `variable.item.set_item_destroyable_blocks` · `action("set_variable_set_item_destroyable_blocks", ...)`.
+Другие формы записи: `variable.item.set_item_destroyable_blocks` · `action("set_variable_set_item_destroyable_blocks", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `item` | предмет | Предмет |
@@ -3219,9 +3219,9 @@ x = variable.set_item_destroyable_blocks(item("stone"))
 x = variable.set_item_placeable_blocks(item("stone"))
 ```
 
-Другие формы: `variable.item.set_item_placeable_blocks` · `action("set_variable_set_item_placeable_blocks", ...)`.
+Другие формы записи: `variable.item.set_item_placeable_blocks` · `action("set_variable_set_item_placeable_blocks", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `item` | предмет | Предмет |
@@ -3235,9 +3235,9 @@ x = variable.set_item_placeable_blocks(item("stone"))
 x = variable.set_item_food_properties(item("stone"))
 ```
 
-Другие формы: `variable.item.set_item_food_properties` · `action("set_variable_set_item_food_properties", ...)`.
+Другие формы записи: `variable.item.set_item_food_properties` · `action("set_variable_set_item_food_properties", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `item` | предмет | Предмет |
@@ -3253,9 +3253,9 @@ x = variable.set_item_food_properties(item("stone"))
 x = variable.set_item_weapon(item("stone"))
 ```
 
-Другие формы: `variable.item.set_item_weapon` · `action("set_variable_set_item_weapon", ...)`.
+Другие формы записи: `variable.item.set_item_weapon` · `action("set_variable_set_item_weapon", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `item` | предмет | Предмет |
@@ -3270,9 +3270,9 @@ x = variable.set_item_weapon(item("stone"))
 x = variable.set_item_component(item("stone"))
 ```
 
-Другие формы: `variable.item.set_item_component` · `action("set_variable_set_item_component", ...)`.
+Другие формы записи: `variable.item.set_item_component` · `action("set_variable_set_item_component", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная |
 | `item` | предмет | Предмет |
@@ -3289,9 +3289,9 @@ x = variable.set_item_component(item("stone"))
 x = variable.set_item_glider(item("stone"))
 ```
 
-Другие формы: `variable.item.set_item_glider` · `action("set_variable_set_item_glider", ...)`.
+Другие формы записи: `variable.item.set_item_glider` · `action("set_variable_set_item_glider", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `item` | предмет | Предмет |
@@ -3305,9 +3305,9 @@ x = variable.set_item_glider(item("stone"))
 x = variable.set_item_piercing_weapon(item("stone"))
 ```
 
-Другие формы: `variable.item.set_item_piercing_weapon` · `action("set_variable_set_item_piercing_weapon", ...)`.
+Другие формы записи: `variable.item.set_item_piercing_weapon` · `action("set_variable_set_item_piercing_weapon", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `item` | предмет | Предмет |
@@ -3324,9 +3324,9 @@ x = variable.set_item_piercing_weapon(item("stone"))
 x = variable.set_item_durability(item("stone"))
 ```
 
-Другие формы: `variable.item.set_item_durability` · `action("set_variable_set_item_durability", ...)`.
+Другие формы записи: `variable.item.set_item_durability` · `action("set_variable_set_item_durability", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `item` | предмет | Предмет |
@@ -3341,9 +3341,9 @@ x = variable.set_item_durability(item("stone"))
 x = variable.set_item_attack_range(item("stone"))
 ```
 
-Другие формы: `variable.item.set_item_attack_range` · `action("set_variable_set_item_attack_range", ...)`.
+Другие формы записи: `variable.item.set_item_attack_range` · `action("set_variable_set_item_attack_range", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `item` | предмет | Предмет |
@@ -3362,9 +3362,9 @@ x = variable.set_item_attack_range(item("stone"))
 x = variable.set_item_rarity(item("stone"))
 ```
 
-Другие формы: `variable.item.set_item_rarity` · `action("set_variable_set_item_rarity", ...)`.
+Другие формы записи: `variable.item.set_item_rarity` · `action("set_variable_set_item_rarity", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `item` | предмет | Предмет |
@@ -3378,9 +3378,9 @@ x = variable.set_item_rarity(item("stone"))
 x = variable.set_item_contents(item("stone"))
 ```
 
-Другие формы: `variable.item.set_item_contents` · `action("set_variable_set_item_contents", ...)`.
+Другие формы записи: `variable.item.set_item_contents` · `action("set_variable_set_item_contents", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `item` | предмет | Предмет |
@@ -3395,9 +3395,9 @@ x = variable.set_item_contents(item("stone"))
 x = variable.set_item_tooltip_style(item("stone"))
 ```
 
-Другие формы: `variable.item.set_item_tooltip_style` · `action("set_variable_set_item_tooltip_style", ...)`.
+Другие формы записи: `variable.item.set_item_tooltip_style` · `action("set_variable_set_item_tooltip_style", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `item` | предмет | Предмет |
@@ -3411,9 +3411,9 @@ x = variable.set_item_tooltip_style(item("stone"))
 x = variable.set_item_lore_line(item("stone"))
 ```
 
-Другие формы: `variable.item.set_item_lore_line` · `action("set_variable_set_item_lore_line", ...)`.
+Другие формы записи: `variable.item.set_item_lore_line` · `action("set_variable_set_item_lore_line", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `item` | предмет | Предмет |
@@ -3429,9 +3429,9 @@ x = variable.set_item_lore_line(item("stone"))
 x = variable.set_book_pages(item("stone"))
 ```
 
-Другие формы: `variable.item.set_book_pages` · `action("set_variable_set_book_pages", ...)`.
+Другие формы записи: `variable.item.set_book_pages` · `action("set_variable_set_book_pages", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `book` | предмет | Книга для изменения |
@@ -3445,9 +3445,9 @@ x = variable.set_book_pages(item("stone"))
 x = variable.set_book_page(item("stone"))
 ```
 
-Другие формы: `variable.item.set_book_page` · `action("set_variable_set_book_page", ...)`.
+Другие формы записи: `variable.item.set_book_page` · `action("set_variable_set_book_page", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `book` | предмет | Книга для изменения |
@@ -3463,9 +3463,9 @@ x = variable.set_book_page(item("stone"))
 x = variable.set_item_type(item("stone"))
 ```
 
-Другие формы: `variable.item.set_item_type` · `action("set_variable_set_item_type", ...)`.
+Другие формы записи: `variable.item.set_item_type` · `action("set_variable_set_item_type", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `item` | предмет | Предмет |
@@ -3479,9 +3479,9 @@ x = variable.set_item_type(item("stone"))
 x = variable.set_item_visibility_flags(item("stone"))
 ```
 
-Другие формы: `variable.item.set_item_visibility_flags` · `action("set_variable_set_item_visibility_flags", ...)`.
+Другие формы записи: `variable.item.set_item_visibility_flags` · `action("set_variable_set_item_visibility_flags", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `item` | предмет | Предмет |
@@ -3504,9 +3504,9 @@ x = variable.set_item_visibility_flags(item("stone"))
 x = variable.set_item_color(item("stone"))
 ```
 
-Другие формы: `variable.item.set_item_color` · `action("set_variable_set_item_color", ...)`.
+Другие формы записи: `variable.item.set_item_color` · `action("set_variable_set_item_color", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `item` | предмет | Предмет |
@@ -3520,9 +3520,9 @@ x = variable.set_item_color(item("stone"))
 x = variable.set_item_use_effects(item("stone"))
 ```
 
-Другие формы: `variable.item.set_item_use_effects` · `action("set_variable_set_item_use_effects", ...)`.
+Другие формы записи: `variable.item.set_item_use_effects` · `action("set_variable_set_item_use_effects", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `item` | предмет | Предмет |
@@ -3542,9 +3542,9 @@ x = variable.set_item_use_effects(item("stone"))
 x = variable.change_component_parsing("Привет")
 ```
 
-Другие формы: `variable.component.change_component_parsing` · `action("set_variable_change_component_parsing", ...)`.
+Другие формы записи: `variable.component.change_component_parsing` · `action("set_variable_change_component_parsing", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `component` | текст | Стилизуемый текст |
@@ -3558,9 +3558,9 @@ x = variable.change_component_parsing("Привет")
 x = variable.append_component("Привет", "Привет")
 ```
 
-Другие формы: `variable.component.append_component` · `action("set_variable_append_component", ...)`.
+Другие формы записи: `variable.component.append_component` · `action("set_variable_append_component", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `components` | текст, до 21 | Стилизуемые тексты для объединения |
@@ -3574,9 +3574,9 @@ x = variable.append_component("Привет", "Привет")
 x = variable.get_component_hex_color("Привет")
 ```
 
-Другие формы: `variable.component.get_component_hex_color` · `action("set_variable_get_component_hex_color", ...)`.
+Другие формы записи: `variable.component.get_component_hex_color` · `action("set_variable_get_component_hex_color", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `component` | текст | Стилизуемый текст |
@@ -3589,9 +3589,9 @@ x = variable.get_component_hex_color("Привет")
 x = variable.get_component_decorations("Привет")
 ```
 
-Другие формы: `variable.component.get_component_decorations` · `action("set_variable_get_component_decorations", ...)`.
+Другие формы записи: `variable.component.get_component_decorations` · `action("set_variable_get_component_decorations", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `component` | текст | Стилизуемый текст |
@@ -3604,9 +3604,9 @@ x = variable.get_component_decorations("Привет")
 x = variable.get_component_children("Привет")
 ```
 
-Другие формы: `variable.component.get_component_children` · `action("set_variable_get_component_children", ...)`.
+Другие формы записи: `variable.component.get_component_children` · `action("set_variable_get_component_children", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `component` | текст | Стилизуемый текст |
@@ -3619,9 +3619,9 @@ x = variable.get_component_children("Привет")
 x = variable.get_component_parsing("Привет")
 ```
 
-Другие формы: `variable.component.get_component_parsing` · `action("set_variable_get_component_parsing", ...)`.
+Другие формы записи: `variable.component.get_component_parsing` · `action("set_variable_get_component_parsing", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `component` | текст | Исходный стилизуемый текст |
@@ -3634,9 +3634,9 @@ x = variable.get_component_parsing("Привет")
 x = variable.compact_component("Привет")
 ```
 
-Другие формы: `variable.component.compact_component` · `action("set_variable_compact_component", ...)`.
+Другие формы записи: `variable.component.compact_component` · `action("set_variable_compact_component", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `component` | текст | Сжимаемый стилизуемый текст |
@@ -3649,9 +3649,9 @@ x = variable.compact_component("Привет")
 x = variable.join_to_component([1, 2])
 ```
 
-Другие формы: `variable.component.join_to_component` · `action("set_variable_join_to_component", ...)`.
+Другие формы записи: `variable.component.join_to_component` · `action("set_variable_join_to_component", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `list` | список | Список |
@@ -3669,9 +3669,9 @@ x = variable.join_to_component([1, 2])
 x = variable.create_translatable_component("Привет")
 ```
 
-Другие формы: `variable.component.create_translatable_component` · `action("set_variable_create_translatable_component", ...)`.
+Другие формы записи: `variable.component.create_translatable_component` · `action("set_variable_create_translatable_component", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `key` | текст | Ключ |
@@ -3686,9 +3686,9 @@ x = variable.create_translatable_component("Привет")
 variable.component_of_children(x)
 ```
 
-Другие формы: `variable.component.component_of_children` · `action("set_variable_component_of_children", ...)`.
+Другие формы записи: `variable.component.component_of_children` · `action("set_variable_component_of_children", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | переменная | Переменная для присвоения |
 | `components` | текст, до 21 | Стилизуемые тексты |
@@ -3701,9 +3701,9 @@ variable.component_of_children(x)
 x = variable.create_head_object_component("Привет")
 ```
 
-Другие формы: `variable.component.create_head_object_component` · `action("set_variable_create_head_object_component", ...)`.
+Другие формы записи: `variable.component.create_head_object_component` · `action("set_variable_create_head_object_component", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `name_or_uuid` | текст | Имя или UUID скина |
@@ -3717,9 +3717,9 @@ x = variable.create_head_object_component("Привет")
 x = variable.create_keybind_component("Привет")
 ```
 
-Другие формы: `variable.component.create_keybind_component` · `action("set_variable_create_keybind_component", ...)`.
+Другие формы записи: `variable.component.create_keybind_component` · `action("set_variable_create_keybind_component", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `key` | текст | Ключ клавиши |
@@ -3734,9 +3734,9 @@ x = variable.create_keybind_component("Привет")
 x = variable.create_sprite_object_component("Привет")
 ```
 
-Другие формы: `variable.component.create_sprite_object_component` · `action("set_variable_create_sprite_object_component", ...)`.
+Другие формы записи: `variable.component.create_sprite_object_component` · `action("set_variable_create_sprite_object_component", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `sprite` | текст | Имя спрайта |
@@ -3750,9 +3750,9 @@ x = variable.create_sprite_object_component("Привет")
 x = variable.set_component_hex_color("Привет")
 ```
 
-Другие формы: `variable.component.set_component_hex_color` · `action("set_variable_set_component_hex_color", ...)`.
+Другие формы записи: `variable.component.set_component_hex_color` · `action("set_variable_set_component_hex_color", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `component` | текст | Стилизуемый текст |
@@ -3766,9 +3766,9 @@ x = variable.set_component_hex_color("Привет")
 x = variable.set_component_decorations("Привет")
 ```
 
-Другие формы: `variable.component.set_component_decorations` · `action("set_variable_set_component_decorations", ...)`.
+Другие формы записи: `variable.component.set_component_decorations` · `action("set_variable_set_component_decorations", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `component` | текст | Стилизуемый текст |
@@ -3786,9 +3786,9 @@ x = variable.set_component_decorations("Привет")
 variable.set_component_children(x)
 ```
 
-Другие формы: `variable.component.set_component_children` · `action("set_variable_set_component_children", ...)`.
+Другие формы записи: `variable.component.set_component_children` · `action("set_variable_set_component_children", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | переменная | Переменная для присвоения |
 | `component` | текст | Основной стилизуемый текст |
@@ -3802,9 +3802,9 @@ variable.set_component_children(x)
 x = variable.set_component_click("Привет")
 ```
 
-Другие формы: `variable.component.set_component_click` · `action("set_variable_set_component_click", ...)`.
+Другие формы записи: `variable.component.set_component_click` · `action("set_variable_set_component_click", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `component` | текст | Стилизуемый текст |
@@ -3819,9 +3819,9 @@ x = variable.set_component_click("Привет")
 x = variable.set_component_insertion("Привет")
 ```
 
-Другие формы: `variable.component.set_component_insertion` · `action("set_variable_set_component_insertion", ...)`.
+Другие формы записи: `variable.component.set_component_insertion` · `action("set_variable_set_component_insertion", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `component` | текст | Стилизуемый текст |
@@ -3835,9 +3835,9 @@ x = variable.set_component_insertion("Привет")
 x = variable.set_component_item_hover("Привет")
 ```
 
-Другие формы: `variable.component.set_component_item_hover` · `action("set_variable_set_component_item_hover", ...)`.
+Другие формы записи: `variable.component.set_component_item_hover` · `action("set_variable_set_component_item_hover", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `component` | текст | Стилизуемый текст |
@@ -3851,9 +3851,9 @@ x = variable.set_component_item_hover("Привет")
 x = variable.set_component_entity_hover("Привет")
 ```
 
-Другие формы: `variable.component.set_component_entity_hover` · `action("set_variable_set_component_entity_hover", ...)`.
+Другие формы записи: `variable.component.set_component_entity_hover` · `action("set_variable_set_component_entity_hover", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `component` | текст | Стилизуемый текст |
@@ -3867,9 +3867,9 @@ x = variable.set_component_entity_hover("Привет")
 x = variable.set_component_hover("Привет")
 ```
 
-Другие формы: `variable.component.set_component_hover` · `action("set_variable_set_component_hover", ...)`.
+Другие формы записи: `variable.component.set_component_hover` · `action("set_variable_set_component_hover", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `component` | текст | Стилизуемый текст |
@@ -3883,9 +3883,9 @@ x = variable.set_component_hover("Привет")
 x = variable.parse_to_component("Привет")
 ```
 
-Другие формы: `variable.component.parse_to_component` · `action("set_variable_parse_to_component", ...)`.
+Другие формы записи: `variable.component.parse_to_component` · `action("set_variable_parse_to_component", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `text` | текст | Текст для установки |
@@ -3899,9 +3899,9 @@ x = variable.parse_to_component("Привет")
 x = variable.set_component_shadow_color("Привет")
 ```
 
-Другие формы: `variable.component.set_component_shadow_color` · `action("set_variable_set_component_shadow_color", ...)`.
+Другие формы записи: `variable.component.set_component_shadow_color` · `action("set_variable_set_component_shadow_color", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `component` | текст | Стилизуемый текст |
@@ -3915,9 +3915,9 @@ x = variable.set_component_shadow_color("Привет")
 x = variable.set_component_font("Привет")
 ```
 
-Другие формы: `variable.component.set_component_font` · `action("set_variable_set_component_font", ...)`.
+Другие формы записи: `variable.component.set_component_font` · `action("set_variable_set_component_font", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `component` | текст | Стилизуемый текст |
@@ -3936,9 +3936,9 @@ x = variable.set_component_font("Привет")
 x = variable.code_bytes([1, 2])
 ```
 
-Другие формы: `variable.text_group.code_bytes` · `action("set_variable_code_bytes", ...)`.
+Другие формы записи: `variable.text_group.code_bytes` · `action("set_variable_code_bytes", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `input` | список | Входящие байты |
@@ -3952,9 +3952,9 @@ x = variable.code_bytes([1, 2])
 x = variable.regex_replace_text("Привет")
 ```
 
-Другие формы: `variable.text_group.regex_replace_text` · `action("set_variable_regex_replace_text", ...)`.
+Другие формы записи: `variable.text_group.regex_replace_text` · `action("set_variable_regex_replace_text", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `text` | текст | Исходный текст |
@@ -3977,9 +3977,9 @@ x = variable.regex_replace_text("Привет")
 x = variable.replace_text("Привет")
 ```
 
-Другие формы: `variable.text_group.replace_text` · `action("set_variable_replace_text", ...)`.
+Другие формы записи: `variable.text_group.replace_text` · `action("set_variable_replace_text", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `text` | текст | Исходный текст |
@@ -3996,9 +3996,9 @@ x = variable.replace_text("Привет")
 x = variable.trim_text("Привет")
 ```
 
-Другие формы: `variable.text_group.trim_text` · `action("set_variable_trim_text", ...)`.
+Другие формы записи: `variable.text_group.trim_text` · `action("set_variable_trim_text", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `text` | текст | Текст для обрезки |
@@ -4013,9 +4013,9 @@ x = variable.trim_text("Привет")
 x = variable.join_text([1, 2])
 ```
 
-Другие формы: `variable.text_group.join_text` · `action("set_variable_join_text", ...)`.
+Другие формы записи: `variable.text_group.join_text` · `action("set_variable_join_text", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `list` | список | Список для объединения |
@@ -4033,9 +4033,9 @@ x = variable.join_text([1, 2])
 x = variable.clear_color_codes("Привет")
 ```
 
-Другие формы: `variable.text_group.clear_color_codes` · `action("set_variable_clear_color_codes", ...)`.
+Другие формы записи: `variable.text_group.clear_color_codes` · `action("set_variable_clear_color_codes", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `text` | текст | Текст для изменения |
@@ -4048,9 +4048,9 @@ x = variable.clear_color_codes("Привет")
 x = variable.split_text_by_length("Привет")
 ```
 
-Другие формы: `variable.text_group.split_text_by_length` · `action("set_variable_split_text_by_length", ...)`.
+Другие формы записи: `variable.text_group.split_text_by_length` · `action("set_variable_split_text_by_length", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `text` | текст | Текст для разделения |
@@ -4064,9 +4064,9 @@ x = variable.split_text_by_length("Привет")
 x = variable.repeat_text("Привет")
 ```
 
-Другие формы: `variable.text_group.repeat_text` · `action("set_variable_repeat_text", ...)`.
+Другие формы записи: `variable.text_group.repeat_text` · `action("set_variable_repeat_text", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `text` | текст | Текст для повторения |
@@ -4080,9 +4080,9 @@ x = variable.repeat_text("Привет")
 x = variable.text_length("Привет")
 ```
 
-Другие формы: `variable.text_group.text_length` · `action("set_variable_text_length", ...)`.
+Другие формы записи: `variable.text_group.text_length` · `action("set_variable_text_length", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `text` | текст | Текст для получения длины |
@@ -4095,9 +4095,9 @@ x = variable.text_length("Привет")
 x = variable.get_index_of_subtext("Привет")
 ```
 
-Другие формы: `variable.text_group.get_index_of_subtext` · `action("set_variable_get_index_of_subtext", ...)`.
+Другие формы записи: `variable.text_group.get_index_of_subtext` · `action("set_variable_get_index_of_subtext", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `text` | текст | Текст для получения индекса |
@@ -4113,9 +4113,9 @@ x = variable.get_index_of_subtext("Привет")
 x = variable.get_char_at("Привет")
 ```
 
-Другие формы: `variable.text_group.get_char_at` · `action("set_variable_get_char_at", ...)`.
+Другие формы записи: `variable.text_group.get_char_at` · `action("set_variable_get_char_at", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `text` | текст | Текст для получения символа |
@@ -4129,9 +4129,9 @@ x = variable.get_char_at("Привет")
 x = variable.to_char(1)
 ```
 
-Другие формы: `variable.text_group.to_char` · `action("set_variable_to_char", ...)`.
+Другие формы записи: `variable.text_group.to_char` · `action("set_variable_to_char", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `number` | число | Число для получения символа |
@@ -4144,9 +4144,9 @@ x = variable.to_char(1)
 x = variable.get_text_similarity("Привет")
 ```
 
-Другие формы: `variable.text_group.get_text_similarity` · `action("set_variable_get_text_similarity", ...)`.
+Другие формы записи: `variable.text_group.get_text_similarity` · `action("set_variable_get_text_similarity", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `text_1` | текст | Первый текст |
@@ -4161,9 +4161,9 @@ x = variable.get_text_similarity("Привет")
 x = variable.hash("Привет")
 ```
 
-Другие формы: `variable.text_group.hash` · `action("set_variable_hash", ...)`.
+Другие формы записи: `variable.text_group.hash` · `action("set_variable_hash", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `text` | текст | Исходный текст |
@@ -4177,9 +4177,9 @@ x = variable.hash("Привет")
 x = variable.char_to_number("Привет")
 ```
 
-Другие формы: `variable.text_group.char_to_number` · `action("set_variable_char_to_number", ...)`.
+Другие формы записи: `variable.text_group.char_to_number` · `action("set_variable_char_to_number", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `char` | текст | Символ для получения кода |
@@ -4194,9 +4194,9 @@ x = variable.char_to_number("Привет")
 x = variable.get_text_width("Привет")
 ```
 
-Другие формы: `variable.text_group.get_text_width` · `action("set_variable_get_text_width", ...)`.
+Другие формы записи: `variable.text_group.get_text_width` · `action("set_variable_get_text_width", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `text` | текст | Исходный текст |
@@ -4209,9 +4209,9 @@ x = variable.get_text_width("Привет")
 x = variable.bytes_to_text([1, 2])
 ```
 
-Другие формы: `variable.text_group.bytes_to_text` · `action("set_variable_bytes_to_text", ...)`.
+Другие формы записи: `variable.text_group.bytes_to_text` · `action("set_variable_bytes_to_text", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `bytes` | список | Байты для преобразования |
@@ -4225,9 +4225,9 @@ x = variable.bytes_to_text([1, 2])
 x = variable.to_json("Привет")
 ```
 
-Другие формы: `variable.text_group.to_json` · `action("set_variable_to_json", ...)`.
+Другие формы записи: `variable.text_group.to_json` · `action("set_variable_to_json", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Для записи результата |
 | `value` | любое | Список/Словарь со значениями |
@@ -4241,9 +4241,9 @@ x = variable.to_json("Привет")
 x = variable.text_to_bytes("Привет")
 ```
 
-Другие формы: `variable.text_group.text_to_bytes` · `action("set_variable_text_to_bytes", ...)`.
+Другие формы записи: `variable.text_group.text_to_bytes` · `action("set_variable_text_to_bytes", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `text` | текст | Текст для преобразования |
@@ -4257,9 +4257,9 @@ x = variable.text_to_bytes("Привет")
 x = variable.text_to_chars("Привет")
 ```
 
-Другие формы: `variable.text_group.text_to_chars` · `action("set_variable_text_to_chars", ...)`.
+Другие формы записи: `variable.text_group.text_to_chars` · `action("set_variable_text_to_chars", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `text` | текст | Преобразовываемый текст |
@@ -4276,9 +4276,9 @@ x = variable.text_to_chars("Привет")
 x = variable.convert_number_to_text(1)
 ```
 
-Другие формы: `variable.text_group.convert_number_to_text` · `action("set_variable_convert_number_to_text", ...)`.
+Другие формы записи: `variable.text_group.convert_number_to_text` · `action("set_variable_convert_number_to_text", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `number` | число | Число для преобразования |
@@ -4292,9 +4292,9 @@ x = variable.convert_number_to_text(1)
 x = variable.split_text("Привет")
 ```
 
-Другие формы: `variable.text_group.split_text` · `action("set_variable_split_text", ...)`.
+Другие формы записи: `variable.text_group.split_text` · `action("set_variable_split_text", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `text` | текст | Текст для разделения |
@@ -4308,9 +4308,9 @@ x = variable.split_text("Привет")
 x = variable.parse_json("Привет")
 ```
 
-Другие формы: `variable.text_group.parse_json` · `action("set_variable_parse_json", ...)`.
+Другие формы записи: `variable.text_group.parse_json` · `action("set_variable_parse_json", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Для записи результата |
 | `json` | текст | JSON-текст |
@@ -4323,9 +4323,9 @@ x = variable.parse_json("Привет")
 x = variable.get_text_regex_groups("Привет")
 ```
 
-Другие формы: `variable.text_group.get_text_regex_groups` · `action("set_variable_get_text_regex_groups", ...)`.
+Другие формы записи: `variable.text_group.get_text_regex_groups` · `action("set_variable_get_text_regex_groups", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `text` | текст | Текст |
@@ -4349,9 +4349,9 @@ x = variable.get_text_regex_groups("Привет")
 x = variable.format_timestamp(1)
 ```
 
-Другие формы: `variable.text_group.format_timestamp` · `action("set_variable_format_timestamp", ...)`.
+Другие формы записи: `variable.text_group.format_timestamp` · `action("set_variable_format_timestamp", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `time` | число | Число для преобразования |
@@ -4368,9 +4368,9 @@ x = variable.format_timestamp(1)
 x = variable.strip_text("Привет")
 ```
 
-Другие формы: `variable.text_group.strip_text` · `action("set_variable_strip_text", ...)`.
+Другие формы записи: `variable.text_group.strip_text` · `action("set_variable_strip_text", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `text` | текст | Текст для изменения |
@@ -4384,9 +4384,9 @@ x = variable.strip_text("Привет")
 x = variable.remove_text("Привет")
 ```
 
-Другие формы: `variable.text_group.remove_text` · `action("set_variable_remove_text", ...)`.
+Другие формы записи: `variable.text_group.remove_text` · `action("set_variable_remove_text", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `text` | текст | Исходный текст |
@@ -4401,9 +4401,9 @@ x = variable.remove_text("Привет")
 x = variable.text_case("Привет")
 ```
 
-Другие формы: `variable.text_group.text_case` · `action("set_variable_text_case", ...)`.
+Другие формы записи: `variable.text_group.text_case` · `action("set_variable_text_case", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `text` | текст | Текст для установки |
@@ -4417,9 +4417,9 @@ x = variable.text_case("Привет")
 x = variable.text("Привет", "Привет")
 ```
 
-Другие формы: `variable.text_group.text` · `action("set_variable_text", ...)`.
+Другие формы записи: `variable.text_group.text` · `action("set_variable_text", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `text` | текст, до 21 | Текст для установки |
@@ -4433,9 +4433,9 @@ x = variable.text("Привет", "Привет")
 x = variable.chunk_text("Привет")
 ```
 
-Другие формы: `variable.text_group.chunk_text` · `action("set_variable_chunk_text", ...)`.
+Другие формы записи: `variable.text_group.chunk_text` · `action("set_variable_chunk_text", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `text` | текст | Фрагментируемый текст |
@@ -4453,9 +4453,9 @@ x = variable.chunk_text("Привет")
 variable.remove(x, x)
 ```
 
-Другие формы: `variable.setting.remove` · `action("set_variable_remove", ...)`.
+Другие формы записи: `variable.setting.remove` · `action("set_variable_remove", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variables` | переменная, до 18 | Переменные для удаления значения |
 
@@ -4467,9 +4467,9 @@ variable.remove(x, x)
 variable.purge("Привет", "Привет")
 ```
 
-Другие формы: `variable.setting.purge` · `action("set_variable_purge", ...)`.
+Другие формы записи: `variable.setting.purge` · `action("set_variable_purge", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `names` | текст, до 16 | Имена для сравнения |
 | `scope` | [вариант](../enums.md#enumsscope) | Тип переменной:<br>`GAME` Игровая<br>`SAVE` Сохранённая<br>`LOCAL` Локальная<br>`LINE` Строчная<br>по умолчанию `GAME` |
@@ -4484,9 +4484,9 @@ variable.purge("Привет", "Привет")
 x = variable.get_list_variables("Привет", "Привет")
 ```
 
-Другие формы: `variable.setting.get_list_variables` · `action("set_variable_get_list_variables", ...)`.
+Другие формы записи: `variable.setting.get_list_variables` · `action("set_variable_get_list_variables", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `names` | текст, до 12 | Имена переменных |
@@ -4502,9 +4502,9 @@ x = variable.get_list_variables("Привет", "Привет")
 x = variable.value("Привет")
 ```
 
-Другие формы: `variable.setting.value` · `action("set_variable_value", ...)`.
+Другие формы записи: `variable.setting.value` · `action("set_variable_value", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `value` | любое | Значение для присвоения |
@@ -4517,9 +4517,9 @@ x = variable.value("Привет")
 x = variable.multiple("Привет", "Привет")
 ```
 
-Другие формы: `variable.setting.multiple` · `action("set_variable_multiple", ...)`.
+Другие формы записи: `variable.setting.multiple` · `action("set_variable_multiple", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variables` | результат: переменная, до 20 | Переменные для присвоения |
 | `values` | любое, до 20 | Значения для присвоения |
@@ -4532,9 +4532,9 @@ x = variable.multiple("Привет", "Привет")
 x = variable.random("Привет", "Привет")
 ```
 
-Другие формы: `variable.setting.random` · `action("set_variable_random", ...)`.
+Другие формы записи: `variable.setting.random` · `action("set_variable_random", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `values` | любое, до 21 | Значения для выбора |
@@ -4551,9 +4551,9 @@ x = variable.random("Привет", "Привет")
 x = variable.atan2(1)
 ```
 
-Другие формы: `variable.numerical.atan2` · `action("set_variable_atan2", ...)`.
+Другие формы записи: `variable.numerical.atan2` · `action("set_variable_atan2", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `y` | число | Первое число (y) |
@@ -4567,9 +4567,9 @@ x = variable.atan2(1)
 x = variable.find_nearest_number(1)
 ```
 
-Другие формы: `variable.numerical.find_nearest_number` · `action("set_variable_find_nearest_number", ...)`.
+Другие формы записи: `variable.numerical.find_nearest_number` · `action("set_variable_find_nearest_number", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `number` | число | Число |
@@ -4583,9 +4583,9 @@ x = variable.find_nearest_number(1)
 x = variable.subtract(1, 2)
 ```
 
-Другие формы: `variable.numerical.subtract` · `action("set_variable_subtract", ...)`.
+Другие формы записи: `variable.numerical.subtract` · `action("set_variable_subtract", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `value` | число, до 21 | Числа для вычитания |
@@ -4601,9 +4601,9 @@ x = variable.subtract(1, 2)
 x = variable.gamma_function(1)
 ```
 
-Другие формы: `variable.numerical.gamma_function` · `action("set_variable_gamma_function", ...)`.
+Другие формы записи: `variable.numerical.gamma_function` · `action("set_variable_gamma_function", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `number` | число | Число |
@@ -4616,9 +4616,9 @@ x = variable.gamma_function(1)
 x = variable.divide(1, 2)
 ```
 
-Другие формы: `variable.numerical.divide` · `action("set_variable_divide", ...)`.
+Другие формы записи: `variable.numerical.divide` · `action("set_variable_divide", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `value` | число, до 21 | Числа для деления |
@@ -4632,9 +4632,9 @@ x = variable.divide(1, 2)
 x = variable.lerp_number(1)
 ```
 
-Другие формы: `variable.numerical.lerp_number` · `action("set_variable_lerp_number", ...)`.
+Другие формы записи: `variable.numerical.lerp_number` · `action("set_variable_lerp_number", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `start` | число | Первое число |
@@ -4650,9 +4650,9 @@ x = variable.lerp_number(1)
 x = variable.root(1)
 ```
 
-Другие формы: `variable.numerical.root` · `action("set_variable_root", ...)`.
+Другие формы записи: `variable.numerical.root` · `action("set_variable_root", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `base` | число | Подкоренное число |
@@ -4666,9 +4666,9 @@ x = variable.root(1)
 x = variable.cosine(1)
 ```
 
-Другие формы: `variable.numerical.cosine` · `action("set_variable_cosine", ...)`.
+Другие формы записи: `variable.numerical.cosine` · `action("set_variable_cosine", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `number` | число | Число для получения косинуса |
@@ -4683,9 +4683,9 @@ x = variable.cosine(1)
 x = variable.cotangent(1)
 ```
 
-Другие формы: `variable.numerical.cotangent` · `action("set_variable_cotangent", ...)`.
+Другие формы записи: `variable.numerical.cotangent` · `action("set_variable_cotangent", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `number` | число | Число для получения котангенса |
@@ -4700,9 +4700,9 @@ x = variable.cotangent(1)
 x = variable.log(1)
 ```
 
-Другие формы: `variable.numerical.log` · `action("set_variable_log", ...)`.
+Другие формы записи: `variable.numerical.log` · `action("set_variable_log", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `number` | число | Аргумент логарифма |
@@ -4716,9 +4716,9 @@ x = variable.log(1)
 x = variable.max(1, 2)
 ```
 
-Другие формы: `variable.numerical.max` · `action("set_variable_max", ...)`.
+Другие формы записи: `variable.numerical.max` · `action("set_variable_max", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `value` | число, до 21 | Числа для выбора |
@@ -4731,9 +4731,9 @@ x = variable.max(1, 2)
 x = variable.mathematical_expectation(1, 2)
 ```
 
-Другие формы: `variable.numerical.mathematical_expectation` · `action("set_variable_mathematical_expectation", ...)`.
+Другие формы записи: `variable.numerical.mathematical_expectation` · `action("set_variable_mathematical_expectation", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `values` | число, до 15 | Исходы |
@@ -4747,9 +4747,9 @@ x = variable.mathematical_expectation(1, 2)
 x = variable.median(1, 2)
 ```
 
-Другие формы: `variable.numerical.median` · `action("set_variable_median", ...)`.
+Другие формы записи: `variable.numerical.median` · `action("set_variable_median", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `value` | число, до 21 | Числа для получения значения |
@@ -4762,9 +4762,9 @@ x = variable.median(1, 2)
 x = variable.min(1, 2)
 ```
 
-Другие формы: `variable.numerical.min` · `action("set_variable_min", ...)`.
+Другие формы записи: `variable.numerical.min` · `action("set_variable_min", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `value` | число, до 21 | Числа для выбора |
@@ -4777,9 +4777,9 @@ x = variable.min(1, 2)
 x = variable.absolute(1)
 ```
 
-Другие формы: `variable.numerical.absolute` · `action("set_variable_absolute", ...)`.
+Другие формы записи: `variable.numerical.absolute` · `action("set_variable_absolute", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `number` | число | Число в модуле |
@@ -4792,9 +4792,9 @@ x = variable.absolute(1)
 x = variable.gaussian_distribution(1)
 ```
 
-Другие формы: `variable.numerical.gaussian_distribution` · `action("set_variable_gaussian_distribution", ...)`.
+Другие формы записи: `variable.numerical.gaussian_distribution` · `action("set_variable_gaussian_distribution", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `deviant` | число | Отклонение σ от среднего значения μ |
@@ -4809,9 +4809,9 @@ x = variable.gaussian_distribution(1)
 x = variable.warp(1)
 ```
 
-Другие формы: `variable.numerical.warp` · `action("set_variable_warp", ...)`.
+Другие формы записи: `variable.numerical.warp` · `action("set_variable_warp", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `number` | число | Число для оборачивания |
@@ -4826,9 +4826,9 @@ x = variable.warp(1)
 x = variable.clamp(1)
 ```
 
-Другие формы: `variable.numerical.clamp` · `action("set_variable_clamp", ...)`.
+Другие формы записи: `variable.numerical.clamp` · `action("set_variable_clamp", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `number` | число | Число для ограничения |
@@ -4843,9 +4843,9 @@ x = variable.clamp(1)
 x = variable.round(1)
 ```
 
-Другие формы: `variable.numerical.round` · `action("set_variable_round", ...)`.
+Другие формы записи: `variable.numerical.round` · `action("set_variable_round", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `number` | число | Число для округления |
@@ -4860,9 +4860,9 @@ x = variable.round(1)
 x = variable.remainder(1)
 ```
 
-Другие формы: `variable.numerical.remainder` · `action("set_variable_remainder", ...)`.
+Другие формы записи: `variable.numerical.remainder` · `action("set_variable_remainder", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `dividend` | число | Делимое |
@@ -4877,9 +4877,9 @@ x = variable.remainder(1)
 x = variable.decrement(1)
 ```
 
-Другие формы: `variable.numerical.decrement` · `action("set_variable_decrement", ...)`.
+Другие формы записи: `variable.numerical.decrement` · `action("set_variable_decrement", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для изменения |
 | `number` | число | Число для отнимания |
@@ -4892,9 +4892,9 @@ x = variable.decrement(1)
 x = variable.map_range(1)
 ```
 
-Другие формы: `variable.numerical.map_range` · `action("set_variable_map_range", ...)`.
+Другие формы записи: `variable.numerical.map_range` · `action("set_variable_map_range", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `number` | число | Число для изменения |
@@ -4911,9 +4911,9 @@ x = variable.map_range(1)
 x = variable.bitwise_operation(1)
 ```
 
-Другие формы: `variable.numerical.bitwise_operation` · `action("set_variable_bitwise_operation", ...)`.
+Другие формы записи: `variable.numerical.bitwise_operation` · `action("set_variable_bitwise_operation", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `operand1` | число | Первый операнд |
@@ -4928,9 +4928,9 @@ x = variable.bitwise_operation(1)
 x = variable.convert_text_to_number("Привет")
 ```
 
-Другие формы: `variable.numerical.convert_text_to_number` · `action("set_variable_convert_text_to_number", ...)`.
+Другие формы записи: `variable.numerical.convert_text_to_number` · `action("set_variable_convert_text_to_number", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `text` | текст | Текст для преобразования |
@@ -4944,9 +4944,9 @@ x = variable.convert_text_to_number("Привет")
 x = variable.increment(1)
 ```
 
-Другие формы: `variable.numerical.increment` · `action("set_variable_increment", ...)`.
+Другие формы записи: `variable.numerical.increment` · `action("set_variable_increment", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для изменения |
 | `number` | число | Число для прибавления |
@@ -4959,9 +4959,9 @@ x = variable.increment(1)
 x = variable.sine(1)
 ```
 
-Другие формы: `variable.numerical.sine` · `action("set_variable_sine", ...)`.
+Другие формы записи: `variable.numerical.sine` · `action("set_variable_sine", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `number` | число | Число для получения синуса |
@@ -4976,9 +4976,9 @@ x = variable.sine(1)
 x = variable.add(1, 2)
 ```
 
-Другие формы: `variable.numerical.add` · `action("set_variable_add", ...)`.
+Другие формы записи: `variable.numerical.add` · `action("set_variable_add", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `value` | число, до 21 | Числа для суммирования |
@@ -4991,9 +4991,9 @@ x = variable.add(1, 2)
 x = variable.random_number(1)
 ```
 
-Другие формы: `variable.numerical.random_number` · `action("set_variable_random_number", ...)`.
+Другие формы записи: `variable.numerical.random_number` · `action("set_variable_random_number", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `min` | число | Минимальное значение |
@@ -5008,9 +5008,9 @@ x = variable.random_number(1)
 x = variable.average(1, 2)
 ```
 
-Другие формы: `variable.numerical.average` · `action("set_variable_average", ...)`.
+Другие формы записи: `variable.numerical.average` · `action("set_variable_average", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `value` | число, до 21 | Числа для получения значения |
@@ -5024,9 +5024,9 @@ x = variable.average(1, 2)
 x = variable.pow(1)
 ```
 
-Другие формы: `variable.numerical.pow` · `action("set_variable_pow", ...)`.
+Другие формы записи: `variable.numerical.pow` · `action("set_variable_pow", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `base` | число | Основание степени |
@@ -5040,9 +5040,9 @@ x = variable.pow(1)
 x = variable.tangent(1)
 ```
 
-Другие формы: `variable.numerical.tangent` · `action("set_variable_tangent", ...)`.
+Другие формы записи: `variable.numerical.tangent` · `action("set_variable_tangent", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `number` | число | Число для получения тангенса |
@@ -5057,9 +5057,9 @@ x = variable.tangent(1)
 x = variable.multiply(1, 2)
 ```
 
-Другие формы: `variable.numerical.multiply` · `action("set_variable_multiply", ...)`.
+Другие формы записи: `variable.numerical.multiply` · `action("set_variable_multiply", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `value` | число, до 21 | Числа для умножения |
@@ -5072,9 +5072,9 @@ x = variable.multiply(1, 2)
 x = variable.voronoi_noise_3d(location(0, 64, 0))
 ```
 
-Другие формы: `variable.numerical.voronoi_noise_3d` · `action("set_variable_voronoi_noise_3d", ...)`.
+Другие формы записи: `variable.numerical.voronoi_noise_3d` · `action("set_variable_voronoi_noise_3d", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `location` | местоположение | Местоположение для получения шума |
@@ -5092,9 +5092,9 @@ x = variable.voronoi_noise_3d(location(0, 64, 0))
 x = variable.perlin_noise_3d(location(0, 64, 0))
 ```
 
-Другие формы: `variable.numerical.perlin_noise_3d` · `action("set_variable_perlin_noise_3d", ...)`.
+Другие формы записи: `variable.numerical.perlin_noise_3d` · `action("set_variable_perlin_noise_3d", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `location` | местоположение | Местоположение для получения шума |
@@ -5114,9 +5114,9 @@ x = variable.perlin_noise_3d(location(0, 64, 0))
 x = variable.simplex_noise_3d(location(0, 64, 0))
 ```
 
-Другие формы: `variable.numerical.simplex_noise_3d` · `action("set_variable_simplex_noise_3d", ...)`.
+Другие формы записи: `variable.numerical.simplex_noise_3d` · `action("set_variable_simplex_noise_3d", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `location` | местоположение | Местоположение для получения шума |
@@ -5138,9 +5138,9 @@ x = variable.simplex_noise_3d(location(0, 64, 0))
 x = variable.add_item_stored_enchantment(item("stone"))
 ```
 
-Другие формы: `variable.other.add_item_stored_enchantment` · `action("set_variable_add_item_stored_enchantment", ...)`.
+Другие формы записи: `variable.other.add_item_stored_enchantment` · `action("set_variable_add_item_stored_enchantment", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `item` | предмет | Предмет |
@@ -5155,9 +5155,9 @@ x = variable.add_item_stored_enchantment(item("stone"))
 x = variable.append_list([1, 2])
 ```
 
-Другие формы: `variable.other.append_list` · `action("set_variable_append_list", ...)`.
+Другие формы записи: `variable.other.append_list` · `action("set_variable_append_list", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `list_1` | список | Первый список |
@@ -5171,9 +5171,9 @@ x = variable.append_list([1, 2])
 x = variable.append_map({"a": 1})
 ```
 
-Другие формы: `variable.other.append_map` · `action("set_variable_append_map", ...)`.
+Другие формы записи: `variable.other.append_map` · `action("set_variable_append_map", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `map` | словарь | Первый словарь |
@@ -5187,9 +5187,9 @@ x = variable.append_map({"a": 1})
 x = variable.clear_map()
 ```
 
-Другие формы: `variable.other.clear_map` · `action("set_variable_clear_map", ...)`.
+Другие формы записи: `variable.other.clear_map` · `action("set_variable_clear_map", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `map` | результат: переменная | Словарь для очистки |
 
@@ -5203,9 +5203,9 @@ x = variable.clear_map()
 x = variable.get_tile_block_nbt(location(0, 64, 0))
 ```
 
-Другие формы: `variable.block.get_tile_block_nbt` · `action("set_variable_get_tile_block_nbt", ...)`.
+Другие формы записи: `variable.block.get_tile_block_nbt` · `action("set_variable_get_tile_block_nbt", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `location` | местоположение | Местоположение блока-сущности |
@@ -5220,9 +5220,9 @@ x = variable.get_tile_block_nbt(location(0, 64, 0))
 x = variable.get_item_custom_model_data(item("stone"))
 ```
 
-Другие формы: `variable.other.get_item_custom_model_data` · `action("set_variable_get_item_custom_model_data", ...)`.
+Другие формы записи: `variable.other.get_item_custom_model_data` · `action("set_variable_get_item_custom_model_data", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `item` | предмет | Предмет |
@@ -5235,9 +5235,9 @@ x = variable.get_item_custom_model_data(item("stone"))
 x = variable.get_map_value_by_index({"a": 1})
 ```
 
-Другие формы: `variable.other.get_map_value_by_index` · `action("set_variable_get_map_value_by_index", ...)`.
+Другие формы записи: `variable.other.get_map_value_by_index` · `action("set_variable_get_map_value_by_index", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `map` | словарь | Словарь для получения значения |
@@ -5254,9 +5254,9 @@ x = variable.get_map_value_by_index({"a": 1})
 x = variable.get_tile_block_custom_tag(location(0, 64, 0))
 ```
 
-Другие формы: `variable.block.get_tile_block_custom_tag` · `action("set_variable_get_tile_block_custom_tag", ...)`.
+Другие формы записи: `variable.block.get_tile_block_custom_tag` · `action("set_variable_get_tile_block_custom_tag", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `location` | местоположение | Местоположение блока-сущности |
@@ -5271,9 +5271,9 @@ x = variable.get_tile_block_custom_tag(location(0, 64, 0))
 x = variable.get_map_key_by_index({"a": 1})
 ```
 
-Другие формы: `variable.other.get_map_key_by_index` · `action("set_variable_get_map_key_by_index", ...)`.
+Другие формы записи: `variable.other.get_map_key_by_index` · `action("set_variable_get_map_key_by_index", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `map` | словарь | Словарь для получения ключа |
@@ -5288,9 +5288,9 @@ x = variable.get_map_key_by_index({"a": 1})
 variable_for_hit_location, variable_for_hit_block_location, variable_for_hit_block_face, variable_for_hit_entity_uuid = variable.ray_trace_result(location(0, 64, 0))
 ```
 
-Другие формы: `variable.other.ray_trace_result` · `action("set_variable_ray_trace_result", ...)`.
+Другие формы записи: `variable.other.ray_trace_result` · `action("set_variable_ray_trace_result", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `start` | местоположение | Начало луча |
 | `ray_size` | число | Ширина луча |
@@ -5313,9 +5313,9 @@ variable_for_hit_location, variable_for_hit_block_location, variable_for_hit_blo
 x = variable.get_item_stored_enchantments(item("stone"))
 ```
 
-Другие формы: `variable.other.get_item_stored_enchantments` · `action("set_variable_get_item_stored_enchantments", ...)`.
+Другие формы записи: `variable.other.get_item_stored_enchantments` · `action("set_variable_get_item_stored_enchantments", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `item` | предмет | Предмет |
@@ -5328,9 +5328,9 @@ x = variable.get_item_stored_enchantments(item("stone"))
 x = variable.remove_item_custom_model_data(item("stone"))
 ```
 
-Другие формы: `variable.other.remove_item_custom_model_data` · `action("set_variable_remove_item_custom_model_data", ...)`.
+Другие формы записи: `variable.other.remove_item_custom_model_data` · `action("set_variable_remove_item_custom_model_data", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `item` | предмет | Предмет |
@@ -5343,9 +5343,9 @@ x = variable.remove_item_custom_model_data(item("stone"))
 x = variable.remove_item_stored_enchantment(item("stone"))
 ```
 
-Другие формы: `variable.other.remove_item_stored_enchantment` · `action("set_variable_remove_item_stored_enchantment", ...)`.
+Другие формы записи: `variable.other.remove_item_stored_enchantment` · `action("set_variable_remove_item_stored_enchantment", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `item` | предмет | Предмет |
@@ -5359,9 +5359,9 @@ x = variable.remove_item_stored_enchantment(item("stone"))
 x = variable.set_item_custom_model_data(item("stone"))
 ```
 
-Другие формы: `variable.other.set_item_custom_model_data` · `action("set_variable_set_item_custom_model_data", ...)`.
+Другие формы записи: `variable.other.set_item_custom_model_data` · `action("set_variable_set_item_custom_model_data", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `item` | предмет | Предмет |
@@ -5381,9 +5381,9 @@ x = variable.set_item_custom_model_data(item("stone"))
 x = variable.get_sound_variation(sound("minecraft:entity.experience_orb.pickup"))
 ```
 
-Другие формы: `variable.misc.get_sound_variation` · `action("set_variable_get_sound_variation", ...)`.
+Другие формы записи: `variable.misc.get_sound_variation` · `action("set_variable_get_sound_variation", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `sound` | звук | Звук для получения значения |
@@ -5396,9 +5396,9 @@ x = variable.get_sound_variation(sound("minecraft:entity.experience_orb.pickup")
 x = variable.get_sound_pitch(sound("minecraft:entity.experience_orb.pickup"))
 ```
 
-Другие формы: `variable.misc.get_sound_pitch` · `action("set_variable_get_sound_pitch", ...)`.
+Другие формы записи: `variable.misc.get_sound_pitch` · `action("set_variable_get_sound_pitch", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `sound` | звук | Звук для получения значения |
@@ -5411,9 +5411,9 @@ x = variable.get_sound_pitch(sound("minecraft:entity.experience_orb.pickup"))
 x = variable.get_sound_volume_action(sound("minecraft:entity.experience_orb.pickup"))
 ```
 
-Другие формы: `variable.misc.get_sound_volume_action` · `action("set_variable_get_sound_volume_action", ...)`.
+Другие формы записи: `variable.misc.get_sound_volume_action` · `action("set_variable_get_sound_volume_action", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `sound` | звук | Звук для получения значения |
@@ -5426,9 +5426,9 @@ x = variable.get_sound_volume_action(sound("minecraft:entity.experience_orb.pick
 x = variable.get_potion_effect_duration(potion("minecraft:speed", duration=100))
 ```
 
-Другие формы: `variable.misc.get_potion_effect_duration` · `action("set_variable_get_potion_effect_duration", ...)`.
+Другие формы записи: `variable.misc.get_potion_effect_duration` · `action("set_variable_get_potion_effect_duration", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `potion` | зелье | Зелье |
@@ -5441,9 +5441,9 @@ x = variable.get_potion_effect_duration(potion("minecraft:speed", duration=100))
 x = variable.get_block_sound(block("minecraft:stone"))
 ```
 
-Другие формы: `variable.misc.get_block_sound` · `action("set_variable_get_block_sound", ...)`.
+Другие формы записи: `variable.misc.get_block_sound` · `action("set_variable_get_block_sound", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `block` | блок | Блок |
@@ -5457,9 +5457,9 @@ x = variable.get_block_sound(block("minecraft:stone"))
 x = variable.get_sound_source(sound("minecraft:entity.experience_orb.pickup"))
 ```
 
-Другие формы: `variable.misc.get_sound_source` · `action("set_variable_get_sound_source", ...)`.
+Другие формы записи: `variable.misc.get_sound_source` · `action("set_variable_get_sound_source", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `sound` | звук | Звук для получения значения |
@@ -5472,9 +5472,9 @@ x = variable.get_sound_source(sound("minecraft:entity.experience_orb.pickup"))
 x = variable.get_template_code(item("stone"))
 ```
 
-Другие формы: `variable.misc.get_template_code` · `action("set_variable_get_template_code", ...)`.
+Другие формы записи: `variable.misc.get_template_code` · `action("set_variable_get_template_code", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `template` | предмет | Шаблон |
@@ -5488,9 +5488,9 @@ x = variable.get_template_code(item("stone"))
 x = variable.get_dialog_text("Привет")
 ```
 
-Другие формы: `variable.misc.get_dialog_text` · `action("set_variable_get_dialog_text", ...)`.
+Другие формы записи: `variable.misc.get_dialog_text` · `action("set_variable_get_dialog_text", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `input_id` | текст | ID поля |
@@ -5503,9 +5503,9 @@ x = variable.get_dialog_text("Привет")
 x = variable.get_sound_type(sound("minecraft:entity.experience_orb.pickup"))
 ```
 
-Другие формы: `variable.misc.get_sound_type` · `action("set_variable_get_sound_type", ...)`.
+Другие формы записи: `variable.misc.get_sound_type` · `action("set_variable_get_sound_type", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `sound` | звук | Звук для получения значения |
@@ -5518,9 +5518,9 @@ x = variable.get_sound_type(sound("minecraft:entity.experience_orb.pickup"))
 x = variable.get_potion_effect_type(potion("minecraft:speed", duration=100))
 ```
 
-Другие формы: `variable.misc.get_potion_effect_type` · `action("set_variable_get_potion_effect_type", ...)`.
+Другие формы записи: `variable.misc.get_potion_effect_type` · `action("set_variable_get_potion_effect_type", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `potion` | зелье | Зелье |
@@ -5533,9 +5533,9 @@ x = variable.get_potion_effect_type(potion("minecraft:speed", duration=100))
 x = variable.get_entity_types_by_tag("Привет")
 ```
 
-Другие формы: `variable.misc.get_entity_types_by_tag` · `action("set_variable_get_entity_types_by_tag", ...)`.
+Другие формы записи: `variable.misc.get_entity_types_by_tag` · `action("set_variable_get_entity_types_by_tag", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `namespace` | текст | Minecraft-тег |
@@ -5549,9 +5549,9 @@ x = variable.get_entity_types_by_tag("Привет")
 x = variable.get_potion_effect_amplifier(potion("minecraft:speed", duration=100))
 ```
 
-Другие формы: `variable.misc.get_potion_effect_amplifier` · `action("set_variable_get_potion_effect_amplifier", ...)`.
+Другие формы записи: `variable.misc.get_potion_effect_amplifier` · `action("set_variable_get_potion_effect_amplifier", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `potion` | зелье | Зелье |
@@ -5564,9 +5564,9 @@ x = variable.get_potion_effect_amplifier(potion("minecraft:speed", duration=100)
 x = variable.get_color_channels("Привет")
 ```
 
-Другие формы: `variable.misc.get_color_channels` · `action("set_variable_get_color_channels", ...)`.
+Другие формы записи: `variable.misc.get_color_channels` · `action("set_variable_get_color_channels", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `color` | текст | Цвет для получения значения |
@@ -5580,9 +5580,9 @@ x = variable.get_color_channels("Привет")
 x = variable.get_dialog_number("Привет")
 ```
 
-Другие формы: `variable.misc.get_dialog_number` · `action("set_variable_get_dialog_number", ...)`.
+Другие формы записи: `variable.misc.get_dialog_number` · `action("set_variable_get_dialog_number", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `input_id` | текст | ID поля |
@@ -5595,9 +5595,9 @@ x = variable.get_dialog_number("Привет")
 x = variable.to_hsb(1)
 ```
 
-Другие формы: `variable.misc.to_hsb` · `action("set_variable_to_hsb", ...)`.
+Другие формы записи: `variable.misc.to_hsb` · `action("set_variable_to_hsb", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `hue` | число | Оттенок (0 - 360) |
@@ -5612,9 +5612,9 @@ x = variable.to_hsb(1)
 x = variable.to_hsl(1)
 ```
 
-Другие формы: `variable.misc.to_hsl` · `action("set_variable_to_hsl", ...)`.
+Другие формы записи: `variable.misc.to_hsl` · `action("set_variable_to_hsl", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `hue` | число | Оттенок (0 - 360) |
@@ -5629,9 +5629,9 @@ x = variable.to_hsl(1)
 x = variable.to_rgb(1)
 ```
 
-Другие формы: `variable.misc.to_rgb` · `action("set_variable_to_rgb", ...)`.
+Другие формы записи: `variable.misc.to_rgb` · `action("set_variable_to_rgb", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `red` | число | Красный канал (0 - 255) |
@@ -5649,9 +5649,9 @@ x = variable.to_rgb(1)
 x = variable.set_sound_variation(sound("minecraft:entity.experience_orb.pickup"))
 ```
 
-Другие формы: `variable.misc.set_sound_variation` · `action("set_variable_set_sound_variation", ...)`.
+Другие формы записи: `variable.misc.set_sound_variation` · `action("set_variable_set_sound_variation", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `sound` | звук | Звук для изменения |
@@ -5665,9 +5665,9 @@ x = variable.set_sound_variation(sound("minecraft:entity.experience_orb.pickup")
 x = variable.set_sound_pitch(sound("minecraft:entity.experience_orb.pickup"))
 ```
 
-Другие формы: `variable.misc.set_sound_pitch` · `action("set_variable_set_sound_pitch", ...)`.
+Другие формы записи: `variable.misc.set_sound_pitch` · `action("set_variable_set_sound_pitch", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `sound` | звук | Звук для изменения |
@@ -5681,9 +5681,9 @@ x = variable.set_sound_pitch(sound("minecraft:entity.experience_orb.pickup"))
 x = variable.set_sound_volume_action(sound("minecraft:entity.experience_orb.pickup"))
 ```
 
-Другие формы: `variable.misc.set_sound_volume_action` · `action("set_variable_set_sound_volume_action", ...)`.
+Другие формы записи: `variable.misc.set_sound_volume_action` · `action("set_variable_set_sound_volume_action", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `sound` | звук | Звук для изменения |
@@ -5697,9 +5697,9 @@ x = variable.set_sound_volume_action(sound("minecraft:entity.experience_orb.pick
 x = variable.set_potion_effect_duration(potion("minecraft:speed", duration=100))
 ```
 
-Другие формы: `variable.misc.set_potion_effect_duration` · `action("set_variable_set_potion_effect_duration", ...)`.
+Другие формы записи: `variable.misc.set_potion_effect_duration` · `action("set_variable_set_potion_effect_duration", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `potion` | зелье | Зелье |
@@ -5713,9 +5713,9 @@ x = variable.set_potion_effect_duration(potion("minecraft:speed", duration=100))
 x = variable.set_sound_source(sound("minecraft:entity.experience_orb.pickup"))
 ```
 
-Другие формы: `variable.misc.set_sound_source` · `action("set_variable_set_sound_source", ...)`.
+Другие формы записи: `variable.misc.set_sound_source` · `action("set_variable_set_sound_source", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `sound` | звук | Звук для изменения |
@@ -5729,9 +5729,9 @@ x = variable.set_sound_source(sound("minecraft:entity.experience_orb.pickup"))
 x = variable.set_template_code(item("stone"))
 ```
 
-Другие формы: `variable.misc.set_template_code` · `action("set_variable_set_template_code", ...)`.
+Другие формы записи: `variable.misc.set_template_code` · `action("set_variable_set_template_code", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `template` | предмет | Шаблон |
@@ -5745,9 +5745,9 @@ x = variable.set_template_code(item("stone"))
 x = variable.set_sound_type(sound("minecraft:entity.experience_orb.pickup"))
 ```
 
-Другие формы: `variable.misc.set_sound_type` · `action("set_variable_set_sound_type", ...)`.
+Другие формы записи: `variable.misc.set_sound_type` · `action("set_variable_set_sound_type", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `sound` | звук | Звук для установки |
@@ -5762,9 +5762,9 @@ x = variable.set_sound_type(sound("minecraft:entity.experience_orb.pickup"))
 x = variable.set_potion_effect_amplifier(potion("minecraft:speed", duration=100))
 ```
 
-Другие формы: `variable.misc.set_potion_effect_amplifier` · `action("set_variable_set_potion_effect_amplifier", ...)`.
+Другие формы записи: `variable.misc.set_potion_effect_amplifier` · `action("set_variable_set_potion_effect_amplifier", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `potion` | зелье | Зелье |
@@ -5778,9 +5778,9 @@ x = variable.set_potion_effect_amplifier(potion("minecraft:speed", duration=100)
 x = variable.set_potion_effect_type(potion("minecraft:speed", duration=100))
 ```
 
-Другие формы: `variable.misc.set_potion_effect_type` · `action("set_variable_set_potion_effect_type", ...)`.
+Другие формы записи: `variable.misc.set_potion_effect_type` · `action("set_variable_set_potion_effect_type", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `potion` | зелье | Зелье |
@@ -5799,9 +5799,9 @@ if variable.block_is_minecraft_tagged(block("minecraft:stone")):
     player.send_message("Да")
 ```
 
-Другие формы: `variable.conditions.block_is_minecraft_tagged` · `action("if_variable_block_is_minecraft_tagged", ...)`.
+Другие формы записи: `variable.conditions.block_is_minecraft_tagged` · `action("if_variable_block_is_minecraft_tagged", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `block` | блок | Блок для проверки |
 | `namespace` | текст | Minecraft-тег |
@@ -5815,9 +5815,9 @@ if variable.block_equals(block("minecraft:stone")):
     player.send_message("Да")
 ```
 
-Другие формы: `variable.conditions.block_equals` · `action("if_variable_block_equals", ...)`.
+Другие формы записи: `variable.conditions.block_equals` · `action("if_variable_block_equals", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `value` | блок | Блок для сравнения |
 | `compare` | блок, до 21 | Сравниваемые значения |
@@ -5831,9 +5831,9 @@ if variable.block_is_solid(block("minecraft:stone")):
     player.send_message("Да")
 ```
 
-Другие формы: `variable.conditions.block_is_solid` · `action("if_variable_block_is_solid", ...)`.
+Другие формы записи: `variable.conditions.block_is_solid` · `action("if_variable_block_is_solid", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `block` | блок | Блок для проверки |
 
@@ -5846,9 +5846,9 @@ if variable.greater(1):
     player.send_message("Да")
 ```
 
-Другие формы: `variable.conditions.greater` · `action("if_variable_greater", ...)`.
+Другие формы записи: `variable.conditions.greater` · `action("if_variable_greater", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `value` | число | Сравниваемая переменная |
 | `compare` | число | Сравниваемое значение |
@@ -5862,9 +5862,9 @@ if variable.greater_or_equals(1):
     player.send_message("Да")
 ```
 
-Другие формы: `variable.conditions.greater_or_equals` · `action("if_variable_greater_or_equals", ...)`.
+Другие формы записи: `variable.conditions.greater_or_equals` · `action("if_variable_greater_or_equals", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `value` | число | Сравниваемая переменная |
 | `compare` | число | Сравниваемое значение |
@@ -5878,9 +5878,9 @@ if variable.in_range("Привет"):
     player.send_message("Да")
 ```
 
-Другие формы: `variable.conditions.in_range` · `action("if_variable_in_range", ...)`.
+Другие формы записи: `variable.conditions.in_range` · `action("if_variable_in_range", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `value` | любое | Сравниваемая переменная |
 | `min` | любое | Минимальное значение |
@@ -5895,9 +5895,9 @@ if variable.number_in_range(1):
     player.send_message("Да")
 ```
 
-Другие формы: `variable.conditions.number_in_range` · `action("if_variable_number_in_range", ...)`.
+Другие формы записи: `variable.conditions.number_in_range` · `action("if_variable_number_in_range", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `value` | число | Значение |
 | `min` | число | От |
@@ -5915,9 +5915,9 @@ if variable.list_is_empty("Привет", "Привет"):
     player.send_message("Да")
 ```
 
-Другие формы: `variable.conditions.list_is_empty` · `action("if_variable_list_is_empty", ...)`.
+Другие формы записи: `variable.conditions.list_is_empty` · `action("if_variable_list_is_empty", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `list` | любое, до 27 | Значения для проверки |
 | `compare_type` | [вариант](../enums.md#enumscompare_type) | Тип проверки:<br>`ANY` Любая переменная<br>`ALL` Все переменные<br>по умолчанию `ANY` |
@@ -5931,9 +5931,9 @@ if variable.map_value_equals({"a": 1}):
     player.send_message("Да")
 ```
 
-Другие формы: `variable.conditions.map_value_equals` · `action("if_variable_map_value_equals", ...)`.
+Другие формы записи: `variable.conditions.map_value_equals` · `action("if_variable_map_value_equals", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `map` | словарь | Словарь для проверки |
 | `key` | любое | Ключ |
@@ -5948,9 +5948,9 @@ if variable.list_value_equals([1, 2]):
     player.send_message("Да")
 ```
 
-Другие формы: `variable.conditions.list_value_equals` · `action("if_variable_list_value_equals", ...)`.
+Другие формы записи: `variable.conditions.list_value_equals` · `action("if_variable_list_value_equals", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `list` | список | Список для проверки |
 | `index` | число | Индекс значения |
@@ -5965,9 +5965,9 @@ if variable.less(1):
     player.send_message("Да")
 ```
 
-Другие формы: `variable.conditions.less` · `action("if_variable_less", ...)`.
+Другие формы записи: `variable.conditions.less` · `action("if_variable_less", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `value` | число | Сравниваемая переменная |
 | `compare` | число | Сравниваемое значение |
@@ -5981,9 +5981,9 @@ if variable.less_or_equals(1):
     player.send_message("Да")
 ```
 
-Другие формы: `variable.conditions.less_or_equals` · `action("if_variable_less_or_equals", ...)`.
+Другие формы записи: `variable.conditions.less_or_equals` · `action("if_variable_less_or_equals", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `value` | число | Сравниваемая переменная |
 | `compare` | число | Сравниваемое значение |
@@ -5997,9 +5997,9 @@ if variable.location_in_range(location(0, 64, 0)):
     player.send_message("Да")
 ```
 
-Другие формы: `variable.conditions.location_in_range` · `action("if_variable_location_in_range", ...)`.
+Другие формы записи: `variable.conditions.location_in_range` · `action("if_variable_location_in_range", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `value` | местоположение | Местоположение для проверки |
 | `min` | местоположение | Первый угол региона |
@@ -6015,9 +6015,9 @@ if variable.not_equals("Привет"):
     player.send_message("Да")
 ```
 
-Другие формы: `variable.conditions.not_equals` · `action("if_variable_not_equals", ...)`.
+Другие формы записи: `variable.conditions.not_equals` · `action("if_variable_not_equals", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `value` | любое | Сравниваемая переменная |
 | `compare` | любое, до 21 | Сравниваемые значения |
@@ -6032,9 +6032,9 @@ if variable.exists(x, x):
     player.send_message("Да")
 ```
 
-Другие формы: `variable.conditions.exists` · `action("if_variable_exists", ...)`.
+Другие формы записи: `variable.conditions.exists` · `action("if_variable_exists", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | переменная, до 27 | Переменные для проверки |
 | `compare_type` | [вариант](../enums.md#enumscompare_type) | Тип проверки:<br>`ANY` Любая переменная<br>`ALL` Все переменные<br>по умолчанию `ANY` |
@@ -6050,9 +6050,9 @@ if variable.item_is_minecraft_tagged(item("stone")):
     player.send_message("Да")
 ```
 
-Другие формы: `variable.conditions.item_is_minecraft_tagged` · `action("if_variable_item_is_minecraft_tagged", ...)`.
+Другие формы записи: `variable.conditions.item_is_minecraft_tagged` · `action("if_variable_item_is_minecraft_tagged", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `item` | предмет | Предмет для проверки |
 | `namespace` | текст | Minecraft-тег |
@@ -6066,9 +6066,9 @@ if variable.item_has_enchantment(item("stone")):
     player.send_message("Да")
 ```
 
-Другие формы: `variable.conditions.item_has_enchantment` · `action("if_variable_item_has_enchantment", ...)`.
+Другие формы записи: `variable.conditions.item_has_enchantment` · `action("if_variable_item_has_enchantment", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `item` | предмет | Предметная переменная |
 | `enchant` | текст | ID зачарования |
@@ -6084,9 +6084,9 @@ if variable.item_has_tag(item("stone")):
     player.send_message("Да")
 ```
 
-Другие формы: `variable.conditions.item_has_tag` · `action("if_variable_item_has_tag", ...)`.
+Другие формы записи: `variable.conditions.item_has_tag` · `action("if_variable_item_has_tag", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `item` | предмет | Предметная переменная |
 | `tag` | текст | Имя тега |
@@ -6102,9 +6102,9 @@ if variable.item_has_stored_enchantment(item("stone")):
     player.send_message("Да")
 ```
 
-Другие формы: `variable.conditions.item_has_stored_enchantment` · `action("if_variable_item_has_stored_enchantment", ...)`.
+Другие формы записи: `variable.conditions.item_has_stored_enchantment` · `action("if_variable_item_has_stored_enchantment", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `item` | предмет | Предмет для проверки |
 | `enchant` | текст | Хранимое зачарование |
@@ -6119,9 +6119,9 @@ if variable.item_equals(item("stone")):
     player.send_message("Да")
 ```
 
-Другие формы: `variable.conditions.item_equals` · `action("if_variable_item_equals", ...)`.
+Другие формы записи: `variable.conditions.item_equals` · `action("if_variable_item_equals", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `value` | предмет | Сравниваемая переменная предмета |
 | `compare` | предмет, до 21 | Сравниваемые значения |
@@ -6136,9 +6136,9 @@ if variable.item_is_block(item("stone")):
     player.send_message("Да")
 ```
 
-Другие формы: `variable.conditions.item_is_block` · `action("if_variable_item_is_block", ...)`.
+Другие формы записи: `variable.conditions.item_is_block` · `action("if_variable_item_is_block", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `item` | предмет | Предмет для проверки |
 
@@ -6151,9 +6151,9 @@ if variable.equals("Привет"):
     player.send_message("Да")
 ```
 
-Другие формы: `variable.conditions.equals` · `action("if_variable_equals", ...)`.
+Другие формы записи: `variable.conditions.equals` · `action("if_variable_equals", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `value` | любое | Переменная для сравнения |
 | `compare` | любое, до 21 | Сравниваемые значения |
@@ -6168,9 +6168,9 @@ if variable.multiple_equals("Привет", "Привет"):
     player.send_message("Да")
 ```
 
-Другие формы: `variable.conditions.multiple_equals` · `action("if_variable_multiple_equals", ...)`.
+Другие формы записи: `variable.conditions.multiple_equals` · `action("if_variable_multiple_equals", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `values` | любое, до 20 | Переменные для сравнения |
 | `compares` | любое, до 20 | Сравниваемые значения |
@@ -6185,9 +6185,9 @@ if variable.range_intersects_range(location(0, 64, 0)):
     player.send_message("Да")
 ```
 
-Другие формы: `variable.conditions.range_intersects_range` · `action("if_variable_range_intersects_range", ...)`.
+Другие формы записи: `variable.conditions.range_intersects_range` · `action("if_variable_range_intersects_range", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `min1` | местоположение | Первый угол первого региона |
 | `max1` | местоположение | Второй угол первого региона |
@@ -6204,9 +6204,9 @@ if variable.location_is_near(location(0, 64, 0)):
     player.send_message("Да")
 ```
 
-Другие формы: `variable.conditions.location_is_near` · `action("if_variable_location_is_near", ...)`.
+Другие формы записи: `variable.conditions.location_is_near` · `action("if_variable_location_is_near", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `location` | местоположение | Местоположение для проверки |
 | `radius` | число | Радиус проверки |
@@ -6222,9 +6222,9 @@ if variable.map_has_key({"a": 1}):
     player.send_message("Да")
 ```
 
-Другие формы: `variable.conditions.map_has_key` · `action("if_variable_map_has_key", ...)`.
+Другие формы записи: `variable.conditions.map_has_key` · `action("if_variable_map_has_key", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `map` | словарь | Словарь для проверки |
 | `key` | любое, до 21 | Ключи |
@@ -6239,9 +6239,9 @@ if variable.list_contains_value([1, 2]):
     player.send_message("Да")
 ```
 
-Другие формы: `variable.conditions.list_contains_value` · `action("if_variable_list_contains_value", ...)`.
+Другие формы записи: `variable.conditions.list_contains_value` · `action("if_variable_list_contains_value", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `list` | список | Список для проверки |
 | `values` | любое, до 21 | Значения для проверки |
@@ -6256,9 +6256,9 @@ if variable.text_ends_with("Привет"):
     player.send_message("Да")
 ```
 
-Другие формы: `variable.conditions.text_ends_with` · `action("if_variable_text_ends_with", ...)`.
+Другие формы записи: `variable.conditions.text_ends_with` · `action("if_variable_text_ends_with", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `value` | текст | Текстовая переменная для проверки |
 | `compare` | текст, до 21 | Тексты для сравнения |
@@ -6273,9 +6273,9 @@ if variable.text_starts_with("Привет"):
     player.send_message("Да")
 ```
 
-Другие формы: `variable.conditions.text_starts_with` · `action("if_variable_text_starts_with", ...)`.
+Другие формы записи: `variable.conditions.text_starts_with` · `action("if_variable_text_starts_with", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `value` | текст | Текстовая переменная для проверки |
 | `compare` | текст, до 21 | Тексты для сравнения |
@@ -6290,9 +6290,9 @@ if variable.text_matches("Привет"):
     player.send_message("Да")
 ```
 
-Другие формы: `variable.conditions.text_matches` · `action("if_variable_text_matches", ...)`.
+Другие формы записи: `variable.conditions.text_matches` · `action("if_variable_text_matches", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `match` | текст | Текст или регулярное выражение |
 | `values` | текст, до 21 | Текстовые переменные для проверки |
@@ -6308,9 +6308,9 @@ if variable.text_contains("Привет"):
     player.send_message("Да")
 ```
 
-Другие формы: `variable.conditions.text_contains` · `action("if_variable_text_contains", ...)`.
+Другие формы записи: `variable.conditions.text_contains` · `action("if_variable_text_contains", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `value` | текст | Переменная для проверки |
 | `compare` | текст, до 21 | Тексты для проверки |
@@ -6325,9 +6325,9 @@ if variable.is_type("Привет", "Привет"):
     player.send_message("Да")
 ```
 
-Другие формы: `variable.conditions.is_type` · `action("if_variable_is_type", ...)`.
+Другие формы записи: `variable.conditions.is_type` · `action("if_variable_is_type", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `value` | любое, до 27 | Переменные для проверки |
 | `variable_type` | [вариант](../enums.md#enumsvariable_type) | Тип переменной:<br>`NUMBER` Число<br>`TEXT` Текст<br>`LOCATION` Местоположение<br>`ITEM` Предмет<br>`POTION` Зелье<br>`SOUND` Звук<br>`PARTICLE` Частица<br>`VECTOR` Вектор<br>`ARRAY` Список<br>`MAP` Словарь<br>по умолчанию `NUMBER` |
@@ -6342,9 +6342,9 @@ if variable.cell_loaded(cell("ячейка")):
     player.send_message("Да")
 ```
 
-Другие формы: `variable.conditions.cell_loaded` · `action("if_variable_cell_loaded", ...)`.
+Другие формы записи: `variable.conditions.cell_loaded` · `action("if_variable_cell_loaded", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `cell` | ячейка | Ячейка для проверки |
 
@@ -6360,8 +6360,8 @@ if variable.cell_exists(cell("ячейка")):
     player.send_message("Да")
 ```
 
-Другие формы: `variable.conditions.cell_exists` · `action("if_variable_cell_exists", ...)`.
+Другие формы записи: `variable.conditions.cell_exists` · `action("if_variable_cell_exists", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `cell` | ячейка | Ячейка для проверки |

@@ -1,133 +1,173 @@
-# jmcpy - JustMC на Python
+# jmcpy
 
-Компилятор и декомпилятор кода JustMC Creative+ (JSON из `/editor download`) в обычный Python.
+jmcpy - компилятор и декомпилятор кода JustMC Creative+. Он переводит код мира в формате JSON
+(выгрузка `/editor download`) в программу на Python и собирает такую программу обратно в JSON.
 
-- **Настоящий Python.** Файл разбирается `ast`, импортируется (`from jmcpy import *`), IDE и ИИ видят сигнатуры
-  и описания по-русски всех действий, событий, игровых значений и вариантов перечислений - с группами по категориям,
-  как в меню `/dev` (`jmcpy/api.py`).
-- **1 в 1.** JSON → `.py` → JSON даёт тот же код по смыслу; `.py` → JSON → `.py` - тот же текст.
-  Ничего не теряется: то, чего нет в данных или что не выражается красиво, пишется сырой формой.
-- **Удобно:** f-строки и формулы, `and`/`or`, `return` значения, списки и словари, циклы
-  `range`/`enumerate`/`.items()`, классы, цели `target.*`, разрезка длинных строк, исходник с комментариями в мире,
-  оптимизатор.
-- **Всё в snake_case.** Без зависимостей, Python 3.15+.
+## Возможности
 
-Установка: `git clone https://github.com/realDosed/jmcpy`, затем `pip install .` в папке проекта (или `pip install -e .` для правки). После неё есть команда `jmcpy`
-(то же, что `python -m jmcpy`). Лицензия - MIT (`LICENSE`).
+- **Синтаксис Python.** Код пишется на обычном Python и разбирается стандартным модулем `ast`. Редакторы кода и
+  ИИ-ассистенты показывают подсказки и описания на русском языке для всех действий, событий, игровых значений и
+  вариантов аргументов. Всё сгруппировано по категориям так же, как в меню `/dev`.
+- **Точное соответствие.** Код мира, переведённый в Python и собранный обратно, совпадает с исходным по смыслу,
+  а повторная декомпиляция даёт тот же текст. Конструкции, у которых нет удобной записи, сохраняются в сырой
+  форме и не теряются.
+- **Удобные конструкции.** Поддерживаются f-строки и формулы, логические выражения, функции с возвращаемым
+  значением, списки и словари, циклы `for` и `while`, классы, типы переменных, вычисления при сборке.
+- **Сборка проекта.** Компилятор разбивает слишком длинные строки кода, сохраняет исходник с комментариями
+  в мире и при необходимости оптимизирует результат.
+- **Без зависимостей.** Нужен только Python 3.15 или новее.
 
-Вдохновлено компиляторами Xero, JMCC, JMKC и justmc-jvm.
+## Установка
 
 ```bash
-python -m jmcpy decompile world.json -o world.py          # одним файлом (изменённый .py не затрёт без -f)
-python -m jmcpy decompile world.json --split -o папка     # по файлам, как в студии
-python -m jmcpy compile world.py|папка -o world.json [--pretty] [-O] [--no-source] [--compile-time]
-python -m jmcpy optimize world.json                       # убрать лишние блоки в готовом JSON
-python -m jmcpy roundtrip world.json [--split]            # проверить JSON -> py -> JSON
-python -m jmcpy update [--check]                          # обновить данные действий/событий и api.py
+git clone https://github.com/realDosed/jmcpy
+cd jmcpy
+pip install -e .
 ```
 
-Коды выхода: 0 - успех, 1 - ошибка сборки/чтения или расхождение в `roundtrip` (у `update --check` - есть
-обновление), 2 - неверные аргументы или ошибка `update`.
+После установки доступна команда `jmcpy` (равнозначна `python -m jmcpy`). Если система не находит команду,
+используйте `python -m jmcpy` или добавьте в `PATH` папку `Scripts`, которую указал `pip`.
 
-Примеры - в [examples/](examples): `hello.py` (основы), `shop.py` (списки, словари, циклы, `return`),
-`classes.py` (классы), `survival.py` (большой пример), `compile_time.py` (вычисления при сборке, нужен
-`--compile-time`), `arena/` (проект из нескольких файлов).
+## Быстрый старт
 
-## Пример
+Создайте файл `main.py`:
 
 ```python
 from jmcpy import *
 
-START_COINS = 10                  # постоянная: подставляется при сборке
+coins: save                                   # сохраняемая переменная
 
-coins: save                       # сохранённая переменная
 
-@event.player_join                # или @event.player.join
+@event.player_join
 def on_join():
-    msg = "Привет, %player%!"     # строчная переменная, текст plain
-    player.send_message(msg)
-    if coins < START_COINS:
-        coins += START_COINS
-        player.give_items(item("diamond_sword", name="&bМеч героя", lore=["&7Первая строка"],
-                               enchantments={"sharpness": 5}))
-    elif coins >= 1000 and value.player_count() > 1:
-        player.send_message("Богач!", merging=enums.merging.SPACES, select=target.all_players)
-    else:
-        player.send_message(text("&aС возвращением", "legacy"))
-    bonus = coins * 2 + 1                                          # формула -> %math
-    player.send_message(f"Монет: {coins}, удвоено: {double(bonus)}")
-    give_kit(3)
-    start(ticker(msg="Готовься"), local_variables_mode="COPY")
-
-def give_kit(amount: number = 1):
-    for _ in range(amount):
-        player.give_items(item("apple", count=5))
-
-def double(x: number):
-    return x * 2
-
-@process
-def ticker(msg: text):
-    while player.is_sneaking():
-        player.send_action_bar(msg)
-        code.wait(1)
+    player.send_message("Привет, %player%!")
+    coins += 10
+    if coins >= 100:
+        player.give_items(item("diamond", count=3))
+    player.send_message(f"Монет: {coins}")
 ```
+
+Соберите его в JSON:
+
+```bash
+jmcpy compile main.py -o world.json
+```
+
+Чтобы перевести код существующего мира в Python, выгрузите его командой `/editor download` и выполните:
+
+```bash
+jmcpy decompile world.json --split -o world
+```
+
+## Командная строка
+
+| Команда | Назначение |
+|:--|:--|
+| `jmcpy compile <файл или папка> [-o world.json]` | Собрать файл или проект из нескольких файлов в JSON |
+| `jmcpy decompile <world.json> [-o world.py]` | Перевести код мира в один файл Python |
+| `jmcpy decompile <world.json> --split [-o папка]` | Разложить код мира по файлам, как в студии |
+| `jmcpy roundtrip <world.json> [--split]` | Проверить, что JSON → Python → JSON даёт тот же код |
+| `jmcpy optimize <world.json> [-o out.json]` | Убрать лишние блоки из готового JSON |
+| `jmcpy init [папка]` | Создать настройки редактора и файл `main.py` |
+| `jmcpy update [--check]` | Обновить данные о действиях, событиях и значениях |
+
+Основные параметры `compile`:
+
+| Параметр | Действие |
+|:--|:--|
+| `--pretty` | Записать JSON с отступами |
+| `-O`, `--optimize` | Оптимизировать результат |
+| `--no-source` | Не сохранять исходник в мире |
+| `--compile-time` | Разрешить вычисления при сборке (`@compile_time`); по умолчанию запрещены |
+
+`decompile` не перезаписывает изменённые файлы без параметра `-f`.
+
+Коды завершения: `0` - успех; `1` - ошибка сборки или чтения, расхождение в `roundtrip`, наличие обновлений
+при `update --check`; `2` - неверные аргументы или ошибка `update`.
 
 ## Документация
 
-| Страница | Что там |
+| Раздел | Содержание |
 |:--|:--|
-| [Язык](docs/guide.md) | Как писать код: события, функции, процессы, переменные, типы, формулы, списки, условия, циклы, классы, вычисления при сборке, сырая форма |
-| [Действия](docs/actions/README.md) | Все действия и условия по разделам с описаниями, аргументами и примерами; цели |
-| [События](docs/events.md) | Все события по категориям |
-| [Игровые значения](docs/values.md) | `value.*` по категориям |
+| [Язык](docs/guide.md) | Руководство по языку: события, функции, процессы, переменные, типы, формулы, условия, циклы, классы |
+| [Действия](docs/actions/README.md) | Справочник действий и условий с аргументами и примерами |
+| [События](docs/events.md) | Справочник событий |
+| [Игровые значения](docs/values.md) | Справочник игровых значений `value.*` |
 | [Перечисления](docs/enums.md) | Варианты аргументов `enums.*` |
-| [Плейсхолдеры](docs/placeholders.md) | `%player%`, `%var(...)`, `%math(...)` и f-строки |
+| [Плейсхолдеры](docs/placeholders.md) | Плейсхолдеры в тексте и формулы `%math` |
 
-Нужное удобно искать и прямо в IDE: набери `player.` - появятся группы как в меню `/dev`
-(`player.communication`, `player.inventory`, ...), наведи на имя - описание, аргументы и варианты по-русски.
+Готовые программы находятся в папке [examples](examples):
 
-## Обновление данных
-
-Действия, события, значения и описания лежат снимком в `jmcpy/data/`, подсказки IDE - в `jmcpy/api.py`.
-Сами при запуске они не обновляются (сборка не зависит от интернета и одинакова в любой день):
-
-```
-python -m jmcpy update --check     # есть ли новое (код выхода 1 - есть), ничего не меняет
-python -m jmcpy update             # скачать, показать изменения, перегенерировать api.py и docs/
-python -m jmcpy update --assets ../justmc-assets --loc ../justmc-localization   # из локальных копий
-```
-
-`update` пишет в папку пакета, поэтому работает в копии исходников (`git clone` + `pip install -e .`);
-установленный через pip пакет обновляют через pip.
-
-Источники - открытые репозитории [justmc-assets](https://github.com/realDosed/justmc-assets) (GitHub) и
-[justmc-localization](https://gitlab.com/justmc/justmc-localization) (GitLab).
-
-## Устройство
-
-| Файл | Что делает |
+| Пример | Что показывает |
 |:--|:--|
-| `jmcpy/decompiler.py` | JSON → исходник |
-| `jmcpy/compiler.py` | исходник (`ast`) → JSON |
-| `jmcpy/normalize.py` | сравнение по смыслу |
-| `jmcpy/nbt.py` | NBT предметов: чтение/запись, `item(...)` |
-| `jmcpy/meta.py` | данные действий/событий/значений, имена и группы в Python |
-| `jmcpy/dsl.py` | значения, области переменных, декораторы |
-| `jmcpy/api.py` | **генерируется** `jmcpy/gen_api.py`: действия, события, значения, перечисления с описаниями |
-| `docs/` | учебник (`guide.md`, `placeholders.md`) и справочник - **генерируется** `jmcpy/gen_docs.py` (`python tools/gen_docs.py`) |
-| `jmcpy/data/` | из justmc-assets и justmc-localization; обновить: `python -m jmcpy update` |
-| `jmcpy/update.py` | скачивание и сравнение данных, перегенерация `api.py` |
-| `jmcpy/comptime.py` | `@compile_time`: выполнение Python при сборке (выключено по умолчанию) |
+| `hello.py` | Основы: события, переменные, условия, функции, процессы |
+| `shop.py` | Списки, словари, циклы, возвращаемые значения |
+| `classes.py` | Классы и объекты |
+| `survival.py` | Крупная программа |
+| `compile_time.py` | Вычисления при сборке (нужен `--compile-time`) |
+| `arena/` | Проект из нескольких файлов |
 
-Тесты: `python tests/test_roundtrip.py` (выгрузки миров из `json_examples/` - её нет в репозитории, тогда тест
-пропускается; свои папки - `JMCPY_WORLDS=путь1;путь2`),
-`python tests/test_syntax.py`, `python tests/test_examples.py`, `python tests/test_docs.py` (примеры из
-docs/ собираются, справочник свежий, ссылки целые) или pytest.
+## Редактор
 
-Старые выгрузки читаются так же, как их читает сервер: текст без `parsing` - legacy, `is_inverted` строкой
-`"true"`/`"false"`, `conditional` строкой, позиция `0.0`, предметы в SNBT.
+Рекомендуется VS Code с расширением Python от Microsoft: оно включает Pylance, который показывает подсказки и
+описания. Стандартные проверки Python не учитывают особенности jmcpy (например, объявление `coins: save`),
+поэтому для папки с кодом нужны настройки, которые их отключают:
+
+```bash
+jmcpy init папка
+```
+
+Команда создаёт `pyrightconfig.json` и `ruff.toml`. `decompile --split` добавляет их автоматически.
+Корректность кода проверяет `jmcpy compile`.
+
+## Данные
+
+Сведения о действиях, событиях, значениях и их описания хранятся в `jmcpy/data/`. Они взяты из открытых
+репозиториев [justmc-assets](https://github.com/realDosed/justmc-assets) и
+[justmc-localization](https://gitlab.com/justmc/justmc-localization). Данные не обновляются автоматически,
+поэтому результат сборки не зависит от сети и даты.
+
+```bash
+jmcpy update --check        # проверить наличие обновлений
+jmcpy update                # загрузить обновления и перегенерировать подсказки и справочник
+```
+
+Команда `update` изменяет файлы пакета и работает только в копии исходников, установленной через
+`pip install -e .`.
+
+## Разработка
+
+| Путь | Назначение |
+|:--|:--|
+| `jmcpy/compiler.py` | Компилятор: Python → JSON |
+| `jmcpy/decompiler.py` | Декомпилятор: JSON → Python |
+| `jmcpy/normalize.py` | Сравнение кода по смыслу |
+| `jmcpy/nbt.py` | Чтение и запись предметов (NBT) |
+| `jmcpy/wrap.py` | Разбиение длинных строк кода |
+| `jmcpy/optimize.py` | Оптимизатор |
+| `jmcpy/embed.py` | Хранение исходника в мире |
+| `jmcpy/comptime.py` | Вычисления при сборке |
+| `jmcpy/meta.py` | Загрузка данных и имена в Python |
+| `jmcpy/dsl.py` | Значения, области переменных, декораторы |
+| `jmcpy/api.py` | Подсказки для редактора; генерируется `jmcpy/gen_api.py` |
+| `docs/` | Документация; справочник генерируется `jmcpy/gen_docs.py` |
+
+Тесты запускаются через `pytest` или по отдельности:
+
+```bash
+python tests/test_syntax.py       # конструкции языка
+python tests/test_examples.py     # примеры из examples/
+python tests/test_docs.py         # примеры и ссылки в документации, актуальность справочника
+python tests/test_roundtrip.py    # обратная сборка миров
+```
+
+`test_roundtrip.py` использует выгрузки миров из папки `json_examples/` (в репозиторий не входит) или из папок,
+перечисленных в переменной окружения `JMCPY_WORLDS`. Если миров нет, тест пропускается.
+
+## Благодарности
+
+Проект вдохновлён компиляторами Xero, JMCC, JMKC и justmc-jvm.
 
 ## Лицензия
 
-MIT, см. [LICENSE](LICENSE).
+Проект распространяется по лицензии MIT. Текст лицензии - в файле [LICENSE](LICENSE).

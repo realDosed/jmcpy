@@ -21,9 +21,9 @@ with controller.measure_time(enums.duration.NANOSECONDS) as x:
     player.send_message("Внутри")
 ```
 
-Другие формы: `action("controller_measure_time", ...)`.
+Другие формы записи: `action("controller_measure_time", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `duration` | [вариант](../enums.md#enumsduration) | Формат времени:<br>`NANOSECONDS` Наносекунды<br>`MICROSECONDS` Микросекунды<br>`MILLISECONDS` Миллисекунды<br>по умолчанию `NANOSECONDS` |
@@ -39,7 +39,7 @@ with controller.async_run():
     player.send_message("Внутри")
 ```
 
-Другие формы: `action("controller_async_run", ...)`.
+Другие формы записи: `action("controller_async_run", ...)`.
 
 #### `controller.do_not_run`
 
@@ -50,7 +50,7 @@ with controller.do_not_run():
     player.send_message("Внутри")
 ```
 
-Другие формы: `action("controller_do_not_run", ...)`.
+Другие формы записи: `action("controller_do_not_run", ...)`.
 
 #### `controller.isolated_selection`
 
@@ -63,9 +63,9 @@ with controller.isolated_selection(enums.selection_mode.DEFAULT):
     player.send_message("Внутри")
 ```
 
-Другие формы: `action("controller_isolated_selection", ...)`.
+Другие формы записи: `action("controller_isolated_selection", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `selection_mode` | [вариант](../enums.md#enumsselection_mode) | Начальная выборка:<br>`DEFAULT` По умолчанию<br>`CURRENT` Текущая выборка<br>`EMPTY` Пустая выборка<br>`FOR_EACH` Проход по выборке<br>по умолчанию `DEFAULT` |
 
@@ -80,9 +80,9 @@ with controller.label("Привет"):
     player.send_message("Внутри")
 ```
 
-Другие формы: `action("controller_label", ...)`.
+Другие формы записи: `action("controller_label", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `label` | текст | Название метки |
 
@@ -97,8 +97,8 @@ with controller.exception() as x:
     player.send_message("Внутри")
 ```
 
-Другие формы: `action("controller_exception", ...)`.
+Другие формы записи: `action("controller_exception", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |

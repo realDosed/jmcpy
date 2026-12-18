@@ -35,9 +35,9 @@
 entity.set_primed_tnt_block(block("minecraft:stone"))
 ```
 
-Другие формы: `entity.appearance.set_primed_tnt_block` · `action("entity_set_primed_tnt_block", ...)`.
+Другие формы записи: `entity.appearance.set_primed_tnt_block` · `action("entity_set_primed_tnt_block", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `block` | блок | Блок |
 
@@ -49,9 +49,9 @@ entity.set_primed_tnt_block(block("minecraft:stone"))
 entity.disguise_as_block(block("minecraft:stone"))
 ```
 
-Другие формы: `entity.appearance.disguise_as_block` · `action("entity_disguise_as_block", ...)`.
+Другие формы записи: `entity.appearance.disguise_as_block` · `action("entity_disguise_as_block", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `block` | блок | Блок для маскировки |
 
@@ -63,9 +63,9 @@ entity.disguise_as_block(block("minecraft:stone"))
 entity.disguise_as_player("Привет")
 ```
 
-Другие формы: `entity.appearance.disguise_as_player` · `action("entity_disguise_as_player", ...)`.
+Другие формы записи: `entity.appearance.disguise_as_player` · `action("entity_disguise_as_player", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `name_or_uuid` | текст | Имя, UUID или ссылка на изображение |
 | `display_name` | текст | Отображаемое имя сущности |
@@ -79,9 +79,9 @@ entity.disguise_as_player("Привет")
 entity.disguise_as_item(item("stone"))
 ```
 
-Другие формы: `entity.appearance.disguise_as_item` · `action("entity_disguise_as_item", ...)`.
+Другие формы записи: `entity.appearance.disguise_as_item` · `action("entity_disguise_as_item", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `item` | предмет | Предмет для маскировки |
 
@@ -93,9 +93,9 @@ entity.disguise_as_item(item("stone"))
 entity.disguise_as_entity(item("stone"))
 ```
 
-Другие формы: `entity.appearance.disguise_as_entity` · `action("entity_disguise_as_entity", ...)`.
+Другие формы записи: `entity.appearance.disguise_as_entity` · `action("entity_disguise_as_entity", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `entity_type` | предмет | Тип сущности для маскировки |
 
@@ -107,9 +107,9 @@ entity.disguise_as_entity(item("stone"))
 entity.mimic_disguise_from_entity("Привет")
 ```
 
-Другие формы: `entity.appearance.mimic_disguise_from_entity` · `action("entity_mimic_disguise_from_entity", ...)`.
+Другие формы записи: `entity.appearance.mimic_disguise_from_entity` · `action("entity_mimic_disguise_from_entity", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `name_or_uuid` | текст | Имя или UUID сущности для маскировки |
 | `include_disguise` | [вариант](../enums.md#enumsinclude_disguise) | Учитывать маскировку сущности:<br>`TRUE` Да<br>`FALSE` Нет<br>по умолчанию `TRUE` |
@@ -123,9 +123,9 @@ entity.mimic_disguise_from_entity("Привет")
 entity.set_visual_fire(enums.visual_fire.NOT_SET)
 ```
 
-Другие формы: `entity.appearance.set_visual_fire` · `action("entity_set_visual_fire", ...)`.
+Другие формы записи: `entity.appearance.set_visual_fire` · `action("entity_set_visual_fire", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `visual_fire` | [вариант](../enums.md#enumsvisual_fire) | Отображение огня:<br>`NOT_SET` По умолчанию<br>`FALSE` Выключить<br>`TRUE` Включить<br>по умолчанию `TRUE` |
 
@@ -137,9 +137,9 @@ entity.set_visual_fire(enums.visual_fire.NOT_SET)
 entity.play_hurt_animation(1)
 ```
 
-Другие формы: `entity.appearance.play_hurt_animation` · `action("entity_play_hurt_animation", ...)`.
+Другие формы записи: `entity.appearance.play_hurt_animation` · `action("entity_play_hurt_animation", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `yaw` | число | Угол получения урона (0-360) |
 
@@ -151,9 +151,9 @@ entity.play_hurt_animation(1)
 entity.play_damage_animation(enums.damage_type.DAMAGE)
 ```
 
-Другие формы: `entity.appearance.play_damage_animation` · `action("entity_play_damage_animation", ...)`.
+Другие формы записи: `entity.appearance.play_damage_animation` · `action("entity_play_damage_animation", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `damage_type` | [вариант](../enums.md#enumsdamage_type) | Тип урона:<br>`DAMAGE` Обычный<br>`CRITICAL_DAMAGE` Критический<br>`MAGICAL_DAMAGE` Магический<br>по умолчанию `DAMAGE` |
 
@@ -167,7 +167,7 @@ entity.play_damage_animation(enums.damage_type.DAMAGE)
 entity.reset_mannequin_description()
 ```
 
-Другие формы: `entity.appearance.reset_mannequin_description` · `action("entity_reset_mannequin_description", ...)`.
+Другие формы записи: `entity.appearance.reset_mannequin_description` · `action("entity_reset_mannequin_description", ...)`.
 
 #### `entity.swing_hand`
 
@@ -177,9 +177,9 @@ entity.reset_mannequin_description()
 entity.swing_hand(enums.hand_type.MAIN)
 ```
 
-Другие формы: `entity.appearance.swing_hand` · `action("entity_swing_hand", ...)`.
+Другие формы записи: `entity.appearance.swing_hand` · `action("entity_swing_hand", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `hand_type` | [вариант](../enums.md#enumshand_type) | Тип руки:<br>`MAIN` Главная<br>`OFF` Второстепенная<br>по умолчанию `MAIN` |
 
@@ -191,7 +191,7 @@ entity.swing_hand(enums.hand_type.MAIN)
 entity.remove_disguise()
 ```
 
-Другие формы: `entity.appearance.remove_disguise` · `action("entity_remove_disguise", ...)`.
+Другие формы записи: `entity.appearance.remove_disguise` · `action("entity_remove_disguise", ...)`.
 
 #### `entity.set_mob_aggressive`
 
@@ -203,9 +203,9 @@ entity.remove_disguise()
 entity.set_mob_aggressive(enums.aggressive.TRUE)
 ```
 
-Другие формы: `entity.appearance.set_mob_aggressive` · `action("entity_set_mob_aggressive", ...)`.
+Другие формы записи: `entity.appearance.set_mob_aggressive` · `action("entity_set_mob_aggressive", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `aggressive` | [вариант](../enums.md#enumsaggressive) | Агрессивность:<br>`TRUE` Да<br>`FALSE` Нет<br>по умолчанию `TRUE` |
 
@@ -219,9 +219,9 @@ entity.set_mob_aggressive(enums.aggressive.TRUE)
 entity.set_fox_leaping(enums.leaping.TRUE)
 ```
 
-Другие формы: `entity.appearance.set_fox_leaping` · `action("entity_set_fox_leaping", ...)`.
+Другие формы записи: `entity.appearance.set_fox_leaping` · `action("entity_set_fox_leaping", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `leaping` | [вариант](../enums.md#enumsleaping) | Анимация прыжка:<br>`TRUE` Включить<br>`FALSE` Выключить<br>по умолчанию `TRUE` |
 
@@ -235,9 +235,9 @@ entity.set_fox_leaping(enums.leaping.TRUE)
 entity.set_villager_biome(enums.biome.DESERT)
 ```
 
-Другие формы: `entity.appearance.set_villager_biome` · `action("entity_set_villager_biome", ...)`.
+Другие формы записи: `entity.appearance.set_villager_biome` · `action("entity_set_villager_biome", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `biome` | [вариант](../enums.md#enumsbiome) | Биом:<br>`DESERT` Пустынный<br>`JUNGLE` Джунгли<br>`PLAINS` Равнины<br>`SAVANNA` Саванна<br>`SNOW` Снежный<br>`SWAMP` Болото<br>`TAIGA` Тайга<br>по умолчанию `DESERT` |
 
@@ -251,9 +251,9 @@ entity.set_villager_biome(enums.biome.DESERT)
 entity.set_minecart_block(block("minecraft:stone"))
 ```
 
-Другие формы: `entity.appearance.set_minecart_block` · `action("entity_set_minecart_block", ...)`.
+Другие формы записи: `entity.appearance.set_minecart_block` · `action("entity_set_minecart_block", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `block` | блок | Блок для установки |
 | `block_offset` | число | Смещение блока по высоте (в пикселях) |
@@ -268,9 +268,9 @@ entity.set_minecart_block(block("minecraft:stone"))
 entity.set_enderman_block(block("minecraft:stone"))
 ```
 
-Другие формы: `entity.appearance.set_enderman_block` · `action("entity_set_enderman_block", ...)`.
+Другие формы записи: `entity.appearance.set_enderman_block` · `action("entity_set_enderman_block", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `block` | блок | Отображаемый блок |
 
@@ -284,9 +284,9 @@ entity.set_enderman_block(block("minecraft:stone"))
 entity.set_glow_squid_dark(1)
 ```
 
-Другие формы: `entity.appearance.set_glow_squid_dark` · `action("entity_set_glow_squid_dark", ...)`.
+Другие формы записи: `entity.appearance.set_glow_squid_dark` · `action("entity_set_glow_squid_dark", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `dark_ticks` | число | Время тьмы (в тиках) |
 
@@ -300,9 +300,9 @@ entity.set_glow_squid_dark(1)
 entity.set_armor_stand_parts(enums.arms.ENABLE)
 ```
 
-Другие формы: `entity.appearance.set_armor_stand_parts` · `action("entity_set_armor_stand_parts", ...)`.
+Другие формы записи: `entity.appearance.set_armor_stand_parts` · `action("entity_set_armor_stand_parts", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `arms` | [вариант](../enums.md#enumsarms) | Видимость рук:<br>`ENABLE` Включить<br>`DISABLE` Выключить<br>`DONT_CHANGE` Не изменять<br>по умолчанию `ENABLE` |
 | `base_plate` | [вариант](../enums.md#enumsbase_plate) | Видимость плиты:<br>`ENABLE` Включить<br>`DISABLE` Выключить<br>`DONT_CHANGE` Не изменять<br>по умолчанию `ENABLE` |
@@ -317,9 +317,9 @@ entity.set_armor_stand_parts(enums.arms.ENABLE)
 entity.set_mannequin_skin_model(enums.model.CLASSIC)
 ```
 
-Другие формы: `entity.appearance.set_mannequin_skin_model` · `action("entity_set_mannequin_skin_model", ...)`.
+Другие формы записи: `entity.appearance.set_mannequin_skin_model` · `action("entity_set_mannequin_skin_model", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `model` | [вариант](../enums.md#enumsmodel) | Тип модели:<br>`CLASSIC` Классическая (Стив)<br>`SLIM` Тонкая (Алекс)<br>`UNSET` По умолчанию<br>по умолчанию `SLIM` |
 
@@ -333,9 +333,9 @@ entity.set_mannequin_skin_model(enums.model.CLASSIC)
 entity.set_mannequin_description("Привет")
 ```
 
-Другие формы: `entity.appearance.set_mannequin_description` · `action("entity_set_mannequin_description", ...)`.
+Другие формы записи: `entity.appearance.set_mannequin_description` · `action("entity_set_mannequin_description", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `description` | текст | Описание манекена |
 
@@ -349,9 +349,9 @@ entity.set_mannequin_description("Привет")
 entity.set_mannequin_main_hand(enums.hand.RIGHT)
 ```
 
-Другие формы: `entity.appearance.set_mannequin_main_hand` · `action("entity_set_mannequin_main_hand", ...)`.
+Другие формы записи: `entity.appearance.set_mannequin_main_hand` · `action("entity_set_mannequin_main_hand", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `hand` | [вариант](../enums.md#enumshand) | Рука:<br>`RIGHT` Правая<br>`LEFT` Левая<br>по умолчанию `RIGHT` |
 
@@ -365,9 +365,9 @@ entity.set_mannequin_main_hand(enums.hand.RIGHT)
 entity.set_armor_stand_pose(1)
 ```
 
-Другие формы: `entity.appearance.set_armor_stand_pose` · `action("entity_set_armor_stand_pose", ...)`.
+Другие формы записи: `entity.appearance.set_armor_stand_pose` · `action("entity_set_armor_stand_pose", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `x_rotation` | число | Поворот по оси X |
 | `y_rotation` | число | Поворот по оси Y |
@@ -382,9 +382,9 @@ entity.set_armor_stand_pose(1)
 entity.set_pose(enums.pose.STANDING)
 ```
 
-Другие формы: `entity.appearance.set_pose` · `action("entity_set_pose", ...)`.
+Другие формы записи: `entity.appearance.set_pose` · `action("entity_set_pose", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `pose` | [вариант](../enums.md#enumspose) | Отображаемая поза:<br>`STANDING` Обычное состояние<br>`FALL_FLYING` Полёт на элитрах<br>`SLEEPING` Лежание<br>`SWIMMING` Плавание<br>`SPIN_ATTACK` Использование Тягуна<br>`CROUCHING` Приседание<br>`LONG_JUMPING` Длинный прыжок<br>`DYING` Смерть<br>`CROAKING` Кваканье (для Лягушек)<br>`USING_TONGUE` Использование языка (для лягушек)<br>`SITTING` Сидение<br>`ROARING` Рёв (для Хранителя)<br>`SNIFFING` Нюханье (для Хранителя)<br>`EMERGING` Появление из земли (для Хранителя)<br>`DIGGING` Зарывание в землю (для Хранителя)<br>`SLIDING` Скольжение (для вихря)<br>`SHOOTING` Выстрел (для вихря)<br>`INHALING` Вдыхание (для вихря)<br>по умолчанию `STANDING` |
 
@@ -398,9 +398,9 @@ entity.set_pose(enums.pose.STANDING)
 entity.set_item_in_frame(item("stone"))
 ```
 
-Другие формы: `entity.appearance.set_item_in_frame` · `action("entity_set_item_in_frame", ...)`.
+Другие формы записи: `entity.appearance.set_item_in_frame` · `action("entity_set_item_in_frame", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `item` | предмет | Предмет |
 | `play_sound` | [вариант](../enums.md#enumsplay_sound) | Проиграть звук:<br>`TRUE` Да<br>`FALSE` Нет<br>по умолчанию `FALSE` |
@@ -415,9 +415,9 @@ entity.set_item_in_frame(item("stone"))
 entity.set_projectile_display_item(item("stone"))
 ```
 
-Другие формы: `entity.appearance.set_projectile_display_item` · `action("entity_set_projectile_display_item", ...)`.
+Другие формы записи: `entity.appearance.set_projectile_display_item` · `action("entity_set_projectile_display_item", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `item` | предмет | Предмет для установки |
 
@@ -431,9 +431,9 @@ entity.set_projectile_display_item(item("stone"))
 entity.set_shulker_peek(1)
 ```
 
-Другие формы: `entity.appearance.set_shulker_peek` · `action("entity_set_shulker_peek", ...)`.
+Другие формы записи: `entity.appearance.set_shulker_peek` · `action("entity_set_shulker_peek", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `rolling` | число | Процент открытия |
 | `silent` | [вариант](../enums.md#enumssilent) | Звук от изменения открытости:<br>`TRUE` Нет<br>`FALSE` Да<br>по умолчанию `TRUE` |
@@ -448,9 +448,9 @@ entity.set_shulker_peek(1)
 entity.set_bee_nectar(enums.nectar.TRUE)
 ```
 
-Другие формы: `entity.appearance.set_bee_nectar` · `action("entity_set_bee_nectar", ...)`.
+Другие формы записи: `entity.appearance.set_bee_nectar` · `action("entity_set_bee_nectar", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `nectar` | [вариант](../enums.md#enumsnectar) | Видимость пыльцы:<br>`TRUE` Включить<br>`FALSE` Выключить<br>по умолчанию `TRUE` |
 
@@ -464,9 +464,9 @@ entity.set_bee_nectar(enums.nectar.TRUE)
 entity.set_cat_lying_down(enums.lying_down.TRUE)
 ```
 
-Другие формы: `entity.appearance.set_cat_lying_down` · `action("entity_set_cat_lying_down", ...)`.
+Другие формы записи: `entity.appearance.set_cat_lying_down` · `action("entity_set_cat_lying_down", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `lying_down` | [вариант](../enums.md#enumslying_down) | Режим лежания:<br>`TRUE` Включить<br>`FALSE` Выключить<br>по умолчанию `TRUE` |
 
@@ -478,9 +478,9 @@ entity.set_cat_lying_down(enums.lying_down.TRUE)
 entity.set_glowing(enums.glowing.TRUE)
 ```
 
-Другие формы: `entity.appearance.set_glowing` · `action("entity_set_glowing", ...)`.
+Другие формы записи: `entity.appearance.set_glowing` · `action("entity_set_glowing", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `glowing` | [вариант](../enums.md#enumsglowing) | Свечение:<br>`TRUE` Включить<br>`FALSE` Выключить<br>по умолчанию `TRUE` |
 
@@ -494,9 +494,9 @@ entity.set_glowing(enums.glowing.TRUE)
 entity.set_mannequin_skin("Привет")
 ```
 
-Другие формы: `entity.appearance.set_mannequin_skin` · `action("entity_set_mannequin_skin", ...)`.
+Другие формы записи: `entity.appearance.set_mannequin_skin` · `action("entity_set_mannequin_skin", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `name_or_uuid` | текст | Имя или UUID скина |
 | `server_type` | [вариант](../enums.md#enumsserver_type) | Тип сервера скинов:<br>`MOJANG` Скин Mojang<br>`SERVER` Скин JustMC<br>`SERVER_DEFAULT` Скин JustMC (по умолчанию)<br>по умолчанию `MOJANG` |
@@ -511,9 +511,9 @@ entity.set_mannequin_skin("Привет")
 entity.set_mannequin_skin_parts(enums.hat.NOT_SET)
 ```
 
-Другие формы: `entity.appearance.set_mannequin_skin_parts` · `action("entity_set_mannequin_skin_parts", ...)`.
+Другие формы записи: `entity.appearance.set_mannequin_skin_parts` · `action("entity_set_mannequin_skin_parts", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `hat` | [вариант](../enums.md#enumshat) | Голова:<br>`NOT_SET` По умолчанию<br>`FALSE` Не отображать<br>`TRUE` Отображать<br>по умолчанию `NOT_SET` |
 | `jacket` | [вариант](../enums.md#enumsjacket) | Туловище:<br>`NOT_SET` По умолчанию<br>`FALSE` Не отображать<br>`TRUE` Отображать<br>по умолчанию `NOT_SET` |
@@ -534,9 +534,9 @@ entity.set_mannequin_skin_parts(enums.hat.NOT_SET)
 entity.set_mannequin_skin_patch("Привет")
 ```
 
-Другие формы: `entity.appearance.set_mannequin_skin_patch` · `action("entity_set_mannequin_skin_patch", ...)`.
+Другие формы записи: `entity.appearance.set_mannequin_skin_patch` · `action("entity_set_mannequin_skin_patch", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `texture_key` | текст | Ключ текстуры |
 | `patch_target` | [вариант](../enums.md#enumspatch_target) | Часть манекена:<br>`BODY` Тело<br>`CAPE` Плащ<br>`ELYTRA` Элитры<br>по умолчанию `BODY` |
@@ -551,9 +551,9 @@ entity.set_mannequin_skin_patch("Привет")
 entity.set_axolotl_type(enums.axolotl_type.LUCY)
 ```
 
-Другие формы: `entity.appearance.set_axolotl_type` · `action("entity_set_axolotl_type", ...)`.
+Другие формы записи: `entity.appearance.set_axolotl_type` · `action("entity_set_axolotl_type", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `axolotl_type` | [вариант](../enums.md#enumsaxolotl_type) | Тип аксолотля:<br>`LUCY` Лейкист<br>`WILD` Коричневый<br>`GOLD` Золотой<br>`CYAN` Голубой<br>`BLUE` Синий<br>по умолчанию `LUCY` |
 
@@ -567,9 +567,9 @@ entity.set_axolotl_type(enums.axolotl_type.LUCY)
 entity.set_wolf_type(enums.wolf_type.ASHEN)
 ```
 
-Другие формы: `entity.appearance.set_wolf_type` · `action("entity_set_wolf_type", ...)`.
+Другие формы записи: `entity.appearance.set_wolf_type` · `action("entity_set_wolf_type", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `wolf_type` | [вариант](../enums.md#enumswolf_type) | Тип волка:<br>`ASHEN` Пепельный<br>`SNOWY` Снежный<br>`RUSTY` Рыжий<br>`BLACK` Чёрный<br>`CHESTNUT` Каштановый<br>`SPOTTED` Пятнистый<br>`STRIPED` Полосатый<br>`PALE` Обычный<br>`WOODS` Лесной<br>по умолчанию `ASHEN` |
 
@@ -583,9 +583,9 @@ entity.set_wolf_type(enums.wolf_type.ASHEN)
 entity.set_mushroom_cow_type(enums.cow_type.RED)
 ```
 
-Другие формы: `entity.appearance.set_mushroom_cow_type` · `action("entity_set_mushroom_cow_type", ...)`.
+Другие формы записи: `entity.appearance.set_mushroom_cow_type` · `action("entity_set_mushroom_cow_type", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `cow_type` | [вариант](../enums.md#enumscow_type) | Тип грибной коровы:<br>`RED` Красная<br>`BROWN` Коричневая<br>по умолчанию `RED` |
 
@@ -599,9 +599,9 @@ entity.set_mushroom_cow_type(enums.cow_type.RED)
 entity.set_frog_type(enums.frog_variant.TEMPERATE)
 ```
 
-Другие формы: `entity.appearance.set_frog_type` · `action("entity_set_frog_type", ...)`.
+Другие формы записи: `entity.appearance.set_frog_type` · `action("entity_set_frog_type", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `frog_variant` | [вариант](../enums.md#enumsfrog_variant) | Тип жабы:<br>`TEMPERATE` Умеренный<br>`WARM` Тёплый<br>`COLD` Холодный<br>по умолчанию `TEMPERATE` |
 
@@ -615,9 +615,9 @@ entity.set_frog_type(enums.frog_variant.TEMPERATE)
 entity.set_zombie_nautilus_variant(enums.variant.TEMPERATE)
 ```
 
-Другие формы: `entity.appearance.set_zombie_nautilus_variant` · `action("entity_set_zombie_nautilus_variant", ...)`.
+Другие формы записи: `entity.appearance.set_zombie_nautilus_variant` · `action("entity_set_zombie_nautilus_variant", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variant` | [вариант](../enums.md#enumsvariant) | Тип зомби-наутилуса:<br>`TEMPERATE` Умеренный<br>`WARM` Тёплый<br>по умолчанию `TEMPERATE` |
 
@@ -631,9 +631,9 @@ entity.set_zombie_nautilus_variant(enums.variant.TEMPERATE)
 entity.set_cow_type(enums.variant.COLD)
 ```
 
-Другие формы: `entity.appearance.set_cow_type` · `action("entity_set_cow_type", ...)`.
+Другие формы записи: `entity.appearance.set_cow_type` · `action("entity_set_cow_type", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variant` | [вариант](../enums.md#enumsvariant) | Тип окраски:<br>`COLD` Снежная<br>`WARM` Тропическая<br>`TEMPERATE` Обычная<br>по умолчанию `COLD` |
 
@@ -647,9 +647,9 @@ entity.set_cow_type(enums.variant.COLD)
 entity.set_cat_type(enums.cat_type.TABBY)
 ```
 
-Другие формы: `entity.appearance.set_cat_type` · `action("entity_set_cat_type", ...)`.
+Другие формы записи: `entity.appearance.set_cat_type` · `action("entity_set_cat_type", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `cat_type` | [вариант](../enums.md#enumscat_type) | Тип кошки:<br>`TABBY` Полосатая<br>`BLACK` Чёрно-белая<br>`RED` Рыжая<br>`SIAMESE` Сиамская<br>`BRITISH_SHORTHAIR` Британская короткошёрстная<br>`CALICO` Ситцевая<br>`PERSIAN` Персидская<br>`RAGDOLL` Тряпичная<br>`WHITE` Белая<br>`JELLIE` Бело-серая<br>`ALL_BLACK` Чёрная<br>по умолчанию `TABBY` |
 
@@ -663,9 +663,9 @@ entity.set_cat_type(enums.cat_type.TABBY)
 entity.set_rabbit_type(enums.rabbit_type.BROWN)
 ```
 
-Другие формы: `entity.appearance.set_rabbit_type` · `action("entity_set_rabbit_type", ...)`.
+Другие формы записи: `entity.appearance.set_rabbit_type` · `action("entity_set_rabbit_type", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `rabbit_type` | [вариант](../enums.md#enumsrabbit_type) | Тип кролика:<br>`BROWN` Коричневый<br>`WHITE` Белый<br>`BLACK` Чёрный<br>`BLACK_AND_WHITE` Чёрно-белый<br>`GOLD` Золотой<br>`SALT_AND_PEPPER` Бело-коричневый<br>`THE_KILLER_BUNNY` Кролик-убийца<br>по умолчанию `BROWN` |
 
@@ -679,9 +679,9 @@ entity.set_rabbit_type(enums.rabbit_type.BROWN)
 entity.set_chicken_type(enums.variant.COLD)
 ```
 
-Другие формы: `entity.appearance.set_chicken_type` · `action("entity_set_chicken_type", ...)`.
+Другие формы записи: `entity.appearance.set_chicken_type` · `action("entity_set_chicken_type", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variant` | [вариант](../enums.md#enumsvariant) | Тип окраски:<br>`COLD` Снежная<br>`WARM` Тропическая<br>`TEMPERATE` Обычная<br>по умолчанию `COLD` |
 
@@ -695,9 +695,9 @@ entity.set_chicken_type(enums.variant.COLD)
 entity.set_fox_type(enums.fox_type.RED)
 ```
 
-Другие формы: `entity.appearance.set_fox_type` · `action("entity_set_fox_type", ...)`.
+Другие формы записи: `entity.appearance.set_fox_type` · `action("entity_set_fox_type", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `fox_type` | [вариант](../enums.md#enumsfox_type) | Тип лисы:<br>`RED` Стандартный<br>`SNOW` Зимний<br>по умолчанию `RED` |
 
@@ -711,9 +711,9 @@ entity.set_fox_type(enums.fox_type.RED)
 entity.set_parrot_type(enums.parrot_type.RED)
 ```
 
-Другие формы: `entity.appearance.set_parrot_type` · `action("entity_set_parrot_type", ...)`.
+Другие формы записи: `entity.appearance.set_parrot_type` · `action("entity_set_parrot_type", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `parrot_type` | [вариант](../enums.md#enumsparrot_type) | Тип попугая:<br>`RED` Красный<br>`BLUE` Синий<br>`GREEN` Зелёный<br>`CYAN` Бирюзовый<br>`GRAY` Серый<br>по умолчанию `RED` |
 
@@ -727,9 +727,9 @@ entity.set_parrot_type(enums.parrot_type.RED)
 entity.set_pig_type(enums.variant.COLD)
 ```
 
-Другие формы: `entity.appearance.set_pig_type` · `action("entity_set_pig_type", ...)`.
+Другие формы записи: `entity.appearance.set_pig_type` · `action("entity_set_pig_type", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variant` | [вариант](../enums.md#enumsvariant) | Тип окраски:<br>`COLD` Снежная<br>`WARM` Тропическая<br>`TEMPERATE` Обычная<br>по умолчанию `COLD` |
 
@@ -743,9 +743,9 @@ entity.set_pig_type(enums.variant.COLD)
 entity.set_snowman_pumpkin(enums.pumpkin.TRUE)
 ```
 
-Другие формы: `entity.appearance.set_snowman_pumpkin` · `action("entity_set_snowman_pumpkin", ...)`.
+Другие формы записи: `entity.appearance.set_snowman_pumpkin` · `action("entity_set_snowman_pumpkin", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `pumpkin` | [вариант](../enums.md#enumspumpkin) | Видимость тыквы:<br>`TRUE` Включить<br>`FALSE` Выключить<br>по умолчанию `TRUE` |
 
@@ -759,9 +759,9 @@ entity.set_snowman_pumpkin(enums.pumpkin.TRUE)
 entity.set_horse_pattern(enums.horse_color.WHITE)
 ```
 
-Другие формы: `entity.appearance.set_horse_pattern` · `action("entity_set_horse_pattern", ...)`.
+Другие формы записи: `entity.appearance.set_horse_pattern` · `action("entity_set_horse_pattern", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `horse_color` | [вариант](../enums.md#enumshorse_color) | Цвет лошади:<br>`WHITE` Белый<br>`CREAMY` Бежевый<br>`CHESTNUT` Рыжий<br>`BROWN` Коричневый<br>`DARK_BROWN` Тёмно-коричневый<br>`GRAY` Серый<br>`BLACK` Чёрный<br>`DO_NOT_CHANGE` Не изменять<br>по умолчанию `WHITE` |
 | `horse_style` | [вариант](../enums.md#enumshorse_style) | Узор лошади:<br>`NONE` Без узора<br>`WHITE` Белые полосы на ногах и голове<br>`WHITEFIELD` Крупные белые пятна<br>`WHITE_DOTS` Мелкие белые пятна<br>`BLACK_DOTS` Тёмные пятна на спине<br>`DO_NOT_CHANGE` Не изменять<br>по умолчанию `NONE` |
@@ -776,9 +776,9 @@ entity.set_horse_pattern(enums.horse_color.WHITE)
 entity.set_tropical_fish_pattern(enums.pattern_color.WHITE)
 ```
 
-Другие формы: `entity.appearance.set_tropical_fish_pattern` · `action("entity_set_tropical_fish_pattern", ...)`.
+Другие формы записи: `entity.appearance.set_tropical_fish_pattern` · `action("entity_set_tropical_fish_pattern", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `pattern_color` | [вариант](../enums.md#enumspattern_color) | Цвет узора:<br>`WHITE` Белый<br>`ORANGE` Оранжевый<br>`MAGENTA` Пурпурный<br>`LIGHT_BLUE` Голубой<br>`YELLOW` Жёлтый<br>`LIME` Лаймовый<br>`PINK` Розовый<br>`GRAY` Серый<br>`LIGHT_GRAY` Светло-серый<br>`CYAN` Бирюзовый<br>`PURPLE` Фиолетовый<br>`BLUE` Синий<br>`BROWN` Коричневый<br>`GREEN` Зелёный<br>`RED` Красный<br>`BLACK` Чёрный<br>`DO_NOT_CHANGE` Не изменять<br>по умолчанию `WHITE` |
 | `body_color` | [вариант](../enums.md#enumsbody_color) | Цвет тела:<br>`WHITE` Белый<br>`ORANGE` Оранжевый<br>`MAGENTA` Пурпурный<br>`LIGHT_BLUE` Голубой<br>`YELLOW` Жёлтый<br>`LIME` Лаймовый<br>`PINK` Розовый<br>`GRAY` Серый<br>`LIGHT_GRAY` Светло-серый<br>`CYAN` Бирюзовый<br>`PURPLE` Фиолетовый<br>`BLUE` Синий<br>`BROWN` Коричневый<br>`GREEN` Зелёный<br>`RED` Красный<br>`BLACK` Чёрный<br>`DO_NOT_CHANGE` Не изменять<br>по умолчанию `WHITE` |
@@ -794,9 +794,9 @@ entity.set_tropical_fish_pattern(enums.pattern_color.WHITE)
 entity.set_llama_type(enums.type.CREAMY)
 ```
 
-Другие формы: `entity.appearance.set_llama_type` · `action("entity_set_llama_type", ...)`.
+Другие формы записи: `entity.appearance.set_llama_type` · `action("entity_set_llama_type", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `type` | [вариант](../enums.md#enumstype) | Цвет для установки:<br>`CREAMY` Бежевый<br>`WHITE` Белый<br>`BROWN` Коричневый<br>`GRAY` Серый<br>по умолчанию `CREAMY` |
 
@@ -810,9 +810,9 @@ entity.set_llama_type(enums.type.CREAMY)
 entity.set_dye_color(enums.color.WHITE)
 ```
 
-Другие формы: `entity.appearance.set_dye_color` · `action("entity_set_dye_color", ...)`.
+Другие формы записи: `entity.appearance.set_dye_color` · `action("entity_set_dye_color", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `color` | [вариант](../enums.md#enumscolor) | Цвет сущности:<br>`WHITE` Белый<br>`ORANGE` Оранжевый<br>`MAGENTA` Пурпурный<br>`LIGHT_BLUE` Голубой<br>`YELLOW` Жёлтый<br>`LIME` Лаймовый<br>`PINK` Розовый<br>`GRAY` Серый<br>`LIGHT_GRAY` Светло-серый<br>`CYAN` Бирюзовый<br>`PURPLE` Фиолетовый<br>`BLUE` Синий<br>`BROWN` Коричневый<br>`GREEN` Зелёный<br>`RED` Красный<br>`BLACK` Чёрный<br>по умолчанию `WHITE` |
 
@@ -828,9 +828,9 @@ entity.set_dye_color(enums.color.WHITE)
 entity.set_silenced(enums.silenced.TRUE)
 ```
 
-Другие формы: `entity.settings.set_silenced` · `action("entity_set_silenced", ...)`.
+Другие формы записи: `entity.settings.set_silenced` · `action("entity_set_silenced", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `silenced` | [вариант](../enums.md#enumssilenced) | Заглушение:<br>`TRUE` Включить<br>`FALSE` Выключить<br>по умолчанию `TRUE` |
 
@@ -845,9 +845,9 @@ entity.set_silenced(enums.silenced.TRUE)
 entity.modify_piglin_interested_materials(item("stone"), item("stone"))
 ```
 
-Другие формы: `entity.settings.modify_piglin_interested_materials` · `action("entity_modify_piglin_interested_materials", ...)`.
+Другие формы записи: `entity.settings.modify_piglin_interested_materials` · `action("entity_modify_piglin_interested_materials", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `materials` | предмет, до 18 | Предметы для изменения |
 | `modification_mode` | [вариант](../enums.md#enumsmodification_mode) | Режим изменения:<br>`ADD` Добавление<br>`REMOVE` Удаление<br>по умолчанию `ADD` |
@@ -863,9 +863,9 @@ entity.modify_piglin_interested_materials(item("stone"), item("stone"))
 entity.modify_piglin_barter_materials(item("stone"), item("stone"))
 ```
 
-Другие формы: `entity.settings.modify_piglin_barter_materials` · `action("entity_modify_piglin_barter_materials", ...)`.
+Другие формы записи: `entity.settings.modify_piglin_barter_materials` · `action("entity_modify_piglin_barter_materials", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `materials` | предмет, до 18 | Предметы для изменения |
 | `modification_mode` | [вариант](../enums.md#enumsmodification_mode) | Режим изменения:<br>`ADD` Добавление<br>`REMOVE` Удаление<br>по умолчанию `ADD` |
@@ -880,7 +880,7 @@ entity.modify_piglin_barter_materials(item("stone"), item("stone"))
 entity.clear_merchant_recipes()
 ```
 
-Другие формы: `entity.settings.clear_merchant_recipes` · `action("entity_clear_merchant_recipes", ...)`.
+Другие формы записи: `entity.settings.clear_merchant_recipes` · `action("entity_clear_merchant_recipes", ...)`.
 
 #### `entity.set_panda_on_back`
 
@@ -892,9 +892,9 @@ entity.clear_merchant_recipes()
 entity.set_panda_on_back(enums.on_back.TRUE)
 ```
 
-Другие формы: `entity.settings.set_panda_on_back` · `action("entity_set_panda_on_back", ...)`.
+Другие формы записи: `entity.settings.set_panda_on_back` · `action("entity_set_panda_on_back", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `on_back` | [вариант](../enums.md#enumson_back) | Лежит на спине:<br>`TRUE` Да<br>`FALSE` Нет<br>по умолчанию `TRUE` |
 
@@ -908,9 +908,9 @@ entity.set_panda_on_back(enums.on_back.TRUE)
 entity.set_tame("Привет")
 ```
 
-Другие формы: `entity.settings.set_tame` · `action("entity_set_tame", ...)`.
+Другие формы записи: `entity.settings.set_tame` · `action("entity_set_tame", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `name_or_uuid` | текст | Имя или UUID хозяина |
 
@@ -925,7 +925,7 @@ entity.set_tame("Привет")
 entity.reset_waypoint_color()
 ```
 
-Другие формы: `entity.settings.reset_waypoint_color` · `action("entity_reset_waypoint_color", ...)`.
+Другие формы записи: `entity.settings.reset_waypoint_color` · `action("entity_reset_waypoint_color", ...)`.
 
 #### `entity.remove_merchant_recipe`
 
@@ -937,9 +937,9 @@ entity.reset_waypoint_color()
 entity.remove_merchant_recipe(1)
 ```
 
-Другие формы: `entity.settings.remove_merchant_recipe` · `action("entity_remove_merchant_recipe", ...)`.
+Другие формы записи: `entity.settings.remove_merchant_recipe` · `action("entity_remove_merchant_recipe", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `recipe_index` | число | Индекс торга |
 
@@ -953,9 +953,9 @@ entity.remove_merchant_recipe(1)
 entity.set_bee_has_stinger(enums.stinger.TRUE)
 ```
 
-Другие формы: `entity.settings.set_bee_has_stinger` · `action("entity_set_bee_has_stinger", ...)`.
+Другие формы записи: `entity.settings.set_bee_has_stinger` · `action("entity_set_bee_has_stinger", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `stinger` | [вариант](../enums.md#enumsstinger) | Состояние жала:<br>`TRUE` Есть<br>`FALSE` Нет<br>по умолчанию `TRUE` |
 
@@ -967,9 +967,9 @@ entity.set_bee_has_stinger(enums.stinger.TRUE)
 entity.set_riptiding(enums.riptiding.TRUE)
 ```
 
-Другие формы: `entity.settings.set_riptiding` · `action("entity_set_riptiding", ...)`.
+Другие формы записи: `entity.settings.set_riptiding` · `action("entity_set_riptiding", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `riptiding` | [вариант](../enums.md#enumsriptiding) | Анимация "Тягун":<br>`TRUE` Включить<br>`FALSE` Выключить<br>по умолчанию `TRUE` |
 
@@ -983,9 +983,9 @@ entity.set_riptiding(enums.riptiding.TRUE)
 entity.set_camel_dashing(enums.dashing.TRUE)
 ```
 
-Другие формы: `entity.settings.set_camel_dashing` · `action("entity_set_camel_dashing", ...)`.
+Другие формы записи: `entity.settings.set_camel_dashing` · `action("entity_set_camel_dashing", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `dashing` | [вариант](../enums.md#enumsdashing) | Анимация рывка:<br>`TRUE` Включить<br>`FALSE` Выключить<br>по умолчанию `TRUE` |
 
@@ -999,9 +999,9 @@ entity.set_camel_dashing(enums.dashing.TRUE)
 entity.set_age_lock(enums.age_lock.TRUE)
 ```
 
-Другие формы: `entity.settings.set_age_lock` · `action("entity_set_age_lock", ...)`.
+Другие формы записи: `entity.settings.set_age_lock` · `action("entity_set_age_lock", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `age_lock` | [вариант](../enums.md#enumsage_lock) | Блокировка роста:<br>`TRUE` Включить<br>`FALSE` Выключить<br>по умолчанию `TRUE` |
 
@@ -1015,9 +1015,9 @@ entity.set_age_lock(enums.age_lock.TRUE)
 entity.set_default_visible(enums.default_visible.TRUE)
 ```
 
-Другие формы: `entity.settings.set_default_visible` · `action("entity_set_default_visible", ...)`.
+Другие формы записи: `entity.settings.set_default_visible` · `action("entity_set_default_visible", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `default_visible` | [вариант](../enums.md#enumsdefault_visible) | Видимость:<br>`TRUE` Видимый<br>`FALSE` Невидимый<br>по умолчанию `FALSE` |
 
@@ -1029,9 +1029,9 @@ entity.set_default_visible(enums.default_visible.TRUE)
 entity.set_custom_name_visibility(enums.visibility.TRUE)
 ```
 
-Другие формы: `entity.settings.set_custom_name_visibility` · `action("entity_set_custom_name_visibility", ...)`.
+Другие формы записи: `entity.settings.set_custom_name_visibility` · `action("entity_set_custom_name_visibility", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `visibility` | [вариант](../enums.md#enumsvisibility) | Видимость имени:<br>`TRUE` Включить<br>`FALSE` Выключить<br>по умолчанию `TRUE` |
 
@@ -1045,9 +1045,9 @@ entity.set_custom_name_visibility(enums.visibility.TRUE)
 entity.set_wearing_saddle(enums.wearing.TRUE)
 ```
 
-Другие формы: `entity.settings.set_wearing_saddle` · `action("entity_set_wearing_saddle", ...)`.
+Другие формы записи: `entity.settings.set_wearing_saddle` · `action("entity_set_wearing_saddle", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `wearing` | [вариант](../enums.md#enumswearing) | Наличие седла:<br>`TRUE` Включить<br>`FALSE` Выключить<br>по умолчанию `TRUE` |
 
@@ -1061,9 +1061,9 @@ entity.set_wearing_saddle(enums.wearing.TRUE)
 entity.set_carrying_chest(enums.carrying.TRUE)
 ```
 
-Другие формы: `entity.settings.set_carrying_chest` · `action("entity_set_carrying_chest", ...)`.
+Другие формы записи: `entity.settings.set_carrying_chest` · `action("entity_set_carrying_chest", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `carrying` | [вариант](../enums.md#enumscarrying) | Наличие сундука:<br>`TRUE` Включить<br>`FALSE` Выключить<br>по умолчанию `TRUE` |
 
@@ -1077,9 +1077,9 @@ entity.set_carrying_chest(enums.carrying.TRUE)
 entity.set_item_owner("Привет")
 ```
 
-Другие формы: `entity.settings.set_item_owner` · `action("entity_set_item_owner", ...)`.
+Другие формы записи: `entity.settings.set_item_owner` · `action("entity_set_item_owner", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `name_or_uuid` | текст | Имя или UUID владельца |
 
@@ -1093,9 +1093,9 @@ entity.set_item_owner("Привет")
 entity.set_pickup(enums.can_mob_pickup.TRUE)
 ```
 
-Другие формы: `entity.settings.set_pickup` · `action("entity_set_pickup", ...)`.
+Другие формы записи: `entity.settings.set_pickup` · `action("entity_set_pickup", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `can_mob_pickup` | [вариант](../enums.md#enumscan_mob_pickup) | Подбор мобами:<br>`TRUE` Включён<br>`FALSE` Отключен<br>по умолчанию `TRUE` |
 | `can_player_pickup` | [вариант](../enums.md#enumscan_player_pickup) | Подбор игроками:<br>`TRUE` Включён<br>`FALSE` Отключен<br>по умолчанию `TRUE` |
@@ -1110,9 +1110,9 @@ entity.set_pickup(enums.can_mob_pickup.TRUE)
 entity.set_copper_golem_oxidizing(enums.oxidizing_state.WAXED)
 ```
 
-Другие формы: `entity.settings.set_copper_golem_oxidizing` · `action("entity_set_copper_golem_oxidizing", ...)`.
+Другие формы записи: `entity.settings.set_copper_golem_oxidizing` · `action("entity_set_copper_golem_oxidizing", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `oxidizing_state` | [вариант](../enums.md#enumsoxidizing_state) | Вощённость:<br>`WAXED` Да<br>`UNSET` Нет<br>по умолчанию `WAXED` |
 
@@ -1126,9 +1126,9 @@ entity.set_copper_golem_oxidizing(enums.oxidizing_state.WAXED)
 entity.set_copper_golem_oxidizing_at_time(1)
 ```
 
-Другие формы: `entity.settings.set_copper_golem_oxidizing_at_time` · `action("entity_set_copper_golem_oxidizing_at_time", ...)`.
+Другие формы записи: `entity.settings.set_copper_golem_oxidizing_at_time` · `action("entity_set_copper_golem_oxidizing_at_time", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `time` | число | Количество тиков |
 
@@ -1140,9 +1140,9 @@ entity.set_copper_golem_oxidizing_at_time(1)
 entity.set_death_drops(enums.drops.TRUE)
 ```
 
-Другие формы: `entity.settings.set_death_drops` · `action("entity_set_death_drops", ...)`.
+Другие формы записи: `entity.settings.set_death_drops` · `action("entity_set_death_drops", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `drops` | [вариант](../enums.md#enumsdrops) | Выпадение предметов:<br>`TRUE` Включить<br>`FALSE` Выключить<br>по умолчанию `TRUE` |
 
@@ -1156,9 +1156,9 @@ entity.set_death_drops(enums.drops.TRUE)
 entity.set_panda_gene(enums.gene.MAIN)
 ```
 
-Другие формы: `entity.settings.set_panda_gene` · `action("entity_set_panda_gene", ...)`.
+Другие формы записи: `entity.settings.set_panda_gene` · `action("entity_set_panda_gene", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `gene` | [вариант](../enums.md#enumsgene) | Ген:<br>`MAIN` Главный ген<br>`HIDDEN` Скрытый ген<br>`BOTH` Оба гена<br>по умолчанию `MAIN` |
 | `gene_type` | [вариант](../enums.md#enumsgene_type) | Тип гена:<br>`NORMAL` Нормальный<br>`LAZY` Ленивый<br>`WORRIED` Тревожный<br>`PLAYFUL` Игривый<br>`BROWN` Коричневый<br>`WEAK` Слабый<br>`AGGRESSIVE` Агрессивный<br>по умолчанию `NORMAL` |
@@ -1171,9 +1171,9 @@ entity.set_panda_gene(enums.gene.MAIN)
 entity.set_should_burn_in_day(enums.should_burn.TRUE)
 ```
 
-Другие формы: `entity.settings.set_should_burn_in_day` · `action("entity_set_should_burn_in_day", ...)`.
+Другие формы записи: `entity.settings.set_should_burn_in_day` · `action("entity_set_should_burn_in_day", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `should_burn` | [вариант](../enums.md#enumsshould_burn) | Горение днём:<br>`TRUE` Да<br>`FALSE` Нет<br>по умолчанию `FALSE` |
 
@@ -1187,9 +1187,9 @@ entity.set_should_burn_in_day(enums.should_burn.TRUE)
 entity.set_creeper_charge(enums.charged.TRUE)
 ```
 
-Другие формы: `entity.settings.set_creeper_charge` · `action("entity_set_creeper_charge", ...)`.
+Другие формы записи: `entity.settings.set_creeper_charge` · `action("entity_set_creeper_charge", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `charged` | [вариант](../enums.md#enumscharged) | Заряженность крипера:<br>`TRUE` Заряжен<br>`FALSE` Не заряжен<br>по умолчанию `TRUE` |
 
@@ -1203,9 +1203,9 @@ entity.set_creeper_charge(enums.charged.TRUE)
 entity.set_wolf_sound_variant(enums.sound_variant.ANGRY)
 ```
 
-Другие формы: `entity.settings.set_wolf_sound_variant` · `action("entity_set_wolf_sound_variant", ...)`.
+Другие формы записи: `entity.settings.set_wolf_sound_variant` · `action("entity_set_wolf_sound_variant", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `sound_variant` | [вариант](../enums.md#enumssound_variant) | Тип издаваемых звуков:<br>`ANGRY` Злой<br>`BIG` Большой<br>`CLASSIC` Обычный<br>`CUTE` Добрый<br>`GRUMPY` Сварливый<br>`PUGLIN` Мопс<br>`SAD` Грустный<br>по умолчанию `ANGRY` |
 
@@ -1219,9 +1219,9 @@ entity.set_wolf_sound_variant(enums.sound_variant.ANGRY)
 entity.set_immune_to_zombification(enums.is_immune.TRUE)
 ```
 
-Другие формы: `entity.settings.set_immune_to_zombification` · `action("entity_set_immune_to_zombification", ...)`.
+Другие формы записи: `entity.settings.set_immune_to_zombification` · `action("entity_set_immune_to_zombification", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `is_immune` | [вариант](../enums.md#enumsis_immune) | Иммунитет к зомбификации:<br>`TRUE` Включить<br>`FALSE` Выключить<br>по умолчанию `TRUE` |
 
@@ -1233,9 +1233,9 @@ entity.set_immune_to_zombification(enums.is_immune.TRUE)
 entity.set_custom_name("Привет")
 ```
 
-Другие формы: `entity.settings.set_custom_name` · `action("entity_set_custom_name", ...)`.
+Другие формы записи: `entity.settings.set_custom_name` · `action("entity_set_custom_name", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `custom_name` | текст | Имя существа |
 
@@ -1249,9 +1249,9 @@ entity.set_custom_name("Привет")
 entity.set_persistence(enums.persistence.TRUE)
 ```
 
-Другие формы: `entity.settings.set_persistence` · `action("entity_set_persistence", ...)`.
+Другие формы записи: `entity.settings.set_persistence` · `action("entity_set_persistence", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `persistence` | [вариант](../enums.md#enumspersistence) | Исчезновение существа:<br>`TRUE` Не будет исчезать<br>`FALSE` Будет исчезать<br>по умолчанию `TRUE` |
 
@@ -1265,9 +1265,9 @@ entity.set_persistence(enums.persistence.TRUE)
 entity.set_goat_screaming(enums.screams.TRUE)
 ```
 
-Другие формы: `entity.settings.set_goat_screaming` · `action("entity_set_goat_screaming", ...)`.
+Другие формы записи: `entity.settings.set_goat_screaming` · `action("entity_set_goat_screaming", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `screams` | [вариант](../enums.md#enumsscreams) | Тег "Кричащий":<br>`TRUE` Включить<br>`FALSE` Выключить<br>по умолчанию `TRUE` |
 
@@ -1281,9 +1281,9 @@ entity.set_goat_screaming(enums.screams.TRUE)
 entity.set_end_crystal_beam(location(0, 64, 0))
 ```
 
-Другие формы: `entity.settings.set_end_crystal_beam` · `action("entity_set_end_crystal_beam", ...)`.
+Другие формы записи: `entity.settings.set_end_crystal_beam` · `action("entity_set_end_crystal_beam", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `beam` | местоположение | Местоположение для указания |
 
@@ -1297,9 +1297,9 @@ entity.set_end_crystal_beam(location(0, 64, 0))
 entity.set_mannequin_immovable(enums.immovable.TRUE)
 ```
 
-Другие формы: `entity.settings.set_mannequin_immovable` · `action("entity_set_mannequin_immovable", ...)`.
+Другие формы записи: `entity.settings.set_mannequin_immovable` · `action("entity_set_mannequin_immovable", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `immovable` | [вариант](../enums.md#enumsimmovable) | Неподвижность:<br>`TRUE` Да<br>`FALSE` Нет<br>по умолчанию `TRUE` |
 
@@ -1311,9 +1311,9 @@ entity.set_mannequin_immovable(enums.immovable.TRUE)
 entity.set_invulnerable(enums.invulnerable.TRUE)
 ```
 
-Другие формы: `entity.settings.set_invulnerable` · `action("entity_set_invulnerable", ...)`.
+Другие формы записи: `entity.settings.set_invulnerable` · `action("entity_set_invulnerable", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `invulnerable` | [вариант](../enums.md#enumsinvulnerable) | Неуязвимость:<br>`TRUE` Включить<br>`FALSE` Выключить<br>по умолчанию `TRUE` |
 
@@ -1327,9 +1327,9 @@ entity.set_invulnerable(enums.invulnerable.TRUE)
 entity.set_copper_golem_weathering(enums.weathering_state.UNAFFECTED)
 ```
 
-Другие формы: `entity.settings.set_copper_golem_weathering` · `action("entity_set_copper_golem_weathering", ...)`.
+Другие формы записи: `entity.settings.set_copper_golem_weathering` · `action("entity_set_copper_golem_weathering", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `weathering_state` | [вариант](../enums.md#enumsweathering_state) | Степень окисления:<br>`UNAFFECTED` Нет (unaffected)<br>`EXPOSED` Небольшое окисление (exposed)<br>`WEATHERED` Сильное окисление (weathered)<br>`OXIDIZED` Окисленный (oxidized)<br>по умолчанию `UNAFFECTED` |
 
@@ -1343,9 +1343,9 @@ entity.set_copper_golem_weathering(enums.weathering_state.UNAFFECTED)
 entity.set_interaction_responsive(enums.responsive.TRUE)
 ```
 
-Другие формы: `entity.settings.set_interaction_responsive` · `action("entity_set_interaction_responsive", ...)`.
+Другие формы записи: `entity.settings.set_interaction_responsive` · `action("entity_set_interaction_responsive", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `responsive` | [вариант](../enums.md#enumsresponsive) | Отзывчивость:<br>`TRUE` Включить<br>`FALSE` Выключить<br>по умолчанию `TRUE` |
 
@@ -1359,9 +1359,9 @@ entity.set_interaction_responsive(enums.responsive.TRUE)
 entity.set_rearing(enums.rearing.TRUE)
 ```
 
-Другие формы: `entity.settings.set_rearing` · `action("entity_set_rearing", ...)`.
+Другие формы записи: `entity.settings.set_rearing` · `action("entity_set_rearing", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `rearing` | [вариант](../enums.md#enumsrearing) | Поза лошади:<br>`TRUE` Стоит на задних ногах<br>`FALSE` Обычное состояние<br>по умолчанию `TRUE` |
 
@@ -1373,9 +1373,9 @@ entity.set_rearing(enums.rearing.TRUE)
 entity.set_despawning(enums.despawning.TRUE)
 ```
 
-Другие формы: `entity.settings.set_despawning` · `action("entity_set_despawning", ...)`.
+Другие формы записи: `entity.settings.set_despawning` · `action("entity_set_despawning", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `despawning` | [вариант](../enums.md#enumsdespawning) | Пропадание существа:<br>`TRUE` Включить<br>`FALSE` Выключить<br>по умолчанию `TRUE` |
 
@@ -1389,9 +1389,9 @@ entity.set_despawning(enums.despawning.TRUE)
 entity.set_villager_profession(enums.profession.NONE)
 ```
 
-Другие формы: `entity.settings.set_villager_profession` · `action("entity_set_villager_profession", ...)`.
+Другие формы записи: `entity.settings.set_villager_profession` · `action("entity_set_villager_profession", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `profession` | [вариант](../enums.md#enumsprofession) | Профессия жителя:<br>`NONE` Без профессии<br>`ARMORER` Бронник<br>`BUTCHER` Мясник<br>`CARTOGRAPHER` Картограф<br>`CLERIC` Священник<br>`FARMER` Фермер<br>`FISHERMAN` Рыбак<br>`FLETCHER` Лучник<br>`LEATHERWORKER` Кожевник<br>`LIBRARIAN` Библиотекарь<br>`MASON` Каменщик<br>`NITWIT` Нищий<br>`SHEPHERD` Пастух<br>`TOOLSMITH` Инструментальщик<br>`WEAPONSMITH` Оружейник<br>по умолчанию `NONE` |
 
@@ -1405,9 +1405,9 @@ entity.set_villager_profession(enums.profession.NONE)
 entity.set_size(1)
 ```
 
-Другие формы: `entity.settings.set_size` · `action("entity_set_size", ...)`.
+Другие формы записи: `entity.settings.set_size` · `action("entity_set_size", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `size` | число | Размер |
 
@@ -1421,9 +1421,9 @@ entity.set_size(1)
 entity.set_interaction_size(1)
 ```
 
-Другие формы: `entity.settings.set_interaction_size` · `action("entity_set_interaction_size", ...)`.
+Другие формы записи: `entity.settings.set_interaction_size` · `action("entity_set_interaction_size", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `width` | число | Горизонтальный размер |
 | `height` | число | Вертикальный размер |
@@ -1439,9 +1439,9 @@ entity.set_interaction_size(1)
 entity.set_angry(enums.angry.TRUE)
 ```
 
-Другие формы: `entity.settings.set_angry` · `action("entity_set_angry", ...)`.
+Другие формы записи: `entity.settings.set_angry` · `action("entity_set_angry", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `angry` | [вариант](../enums.md#enumsangry) | Режим гнева:<br>`TRUE` Включить<br>`FALSE` Выключить<br>по умолчанию `TRUE` |
 | `target` | текст | Имя цели |
@@ -1454,9 +1454,9 @@ entity.set_angry(enums.angry.TRUE)
 entity.set_baby(enums.baby.TRUE)
 ```
 
-Другие формы: `entity.settings.set_baby` · `action("entity_set_baby", ...)`.
+Другие формы записи: `entity.settings.set_baby` · `action("entity_set_baby", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `baby` | [вариант](../enums.md#enumsbaby) | Режим ребёнка:<br>`TRUE` Включить<br>`FALSE` Выключить<br>по умолчанию `TRUE` |
 
@@ -1470,9 +1470,9 @@ entity.set_baby(enums.baby.TRUE)
 entity.set_marker(enums.marker.TRUE)
 ```
 
-Другие формы: `entity.settings.set_marker` · `action("entity_set_marker", ...)`.
+Другие формы записи: `entity.settings.set_marker` · `action("entity_set_marker", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `marker` | [вариант](../enums.md#enumsmarker) | Режим маркера:<br>`TRUE` Включить<br>`FALSE` Выключить<br>по умолчанию `TRUE` |
 
@@ -1484,9 +1484,9 @@ entity.set_marker(enums.marker.TRUE)
 entity.set_invisible(enums.invisible.TRUE)
 ```
 
-Другие формы: `entity.settings.set_invisible` · `action("entity_set_invisible", ...)`.
+Другие формы записи: `entity.settings.set_invisible` · `action("entity_set_invisible", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `invisible` | [вариант](../enums.md#enumsinvisible) | Режим невидимости:<br>`TRUE` Включить<br>`FALSE` Выключить<br>по умолчанию `TRUE` |
 
@@ -1500,9 +1500,9 @@ entity.set_invisible(enums.invisible.TRUE)
 entity.set_sitting(enums.sitting.TRUE)
 ```
 
-Другие формы: `entity.settings.set_sitting` · `action("entity_set_sitting", ...)`.
+Другие формы записи: `entity.settings.set_sitting` · `action("entity_set_sitting", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `sitting` | [вариант](../enums.md#enumssitting) | Режим сидения:<br>`TRUE` Включить<br>`FALSE` Выключить<br>по умолчанию `TRUE` |
 
@@ -1514,9 +1514,9 @@ entity.set_sitting(enums.sitting.TRUE)
 entity.set_collidable(enums.collidable.TRUE)
 ```
 
-Другие формы: `entity.settings.set_collidable` · `action("entity_set_collidable", ...)`.
+Другие формы записи: `entity.settings.set_collidable` · `action("entity_set_collidable", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `collidable` | [вариант](../enums.md#enumscollidable) | Режим столкновения:<br>`TRUE` Сталкивается с другими сущностями<br>`FALSE` Не сталкивается с другими сущностями<br>по умолчанию `TRUE` |
 
@@ -1530,9 +1530,9 @@ entity.set_collidable(enums.collidable.TRUE)
 entity.set_sniffer_state(enums.state.IDLING)
 ```
 
-Другие формы: `entity.settings.set_sniffer_state` · `action("entity_set_sniffer_state", ...)`.
+Другие формы записи: `entity.settings.set_sniffer_state` · `action("entity_set_sniffer_state", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `state` | [вариант](../enums.md#enumsstate) | Состояние нюхача:<br>`IDLING` Обычное состояние<br>`FEELING_HAPPY` Чувствует себя счастливым<br>`SCENTING` Идёт по следу<br>`SNIFFING` Нюхает<br>`SEARCHING` Ищет<br>`DIGGING` Копает<br>`RISING` Поднимается<br>по умолчанию `IDLING` |
 
@@ -1549,9 +1549,9 @@ entity.set_sniffer_state(enums.state.IDLING)
 entity.set_waypoint_style("Привет")
 ```
 
-Другие формы: `entity.settings.set_waypoint_style` · `action("entity_set_waypoint_style", ...)`.
+Другие формы записи: `entity.settings.set_waypoint_style` · `action("entity_set_waypoint_style", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `style` | текст | Ключ стиля |
 
@@ -1566,9 +1566,9 @@ entity.set_waypoint_style("Привет")
 entity.set_hanging_facing_location(enums.facing.NORTH)
 ```
 
-Другие формы: `entity.settings.set_hanging_facing_location` · `action("entity_set_hanging_facing_location", ...)`.
+Другие формы записи: `entity.settings.set_hanging_facing_location` · `action("entity_set_hanging_facing_location", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `facing` | [вариант](../enums.md#enumsfacing) | Сторона блока:<br>`NORTH` Север<br>`EAST` Восток<br>`SOUTH` Юг<br>`WEST` Запад<br>`UP` Верх<br>`DOWN` Низ<br>по умолчанию `NORTH` |
 | `force` | [вариант](../enums.md#enumsforce) | Игнорировать доступность размещения:<br>`TRUE` Да<br>`FALSE` Нет<br>по умолчанию `TRUE` |
@@ -1581,9 +1581,9 @@ entity.set_hanging_facing_location(enums.facing.NORTH)
 entity.set_projectile_shooter("Привет")
 ```
 
-Другие формы: `entity.settings.set_projectile_shooter` · `action("entity_set_projectile_shooter", ...)`.
+Другие формы записи: `entity.settings.set_projectile_shooter` · `action("entity_set_projectile_shooter", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `uuid` | текст | UUID стрелка |
 
@@ -1595,9 +1595,9 @@ entity.set_projectile_shooter("Привет")
 entity.set_persistent(enums.persistent.TRUE)
 ```
 
-Другие формы: `entity.settings.set_persistent` · `action("entity_set_persistent", ...)`.
+Другие формы записи: `entity.settings.set_persistent` · `action("entity_set_persistent", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `persistent` | [вариант](../enums.md#enumspersistent) | Сохранение сущности:<br>`TRUE` Сохранять<br>`FALSE` Удалять<br>по умолчанию `FALSE` |
 
@@ -1611,9 +1611,9 @@ entity.set_persistent(enums.persistent.TRUE)
 entity.set_merchant_recipe(item("stone"))
 ```
 
-Другие формы: `entity.settings.set_merchant_recipe` · `action("entity_set_merchant_recipe", ...)`.
+Другие формы записи: `entity.settings.set_merchant_recipe` · `action("entity_set_merchant_recipe", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `result` | предмет | Покупаемый товар |
 | `ingredient_one` | предмет | Первый предмет |
@@ -1637,9 +1637,9 @@ entity.set_merchant_recipe(item("stone"))
 entity.set_no_physics(enums.no_physics.TRUE)
 ```
 
-Другие формы: `entity.settings.set_no_physics` · `action("entity_set_no_physics", ...)`.
+Другие формы записи: `entity.settings.set_no_physics` · `action("entity_set_no_physics", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `no_physics` | [вариант](../enums.md#enumsno_physics) | Физика:<br>`TRUE` Нет<br>`FALSE` Да<br>по умолчанию `TRUE` |
 
@@ -1654,9 +1654,9 @@ entity.set_no_physics(enums.no_physics.TRUE)
 entity.set_waypoint_color(1)
 ```
 
-Другие формы: `entity.settings.set_waypoint_color` · `action("entity_set_waypoint_color", ...)`.
+Другие формы записи: `entity.settings.set_waypoint_color` · `action("entity_set_waypoint_color", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `red` | число | Красный (0-100) |
 | `green` | число | Зелёный (0-100) |
@@ -1674,9 +1674,9 @@ entity.set_waypoint_color(1)
 entity.give_potion_effects(potion("minecraft:speed", duration=100), potion("minecraft:speed", duration=100))
 ```
 
-Другие формы: `entity.parameters.give_potion_effects` · `action("entity_give_potion_effects", ...)`.
+Другие формы записи: `entity.parameters.give_potion_effects` · `action("entity_give_potion_effects", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `potions` | зелье, до 14 | Эффекты для выдачи |
 | `overwrite` | [вариант](../enums.md#enumsoverwrite) | Перезаписывать существующие эффекты:<br>`TRUE` Да<br>`FALSE` Нет<br>по умолчанию `TRUE` |
@@ -1691,9 +1691,9 @@ entity.give_potion_effects(potion("minecraft:speed", duration=100), potion("mine
 entity.heal(1)
 ```
 
-Другие формы: `entity.parameters.heal` · `action("entity_heal", ...)`.
+Другие формы записи: `entity.parameters.heal` · `action("entity_heal", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `heal` | число | Количество половинок сердец для исцеления |
 
@@ -1705,9 +1705,9 @@ entity.heal(1)
 entity.damage(1)
 ```
 
-Другие формы: `entity.parameters.damage` · `action("entity_damage", ...)`.
+Другие формы записи: `entity.parameters.damage` · `action("entity_damage", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `damage` | число | Количество урона |
 | `source` | текст | Источник урона (имя или UUID сущности) |
@@ -1720,7 +1720,7 @@ entity.damage(1)
 entity.celar_potion_effects()
 ```
 
-Другие формы: `entity.parameters.celar_potion_effects` · `action("entity_celar_potion_effects", ...)`.
+Другие формы записи: `entity.parameters.celar_potion_effects` · `action("entity_celar_potion_effects", ...)`.
 
 #### `entity.set_fire_ticks`
 
@@ -1730,9 +1730,9 @@ entity.celar_potion_effects()
 entity.set_fire_ticks(1)
 ```
 
-Другие формы: `entity.parameters.set_fire_ticks` · `action("entity_set_fire_ticks", ...)`.
+Другие формы записи: `entity.parameters.set_fire_ticks` · `action("entity_set_fire_ticks", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `ticks` | число | Длительность в тиках |
 
@@ -1744,9 +1744,9 @@ entity.set_fire_ticks(1)
 x = entity.get_attribute(enums.attribute_type.GENERIC_MAX_HEALTH)
 ```
 
-Другие формы: `entity.parameters.get_attribute` · `action("entity_get_attribute", ...)`.
+Другие формы записи: `entity.parameters.get_attribute` · `action("entity_get_attribute", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `attribute_type` | [вариант](../enums.md#enumsattribute_type) | Тип атрибута:<br>`GENERIC_MAX_HEALTH` Максимальное здоровье (generic.max_health)<br>`GENERIC_MAX_ABSORPTION` Максимальное поглощение (generic.max_absorption)<br>`GENERIC_FOLLOW_RANGE` Расстояние следования (generic.follow_range)<br>`GENERIC_KNOCKBACK_RESISTANCE` Сопротивление отталкиванию (generic.knockback_resistance)<br>`GENERIC_MOVEMENT_SPEED` Скорость передвижения (generic.movement_speed)<br>`GENERIC_FLYING_SPEED` Скорость полёта (generic.flying_speed)<br>`GENERIC_ATTACK_DAMAGE` Урон атаки (generic.attack_damage)<br>`GENERIC_ATTACK_KNOCKBACK` Отталкивание атаки (generic.attack_knockback)<br>`GENERIC_ATTACK_SPEED` Скорость атаки (generic.attack_speed)<br>`GENERIC_ARMOR` Очки защиты (generic.armor)<br>`GENERIC_ARMOR_TOUGHNESS` Очки плотности защиты (generic.armor_toughness)<br>`GENERIC_LUCK` Удача (generic.luck)<br>`GENERIC_JUMP_STRENGTH` Сила прыжка<br>`ZOMBIE_SPAWN_REINFORCEMENTS` Шанс подкрепления зомби (zombie.spawn_reinforcements)<br>`GENERIC_FALL_DAMAGE_MULTIPLIER` Множитель урона от падения<br>`GENERIC_SAFE_FALL_DISTANCE` Безопасная высота падения<br>`GENERIC_SCALE` Масштаб<br>`GENERIC_STEP_HEIGHT` Высота шага<br>`GENERIC_GRAVITY` Гравитация<br>`PLAYER_BLOCK_INTERACTION_RANGE` Расстояние взаимодействия с блоками<br>`PLAYER_ENTITY_INTERACTION_RANGE` Расстояние взаимодействия с сущностями<br>`PLAYER_BLOCK_BREAK_SPEED` Скорость ломания блоков<br>`GENERIC_BURNING_TIME` Время горения<br>`GENERIC_EXPLOSION_KNOCKBACK_RESISTANCE` Сопротивление отталкиванию от взрывов<br>`GENERIC_MOVEMENT_EFFICIENCY` Скорость передвижения по замедляющим блокам<br>`GENERIC_OXYGEN_BONUS` Воздух под водой<br>`GENERIC_WATER_MOVEMENT_EFFICIENCY` Скорость передвижения под водой<br>`PLAYER_MINING_EFFICIENCY` Скорость копания<br>`PLAYER_SNEAKING_SPEED` Скорость передвижения крадучись<br>`PLAYER_SUBMERGED_MINING_SPEED` Скорость копания под водой<br>`PLAYER_SWEEPING_DAMAGE_RATIO` Коэффициент урона разящего удара<br>`TEMP_RANGE` Расстояние приманивания<br>`WAYPOINT_TRANSMIT_RANGE` Расстояние передачи локатором (waypoint_transmit_range)<br>`WAYPOINT_RECEIVE_RANGE` Расстояние улавливания локатора (waypoint_receive_range)<br>`CAMERA_DISTANCE` Расстояние камеры при виде от третьего лица<br>`BOUNCINESS` Упругость<br>`FRICTION_MODIFIER` Трение<br>`AIR_DRAG_MODIFIER` Сопротивление воздуха<br>`NAME_TAG_DISTANCE` Дальность видимости ника<br>`BELOW_NAME_DISTANCE` Дальность видимости строки под ником<br>по умолчанию `GENERIC_MAX_HEALTH` |
@@ -1760,9 +1760,9 @@ x = entity.get_attribute(enums.attribute_type.GENERIC_MAX_HEALTH)
 entity.remove_potion_effect(potion("minecraft:speed", duration=100), potion("minecraft:speed", duration=100))
 ```
 
-Другие формы: `entity.parameters.remove_potion_effect` · `action("entity_remove_potion_effect", ...)`.
+Другие формы записи: `entity.parameters.remove_potion_effect` · `action("entity_remove_potion_effect", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `effects` | зелье, до 18 | Эффекты для удаления |
 
@@ -1774,9 +1774,9 @@ entity.remove_potion_effect(potion("minecraft:speed", duration=100), potion("min
 entity.set_attribute(1)
 ```
 
-Другие формы: `entity.parameters.set_attribute` · `action("entity_set_attribute", ...)`.
+Другие формы записи: `entity.parameters.set_attribute` · `action("entity_set_attribute", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `value` | число | Значение атрибута |
 | `attribute_type` | [вариант](../enums.md#enumsattribute_type) | Тип атрибута:<br>`GENERIC_MAX_HEALTH` Максимальное здоровье (generic.max_health)<br>`GENERIC_MAX_ABSORPTION` Максимальное поглощение (generic.max_absorption)<br>`GENERIC_FOLLOW_RANGE` Расстояние следования (generic.follow_range)<br>`GENERIC_KNOCKBACK_RESISTANCE` Сопротивление отталкиванию (generic.knockback_resistance)<br>`GENERIC_MOVEMENT_SPEED` Скорость передвижения (generic.movement_speed)<br>`GENERIC_FLYING_SPEED` Скорость полёта (generic.flying_speed)<br>`GENERIC_ATTACK_DAMAGE` Урон атаки (generic.attack_damage)<br>`GENERIC_ATTACK_KNOCKBACK` Отталкивание атаки (generic.attack_knockback)<br>`GENERIC_ATTACK_SPEED` Скорость атаки (generic.attack_speed)<br>`GENERIC_ARMOR` Очки защиты (generic.armor)<br>`GENERIC_ARMOR_TOUGHNESS` Очки плотности защиты (generic.armor_toughness)<br>`GENERIC_LUCK` Удача (generic.luck)<br>`GENERIC_JUMP_STRENGTH` Сила прыжка<br>`ZOMBIE_SPAWN_REINFORCEMENTS` Шанс подкрепления зомби<br>`GENERIC_FALL_DAMAGE_MULTIPLIER` Множитель урона от падения<br>`GENERIC_SAFE_FALL_DISTANCE` Безопасная высота падения<br>`GENERIC_SCALE` Масштаб<br>`GENERIC_STEP_HEIGHT` Высота шага<br>`GENERIC_GRAVITY` Гравитация<br>`PLAYER_BLOCK_INTERACTION_RANGE` Расстояние взаимодействия с блоками<br>`PLAYER_ENTITY_INTERACTION_RANGE` Расстояние взаимодействия с сущностями<br>`PLAYER_BLOCK_BREAK_SPEED` Скорость ломания блоков<br>`GENERIC_BURNING_TIME` Время горения<br>`GENERIC_EXPLOSION_KNOCKBACK_RESISTANCE` Сопротивление отталкиванию от взрывов<br>`GENERIC_MOVEMENT_EFFICIENCY` Скорость передвижения по замедляющим блокам<br>`GENERIC_OXYGEN_BONUS` Воздух под водой<br>`GENERIC_WATER_MOVEMENT_EFFICIENCY` Скорость передвижения под водой<br>`PLAYER_MINING_EFFICIENCY` Скорость копания<br>`PLAYER_SNEAKING_SPEED` Скорость передвижения крадучись<br>`PLAYER_SUBMERGED_MINING_SPEED` Скорость копания под водой<br>`PLAYER_SWEEPING_DAMAGE_RATIO` Коэффициент урона разящего удара<br>`TEMP_RANGE` Расстояние приманивания<br>`WAYPOINT_TRANSMIT_RANGE` Расстояние передачи локатором (waypoint_transmit_range)<br>`WAYPOINT_RECEIVE_RANGE` Расстояние улавливания локатора (waypoint_receive_range)<br>`CAMERA_DISTANCE` Расстояние камеры при виде от третьего лица<br>`BOUNCINESS` Упругость<br>`FRICTION_MODIFIER` Трение<br>`AIR_DRAG_MODIFIER` Сопротивление воздуха<br>`NAME_TAG_DISTANCE` Дальность видимости ника<br>`BELOW_NAME_DISTANCE` Дальность видимости строки под ником<br>по умолчанию `GENERIC_MAX_HEALTH` |
@@ -1793,9 +1793,9 @@ entity.set_attribute(1)
 entity.set_base_arrow_damage(1)
 ```
 
-Другие формы: `entity.parameters.set_base_arrow_damage` · `action("entity_set_base_arrow_damage", ...)`.
+Другие формы записи: `entity.parameters.set_base_arrow_damage` · `action("entity_set_base_arrow_damage", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `damage` | число | Урон |
 
@@ -1807,9 +1807,9 @@ entity.set_base_arrow_damage(1)
 entity.set_animal_age(1)
 ```
 
-Другие формы: `entity.parameters.set_animal_age` · `action("entity_set_animal_age", ...)`.
+Другие формы записи: `entity.parameters.set_animal_age` · `action("entity_set_animal_age", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `age` | число | Возраст |
 | `lock` | [вариант](../enums.md#enumslock) | Остановить взросление:<br>`ENABLE` Включено<br>`DISABLE` Выключено<br>`DONT_CHANGE` Не изменять<br>по умолчанию `ENABLE` |
@@ -1824,9 +1824,9 @@ entity.set_animal_age(1)
 entity.set_panda_sad_ticks(1)
 ```
 
-Другие формы: `entity.parameters.set_panda_sad_ticks` · `action("entity_set_panda_sad_ticks", ...)`.
+Другие формы записи: `entity.parameters.set_panda_sad_ticks` · `action("entity_set_panda_sad_ticks", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `sad_ticks` | число | Время грусти |
 
@@ -1840,9 +1840,9 @@ entity.set_panda_sad_ticks(1)
 entity.set_fuse_ticks(1)
 ```
 
-Другие формы: `entity.parameters.set_fuse_ticks` · `action("entity_set_fuse_ticks", ...)`.
+Другие формы записи: `entity.parameters.set_fuse_ticks` · `action("entity_set_fuse_ticks", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `fuse_ticks` | число | Время до взрыва в тиках |
 
@@ -1856,9 +1856,9 @@ entity.set_fuse_ticks(1)
 entity.set_vex_limited_lifetime_ticks(1)
 ```
 
-Другие формы: `entity.parameters.set_vex_limited_lifetime_ticks` · `action("entity_set_vex_limited_lifetime_ticks", ...)`.
+Другие формы записи: `entity.parameters.set_vex_limited_lifetime_ticks` · `action("entity_set_vex_limited_lifetime_ticks", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `lifetime` | число | Время жизни |
 
@@ -1870,9 +1870,9 @@ entity.set_vex_limited_lifetime_ticks(1)
 entity.set_freeze_ticks(1)
 ```
 
-Другие формы: `entity.parameters.set_freeze_ticks` · `action("entity_set_freeze_ticks", ...)`.
+Другие формы записи: `entity.parameters.set_freeze_ticks` · `action("entity_set_freeze_ticks", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `ticks` | число | Время заморозки в тиках |
 | `ticking_locked` | [вариант](../enums.md#enumsticking_locked) | Блокировка состояния (время не будет изменяться):<br>`TRUE` Включить<br>`FALSE` Выключить<br>по умолчанию `TRUE` |
@@ -1885,9 +1885,9 @@ entity.set_freeze_ticks(1)
 entity.set_fall_distance(1)
 ```
 
-Другие формы: `entity.parameters.set_fall_distance` · `action("entity_set_fall_distance", ...)`.
+Другие формы записи: `entity.parameters.set_fall_distance` · `action("entity_set_fall_distance", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `fall_distance` | число | Дистанция падения |
 
@@ -1899,9 +1899,9 @@ entity.set_fall_distance(1)
 entity.set_invulnerability_ticks(1)
 ```
 
-Другие формы: `entity.parameters.set_invulnerability_ticks` · `action("entity_set_invulnerability_ticks", ...)`.
+Другие формы записи: `entity.parameters.set_invulnerability_ticks` · `action("entity_set_invulnerability_ticks", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `ticks` | число | Длительность неуязвимости в тиках |
 
@@ -1913,9 +1913,9 @@ entity.set_invulnerability_ticks(1)
 entity.set_death_time(1)
 ```
 
-Другие формы: `entity.parameters.set_death_time` · `action("entity_set_death_time", ...)`.
+Другие формы записи: `entity.parameters.set_death_time` · `action("entity_set_death_time", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `death_time` | число | Длительность смерти в тиках |
 
@@ -1927,9 +1927,9 @@ entity.set_death_time(1)
 entity.set_absorption_health(1)
 ```
 
-Другие формы: `entity.parameters.set_absorption_health` · `action("entity_set_absorption_health", ...)`.
+Другие формы записи: `entity.parameters.set_absorption_health` · `action("entity_set_absorption_health", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `health` | число | Количество дополнительного здоровья |
 
@@ -1943,9 +1943,9 @@ entity.set_absorption_health(1)
 entity.set_pickup_delay(1)
 ```
 
-Другие формы: `entity.parameters.set_pickup_delay` · `action("entity_set_pickup_delay", ...)`.
+Другие формы записи: `entity.parameters.set_pickup_delay` · `action("entity_set_pickup_delay", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `delay` | число | Задержка |
 
@@ -1959,9 +1959,9 @@ entity.set_pickup_delay(1)
 entity.set_fishing_wait(1)
 ```
 
-Другие формы: `entity.parameters.set_fishing_wait` · `action("entity_set_fishing_wait", ...)`.
+Другие формы записи: `entity.parameters.set_fishing_wait` · `action("entity_set_fishing_wait", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `time` | число | Задержка |
 | `wait_type` | [вариант](../enums.md#enumswait_type) | Тип задержки:<br>`MIN_MAX_WAIT` Минимальная и максимальная задержка<br>`WAIT` Текущая задержка<br>`MIN_WAIT` Минимальная задержка<br>`MAX_WAIT` Максимальная задержка<br>по умолчанию `MIN_MAX_WAIT` |
@@ -1974,9 +1974,9 @@ entity.set_fishing_wait(1)
 entity.set_current_health(1)
 ```
 
-Другие формы: `entity.parameters.set_current_health` · `action("entity_set_current_health", ...)`.
+Другие формы записи: `entity.parameters.set_current_health` · `action("entity_set_current_health", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `health` | число | Количество здоровья |
 
@@ -1990,9 +1990,9 @@ entity.set_current_health(1)
 entity.set_horse_jump(1)
 ```
 
-Другие формы: `entity.parameters.set_horse_jump` · `action("entity_set_horse_jump", ...)`.
+Другие формы записи: `entity.parameters.set_horse_jump` · `action("entity_set_horse_jump", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `power` | число | Сила прыжка |
 
@@ -2006,9 +2006,9 @@ entity.set_horse_jump(1)
 entity.set_creeper_fuse(1)
 ```
 
-Другие формы: `entity.parameters.set_creeper_fuse` · `action("entity_set_creeper_fuse", ...)`.
+Другие формы записи: `entity.parameters.set_creeper_fuse` · `action("entity_set_creeper_fuse", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `fuse_ticks` | число | Время до взрыва в тиках |
 
@@ -2020,9 +2020,9 @@ entity.set_creeper_fuse(1)
 entity.set_max_health(1)
 ```
 
-Другие формы: `entity.parameters.set_max_health` · `action("entity_set_max_health", ...)`.
+Другие формы записи: `entity.parameters.set_max_health` · `action("entity_set_max_health", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `max_health` | число | Максимальное количество здоровья |
 | `heal_to_max` | [вариант](../enums.md#enumsheal_to_max) | Исцелить сущность:<br>`TRUE` Да<br>`FALSE` Нет<br>по умолчанию `TRUE` |
@@ -2035,9 +2035,9 @@ entity.set_max_health(1)
 entity.set_max_invulnerability_ticks(1)
 ```
 
-Другие формы: `entity.parameters.set_max_invulnerability_ticks` · `action("entity_set_max_invulnerability_ticks", ...)`.
+Другие формы записи: `entity.parameters.set_max_invulnerability_ticks` · `action("entity_set_max_invulnerability_ticks", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `ticks` | число | Длительность в тиках |
 
@@ -2051,9 +2051,9 @@ entity.set_max_invulnerability_ticks(1)
 entity.set_wither_invulnerability_ticks(1)
 ```
 
-Другие формы: `entity.parameters.set_wither_invulnerability_ticks` · `action("entity_set_wither_invulnerability_ticks", ...)`.
+Другие формы записи: `entity.parameters.set_wither_invulnerability_ticks` · `action("entity_set_wither_invulnerability_ticks", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `ticks` | число | Длительность неуязвимости (в тиках) |
 
@@ -2067,9 +2067,9 @@ entity.set_wither_invulnerability_ticks(1)
 entity.set_villager_experience(1)
 ```
 
-Другие формы: `entity.parameters.set_villager_experience` · `action("entity_set_villager_experience", ...)`.
+Другие формы записи: `entity.parameters.set_villager_experience` · `action("entity_set_villager_experience", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `experience` | число | Количество опыта |
 
@@ -2083,9 +2083,9 @@ entity.set_villager_experience(1)
 entity.set_potion_cloud_radius(1)
 ```
 
-Другие формы: `entity.parameters.set_potion_cloud_radius` · `action("entity_set_potion_cloud_radius", ...)`.
+Другие формы записи: `entity.parameters.set_potion_cloud_radius` · `action("entity_set_potion_cloud_radius", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `radius` | число | Радиус |
 | `shrinking_speed` | число | Скорость |
@@ -2100,9 +2100,9 @@ entity.set_potion_cloud_radius(1)
 entity.set_explosive_power(1)
 ```
 
-Другие формы: `entity.parameters.set_explosive_power` · `action("entity_set_explosive_power", ...)`.
+Другие формы записи: `entity.parameters.set_explosive_power` · `action("entity_set_explosive_power", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `power` | число | Сила взрыва |
 
@@ -2116,9 +2116,9 @@ entity.set_explosive_power(1)
 entity.set_projectile_power(vector(0, 1, 0))
 ```
 
-Другие формы: `entity.parameters.set_projectile_power` · `action("entity_set_projectile_power", ...)`.
+Другие формы записи: `entity.parameters.set_projectile_power` · `action("entity_set_projectile_power", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `power` | вектор | Вектор движения |
 
@@ -2130,9 +2130,9 @@ entity.set_projectile_power(vector(0, 1, 0))
 entity.set_arrow_pierce(1)
 ```
 
-Другие формы: `entity.parameters.set_arrow_pierce` · `action("entity_set_arrow_pierce", ...)`.
+Другие формы записи: `entity.parameters.set_arrow_pierce` · `action("entity_set_arrow_pierce", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `pierce` | число | Количество пронзаний |
 
@@ -2147,9 +2147,9 @@ entity.set_arrow_pierce(1)
 entity.set_warden_anger_level("Привет")
 ```
 
-Другие формы: `entity.parameters.set_warden_anger_level` · `action("entity_set_warden_anger_level", ...)`.
+Другие формы записи: `entity.parameters.set_warden_anger_level` · `action("entity_set_warden_anger_level", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `name_or_uuid` | текст | Имя или UUID сущности |
 | `anger` | число | Уровень гнева (от 0 до 150) |
@@ -2166,7 +2166,7 @@ entity.set_warden_anger_level("Привет")
 entity.leave_vehicle()
 ```
 
-Другие формы: `entity.movement.leave_vehicle` · `action("entity_leave_vehicle", ...)`.
+Другие формы записи: `entity.movement.leave_vehicle` · `action("entity_leave_vehicle", ...)`.
 
 #### `entity.launch_forward`
 
@@ -2176,9 +2176,9 @@ entity.leave_vehicle()
 entity.launch_forward(1)
 ```
 
-Другие формы: `entity.movement.launch_forward` · `action("entity_launch_forward", ...)`.
+Другие формы записи: `entity.movement.launch_forward` · `action("entity_launch_forward", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `power` | число | Сила подбрасывания |
 | `increment` | [вариант](../enums.md#enumsincrement) | Учитывать текущую инерцию:<br>`TRUE` Включено<br>`FALSE` Выключено<br>по умолчанию `TRUE` |
@@ -2192,9 +2192,9 @@ entity.launch_forward(1)
 entity.launch_to_location(location(0, 64, 0))
 ```
 
-Другие формы: `entity.movement.launch_to_location` · `action("entity_launch_to_location", ...)`.
+Другие формы записи: `entity.movement.launch_to_location` · `action("entity_launch_to_location", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `location` | местоположение | Конечная позиция |
 | `power` | число | Сила запуска |
@@ -2208,9 +2208,9 @@ entity.launch_to_location(location(0, 64, 0))
 entity.set_location(vector(0, 1, 0))
 ```
 
-Другие формы: `entity.movement.set_location` · `action("entity_set_location", ...)`.
+Другие формы записи: `entity.movement.set_location` · `action("entity_set_location", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `velocity` | вектор | Вектор движения |
 | `increment` | [вариант](../enums.md#enumsincrement) | Учитывать текущую инерцию:<br>`TRUE` Включено<br>`FALSE` Выключено<br>по умолчанию `TRUE` |
@@ -2223,9 +2223,9 @@ entity.set_location(vector(0, 1, 0))
 entity.face_location(location(0, 64, 0))
 ```
 
-Другие формы: `entity.movement.face_location` · `action("entity_face_location", ...)`.
+Другие формы записи: `entity.movement.face_location` · `action("entity_face_location", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `location` | местоположение | Местоположение |
 
@@ -2237,9 +2237,9 @@ entity.face_location(location(0, 64, 0))
 entity.launch_up(1)
 ```
 
-Другие формы: `entity.movement.launch_up` · `action("entity_launch_up", ...)`.
+Другие формы записи: `entity.movement.launch_up` · `action("entity_launch_up", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `power` | число | Сила подбрасывания |
 | `increment` | [вариант](../enums.md#enumsincrement) | Учитывать текущую инерцию:<br>`TRUE` Включено<br>`FALSE` Выключено<br>по умолчанию `TRUE` |
@@ -2252,9 +2252,9 @@ entity.launch_up(1)
 entity.ride_entity("Привет")
 ```
 
-Другие формы: `entity.movement.ride_entity` · `action("entity_ride_entity", ...)`.
+Другие формы записи: `entity.movement.ride_entity` · `action("entity_ride_entity", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `name_or_uuid` | текст | Имя или UUID цели |
 
@@ -2266,9 +2266,9 @@ entity.ride_entity("Привет")
 entity.attach_lead("Привет")
 ```
 
-Другие формы: `entity.movement.attach_lead` · `action("entity_attach_lead", ...)`.
+Другие формы записи: `entity.movement.attach_lead` · `action("entity_attach_lead", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `name_or_uuid` | текст | Имя существа или UUID |
 | `location` | местоположение | Местоположение забора |
@@ -2281,9 +2281,9 @@ entity.attach_lead("Привет")
 entity.teleport(location(0, 64, 0))
 ```
 
-Другие формы: `entity.movement.teleport` · `action("entity_teleport", ...)`.
+Другие формы записи: `entity.movement.teleport` · `action("entity_teleport", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `location` | местоположение | Новая позиция |
 | `keep_rotation` | [вариант](../enums.md#enumskeep_rotation) | Оставить текущий поворот:<br>`TRUE` Включено<br>`FALSE` Выключено<br>по умолчанию `TRUE` |
@@ -2296,9 +2296,9 @@ entity.teleport(location(0, 64, 0))
 entity.set_gravity(enums.gravity.TRUE)
 ```
 
-Другие формы: `entity.movement.set_gravity` · `action("entity_set_gravity", ...)`.
+Другие формы записи: `entity.movement.set_gravity` · `action("entity_set_gravity", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `gravity` | [вариант](../enums.md#enumsgravity) | Гравитация:<br>`TRUE` Включить<br>`FALSE` Выключить<br>по умолчанию `TRUE` |
 
@@ -2310,9 +2310,9 @@ entity.set_gravity(enums.gravity.TRUE)
 entity.set_rotation(1)
 ```
 
-Другие формы: `entity.movement.set_rotation` · `action("entity_set_rotation", ...)`.
+Другие формы записи: `entity.movement.set_rotation` · `action("entity_set_rotation", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `yaw` | число | Горизонтальный поворот (yaw) |
 | `pitch` | число | Вертикальный поворот (pitch) |
@@ -2325,9 +2325,9 @@ entity.set_rotation(1)
 entity.set_rotation_by_vector(vector(0, 1, 0))
 ```
 
-Другие формы: `entity.movement.set_rotation_by_vector` · `action("entity_set_rotation_by_vector", ...)`.
+Другие формы записи: `entity.movement.set_rotation_by_vector` · `action("entity_set_rotation_by_vector", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `vector` | вектор | Вектор для поворота |
 
@@ -2339,9 +2339,9 @@ entity.set_rotation_by_vector(vector(0, 1, 0))
 entity.set_gliding(enums.is_gliding.TRUE)
 ```
 
-Другие формы: `entity.movement.set_gliding` · `action("entity_set_gliding", ...)`.
+Другие формы записи: `entity.movement.set_gliding` · `action("entity_set_gliding", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `is_gliding` | [вариант](../enums.md#enumsis_gliding) | Полёт на элитрах:<br>`TRUE` Включено<br>`FALSE` Выключено<br>по умолчанию `TRUE` |
 
@@ -2353,9 +2353,9 @@ entity.set_gliding(enums.is_gliding.TRUE)
 entity.set_friction(enums.friction.NOT_SET)
 ```
 
-Другие формы: `entity.movement.set_friction` · `action("entity_set_friction", ...)`.
+Другие формы записи: `entity.movement.set_friction` · `action("entity_set_friction", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `friction` | [вариант](../enums.md#enumsfriction) | Испытывать трение:<br>`NOT_SET` По умолчанию<br>`FALSE` Нет<br>`TRUE` Да<br>по умолчанию `NOT_SET` |
 
@@ -2371,9 +2371,9 @@ entity.set_friction(enums.friction.NOT_SET)
 entity.launch_projectile(item("stone"))
 ```
 
-Другие формы: `entity.miscellaneous.launch_projectile` · `action("entity_launch_projectile", ...)`.
+Другие формы записи: `entity.miscellaneous.launch_projectile` · `action("entity_launch_projectile", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `projectile` | предмет | Снаряд для запуска |
 | `location` | местоположение | Место запуска |
@@ -2392,7 +2392,7 @@ entity.launch_projectile(item("stone"))
 entity.shear()
 ```
 
-Другие формы: `entity.miscellaneous.shear` · `action("entity_shear", ...)`.
+Другие формы записи: `entity.miscellaneous.shear` · `action("entity_shear", ...)`.
 
 #### `entity.get_nbt`
 
@@ -2402,9 +2402,9 @@ entity.shear()
 x = entity.get_nbt("Привет", "Привет")
 ```
 
-Другие формы: `entity.miscellaneous.get_nbt` · `action("entity_get_nbt", ...)`.
+Другие формы записи: `entity.miscellaneous.get_nbt` · `action("entity_get_nbt", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `path` | текст, до 21 | Путь |
@@ -2418,9 +2418,9 @@ x = entity.get_nbt("Привет", "Привет")
 x = entity.get_custom_tags()
 ```
 
-Другие формы: `entity.miscellaneous.get_custom_tags` · `action("entity_get_custom_tags", ...)`.
+Другие формы записи: `entity.miscellaneous.get_custom_tags` · `action("entity_get_custom_tags", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 
@@ -2432,9 +2432,9 @@ x = entity.get_custom_tags()
 x = entity.get_custom_tag("Привет")
 ```
 
-Другие формы: `entity.miscellaneous.get_custom_tag` · `action("entity_get_custom_tag", ...)`.
+Другие формы записи: `entity.miscellaneous.get_custom_tag` · `action("entity_get_custom_tag", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `name` | текст | Имя тега |
@@ -2448,9 +2448,9 @@ x = entity.get_custom_tag("Привет")
 x = entity.get_equipment_item(enums.slot.HAND)
 ```
 
-Другие формы: `entity.miscellaneous.get_equipment_item` · `action("entity_get_equipment_item", ...)`.
+Другие формы записи: `entity.miscellaneous.get_equipment_item` · `action("entity_get_equipment_item", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `slot` | [вариант](../enums.md#enumsslot) | Слот снаряжения:<br>`HAND` Основная рука<br>`OFF_HAND` Второстепенная рука<br>`FEET` Ботинки<br>`LEGS` Поножи<br>`CHEST` Нагрудник<br>`HEAD` Шлем<br>`BODY` Тело<br>`SADDLE` Седло<br>по умолчанию `HAND` |
@@ -2463,7 +2463,7 @@ x = entity.get_equipment_item(enums.slot.HAND)
 entity.remove_custom_tags()
 ```
 
-Другие формы: `entity.miscellaneous.remove_custom_tags` · `action("entity_remove_custom_tags", ...)`.
+Другие формы записи: `entity.miscellaneous.remove_custom_tags` · `action("entity_remove_custom_tags", ...)`.
 
 #### `entity.remove_custom_tag`
 
@@ -2473,9 +2473,9 @@ entity.remove_custom_tags()
 entity.remove_custom_tag("Привет", "Привет")
 ```
 
-Другие формы: `entity.miscellaneous.remove_custom_tag` · `action("entity_remove_custom_tag", ...)`.
+Другие формы записи: `entity.miscellaneous.remove_custom_tag` · `action("entity_remove_custom_tag", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `name` | текст, до 45 | Имя тега |
 
@@ -2487,7 +2487,7 @@ entity.remove_custom_tag("Привет", "Привет")
 entity.remove()
 ```
 
-Другие формы: `entity.miscellaneous.remove` · `action("entity_remove", ...)`.
+Другие формы записи: `entity.miscellaneous.remove` · `action("entity_remove", ...)`.
 
 #### `entity.set_warden_digging`
 
@@ -2499,9 +2499,9 @@ entity.remove()
 entity.set_warden_digging(enums.digging.EMERGE)
 ```
 
-Другие формы: `entity.miscellaneous.set_warden_digging` · `action("entity_set_warden_digging", ...)`.
+Другие формы записи: `entity.miscellaneous.set_warden_digging` · `action("entity_set_warden_digging", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `digging` | [вариант](../enums.md#enumsdigging) | Состояние копания:<br>`EMERGE` Появление<br>`DIG_DOWN` Закапывание<br>по умолчанию `EMERGE` |
 
@@ -2515,9 +2515,9 @@ entity.set_warden_digging(enums.digging.EMERGE)
 entity.set_armor_items(item("stone"))
 ```
 
-Другие формы: `entity.miscellaneous.set_armor_items` · `action("entity_set_armor_items", ...)`.
+Другие формы записи: `entity.miscellaneous.set_armor_items` · `action("entity_set_armor_items", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `helmet` | предмет | Головной убор |
 | `chestplate` | предмет | Нагрудник |
@@ -2535,9 +2535,9 @@ entity.set_armor_items(item("stone"))
 entity.set_arrow_hit_sound(sound("minecraft:entity.experience_orb.pickup"))
 ```
 
-Другие формы: `entity.miscellaneous.set_arrow_hit_sound` · `action("entity_set_arrow_hit_sound", ...)`.
+Другие формы записи: `entity.miscellaneous.set_arrow_hit_sound` · `action("entity_set_arrow_hit_sound", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `sound` | звук | Звук попадания |
 
@@ -2549,9 +2549,9 @@ entity.set_arrow_hit_sound(sound("minecraft:entity.experience_orb.pickup"))
 entity.set_custom_tag("Привет", "Привет")
 ```
 
-Другие формы: `entity.miscellaneous.set_custom_tag` · `action("entity_set_custom_tag", ...)`.
+Другие формы записи: `entity.miscellaneous.set_custom_tag` · `action("entity_set_custom_tag", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `name` | текст, до 20 | Имя тега |
 | `value` | текст, до 20 | Значения тегов |
@@ -2566,9 +2566,9 @@ entity.set_custom_tag("Привет", "Привет")
 entity.set_painting_art("Привет")
 ```
 
-Другие формы: `entity.miscellaneous.set_painting_art` · `action("entity_set_painting_art", ...)`.
+Другие формы записи: `entity.miscellaneous.set_painting_art` · `action("entity_set_painting_art", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `art` | текст | Ключ рисунка картины |
 | `force` | [вариант](../enums.md#enumsforce) | Игнорировать доступность размещения:<br>`TRUE` Да<br>`FALSE` Нет<br>по умолчанию `TRUE` |
@@ -2583,9 +2583,9 @@ entity.set_painting_art("Привет")
 entity.set_falling_block_type(block("minecraft:stone"))
 ```
 
-Другие формы: `entity.miscellaneous.set_falling_block_type` · `action("entity_set_falling_block_type", ...)`.
+Другие формы записи: `entity.miscellaneous.set_falling_block_type` · `action("entity_set_falling_block_type", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `block` | блок | Новый блок |
 
@@ -2599,9 +2599,9 @@ entity.set_falling_block_type(block("minecraft:stone"))
 entity.set_item(item("stone"))
 ```
 
-Другие формы: `entity.miscellaneous.set_item` · `action("entity_set_item", ...)`.
+Другие формы записи: `entity.miscellaneous.set_item` · `action("entity_set_item", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `item` | предмет | Предмет для установки |
 
@@ -2615,9 +2615,9 @@ entity.set_item(item("stone"))
 entity.set_item_frame_item_drop_chance(1)
 ```
 
-Другие формы: `entity.miscellaneous.set_item_frame_item_drop_chance` · `action("entity_set_item_frame_item_drop_chance", ...)`.
+Другие формы записи: `entity.miscellaneous.set_item_frame_item_drop_chance` · `action("entity_set_item_frame_item_drop_chance", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `drop_chance` | число | Шанс (0-100) |
 
@@ -2629,9 +2629,9 @@ entity.set_item_frame_item_drop_chance(1)
 entity.set_equipment_item(item("stone"))
 ```
 
-Другие формы: `entity.miscellaneous.set_equipment_item` · `action("entity_set_equipment_item", ...)`.
+Другие формы записи: `entity.miscellaneous.set_equipment_item` · `action("entity_set_equipment_item", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `item` | предмет | Предмет для выдачи |
 | `slot` | [вариант](../enums.md#enumsslot) | Слот снаряжения:<br>`HAND` Основная рука<br>`OFF_HAND` Второстепенная рука<br>`FEET` Ботинки<br>`LEGS` Поножи<br>`CHEST` Нагрудник<br>`HEAD` Шлем<br>`BODY` Тело<br>`SADDLE` Седло<br>по умолчанию `HAND` |
@@ -2650,7 +2650,7 @@ entity.set_equipment_item(item("stone"))
 entity.reset_display_glow_color()
 ```
 
-Другие формы: `entity.display_entity.reset_display_glow_color` · `action("entity_reset_display_glow_color", ...)`.
+Другие формы записи: `entity.display_entity.reset_display_glow_color` · `action("entity_reset_display_glow_color", ...)`.
 
 #### `entity.reset_text_display_background`
 
@@ -2662,7 +2662,7 @@ entity.reset_display_glow_color()
 entity.reset_text_display_background()
 ```
 
-Другие формы: `entity.display_entity.reset_text_display_background` · `action("entity_reset_text_display_background", ...)`.
+Другие формы записи: `entity.display_entity.reset_text_display_background` · `action("entity_reset_text_display_background", ...)`.
 
 #### `entity.reset_display_brightness`
 
@@ -2674,7 +2674,7 @@ entity.reset_text_display_background()
 entity.reset_display_brightness()
 ```
 
-Другие формы: `entity.display_entity.reset_display_brightness` · `action("entity_reset_display_brightness", ...)`.
+Другие формы записи: `entity.display_entity.reset_display_brightness` · `action("entity_reset_display_brightness", ...)`.
 
 #### `entity.set_text_display_see_through`
 
@@ -2686,9 +2686,9 @@ entity.reset_display_brightness()
 entity.set_text_display_see_through(enums.enable_see_through.TRUE)
 ```
 
-Другие формы: `entity.display_entity.set_text_display_see_through` · `action("entity_set_text_display_see_through", ...)`.
+Другие формы записи: `entity.display_entity.set_text_display_see_through` · `action("entity_set_text_display_see_through", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `enable_see_through` | [вариант](../enums.md#enumsenable_see_through) | Видимость через блоки:<br>`TRUE` Включить<br>`FALSE` Выключить<br>по умолчанию `TRUE` |
 
@@ -2702,9 +2702,9 @@ entity.set_text_display_see_through(enums.enable_see_through.TRUE)
 entity.set_text_display_alignment(enums.text_alignment.CENTER)
 ```
 
-Другие формы: `entity.display_entity.set_text_display_alignment` · `action("entity_set_text_display_alignment", ...)`.
+Другие формы записи: `entity.display_entity.set_text_display_alignment` · `action("entity_set_text_display_alignment", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `text_alignment` | [вариант](../enums.md#enumstext_alignment) | Выравнивание текста:<br>`CENTER` По центру<br>`LEFT` Слева<br>`RIGHT` Справа<br>по умолчанию `CENTER` |
 
@@ -2718,9 +2718,9 @@ entity.set_text_display_alignment(enums.text_alignment.CENTER)
 entity.set_display_view_range(1)
 ```
 
-Другие формы: `entity.display_entity.set_display_view_range` · `action("entity_set_display_view_range", ...)`.
+Другие формы записи: `entity.display_entity.set_display_view_range` · `action("entity_set_display_view_range", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `view_range` | число | Дальность видимости |
 
@@ -2734,9 +2734,9 @@ entity.set_display_view_range(1)
 entity.set_display_teleport_duration(1)
 ```
 
-Другие формы: `entity.display_entity.set_display_teleport_duration` · `action("entity_set_display_teleport_duration", ...)`.
+Другие формы записи: `entity.display_entity.set_display_teleport_duration` · `action("entity_set_display_teleport_duration", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `duration` | число | Длительность телепорта в тиках |
 
@@ -2750,9 +2750,9 @@ entity.set_display_teleport_duration(1)
 entity.set_display_interpolation(1)
 ```
 
-Другие формы: `entity.display_entity.set_display_interpolation` · `action("entity_set_display_interpolation", ...)`.
+Другие формы записи: `entity.display_entity.set_display_interpolation` · `action("entity_set_display_interpolation", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `interpolation_duration` | число | Длительность интерполяции в тиках |
 | `interpolation_delay` | число | Задержка перед интерполяцией в тиках |
@@ -2767,9 +2767,9 @@ entity.set_display_interpolation(1)
 entity.set_display_correct_transformation_matrix(1, 2)
 ```
 
-Другие формы: `entity.display_entity.set_display_correct_transformation_matrix` · `action("entity_set_display_correct_transformation_matrix", ...)`.
+Другие формы записи: `entity.display_entity.set_display_correct_transformation_matrix` · `action("entity_set_display_correct_transformation_matrix", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `matrix` | число, до 16 | Матрица из 16 чисел |
 
@@ -2783,9 +2783,9 @@ entity.set_display_correct_transformation_matrix(1, 2)
 entity.set_display_shadow(1)
 ```
 
-Другие формы: `entity.display_entity.set_display_shadow` · `action("entity_set_display_shadow", ...)`.
+Другие формы записи: `entity.display_entity.set_display_shadow` · `action("entity_set_display_shadow", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `shadow_radius` | число | Радиус тени |
 | `shadow_opacity_percentage` | число | Процент непрозрачности |
@@ -2800,9 +2800,9 @@ entity.set_display_shadow(1)
 entity.set_block_display_block(block("minecraft:stone"))
 ```
 
-Другие формы: `entity.display_entity.set_block_display_block` · `action("entity_set_block_display_block", ...)`.
+Другие формы записи: `entity.display_entity.set_block_display_block` · `action("entity_set_block_display_block", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `displayed_block` | блок | Отображаемый блок |
 
@@ -2816,9 +2816,9 @@ entity.set_block_display_block(block("minecraft:stone"))
 entity.set_item_display_item(item("stone"))
 ```
 
-Другие формы: `entity.display_entity.set_item_display_item` · `action("entity_set_item_display_item", ...)`.
+Другие формы записи: `entity.display_entity.set_item_display_item` · `action("entity_set_item_display_item", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `displayed_item` | предмет | Отображаемый предмет |
 
@@ -2832,9 +2832,9 @@ entity.set_item_display_item(item("stone"))
 entity.set_text_display_text("Привет", "Привет")
 ```
 
-Другие формы: `entity.display_entity.set_text_display_text` · `action("entity_set_text_display_text", ...)`.
+Другие формы записи: `entity.display_entity.set_text_display_text` · `action("entity_set_text_display_text", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `displayed_text` | текст, до 27 | Отображаемый текст |
 | `merging_mode` | [вариант](../enums.md#enumsmerging_mode) | Объединение текста:<br>`SPACES` Разделение пробелом<br>`CONCATENATION` Объединение<br>`SEPARATE_LINES` Разделение на строки<br>по умолчанию `SPACES` |
@@ -2849,9 +2849,9 @@ entity.set_text_display_text("Привет", "Привет")
 entity.set_display_rotation_from_vector(vector(0, 1, 0))
 ```
 
-Другие формы: `entity.display_entity.set_display_rotation_from_vector` · `action("entity_set_display_rotation_from_vector", ...)`.
+Другие формы записи: `entity.display_entity.set_display_rotation_from_vector` · `action("entity_set_display_rotation_from_vector", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `direction` | вектор | Направление |
 | `up` | вектор | Вверх |
@@ -2867,9 +2867,9 @@ entity.set_display_rotation_from_vector(vector(0, 1, 0))
 entity.set_display_rotation_from_axis_angle(vector(0, 1, 0))
 ```
 
-Другие формы: `entity.display_entity.set_display_rotation_from_axis_angle` · `action("entity_set_display_rotation_from_axis_angle", ...)`.
+Другие формы записи: `entity.display_entity.set_display_rotation_from_axis_angle` · `action("entity_set_display_rotation_from_axis_angle", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `axis_vector` | вектор | Осевой вектор |
 | `angle` | число | Угол поворота |
@@ -2887,9 +2887,9 @@ entity.set_display_rotation_from_axis_angle(vector(0, 1, 0))
 entity.set_display_rotation_from_euler_angles(1)
 ```
 
-Другие формы: `entity.display_entity.set_display_rotation_from_euler_angles` · `action("entity_set_display_rotation_from_euler_angles", ...)`.
+Другие формы записи: `entity.display_entity.set_display_rotation_from_euler_angles` · `action("entity_set_display_rotation_from_euler_angles", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `yaw` | число | Угол рыскания (yaw) |
 | `pitch` | число | Угол тангажа (pitch) |
@@ -2908,9 +2908,9 @@ entity.set_display_rotation_from_euler_angles(1)
 entity.set_text_display_opacity(1)
 ```
 
-Другие формы: `entity.display_entity.set_text_display_opacity` · `action("entity_set_text_display_opacity", ...)`.
+Другие формы записи: `entity.display_entity.set_text_display_opacity` · `action("entity_set_text_display_opacity", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `text_opacity` | число | Непрозрачность текста |
 
@@ -2924,9 +2924,9 @@ entity.set_text_display_opacity(1)
 entity.set_display_scale(vector(0, 1, 0))
 ```
 
-Другие формы: `entity.display_entity.set_display_scale` · `action("entity_set_display_scale", ...)`.
+Другие формы записи: `entity.display_entity.set_display_scale` · `action("entity_set_display_scale", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `scale_vector` | вектор | Новый размер |
 | `mode` | [вариант](../enums.md#enumsmode) | Режим установки:<br>`SET` Установка<br>`ADD` Добавление<br>по умолчанию `SET` |
@@ -2941,9 +2941,9 @@ entity.set_display_scale(vector(0, 1, 0))
 entity.set_display_culling_suze(1)
 ```
 
-Другие формы: `entity.display_entity.set_display_culling_suze` · `action("entity_set_display_culling_suze", ...)`.
+Другие формы записи: `entity.display_entity.set_display_culling_suze` · `action("entity_set_display_culling_suze", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `width` | число | Горизонтальный размер |
 | `height` | число | Вертикальный размер |
@@ -2958,9 +2958,9 @@ entity.set_display_culling_suze(1)
 entity.set_display_billboard(enums.billboard_type.FIXED)
 ```
 
-Другие формы: `entity.display_entity.set_display_billboard` · `action("entity_set_display_billboard", ...)`.
+Другие формы записи: `entity.display_entity.set_display_billboard` · `action("entity_set_display_billboard", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `billboard_type` | [вариант](../enums.md#enumsbillboard_type) | Режим отображения:<br>`FIXED` Фиксированный<br>`VERTICAL` Фиксированный по вертикали<br>`HORIZONTAL` Фиксированный по горизонтали<br>`CENTER` Всегда повёрнут к игроку<br>по умолчанию `FIXED` |
 
@@ -2974,9 +2974,9 @@ entity.set_display_billboard(enums.billboard_type.FIXED)
 entity.set_display_translation(vector(0, 1, 0))
 ```
 
-Другие формы: `entity.display_entity.set_display_translation` · `action("entity_set_display_translation", ...)`.
+Другие формы записи: `entity.display_entity.set_display_translation` · `action("entity_set_display_translation", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `translation_vector` | вектор | Новое смещение |
 | `mode` | [вариант](../enums.md#enumsmode) | Режим установки:<br>`SET` Установка<br>`ADD` Добавление<br>по умолчанию `SET` |
@@ -2991,9 +2991,9 @@ entity.set_display_translation(vector(0, 1, 0))
 entity.set_text_display_text_shadow(enums.enable_text_shadow.TRUE)
 ```
 
-Другие формы: `entity.display_entity.set_text_display_text_shadow` · `action("entity_set_text_display_text_shadow", ...)`.
+Другие формы записи: `entity.display_entity.set_text_display_text_shadow` · `action("entity_set_text_display_text_shadow", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `enable_text_shadow` | [вариант](../enums.md#enumsenable_text_shadow) | Тень текста:<br>`TRUE` Включить<br>`FALSE` Выключить<br>по умолчанию `TRUE` |
 
@@ -3007,9 +3007,9 @@ entity.set_text_display_text_shadow(enums.enable_text_shadow.TRUE)
 entity.set_item_display_model_type(enums.display_model_type.NONE)
 ```
 
-Другие формы: `entity.display_entity.set_item_display_model_type` · `action("entity_set_item_display_model_type", ...)`.
+Другие формы записи: `entity.display_entity.set_item_display_model_type` · `action("entity_set_item_display_model_type", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `display_model_type` | [вариант](../enums.md#enumsdisplay_model_type) | Тип модели:<br>`NONE` Стандартный<br>`THIRDPERSON_LEFTHAND` Левая рука от третьего лица<br>`THIRDPERSON_RIGHTHAND` Правая рука от третьего лица<br>`FIRSTPERSON_LEFTHAND` Левая рука от первого лица<br>`FIRSTPERSON_RIGHTHAND` Правая рука от первого лица<br>`HEAD` Голова<br>`GUI` Инвентарь<br>`GROUND` На земле<br>`FIXED` Фиксированный<br>по умолчанию `NONE` |
 
@@ -3023,9 +3023,9 @@ entity.set_item_display_model_type(enums.display_model_type.NONE)
 entity.set_display_glow_color("Привет")
 ```
 
-Другие формы: `entity.display_entity.set_display_glow_color` · `action("entity_set_display_glow_color", ...)`.
+Другие формы записи: `entity.display_entity.set_display_glow_color` · `action("entity_set_display_glow_color", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `color_hexadecimal` | текст | HEX-цвет |
 
@@ -3039,9 +3039,9 @@ entity.set_display_glow_color("Привет")
 entity.set_text_display_background("Привет")
 ```
 
-Другие формы: `entity.display_entity.set_text_display_background` · `action("entity_set_text_display_background", ...)`.
+Другие формы записи: `entity.display_entity.set_text_display_background` · `action("entity_set_text_display_background", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `color_hexadecimal` | текст | HEX-цвет |
 | `opacity` | число | Процент непрозрачности |
@@ -3056,9 +3056,9 @@ entity.set_text_display_background("Привет")
 entity.set_text_display_line_width(1)
 ```
 
-Другие формы: `entity.display_entity.set_text_display_line_width` · `action("entity_set_text_display_line_width", ...)`.
+Другие формы записи: `entity.display_entity.set_text_display_line_width` · `action("entity_set_text_display_line_width", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `line_width` | число | Ширина строки |
 
@@ -3072,9 +3072,9 @@ entity.set_text_display_line_width(1)
 entity.set_display_brightness(1)
 ```
 
-Другие формы: `entity.display_entity.set_display_brightness` · `action("entity_set_display_brightness", ...)`.
+Другие формы записи: `entity.display_entity.set_display_brightness` · `action("entity_set_display_brightness", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `block_light_level` | число | Уровень света от блоков |
 | `sky_light_level` | число | Уровень света от неба |
@@ -3093,9 +3093,9 @@ entity.set_display_brightness(1)
 entity.retrieve_fishing_hook(enums.slot.MAIN_HAND)
 ```
 
-Другие формы: `entity.goals.retrieve_fishing_hook` · `action("entity_retrieve_fishing_hook", ...)`.
+Другие формы записи: `entity.goals.retrieve_fishing_hook` · `action("entity_retrieve_fishing_hook", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `slot` | [вариант](../enums.md#enumsslot) | Тип руки:<br>`MAIN_HAND` Основная рука<br>`OFF_HAND` Второстепенная рука<br>по умолчанию `MAIN_HAND` |
 
@@ -3109,7 +3109,7 @@ entity.retrieve_fishing_hook(enums.slot.MAIN_HAND)
 entity.explode()
 ```
 
-Другие формы: `entity.goals.explode` · `action("entity_explode", ...)`.
+Другие формы записи: `entity.goals.explode` · `action("entity_explode", ...)`.
 
 #### `entity.complete_using_active_item`
 
@@ -3121,7 +3121,7 @@ entity.explode()
 entity.complete_using_active_item()
 ```
 
-Другие формы: `entity.goals.complete_using_active_item` · `action("entity_complete_using_active_item", ...)`.
+Другие формы записи: `entity.goals.complete_using_active_item` · `action("entity_complete_using_active_item", ...)`.
 
 #### `entity.use_item`
 
@@ -3133,9 +3133,9 @@ entity.complete_using_active_item()
 entity.use_item(enums.hand.MAIN_HAND)
 ```
 
-Другие формы: `entity.goals.use_item` · `action("entity_use_item", ...)`.
+Другие формы записи: `entity.goals.use_item` · `action("entity_use_item", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `hand` | [вариант](../enums.md#enumshand) | Тип руки:<br>`MAIN_HAND` Основная рука<br>`OFF_HAND` Второстепенная рука<br>по умолчанию `MAIN_HAND` |
 | `enable` | [вариант](../enums.md#enumsenable) | Использование:<br>`TRUE` Включить<br>`FALSE` Выключить<br>по умолчанию `TRUE` |
@@ -3150,9 +3150,9 @@ entity.use_item(enums.hand.MAIN_HAND)
 entity.set_pathfinder_settings(enums.navigation_type.DEFAULT)
 ```
 
-Другие формы: `entity.goals.set_pathfinder_settings` · `action("entity_set_pathfinder_settings", ...)`.
+Другие формы записи: `entity.goals.set_pathfinder_settings` · `action("entity_set_pathfinder_settings", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `navigation_type` | [вариант](../enums.md#enumsnavigation_type) | Тип навигации:<br>`DEFAULT` Стандартный<br>`GROUND` Наземный<br>`FLYING` Летающий<br>`WATER_BOUND` Водный<br>`AMPHIBIOUS` Амфибия<br>`SPIDER` Паук<br>`CLIMBER` Лазающий<br>по умолчанию `DEFAULT` |
 | `can_float` | [вариант](../enums.md#enumscan_float) | Может плавать:<br>`NOT_SET` Не задано<br>`FALSE` Нет<br>`TRUE` Да<br>по умолчанию `NOT_SET` |
@@ -3169,7 +3169,7 @@ entity.set_pathfinder_settings(enums.navigation_type.DEFAULT)
 entity.move_to_location_stop()
 ```
 
-Другие формы: `entity.goals.move_to_location_stop` · `action("entity_move_to_location_stop", ...)`.
+Другие формы записи: `entity.goals.move_to_location_stop` · `action("entity_move_to_location_stop", ...)`.
 
 #### `entity.ignite_creeper`
 
@@ -3181,7 +3181,7 @@ entity.move_to_location_stop()
 entity.ignite_creeper()
 ```
 
-Другие формы: `entity.goals.ignite_creeper` · `action("entity_ignite_creeper", ...)`.
+Другие формы записи: `entity.goals.ignite_creeper` · `action("entity_ignite_creeper", ...)`.
 
 #### `entity.jump`
 
@@ -3193,7 +3193,7 @@ entity.ignite_creeper()
 entity.jump()
 ```
 
-Другие формы: `entity.goals.jump` · `action("entity_jump", ...)`.
+Другие формы записи: `entity.goals.jump` · `action("entity_jump", ...)`.
 
 #### `entity.set_allay_dancing`
 
@@ -3205,9 +3205,9 @@ entity.jump()
 entity.set_allay_dancing(enums.dance.TRUE)
 ```
 
-Другие формы: `entity.goals.set_allay_dancing` · `action("entity_set_allay_dancing", ...)`.
+Другие формы записи: `entity.goals.set_allay_dancing` · `action("entity_set_allay_dancing", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `dance` | [вариант](../enums.md#enumsdance) | Анимация танца:<br>`TRUE` Включить<br>`FALSE` Выключить<br>по умолчанию `TRUE` |
 
@@ -3221,7 +3221,7 @@ entity.set_allay_dancing(enums.dance.TRUE)
 entity.eat_grass()
 ```
 
-Другие формы: `entity.goals.eat_grass` · `action("entity_eat_grass", ...)`.
+Другие формы записи: `entity.goals.eat_grass` · `action("entity_eat_grass", ...)`.
 
 #### `entity.ram_target`
 
@@ -3233,9 +3233,9 @@ entity.eat_grass()
 entity.ram_target("Привет")
 ```
 
-Другие формы: `entity.goals.ram_target` · `action("entity_ram_target", ...)`.
+Другие формы записи: `entity.goals.ram_target` · `action("entity_ram_target", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `name_or_uuid` | текст | Имя или UUID сущности |
 
@@ -3249,9 +3249,9 @@ entity.ram_target("Привет")
 entity.sleep(enums.sleep.TRUE)
 ```
 
-Другие формы: `entity.goals.sleep` · `action("entity_sleep", ...)`.
+Другие формы записи: `entity.goals.sleep` · `action("entity_sleep", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `sleep` | [вариант](../enums.md#enumssleep) | Режим сна:<br>`TRUE` Включить<br>`FALSE` Выключить<br>по умолчанию `TRUE` |
 
@@ -3265,9 +3265,9 @@ entity.sleep(enums.sleep.TRUE)
 entity.roll_armadillo(enums.roll.ROLL_OUT)
 ```
 
-Другие формы: `entity.goals.roll_armadillo` · `action("entity_roll_armadillo", ...)`.
+Другие формы записи: `entity.goals.roll_armadillo` · `action("entity_roll_armadillo", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `roll` | [вариант](../enums.md#enumsroll) | Состояние защиты:<br>`ROLL_OUT` Развёрнутый<br>`ROLL_UP` Свёрнутый<br>по умолчанию `ROLL_OUT` |
 
@@ -3281,9 +3281,9 @@ entity.roll_armadillo(enums.roll.ROLL_OUT)
 entity.set_vex_charging(enums.charging.TRUE)
 ```
 
-Другие формы: `entity.goals.set_vex_charging` · `action("entity_set_vex_charging", ...)`.
+Другие формы записи: `entity.goals.set_vex_charging` · `action("entity_set_vex_charging", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `charging` | [вариант](../enums.md#enumscharging) | Стадия злости:<br>`TRUE` Злой<br>`FALSE` Не злой<br>по умолчанию `TRUE` |
 
@@ -3297,9 +3297,9 @@ entity.set_vex_charging(enums.charging.TRUE)
 entity.move_to_location(location(0, 64, 0), location(0, 64, 0))
 ```
 
-Другие формы: `entity.goals.move_to_location` · `action("entity_move_to_location", ...)`.
+Другие формы записи: `entity.goals.move_to_location` · `action("entity_move_to_location", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `location` | местоположение, до 21 | Местоположения маршрута |
 | `navigation_mode` | [вариант](../enums.md#enumsnavigation_mode) | Режим навигации:<br>`PATHFINDING` Поиск пути<br>`WAYPOINTS` Точки маршрута<br>по умолчанию `PATHFINDING` |
@@ -3314,9 +3314,9 @@ entity.move_to_location(location(0, 64, 0), location(0, 64, 0))
 entity.set_ai(enums.ai.TRUE)
 ```
 
-Другие формы: `entity.goals.set_ai` · `action("entity_set_ai", ...)`.
+Другие формы записи: `entity.goals.set_ai` · `action("entity_set_ai", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `ai` | [вариант](../enums.md#enumsai) | Интеллект:<br>`TRUE` Включить<br>`FALSE` Выключить<br>по умолчанию `TRUE` |
 
@@ -3330,9 +3330,9 @@ entity.set_ai(enums.ai.TRUE)
 entity.set_aware(enums.aware.TRUE)
 ```
 
-Другие формы: `entity.goals.set_aware` · `action("entity_set_aware", ...)`.
+Другие формы записи: `entity.goals.set_aware` · `action("entity_set_aware", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `aware` | [вариант](../enums.md#enumsaware) | Осведомлённость:<br>`TRUE` Включить<br>`FALSE` Выключить<br>по умолчанию `TRUE` |
 
@@ -3346,9 +3346,9 @@ entity.set_aware(enums.aware.TRUE)
 entity.set_panda_rolling(enums.rolling.TRUE)
 ```
 
-Другие формы: `entity.goals.set_panda_rolling` · `action("entity_set_panda_rolling", ...)`.
+Другие формы записи: `entity.goals.set_panda_rolling` · `action("entity_set_panda_rolling", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `rolling` | [вариант](../enums.md#enumsrolling) | Состояние переката:<br>`TRUE` Да<br>`FALSE` Нет<br>по умолчанию `TRUE` |
 
@@ -3362,9 +3362,9 @@ entity.set_panda_rolling(enums.rolling.TRUE)
 entity.set_celebrating(enums.celebrating.TRUE)
 ```
 
-Другие формы: `entity.goals.set_celebrating` · `action("entity_set_celebrating", ...)`.
+Другие формы записи: `entity.goals.set_celebrating` · `action("entity_set_celebrating", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `celebrating` | [вариант](../enums.md#enumscelebrating) | Режим празднования:<br>`TRUE` Включить<br>`FALSE` Выключить<br>по умолчанию `TRUE` |
 
@@ -3378,9 +3378,9 @@ entity.set_celebrating(enums.celebrating.TRUE)
 entity.set_piglin_charging_crossbow(enums.charging.TRUE)
 ```
 
-Другие формы: `entity.goals.set_piglin_charging_crossbow` · `action("entity_set_piglin_charging_crossbow", ...)`.
+Другие формы записи: `entity.goals.set_piglin_charging_crossbow` · `action("entity_set_piglin_charging_crossbow", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `charging` | [вариант](../enums.md#enumscharging) | Состояние зарядки:<br>`TRUE` Заряжает<br>`FALSE` Не заряжает<br>по умолчанию `TRUE` |
 
@@ -3394,9 +3394,9 @@ entity.set_piglin_charging_crossbow(enums.charging.TRUE)
 entity.set_piglin_able_to_hunt(enums.able.TRUE)
 ```
 
-Другие формы: `entity.goals.set_piglin_able_to_hunt` · `action("entity_set_piglin_able_to_hunt", ...)`.
+Другие формы записи: `entity.goals.set_piglin_able_to_hunt` · `action("entity_set_piglin_able_to_hunt", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `able` | [вариант](../enums.md#enumsable) | Состояние охоты:<br>`TRUE` Охотится<br>`FALSE` Не охотится<br>по умолчанию `TRUE` |
 
@@ -3411,9 +3411,9 @@ entity.set_piglin_able_to_hunt(enums.able.TRUE)
 entity.set_piglin_dancing(1)
 ```
 
-Другие формы: `entity.goals.set_piglin_dancing` · `action("entity_set_piglin_dancing", ...)`.
+Другие формы записи: `entity.goals.set_piglin_dancing` · `action("entity_set_piglin_dancing", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `dancing_time` | число | Длительность танца в тиках |
 
@@ -3427,9 +3427,9 @@ entity.set_piglin_dancing(1)
 entity.set_dragon_phase(enums.phase.CIRCLING)
 ```
 
-Другие формы: `entity.goals.set_dragon_phase` · `action("entity_set_dragon_phase", ...)`.
+Другие формы записи: `entity.goals.set_dragon_phase` · `action("entity_set_dragon_phase", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `phase` | [вариант](../enums.md#enumsphase) | Фаза эндер-дракона:<br>`CIRCLING` Кружение<br>`STRAFING` Обстрел<br>`FLY_TO_PORTAL` Полёт к порталу<br>`LAND_ON_PORTAL` Приземление на портал<br>`LEAVE_PORTAL` Покидание портала<br>`BREATH_ATTACK` Атака дыханием<br>`SEARCH_FOR_BREATH_ATTACK_TARGET` Поиск цели для атаки дыханием<br>`ROAR_BEFORE_ATTACK` Крик перед атакой<br>`CHARGE_PLAYER` Атака на игрока<br>`DYING` Смерть<br>`HOVER` Зависание<br>по умолчанию `CIRCLING` |
 
@@ -3443,9 +3443,9 @@ entity.set_dragon_phase(enums.phase.CIRCLING)
 entity.eat_target("Привет")
 ```
 
-Другие формы: `entity.goals.eat_target` · `action("entity_eat_target", ...)`.
+Другие формы записи: `entity.goals.eat_target` · `action("entity_eat_target", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `name_or_uuid` | текст | Имя или UUID цели |
 
@@ -3459,9 +3459,9 @@ entity.eat_target("Привет")
 entity.set_shulker_bullet_target("Привет")
 ```
 
-Другие формы: `entity.goals.set_shulker_bullet_target` · `action("entity_set_shulker_bullet_target", ...)`.
+Другие формы записи: `entity.goals.set_shulker_bullet_target` · `action("entity_set_shulker_bullet_target", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `target` | текст | Имя или UUID цели |
 
@@ -3476,9 +3476,9 @@ entity.set_shulker_bullet_target("Привет")
 entity.set_target("Привет")
 ```
 
-Другие формы: `entity.goals.set_target` · `action("entity_set_target", ...)`.
+Другие формы записи: `entity.goals.set_target` · `action("entity_set_target", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `name_or_uuid` | текст | Имя или UUID цели |
 
@@ -3492,7 +3492,7 @@ entity.set_target("Привет")
 entity.shear_sheep()
 ```
 
-Другие формы: `entity.other.shear_sheep` · `action("entity_shear_sheep", ...)`.
+Другие формы записи: `entity.other.shear_sheep` · `action("entity_shear_sheep", ...)`.
 
 #### `entity.set_display_transformation_matrix`
 
@@ -3502,9 +3502,9 @@ entity.shear_sheep()
 entity.set_display_transformation_matrix(1, 2)
 ```
 
-Другие формы: `entity.other.set_display_transformation_matrix` · `action("entity_set_display_transformation_matrix", ...)`.
+Другие формы записи: `entity.other.set_display_transformation_matrix` · `action("entity_set_display_transformation_matrix", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `row_major_matrix` | число, до 16 | Матрица из 16 чисел |
 
@@ -3516,9 +3516,9 @@ entity.set_display_transformation_matrix(1, 2)
 entity.set_zombie_arms_raised(enums.arms_raised.TRUE)
 ```
 
-Другие формы: `entity.other.set_zombie_arms_raised` · `action("entity_set_zombie_arms_raised", ...)`.
+Другие формы записи: `entity.other.set_zombie_arms_raised` · `action("entity_set_zombie_arms_raised", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `arms_raised` | [вариант](../enums.md#enumsarms_raised) | Поднятие рук:<br>`TRUE` Включить<br>`FALSE` Выключить<br>по умолчанию `TRUE` |
 
@@ -3530,9 +3530,9 @@ entity.set_zombie_arms_raised(enums.arms_raised.TRUE)
 entity.set_sheep_sheared(enums.sheared.TRUE)
 ```
 
-Другие формы: `entity.other.set_sheep_sheared` · `action("entity_set_sheep_sheared", ...)`.
+Другие формы записи: `entity.other.set_sheep_sheared` · `action("entity_set_sheep_sheared", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `sheared` | [вариант](../enums.md#enumssheared) | Овца острижена:<br>`TRUE` Без шерсти<br>`FALSE` С шерстью<br>по умолчанию `TRUE` |
 
@@ -3547,9 +3547,9 @@ if entity.in_area(location(0, 64, 0)):
     player.send_message("Да")
 ```
 
-Другие формы: `entity.conditions.in_area` · `action("if_entity_in_area", ...)`.
+Другие формы записи: `entity.conditions.in_area` · `action("if_entity_in_area", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `location_1` | местоположение | Первый угол региона |
 | `location_2` | местоположение | Второй угол региона |
@@ -3566,7 +3566,7 @@ if entity.is_disguised():
     player.send_message("Да")
 ```
 
-Другие формы: `entity.conditions.is_disguised` · `action("if_entity_is_disguised", ...)`.
+Другие формы записи: `entity.conditions.is_disguised` · `action("if_entity_is_disguised", ...)`.
 
 #### `entity.is_minecraft_tagged`
 
@@ -3579,9 +3579,9 @@ if entity.is_minecraft_tagged("Привет"):
     player.send_message("Да")
 ```
 
-Другие формы: `entity.conditions.is_minecraft_tagged` · `action("if_entity_is_minecraft_tagged", ...)`.
+Другие формы записи: `entity.conditions.is_minecraft_tagged` · `action("if_entity_is_minecraft_tagged", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `namespace` | текст | Minecraft-тег |
 
@@ -3594,7 +3594,7 @@ if entity.has_available_path():
     player.send_message("Да")
 ```
 
-Другие формы: `entity.conditions.has_available_path` · `action("if_entity_has_available_path", ...)`.
+Другие формы записи: `entity.conditions.has_available_path` · `action("if_entity_has_available_path", ...)`.
 
 #### `entity.has_custom_tag`
 
@@ -3605,9 +3605,9 @@ if entity.has_custom_tag("Привет"):
     player.send_message("Да")
 ```
 
-Другие формы: `entity.conditions.has_custom_tag` · `action("if_entity_has_custom_tag", ...)`.
+Другие формы записи: `entity.conditions.has_custom_tag` · `action("if_entity_has_custom_tag", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `tag` | текст | Название тега |
 | `tag_value` | текст, до 21 | Значение тега |
@@ -3622,9 +3622,9 @@ if entity.has_potion_effect(potion("minecraft:speed", duration=100), potion("min
     player.send_message("Да")
 ```
 
-Другие формы: `entity.conditions.has_potion_effect` · `action("if_entity_has_potion_effect", ...)`.
+Другие формы записи: `entity.conditions.has_potion_effect` · `action("if_entity_has_potion_effect", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `potions` | зелье, до 18 | Зелья для проверки |
 | `check_mode` | [вариант](../enums.md#enumscheck_mode) | Режим проверки:<br>`ANY` Любой эффект<br>`ALL` Все эффекты<br>по умолчанию `ANY` |
@@ -3638,9 +3638,9 @@ if entity.name_equals("Привет", "Привет"):
     player.send_message("Да")
 ```
 
-Другие формы: `entity.conditions.name_equals` · `action("if_entity_name_equals", ...)`.
+Другие формы записи: `entity.conditions.name_equals` · `action("if_entity_name_equals", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `names_or_uuids` | текст, до 18 | Имена или UUID для проверки |
 
@@ -3653,7 +3653,7 @@ if entity.is_grounded():
     player.send_message("Да")
 ```
 
-Другие формы: `entity.conditions.is_grounded` · `action("if_entity_is_grounded", ...)`.
+Другие формы записи: `entity.conditions.is_grounded` · `action("if_entity_is_grounded", ...)`.
 
 #### `entity.spawn_reason_equals`
 
@@ -3664,9 +3664,9 @@ if entity.spawn_reason_equals(enums.reason.BEEHIVE):
     player.send_message("Да")
 ```
 
-Другие формы: `entity.conditions.spawn_reason_equals` · `action("if_entity_spawn_reason_equals", ...)`.
+Другие формы записи: `entity.conditions.spawn_reason_equals` · `action("if_entity_spawn_reason_equals", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `reason` | [вариант](../enums.md#enumsreason) | Причина спавна:<br>`BEEHIVE` Появление из улья<br>`BREEDING` От размножения<br>`BUILD_IRONGOLEM` Постройка железного голема<br>`BUILD_SNOWMAN` Постройка снежного голема<br>`BUILD_WITHER` От постройки Иссушителя<br>`COMMAND` От команды<br>`CURED` Вылечивание Жителя<br>`CUSTOM` Кастомная<br>`DEFAULT` Стандартная<br>`DISPENSE_EGG` Появление из Раздатчика<br>`DROWNED` От утопления<br>`EGG` Появление из яйца<br>`ENDER_PEARL` Появление из Жемчуга Энда<br>`EXPLOSION` После взрыва<br>`FROZEN` От заморозки<br>`INFECTION` От заражения Зомби<br>`JOCKEY` Как жокей сущности<br>`LIGHTNING` От молнии<br>`MOUNT` Как транспорт сущности<br>`NATURAL` Натуральный спавн<br>`NETHER_PORTAL` Портал в Незер<br>`OCELOT_BABY` Ребёнок Оцелота<br>`PATROL` Патруль разбойников<br>`PIGLIN_ZOMBIFIED` Зомбифицирование<br>`RAID` От рейда<br>`REINFORCEMENTS` Подкрепление зомби<br>`SHEARED` От подстригания<br>`SHOULDER_ENTITY` Спрыгивание с плеча<br>`SILVERFISH_BLOCK` Из блока<br>`SLIME_SPLIT` Разделение слизня<br>`SPAWNER` Спавнер мобов<br>`SPAWNER_EGG` Из яйца Призыва<br>`TRAP` Ловушка<br>`VILLAGER_DEFENSE` Защита деревни<br>`VILLAGE_INVASION` Нашествие на деревню<br>по умолчанию `BEEHIVE` |
 
@@ -3679,9 +3679,9 @@ if entity.is_near_location(enums.ignore_y_axis.TRUE):
     player.send_message("Да")
 ```
 
-Другие формы: `entity.conditions.is_near_location` · `action("if_entity_is_near_location", ...)`.
+Другие формы записи: `entity.conditions.is_near_location` · `action("if_entity_is_near_location", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `ignore_y_axis` | [вариант](../enums.md#enumsignore_y_axis) | Игнорировать ось Y:<br>`TRUE` Игнорировать<br>`FALSE` Не игнорировать<br>по умолчанию `TRUE` |
 | `location` | местоположение | Местоположение для проверки |
@@ -3696,9 +3696,9 @@ if entity.collides_at_location(location(0, 64, 0)):
     player.send_message("Да")
 ```
 
-Другие формы: `entity.conditions.collides_at_location` · `action("if_entity_collides_at_location", ...)`.
+Другие формы записи: `entity.conditions.collides_at_location` · `action("if_entity_collides_at_location", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `location` | местоположение | Местоположение для проверки |
 
@@ -3711,9 +3711,9 @@ if entity.collides_with_entity("Привет"):
     player.send_message("Да")
 ```
 
-Другие формы: `entity.conditions.collides_with_entity` · `action("if_entity_collides_with_entity", ...)`.
+Другие формы записи: `entity.conditions.collides_with_entity` · `action("if_entity_collides_with_entity", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `name_or_uuid` | текст | Имя или UUID сущности |
 | `check_type` | [вариант](../enums.md#enumscheck_type) | Тип проверки столкновения:<br>`OVERLAPS` Пересекается<br>`CONTAINS` Содержит<br>по умолчанию `OVERLAPS` |
@@ -3727,9 +3727,9 @@ if entity.collides_using_hitbox(location(0, 64, 0)):
     player.send_message("Да")
 ```
 
-Другие формы: `entity.conditions.collides_using_hitbox` · `action("if_entity_collides_using_hitbox", ...)`.
+Другие формы записи: `entity.conditions.collides_using_hitbox` · `action("if_entity_collides_using_hitbox", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `min` | местоположение | Первый угол хитбокса |
 | `max` | местоположение | Второй угол хитбокса |
@@ -3743,9 +3743,9 @@ if entity.is_standing_on_block(block("minecraft:stone"), block("minecraft:stone"
     player.send_message("Да")
 ```
 
-Другие формы: `entity.conditions.is_standing_on_block` · `action("if_entity_is_standing_on_block", ...)`.
+Другие формы записи: `entity.conditions.is_standing_on_block` · `action("if_entity_is_standing_on_block", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `blocks` | блок, до 20 | Блоки для проверки |
 | `locations` | местоположение, до 20 | Местоположения для проверки |
@@ -3760,7 +3760,7 @@ if entity.exists():
     player.send_message("Да")
 ```
 
-Другие формы: `entity.conditions.exists` · `action("if_entity_exists", ...)`.
+Другие формы записи: `entity.conditions.exists` · `action("if_entity_exists", ...)`.
 
 #### `entity.is_riding_entity`
 
@@ -3771,9 +3771,9 @@ if entity.is_riding_entity("Привет", "Привет"):
     player.send_message("Да")
 ```
 
-Другие формы: `entity.conditions.is_riding_entity` · `action("if_entity_is_riding_entity", ...)`.
+Другие формы записи: `entity.conditions.is_riding_entity` · `action("if_entity_is_riding_entity", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `entity_ids` | текст, до 18 | Имя или UUID сущностей |
 | `compare_mode` | [вариант](../enums.md#enumscompare_mode) | Режим проверки:<br>`TYPE` Тип существа<br>`NAME_OR_UUID` Имя или UUID<br>по умолчанию `TYPE` |
@@ -3787,9 +3787,9 @@ if entity.is_type(item("stone"), item("stone")):
     player.send_message("Да")
 ```
 
-Другие формы: `entity.conditions.is_type` · `action("if_entity_is_type", ...)`.
+Другие формы записи: `entity.conditions.is_type` · `action("if_entity_is_type", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `entity_types` | предмет, до 18 | Тип существа |
 
@@ -3802,7 +3802,7 @@ if entity.is_mob():
     player.send_message("Да")
 ```
 
-Другие формы: `entity.conditions.is_mob` · `action("if_entity_is_mob", ...)`.
+Другие формы записи: `entity.conditions.is_mob` · `action("if_entity_is_mob", ...)`.
 
 #### `entity.is_undead`
 
@@ -3813,7 +3813,7 @@ if entity.is_undead():
     player.send_message("Да")
 ```
 
-Другие формы: `entity.conditions.is_undead` · `action("if_entity_is_undead", ...)`.
+Другие формы записи: `entity.conditions.is_undead` · `action("if_entity_is_undead", ...)`.
 
 #### `entity.is_item`
 
@@ -3824,7 +3824,7 @@ if entity.is_item():
     player.send_message("Да")
 ```
 
-Другие формы: `entity.conditions.is_item` · `action("if_entity_is_item", ...)`.
+Другие формы записи: `entity.conditions.is_item` · `action("if_entity_is_item", ...)`.
 
 #### `entity.is_projectile`
 
@@ -3835,7 +3835,7 @@ if entity.is_projectile():
     player.send_message("Да")
 ```
 
-Другие формы: `entity.conditions.is_projectile` · `action("if_entity_is_projectile", ...)`.
+Другие формы записи: `entity.conditions.is_projectile` · `action("if_entity_is_projectile", ...)`.
 
 #### `entity.is_vehicle`
 
@@ -3846,4 +3846,4 @@ if entity.is_vehicle():
     player.send_message("Да")
 ```
 
-Другие формы: `entity.conditions.is_vehicle` · `action("if_entity_is_vehicle", ...)`.
+Другие формы записи: `entity.conditions.is_vehicle` · `action("if_entity_is_vehicle", ...)`.

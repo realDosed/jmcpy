@@ -40,9 +40,9 @@
 player.disguise_as_block(block("minecraft:stone"))
 ```
 
-Другие формы: `player.appearance.disguise_as_block` · `action("player_disguise_as_block", ...)`.
+Другие формы записи: `player.appearance.disguise_as_block` · `action("player_disguise_as_block", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `block` | блок | Блок для маскировки |
 | `visible_to_self` | [вариант](../enums.md#enumsvisible_to_self) | Видимость для игрока:<br>`TRUE` Видно<br>`FALSE` Не видно<br>по умолчанию `TRUE` |
@@ -55,9 +55,9 @@ player.disguise_as_block(block("minecraft:stone"))
 player.disguise_as_item(item("stone"))
 ```
 
-Другие формы: `player.appearance.disguise_as_item` · `action("player_disguise_as_item", ...)`.
+Другие формы записи: `player.appearance.disguise_as_item` · `action("player_disguise_as_item", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `item` | предмет | Предмет для маскировки |
 | `visible_to_self` | [вариант](../enums.md#enumsvisible_to_self) | Видимость для игрока:<br>`TRUE` Видно<br>`FALSE` Не видно<br>по умолчанию `TRUE` |
@@ -70,9 +70,9 @@ player.disguise_as_item(item("stone"))
 player.disguise_as_entity(item("stone"))
 ```
 
-Другие формы: `player.appearance.disguise_as_entity` · `action("player_disguise_as_entity", ...)`.
+Другие формы записи: `player.appearance.disguise_as_entity` · `action("player_disguise_as_entity", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `entity_type` | предмет | Сущность для маскировки |
 | `visible_to_self` | [вариант](../enums.md#enumsvisible_to_self) | Видимость для игрока:<br>`TRUE` Видно<br>`FALSE` Не видно<br>по умолчанию `TRUE` |
@@ -85,9 +85,9 @@ player.disguise_as_entity(item("stone"))
 player.mimic_disguise_from_entity("Привет")
 ```
 
-Другие формы: `player.appearance.mimic_disguise_from_entity` · `action("player_mimic_disguise_from_entity", ...)`.
+Другие формы записи: `player.appearance.mimic_disguise_from_entity` · `action("player_mimic_disguise_from_entity", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `name_or_uuid` | текст | Имя или UUID сущности для маскировки |
 | `include_disguise` | [вариант](../enums.md#enumsinclude_disguise) | Учитывать маскировку сущности:<br>`TRUE` Да<br>`FALSE` Нет<br>по умолчанию `TRUE` |
@@ -102,9 +102,9 @@ player.mimic_disguise_from_entity("Привет")
 player.self_disguise_as_block(block("minecraft:stone"))
 ```
 
-Другие формы: `player.appearance.self_disguise_as_block` · `action("player_self_disguise_as_block", ...)`.
+Другие формы записи: `player.appearance.self_disguise_as_block` · `action("player_self_disguise_as_block", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `block` | блок | Блок для маскировки |
 
@@ -116,9 +116,9 @@ player.self_disguise_as_block(block("minecraft:stone"))
 player.self_disguise_as_item(item("stone"))
 ```
 
-Другие формы: `player.appearance.self_disguise_as_item` · `action("player_self_disguise_as_item", ...)`.
+Другие формы записи: `player.appearance.self_disguise_as_item` · `action("player_self_disguise_as_item", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `item` | предмет | Предмет для маскировки |
 
@@ -130,9 +130,9 @@ player.self_disguise_as_item(item("stone"))
 player.self_disguise_as_entity(item("stone"))
 ```
 
-Другие формы: `player.appearance.self_disguise_as_entity` · `action("player_self_disguise_as_entity", ...)`.
+Другие формы записи: `player.appearance.self_disguise_as_entity` · `action("player_self_disguise_as_entity", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `entity_type` | предмет | Сущность для маскировки |
 
@@ -144,9 +144,9 @@ player.self_disguise_as_entity(item("stone"))
 player.swing_hand(enums.hand_type.MAIN)
 ```
 
-Другие формы: `player.appearance.swing_hand` · `action("player_swing_hand", ...)`.
+Другие формы записи: `player.appearance.swing_hand` · `action("player_swing_hand", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `hand_type` | [вариант](../enums.md#enumshand_type) | Тип руки:<br>`MAIN` Главная<br>`OFF` Второстепенная<br>по умолчанию `MAIN` |
 
@@ -158,9 +158,9 @@ player.swing_hand(enums.hand_type.MAIN)
 player.play_animation_action(enums.animation.DAMAGE)
 ```
 
-Другие формы: `player.appearance.play_animation_action` · `action("player_play_animation_action", ...)`.
+Другие формы записи: `player.appearance.play_animation_action` · `action("player_play_animation_action", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `animation` | [вариант](../enums.md#enumsanimation) | Тип анимации:<br>`DAMAGE` Получение урона<br>`WAKE_UP` Подъём с кровати<br>`TOTEM` Тотем<br>`JUMPSCARE` Древний страж<br>по умолчанию `DAMAGE` |
 
@@ -172,9 +172,9 @@ player.play_animation_action(enums.animation.DAMAGE)
 player.play_hurt_animation(1)
 ```
 
-Другие формы: `player.appearance.play_hurt_animation` · `action("player_play_hurt_animation", ...)`.
+Другие формы записи: `player.appearance.play_hurt_animation` · `action("player_play_hurt_animation", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `yaw` | число | Угол получения урона (от 0 до 360 градусов) |
 
@@ -186,7 +186,7 @@ player.play_hurt_animation(1)
 player.remove_pose()
 ```
 
-Другие формы: `player.appearance.remove_pose` · `action("player_remove_pose", ...)`.
+Другие формы записи: `player.appearance.remove_pose` · `action("player_remove_pose", ...)`.
 
 #### `player.remove_disguise`
 
@@ -196,7 +196,7 @@ player.remove_pose()
 player.remove_disguise()
 ```
 
-Другие формы: `player.appearance.remove_disguise` · `action("player_remove_disguise", ...)`.
+Другие формы записи: `player.appearance.remove_disguise` · `action("player_remove_disguise", ...)`.
 
 #### `player.remove_self_disguise`
 
@@ -206,7 +206,7 @@ player.remove_disguise()
 player.remove_self_disguise()
 ```
 
-Другие формы: `player.appearance.remove_self_disguise` · `action("player_remove_self_disguise", ...)`.
+Другие формы записи: `player.appearance.remove_self_disguise` · `action("player_remove_self_disguise", ...)`.
 
 #### `player.remove_skin`
 
@@ -216,7 +216,7 @@ player.remove_self_disguise()
 player.remove_skin()
 ```
 
-Другие формы: `player.appearance.remove_skin` · `action("player_remove_skin", ...)`.
+Другие формы записи: `player.appearance.remove_skin` · `action("player_remove_skin", ...)`.
 
 #### `player.set_visual_fire`
 
@@ -226,9 +226,9 @@ player.remove_skin()
 player.set_visual_fire(enums.visual_fire.NOT_SET)
 ```
 
-Другие формы: `player.appearance.set_visual_fire` · `action("player_set_visual_fire", ...)`.
+Другие формы записи: `player.appearance.set_visual_fire` · `action("player_set_visual_fire", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `visual_fire` | [вариант](../enums.md#enumsvisual_fire) | Визуальный огонь:<br>`NOT_SET` По умолчанию<br>`FALSE` Выключить<br>`TRUE` Включить<br>по умолчанию `TRUE` |
 
@@ -240,9 +240,9 @@ player.set_visual_fire(enums.visual_fire.NOT_SET)
 player.set_bee_stingers_in_body(1)
 ```
 
-Другие формы: `player.appearance.set_bee_stingers_in_body` · `action("player_set_bee_stingers_in_body", ...)`.
+Другие формы записи: `player.appearance.set_bee_stingers_in_body` · `action("player_set_bee_stingers_in_body", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `amount` | число | Количество отображаемых жал пчёл |
 
@@ -254,9 +254,9 @@ player.set_bee_stingers_in_body(1)
 player.set_pose(enums.pose.STANDING)
 ```
 
-Другие формы: `player.appearance.set_pose` · `action("player_set_pose", ...)`.
+Другие формы записи: `player.appearance.set_pose` · `action("player_set_pose", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `pose` | [вариант](../enums.md#enumspose) | Отображаемая поза:<br>`STANDING` Обычное состояние<br>`FALL_FLYING` Полёт на элитрах<br>`SLEEPING` Лежание<br>`SWIMMING` Плавание<br>`SPIN_ATTACK` Использование "Тягуна"<br>`CROUCHING` Приседание<br>`LONG_JUMPING` Длинный прыжок<br>`DYING` Смерть<br>`CROAKING` Кваканье (для Лягушек)<br>`USING_TONGUE` Использование языка (для лягушек)<br>`SITTING` Сидение<br>`ROARING` Рёв (для Хранителя)<br>`SNIFFING` Нюханье (для Хранителя)<br>`EMERGING` Появление из земли (для Хранителя)<br>`DIGGING` Зарывание в землю (для Хранителя)<br>`SLIDING` Скольжение (для вихря)<br>`SHOOTING` Выстрел (для вихря)<br>`INHALING` Вдыхание (для вихря)<br>по умолчанию `STANDING` |
 | `locked` | [вариант](../enums.md#enumslocked) | Блокировка позы:<br>`TRUE` Включить<br>`FALSE` Выключить<br>по умолчанию `TRUE` |
@@ -269,9 +269,9 @@ player.set_pose(enums.pose.STANDING)
 player.set_skin("Привет")
 ```
 
-Другие формы: `player.appearance.set_skin` · `action("player_set_skin", ...)`.
+Другие формы записи: `player.appearance.set_skin` · `action("player_set_skin", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `name_or_uuid` | текст | Имя, UUID или ссылка на изображение |
 | `server_type` | [вариант](../enums.md#enumsserver_type) | Тип сервера скинов:<br>`MOJANG` Скин Mojang<br>`SERVER` Скин JustMC<br>`SERVER_DEFAULT` Скин JustMC (по умолчанию)<br>по умолчанию `MOJANG` |
@@ -284,9 +284,9 @@ player.set_skin("Привет")
 player.set_arrows_in_body(1)
 ```
 
-Другие формы: `player.appearance.set_arrows_in_body` · `action("player_set_arrows_in_body", ...)`.
+Другие формы записи: `player.appearance.set_arrows_in_body` · `action("player_set_arrows_in_body", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `amount` | число | Количество отображаемых стрел |
 
@@ -302,9 +302,9 @@ player.set_arrows_in_body(1)
 player.add_inventory_menu_row(item("stone"), item("stone"))
 ```
 
-Другие формы: `player.inventory_menus.add_inventory_menu_row` · `action("player_add_inventory_menu_row", ...)`.
+Другие формы записи: `player.inventory_menus.add_inventory_menu_row` · `action("player_add_inventory_menu_row", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `items` | предмет, до 9 | Предметы |
 | `position` | [вариант](../enums.md#enumsposition) | Позиция строки:<br>`TOP` Добавить строку сверху<br>`BUTTON` Добавить строку снизу<br>по умолчанию `TOP` |
@@ -317,7 +317,7 @@ player.add_inventory_menu_row(item("stone"), item("stone"))
 player.close_inventory()
 ```
 
-Другие формы: `player.inventory_menus.close_inventory` · `action("player_close_inventory", ...)`.
+Другие формы записи: `player.inventory_menus.close_inventory` · `action("player_close_inventory", ...)`.
 
 #### `player.open_container_inventory`
 
@@ -327,9 +327,9 @@ player.close_inventory()
 player.open_container_inventory(location(0, 64, 0))
 ```
 
-Другие формы: `player.inventory_menus.open_container_inventory` · `action("player_open_container_inventory", ...)`.
+Другие формы записи: `player.inventory_menus.open_container_inventory` · `action("player_open_container_inventory", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `location` | местоположение | Местоположение блока для открытия |
 
@@ -341,9 +341,9 @@ player.open_container_inventory(location(0, 64, 0))
 player.open_working_menu("Привет")
 ```
 
-Другие формы: `player.inventory_menus.open_working_menu` · `action("player_open_working_menu", ...)`.
+Другие формы записи: `player.inventory_menus.open_working_menu` · `action("player_open_working_menu", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `title` | текст | Название инвентаря |
 | `menu_type` | [вариант](../enums.md#enumsmenu_type) | Тип функционала:<br>`CRAFTING` Верстак<br>`ANVIL` Наковальня<br>`SMITHING` Кузнечный стол<br>`CARTOGRAPHY_TABLE` Стол картографа<br>`LOOM` Ткацкий станок<br>`GRINDSTONE` Точило<br>`STONECUTTER` Камнерез<br>`ENCHANTMENT` Чародейский стол<br>по умолчанию `CRAFTING` |
@@ -356,7 +356,7 @@ player.open_working_menu("Привет")
 player.open_ender_chest()
 ```
 
-Другие формы: `player.inventory_menus.open_ender_chest` · `action("player_open_ender_chest", ...)`.
+Другие формы записи: `player.inventory_menus.open_ender_chest` · `action("player_open_ender_chest", ...)`.
 
 #### `player.show_inventory_menu`
 
@@ -366,9 +366,9 @@ player.open_ender_chest()
 player.show_inventory_menu(item("stone"), item("stone"))
 ```
 
-Другие формы: `player.inventory_menus.show_inventory_menu` · `action("player_show_inventory_menu", ...)`.
+Другие формы записи: `player.inventory_menus.show_inventory_menu` · `action("player_show_inventory_menu", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `items` | предмет, до 27 | Предметы инвентаря |
 | `name` | текст | Название инвентаря |
@@ -383,9 +383,9 @@ player.show_inventory_menu(item("stone"), item("stone"))
 player.expand_inventory_menu(item("stone"), item("stone"))
 ```
 
-Другие формы: `player.inventory_menus.expand_inventory_menu` · `action("player_expand_inventory_menu", ...)`.
+Другие формы записи: `player.inventory_menus.expand_inventory_menu` · `action("player_expand_inventory_menu", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `items` | предмет, до 27 | Предметы для заполнения |
 | `size` | число | Количество строк для расширения |
@@ -398,9 +398,9 @@ player.expand_inventory_menu(item("stone"), item("stone"))
 player.remove_inventory_menu_row(1)
 ```
 
-Другие формы: `player.inventory_menus.remove_inventory_menu_row` · `action("player_remove_inventory_menu_row", ...)`.
+Другие формы записи: `player.inventory_menus.remove_inventory_menu_row` · `action("player_remove_inventory_menu_row", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `size` | число | Количество строк (1-5) |
 | `position` | [вариант](../enums.md#enumsposition) | Позиция строки:<br>`TOP` Убрать строки сверху<br>`BUTTON` Убрать строки снизу<br>по умолчанию `TOP` |
@@ -413,9 +413,9 @@ player.remove_inventory_menu_row(1)
 player.set_inventory_menu_custom_id("Привет")
 ```
 
-Другие формы: `player.inventory_menus.set_inventory_menu_custom_id` · `action("player_set_inventory_menu_custom_id", ...)`.
+Другие формы записи: `player.inventory_menus.set_inventory_menu_custom_id` · `action("player_set_inventory_menu_custom_id", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `custom_id` | текст | Кастомный ID |
 
@@ -427,9 +427,9 @@ player.set_inventory_menu_custom_id("Привет")
 player.set_inventory_menu_name("Привет")
 ```
 
-Другие формы: `player.inventory_menus.set_inventory_menu_name` · `action("player_set_inventory_menu_name", ...)`.
+Другие формы записи: `player.inventory_menus.set_inventory_menu_name` · `action("player_set_inventory_menu_name", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `text` | текст | Новое название |
 
@@ -441,9 +441,9 @@ player.set_inventory_menu_name("Привет")
 player.set_inventory_menu_item(item("stone"))
 ```
 
-Другие формы: `player.inventory_menus.set_inventory_menu_item` · `action("player_set_inventory_menu_item", ...)`.
+Другие формы записи: `player.inventory_menus.set_inventory_menu_item` · `action("player_set_inventory_menu_item", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `item` | предмет | Предмет для установки |
 | `slot` | число | Слот для установки |
@@ -460,9 +460,9 @@ player.set_inventory_menu_item(item("stone"))
 player.select_advancement_tab("Привет")
 ```
 
-Другие формы: `player.communication.select_advancement_tab` · `action("player_select_advancement_tab", ...)`.
+Другие формы записи: `player.communication.select_advancement_tab` · `action("player_select_advancement_tab", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `id` | текст | ID вкладки (корневого достижения) |
 
@@ -474,9 +474,9 @@ player.select_advancement_tab("Привет")
 player.send_dialogue("Привет", "Привет")
 ```
 
-Другие формы: `player.communication.send_dialogue` · `action("player_send_dialogue", ...)`.
+Другие формы записи: `player.communication.send_dialogue` · `action("player_send_dialogue", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `messages` | текст, до 17 | Текст для отправки |
 | `delay` | число | Задержка между сообщениями в тиках |
@@ -489,9 +489,9 @@ player.send_dialogue("Привет", "Привет")
 player.add_advancement("Привет")
 ```
 
-Другие формы: `player.communication.add_advancement` · `action("player_add_advancement", ...)`.
+Другие формы записи: `player.communication.add_advancement` · `action("player_add_advancement", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `id` | текст | ID достижения |
 | `parent` | текст | ID родительского достижения |
@@ -513,7 +513,7 @@ player.add_advancement("Привет")
 player.close_dialog_menu()
 ```
 
-Другие формы: `player.communication.close_dialog_menu` · `action("player_close_dialog_menu", ...)`.
+Другие формы записи: `player.communication.close_dialog_menu` · `action("player_close_dialog_menu", ...)`.
 
 #### `player.set_chat_completions`
 
@@ -523,9 +523,9 @@ player.close_dialog_menu()
 player.set_chat_completions("Привет", "Привет")
 ```
 
-Другие формы: `player.communication.set_chat_completions` · `action("player_set_chat_completions", ...)`.
+Другие формы записи: `player.communication.set_chat_completions` · `action("player_set_chat_completions", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `completions` | текст, до 18 | Подсказки |
 | `setting_mode` | [вариант](../enums.md#enumssetting_mode) | Тип обновления:<br>`ADD` Добавить<br>`SET` Установить<br>`REMOVE` Удалить<br>по умолчанию `ADD` |
@@ -538,9 +538,9 @@ player.set_chat_completions("Привет", "Привет")
 player.stop_sound(sound("minecraft:entity.experience_orb.pickup"), sound("minecraft:entity.experience_orb.pickup"))
 ```
 
-Другие формы: `player.communication.stop_sound` · `action("player_stop_sound", ...)`.
+Другие формы записи: `player.communication.stop_sound` · `action("player_stop_sound", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `sounds` | звук, до 18 | Эффекты для остановки |
 
@@ -552,9 +552,9 @@ player.stop_sound(sound("minecraft:entity.experience_orb.pickup"), sound("minecr
 player.stop_sounds_by_source(enums.source.MASTER)
 ```
 
-Другие формы: `player.communication.stop_sounds_by_source` · `action("player_stop_sounds_by_source", ...)`.
+Другие формы записи: `player.communication.stop_sounds_by_source` · `action("player_stop_sounds_by_source", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `source` | [вариант](../enums.md#enumssource) | Источник звука:<br>`MASTER` Общий (master)<br>`MUSIC` Музыка (music)<br>`RECORD` Музыкальные блоки (record)<br>`WEATHER` Погода (weather)<br>`BLOCK` Блоки (block)<br>`HOSTILE` Враждебные существа (hostile)<br>`NEUTRAL` Дружелюбные существа (neutral)<br>`PLAYER` Игроки (player)<br>`AMBIENT` Окружение (ambient)<br>`VOICE` Голос/Речь (voice)<br>`UI` Интерфейс (ui)<br>по умолчанию `MASTER` |
 
@@ -566,9 +566,9 @@ player.stop_sounds_by_source(enums.source.MASTER)
 player.open_book(item("stone"))
 ```
 
-Другие формы: `player.communication.open_book` · `action("player_open_book", ...)`.
+Другие формы записи: `player.communication.open_book` · `action("player_open_book", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `book` | предмет | Книга для открытия |
 
@@ -580,9 +580,9 @@ player.open_book(item("stone"))
 player.send_advancement(enums.frame.TASK)
 ```
 
-Другие формы: `player.communication.send_advancement` · `action("player_send_advancement", ...)`.
+Другие формы записи: `player.communication.send_advancement` · `action("player_send_advancement", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `frame` | [вариант](../enums.md#enumsframe) | Тип достижения:<br>`TASK` Обычное достижение<br>`CHALLENGE` Испытание<br>`GOAL` Цель<br>по умолчанию `TASK` |
 | `name` | текст | Название достижения |
@@ -596,9 +596,9 @@ player.send_advancement(enums.frame.TASK)
 player.send_message("Привет", "Привет")
 ```
 
-Другие формы: `player.communication.send_message` · `action("player_send_message", ...)`.
+Другие формы записи: `player.communication.send_message` · `action("player_send_message", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `messages` | текст, до 18 | Текст для отправки |
 | `merging` | [вариант](../enums.md#enumsmerging) | Объединение текста:<br>`SPACES` Разделение пробелом<br>`CONCATENATION` Объединение<br>`SEPARATE_LINES` Разделение на строки<br>по умолчанию `SPACES` |
@@ -611,9 +611,9 @@ player.send_message("Привет", "Привет")
 player.send_title("Привет")
 ```
 
-Другие формы: `player.communication.send_title` · `action("player_send_title", ...)`.
+Другие формы записи: `player.communication.send_title` · `action("player_send_title", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `title` | текст | Текст титула |
 | `subtitle` | текст | Текст подтитула |
@@ -629,9 +629,9 @@ player.send_title("Привет")
 player.send_action_bar("Привет", "Привет")
 ```
 
-Другие формы: `player.communication.send_action_bar` · `action("player_send_action_bar", ...)`.
+Другие формы записи: `player.communication.send_action_bar` · `action("player_send_action_bar", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `messages` | текст, до 18 | Сообщения в экшн-баре |
 | `merging` | [вариант](../enums.md#enumsmerging) | Объединение текста:<br>`SPACES` Разделение пробелом<br>`CONCATENATION` Объединение<br>по умолчанию `SPACES` |
@@ -644,7 +644,7 @@ player.send_action_bar("Привет", "Привет")
 player.clear_chat()
 ```
 
-Другие формы: `player.communication.clear_chat` · `action("player_clear_chat", ...)`.
+Другие формы записи: `player.communication.clear_chat` · `action("player_clear_chat", ...)`.
 
 #### `player.show_dialog_menu_from_nbt`
 
@@ -654,9 +654,9 @@ player.clear_chat()
 player.show_dialog_menu_from_nbt("Привет")
 ```
 
-Другие формы: `player.communication.show_dialog_menu_from_nbt` · `action("player_show_dialog_menu_from_nbt", ...)`.
+Другие формы записи: `player.communication.show_dialog_menu_from_nbt` · `action("player_show_dialog_menu_from_nbt", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `dialog_nbt` | текст | NBT-теги диалогового окна |
 
@@ -668,9 +668,9 @@ player.show_dialog_menu_from_nbt("Привет")
 player.show_dialog_menu("Привет")
 ```
 
-Другие формы: `player.communication.show_dialog_menu` · `action("player_show_dialog_menu", ...)`.
+Другие формы записи: `player.communication.show_dialog_menu` · `action("player_show_dialog_menu", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `dialog_id` | текст | ID диалогового окна |
 
@@ -682,7 +682,7 @@ player.show_dialog_menu("Привет")
 player.show_demo_screen()
 ```
 
-Другие формы: `player.communication.show_demo_screen` · `action("player_show_demo_screen", ...)`.
+Другие формы записи: `player.communication.show_demo_screen` · `action("player_show_demo_screen", ...)`.
 
 #### `player.show_win_screen`
 
@@ -694,7 +694,7 @@ player.show_demo_screen()
 player.show_win_screen()
 ```
 
-Другие формы: `player.communication.show_win_screen` · `action("player_show_win_screen", ...)`.
+Другие формы записи: `player.communication.show_win_screen` · `action("player_show_win_screen", ...)`.
 
 #### `player.play_sound`
 
@@ -704,9 +704,9 @@ player.show_win_screen()
 player.play_sound(sound("minecraft:entity.experience_orb.pickup"))
 ```
 
-Другие формы: `player.communication.play_sound` · `action("player_play_sound", ...)`.
+Другие формы записи: `player.communication.play_sound` · `action("player_play_sound", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `sound` | звук | Звук для проигрывания |
 | `location` | местоположение | Местоположение звука |
@@ -721,9 +721,9 @@ player.play_sound(sound("minecraft:entity.experience_orb.pickup"))
 player.play_sound_from_entity(sound("minecraft:entity.experience_orb.pickup"), sound("minecraft:entity.experience_orb.pickup"))
 ```
 
-Другие формы: `player.communication.play_sound_from_entity` · `action("player_play_sound_from_entity", ...)`.
+Другие формы записи: `player.communication.play_sound_from_entity` · `action("player_play_sound_from_entity", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `sounds` | звук, до 21 | Звуки для проигрывания |
 | `name_or_uuid` | текст | Имя или UUID сущности |
@@ -736,9 +736,9 @@ player.play_sound_from_entity(sound("minecraft:entity.experience_orb.pickup"), s
 player.play_sound_sequence(sound("minecraft:entity.experience_orb.pickup"), sound("minecraft:entity.experience_orb.pickup"))
 ```
 
-Другие формы: `player.communication.play_sound_sequence` · `action("player_play_sound_sequence", ...)`.
+Другие формы записи: `player.communication.play_sound_sequence` · `action("player_play_sound_sequence", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `sounds` | звук, до 43 | Звуки для проигрывания |
 | `delay` | число | Задержка в тиках |
@@ -752,9 +752,9 @@ player.play_sound_sequence(sound("minecraft:entity.experience_orb.pickup"), soun
 player.remove_boss_bar("Привет")
 ```
 
-Другие формы: `player.communication.remove_boss_bar` · `action("player_remove_boss_bar", ...)`.
+Другие формы записи: `player.communication.remove_boss_bar` · `action("player_remove_boss_bar", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `id` | текст | ID босс-бара |
 
@@ -766,9 +766,9 @@ player.remove_boss_bar("Привет")
 player.remove_advancements("Привет", "Привет")
 ```
 
-Другие формы: `player.communication.remove_advancements` · `action("player_remove_advancements", ...)`.
+Другие формы записи: `player.communication.remove_advancements` · `action("player_remove_advancements", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `id` | текст, до 27 | ID достижений |
 
@@ -780,9 +780,9 @@ player.remove_advancements("Привет", "Привет")
 player.set_boss_bar("Привет")
 ```
 
-Другие формы: `player.communication.set_boss_bar` · `action("player_set_boss_bar", ...)`.
+Другие формы записи: `player.communication.set_boss_bar` · `action("player_set_boss_bar", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `id` | текст | ID босс-бара |
 | `title` | текст | Текст |
@@ -799,9 +799,9 @@ player.set_boss_bar("Привет")
 player.set_advancement_granted("Привет")
 ```
 
-Другие формы: `player.communication.set_advancement_granted` · `action("player_set_advancement_granted", ...)`.
+Другие формы записи: `player.communication.set_advancement_granted` · `action("player_set_advancement_granted", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `id` | текст | ID достижения |
 | `granted` | [вариант](../enums.md#enumsgranted) | Получено:<br>`TRUE` Да<br>`FALSE` Нет<br>по умолчанию `TRUE` |
@@ -814,9 +814,9 @@ player.set_advancement_granted("Привет")
 player.set_player_list_info("Привет", "Привет")
 ```
 
-Другие формы: `player.communication.set_player_list_info` · `action("player_set_player_list_info", ...)`.
+Другие формы записи: `player.communication.set_player_list_info` · `action("player_set_player_list_info", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `text` | текст, до 16 | Текст в списке игроков |
 | `position` | [вариант](../enums.md#enumsposition) | Позиция:<br>`HEADER` Сверху<br>`FOOTER` Снизу<br>по умолчанию `HEADER` |
@@ -834,9 +834,9 @@ player.set_player_list_info("Привет", "Привет")
 player.launch_projectile(item("stone"))
 ```
 
-Другие формы: `player.world.launch_projectile` · `action("player_launch_projectile", ...)`.
+Другие формы записи: `player.world.launch_projectile` · `action("player_launch_projectile", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `projectile` | предмет | Снаряд для запуска |
 | `location` | местоположение | Место запуска |
@@ -855,9 +855,9 @@ player.launch_projectile(item("stone"))
 player.set_block_opened_state(location(0, 64, 0))
 ```
 
-Другие формы: `player.world.set_block_opened_state` · `action("player_set_block_opened_state", ...)`.
+Другие формы записи: `player.world.set_block_opened_state` · `action("player_set_block_opened_state", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `location` | местоположение | Местоположение блока |
 | `is_opened` | [вариант](../enums.md#enumsis_opened) | Состояние:<br>`TRUE` Открытый<br>`FALSE` Закрытый<br>по умолчанию `TRUE` |
@@ -870,9 +870,9 @@ player.set_block_opened_state(location(0, 64, 0))
 player.shift_world_border(1)
 ```
 
-Другие формы: `player.world.shift_world_border` · `action("player_shift_world_border", ...)`.
+Другие формы записи: `player.world.shift_world_border` · `action("player_shift_world_border", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `old_size` | число | Старый размер границы мира |
 | `size` | число | Новый размер границы мира |
@@ -886,9 +886,9 @@ player.shift_world_border(1)
 player.send_break_animation(location(0, 64, 0), location(0, 64, 0))
 ```
 
-Другие формы: `player.world.send_break_animation` · `action("player_send_break_animation", ...)`.
+Другие формы записи: `player.world.send_break_animation` · `action("player_send_break_animation", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `locations` | местоположение, до 14 | Местоположения блоков |
 | `stage` | число | Уровень разрушения блока (от 0 до 10) |
@@ -901,9 +901,9 @@ player.send_break_animation(location(0, 64, 0), location(0, 64, 0))
 player.display_end_gateway_beam(location(0, 64, 0))
 ```
 
-Другие формы: `player.world.display_end_gateway_beam` · `action("player_display_end_gateway_beam", ...)`.
+Другие формы записи: `player.world.display_end_gateway_beam` · `action("player_display_end_gateway_beam", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `location` | местоположение | Местоположение луча |
 | `color` | [вариант](../enums.md#enumscolor) | Цвет луча:<br>`LIGHT_PURPLE` Светло-фиолетовый<br>`DARK_PURPLE` Тёмно-фиолетовый<br>по умолчанию `LIGHT_PURPLE` |
@@ -918,9 +918,9 @@ player.display_end_gateway_beam(location(0, 64, 0))
 player.display_pick_up_animation("Привет")
 ```
 
-Другие формы: `player.world.display_pick_up_animation` · `action("player_display_pick_up_animation", ...)`.
+Другие формы записи: `player.world.display_pick_up_animation` · `action("player_display_pick_up_animation", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `collected_name_or_uuid` | текст | Имя или UUID поднимаемой сущности |
 | `collector_name_or_uuid` | текст | Имя или UUID сущности, которая поднимает |
@@ -934,9 +934,9 @@ player.display_pick_up_animation("Привет")
 player.display_block(location(0, 64, 0), location(0, 64, 0))
 ```
 
-Другие формы: `player.world.display_block` · `action("player_display_block", ...)`.
+Другие формы записи: `player.world.display_block` · `action("player_display_block", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `location` | местоположение, до 27 | Местоположения блоков |
 | `block` | блок | Блок, который требуется отобразить |
@@ -953,9 +953,9 @@ player.display_block(location(0, 64, 0), location(0, 64, 0))
 player.display_hologram(location(0, 64, 0))
 ```
 
-Другие формы: `player.world.display_hologram` · `action("player_display_hologram", ...)`.
+Другие формы записи: `player.world.display_hologram` · `action("player_display_hologram", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `location` | местоположение | Местоположение голограммы |
 | `text` | текст | Текст голограммы |
@@ -970,9 +970,9 @@ player.display_hologram(location(0, 64, 0))
 player.show_debug_marker(location(0, 64, 0))
 ```
 
-Другие формы: `player.world.show_debug_marker` · `action("player_show_debug_marker", ...)`.
+Другие формы записи: `player.world.show_debug_marker` · `action("player_show_debug_marker", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `location` | местоположение | Местоположение появления |
 | `name` | текст | Отображаемое имя |
@@ -990,9 +990,9 @@ player.show_debug_marker(location(0, 64, 0))
 player.display_sign_text(location(0, 64, 0))
 ```
 
-Другие формы: `player.world.display_sign_text` · `action("player_display_sign_text", ...)`.
+Другие формы записи: `player.world.display_sign_text` · `action("player_display_sign_text", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `location` | местоположение | Местоположение таблички |
 | `line_1` | текст | Первая строка таблички |
@@ -1012,9 +1012,9 @@ player.display_sign_text(location(0, 64, 0))
 player.display_bell_ring(location(0, 64, 0))
 ```
 
-Другие формы: `player.world.display_bell_ring` · `action("player_display_bell_ring", ...)`.
+Другие формы записи: `player.world.display_bell_ring` · `action("player_display_bell_ring", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `location` | местоположение | Местоположение колокола |
 | `direction` | [вариант](../enums.md#enumsdirection) | Направление удара:<br>`DOWN` Вниз (down)<br>`NORTH` Север (north)<br>`SOUTH` Юг (south)<br>`WEST` Запад (west)<br>`EAST` Восток (east)<br>по умолчанию `DOWN` |
@@ -1027,7 +1027,7 @@ player.display_bell_ring(location(0, 64, 0))
 player.remove_world_border()
 ```
 
-Другие формы: `player.world.remove_world_border` · `action("player_remove_world_border", ...)`.
+Другие формы записи: `player.world.remove_world_border` · `action("player_remove_world_border", ...)`.
 
 #### `player.reset_weather`
 
@@ -1037,7 +1037,7 @@ player.remove_world_border()
 player.reset_weather()
 ```
 
-Другие формы: `player.world.reset_weather` · `action("player_reset_weather", ...)`.
+Другие формы записи: `player.world.reset_weather` · `action("player_reset_weather", ...)`.
 
 #### `player.remove_display_blocks`
 
@@ -1047,9 +1047,9 @@ player.reset_weather()
 player.remove_display_blocks(location(0, 64, 0))
 ```
 
-Другие формы: `player.world.remove_display_blocks` · `action("player_remove_display_blocks", ...)`.
+Другие формы записи: `player.world.remove_display_blocks` · `action("player_remove_display_blocks", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `pos_1` | местоположение | Местоположение первого угла |
 | `pos_2` | местоположение | Местоположение второго угла |
@@ -1062,9 +1062,9 @@ player.remove_display_blocks(location(0, 64, 0))
 player.hide_entity("Привет", "Привет")
 ```
 
-Другие формы: `player.world.hide_entity` · `action("player_hide_entity", ...)`.
+Другие формы записи: `player.world.hide_entity` · `action("player_hide_entity", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `name_or_uuid` | текст, до 14 | Имена или UUID сущностей |
 | `hide` | [вариант](../enums.md#enumshide) | Скрытие:<br>`TRUE` Включить<br>`FALSE` Выключить<br>по умолчанию `TRUE` |
@@ -1077,7 +1077,7 @@ player.hide_entity("Привет", "Привет")
 player.clear_debug_markers()
 ```
 
-Другие формы: `player.world.clear_debug_markers` · `action("player_clear_debug_markers", ...)`.
+Другие формы записи: `player.world.clear_debug_markers` · `action("player_clear_debug_markers", ...)`.
 
 #### `player.set_time`
 
@@ -1087,9 +1087,9 @@ player.clear_debug_markers()
 player.set_time(1)
 ```
 
-Другие формы: `player.world.set_time` · `action("player_set_time", ...)`.
+Другие формы записи: `player.world.set_time` · `action("player_set_time", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `time` | число | Время в тиках |
 
@@ -1101,9 +1101,9 @@ player.set_time(1)
 player.set_world_border(location(0, 64, 0))
 ```
 
-Другие формы: `player.world.set_world_border` · `action("player_set_world_border", ...)`.
+Другие формы записи: `player.world.set_world_border` · `action("player_set_world_border", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `center` | местоположение | Центр границы мира |
 | `size` | число | Размер границы мира |
@@ -1117,9 +1117,9 @@ player.set_world_border(location(0, 64, 0))
 player.set_fog_distance(1)
 ```
 
-Другие формы: `player.world.set_fog_distance` · `action("player_set_fog_distance", ...)`.
+Другие формы записи: `player.world.set_fog_distance` · `action("player_set_fog_distance", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `distance` | число | Дистанция прорисовки в чанках (2-32) |
 
@@ -1131,9 +1131,9 @@ player.set_fog_distance(1)
 player.set_simulation_distance(1)
 ```
 
-Другие формы: `player.world.set_simulation_distance` · `action("player_set_simulation_distance", ...)`.
+Другие формы записи: `player.world.set_simulation_distance` · `action("player_set_simulation_distance", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `distance` | число | Дистанция симуляции в чанках (2-32) |
 
@@ -1145,9 +1145,9 @@ player.set_simulation_distance(1)
 player.set_weather(enums.weather_type.DOWNFALL)
 ```
 
-Другие формы: `player.world.set_weather` · `action("player_set_weather", ...)`.
+Другие формы записи: `player.world.set_weather` · `action("player_set_weather", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `weather_type` | [вариант](../enums.md#enumsweather_type) | Тип погоды:<br>`DOWNFALL` Дождливая<br>`CLEAR` Солнечная<br>по умолчанию `DOWNFALL` |
 
@@ -1159,9 +1159,9 @@ player.set_weather(enums.weather_type.DOWNFALL)
 player.set_entity_glowing("Привет", "Привет")
 ```
 
-Другие формы: `player.world.set_entity_glowing` · `action("player_set_entity_glowing", ...)`.
+Другие формы записи: `player.world.set_entity_glowing` · `action("player_set_entity_glowing", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `name_or_uuid` | текст, до 14 | Имена или UUID сущностей |
 | `color` | [вариант](../enums.md#enumscolor) | Цвет свечения:<br>`WHITE` Белый<br>`GRAY` Светло-серый<br>`DARK_GRAY` Серый<br>`BLACK` Чёрный<br>`DARK_RED` Тёмно-красный<br>`RED` Красный<br>`GOLD` Золотой<br>`YELLOW` Жёлтый<br>`GREEN` Зелёный<br>`DARK_GREEN` Тёмно-зелёный<br>`DARK_AQUA` Бирюзовый<br>`AQUA` Светло-синий<br>`BLUE` Синий<br>`DARK_BLUE` Тёмно-синий<br>`DARK_PURPLE` Тёмно-фиолетовый<br>`PURPLE` Фиолетовый<br>по умолчанию `WHITE` |
@@ -1175,9 +1175,9 @@ player.set_entity_glowing("Привет", "Привет")
 player.set_tick_rate(1)
 ```
 
-Другие формы: `player.world.set_tick_rate` · `action("player_set_tick_rate", ...)`.
+Другие формы записи: `player.world.set_tick_rate` · `action("player_set_tick_rate", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `tick_rate` | число | Тик-рейт |
 
@@ -1191,9 +1191,9 @@ player.set_tick_rate(1)
 player.set_thunder_level(1)
 ```
 
-Другие формы: `player.world.set_thunder_level` · `action("player_set_thunder_level", ...)`.
+Другие формы записи: `player.world.set_thunder_level` · `action("player_set_thunder_level", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `thunder_level` | число | Уровень грозы (от 0 до 100) |
 
@@ -1205,9 +1205,9 @@ player.set_thunder_level(1)
 player.set_rain_level(1)
 ```
 
-Другие формы: `player.world.set_rain_level` · `action("player_set_rain_level", ...)`.
+Другие формы записи: `player.world.set_rain_level` · `action("player_set_rain_level", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `rain_level` | число | Уровень дождя (от 0 до 100) |
 
@@ -1219,9 +1219,9 @@ player.set_rain_level(1)
 player.set_compass_target(location(0, 64, 0))
 ```
 
-Другие формы: `player.world.set_compass_target` · `action("player_set_compass_target", ...)`.
+Другие формы записи: `player.world.set_compass_target` · `action("player_set_compass_target", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `location` | местоположение | Цель компаса |
 
@@ -1237,9 +1237,9 @@ player.set_compass_target(location(0, 64, 0))
 player.set_nametag_visible(enums.visible.TRUE)
 ```
 
-Другие формы: `player.settings.set_nametag_visible` · `action("player_set_nametag_visible", ...)`.
+Другие формы записи: `player.settings.set_nametag_visible` · `action("player_set_nametag_visible", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `visible` | [вариант](../enums.md#enumsvisible) | Отображение ника:<br>`TRUE` Отображать<br>`FALSE` Не отображать<br>по умолчанию `TRUE` |
 
@@ -1251,9 +1251,9 @@ player.set_nametag_visible(enums.visible.TRUE)
 player.allow_placing_breaking_blocks(enums.allow.TRUE)
 ```
 
-Другие формы: `player.settings.allow_placing_breaking_blocks` · `action("player_allow_placing_breaking_blocks", ...)`.
+Другие формы записи: `player.settings.allow_placing_breaking_blocks` · `action("player_allow_placing_breaking_blocks", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `allow` | [вариант](../enums.md#enumsallow) | Разрешить:<br>`TRUE` Да<br>`FALSE` Нет<br>по умолчанию `TRUE` |
 | `blocks` | блок, до 18 | Блоки |
@@ -1268,7 +1268,7 @@ player.allow_placing_breaking_blocks(enums.allow.TRUE)
 player.reset_waypoint_color()
 ```
 
-Другие формы: `player.settings.reset_waypoint_color` · `action("player_reset_waypoint_color", ...)`.
+Другие формы записи: `player.settings.reset_waypoint_color` · `action("player_reset_waypoint_color", ...)`.
 
 #### `player.set_default_visible`
 
@@ -1280,9 +1280,9 @@ player.reset_waypoint_color()
 player.set_default_visible(enums.default_visible.TRUE)
 ```
 
-Другие формы: `player.settings.set_default_visible` · `action("player_set_default_visible", ...)`.
+Другие формы записи: `player.settings.set_default_visible` · `action("player_set_default_visible", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `default_visible` | [вариант](../enums.md#enumsdefault_visible) | Видимость:<br>`TRUE` Видимый<br>`FALSE` Невидимый<br>по умолчанию `FALSE` |
 
@@ -1294,9 +1294,9 @@ player.set_default_visible(enums.default_visible.TRUE)
 player.set_death_drops(enums.death_drops.TRUE)
 ```
 
-Другие формы: `player.settings.set_death_drops` · `action("player_set_death_drops", ...)`.
+Другие формы записи: `player.settings.set_death_drops` · `action("player_set_death_drops", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `death_drops` | [вариант](../enums.md#enumsdeath_drops) | Выпадение предметов:<br>`TRUE` Выпадают<br>`FALSE` Не выпадают<br>по умолчанию `TRUE` |
 
@@ -1308,9 +1308,9 @@ player.set_death_drops(enums.death_drops.TRUE)
 player.set_instant_respawn(enums.instant_respawn.TRUE)
 ```
 
-Другие формы: `player.settings.set_instant_respawn` · `action("player_set_instant_respawn", ...)`.
+Другие формы записи: `player.settings.set_instant_respawn` · `action("player_set_instant_respawn", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `instant_respawn` | [вариант](../enums.md#enumsinstant_respawn) | Мгновенное возрождение:<br>`TRUE` Включено<br>`FALSE` Выключено<br>по умолчанию `TRUE` |
 
@@ -1322,9 +1322,9 @@ player.set_instant_respawn(enums.instant_respawn.TRUE)
 player.set_spawn_point(location(0, 64, 0))
 ```
 
-Другие формы: `player.settings.set_spawn_point` · `action("player_set_spawn_point", ...)`.
+Другие формы записи: `player.settings.set_spawn_point` · `action("player_set_spawn_point", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `spawn_point` | местоположение | Местоположение возрождения |
 
@@ -1336,9 +1336,9 @@ player.set_spawn_point(location(0, 64, 0))
 player.set_pvp(enums.pvp.TRUE)
 ```
 
-Другие формы: `player.settings.set_pvp` · `action("player_set_pvp", ...)`.
+Другие формы записи: `player.settings.set_pvp` · `action("player_set_pvp", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `pvp` | [вариант](../enums.md#enumspvp) | Может атаковать:<br>`TRUE` Да<br>`FALSE` Нет<br>по умолчанию `TRUE` |
 
@@ -1350,9 +1350,9 @@ player.set_pvp(enums.pvp.TRUE)
 player.set_allow_flying(enums.allow_flying.TRUE)
 ```
 
-Другие формы: `player.settings.set_allow_flying` · `action("player_set_allow_flying", ...)`.
+Другие формы записи: `player.settings.set_allow_flying` · `action("player_set_allow_flying", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `allow_flying` | [вариант](../enums.md#enumsallow_flying) | Может летать:<br>`TRUE` Да<br>`FALSE` Нет<br>по умолчанию `TRUE` |
 
@@ -1364,9 +1364,9 @@ player.set_allow_flying(enums.allow_flying.TRUE)
 player.set_gamemode(enums.gamemode.SURVIVAL)
 ```
 
-Другие формы: `player.settings.set_gamemode` · `action("player_set_gamemode", ...)`.
+Другие формы записи: `player.settings.set_gamemode` · `action("player_set_gamemode", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `gamemode` | [вариант](../enums.md#enumsgamemode) | Режим игры:<br>`SURVIVAL` Выживание<br>`CREATIVE` Творческий<br>`ADVENTURE` Приключение<br>`SPECTATOR` Наблюдатель<br>по умолчанию `SURVIVAL` |
 | `flight_mode` | [вариант](../enums.md#enumsflight_mode) | Режим полёта:<br>`RESPECT_GAMEMODE` Учитывать режим игры<br>`KEEP_ORIGINAL` Оставить изначальный<br>по умолчанию `RESPECT_GAMEMODE` |
@@ -1379,9 +1379,9 @@ player.set_gamemode(enums.gamemode.SURVIVAL)
 player.set_collidable(enums.collidable.TRUE)
 ```
 
-Другие формы: `player.settings.set_collidable` · `action("player_set_collidable", ...)`.
+Другие формы записи: `player.settings.set_collidable` · `action("player_set_collidable", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `collidable` | [вариант](../enums.md#enumscollidable) | Режим столкновения:<br>`TRUE` Сталкивается с другими сущностями<br>`FALSE` Не сталкивается с другими сущностями<br>по умолчанию `TRUE` |
 
@@ -1393,9 +1393,9 @@ player.set_collidable(enums.collidable.TRUE)
 player.set_inventory_kept(enums.kept.TRUE)
 ```
 
-Другие формы: `player.settings.set_inventory_kept` · `action("player_set_inventory_kept", ...)`.
+Другие формы записи: `player.settings.set_inventory_kept` · `action("player_set_inventory_kept", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `kept` | [вариант](../enums.md#enumskept) | Сохранение инвентаря:<br>`TRUE` Включено<br>`FALSE` Выключено<br>по умолчанию `TRUE` |
 
@@ -1411,9 +1411,9 @@ player.set_inventory_kept(enums.kept.TRUE)
 player.set_waypoint_style("Привет")
 ```
 
-Другие формы: `player.settings.set_waypoint_style` · `action("player_set_waypoint_style", ...)`.
+Другие формы записи: `player.settings.set_waypoint_style` · `action("player_set_waypoint_style", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `style` | текст | Ключ стиля |
 
@@ -1427,9 +1427,9 @@ player.set_waypoint_style("Привет")
 player.set_waypoint_color(1)
 ```
 
-Другие формы: `player.settings.set_waypoint_color` · `action("player_set_waypoint_color", ...)`.
+Другие формы записи: `player.settings.set_waypoint_color` · `action("player_set_waypoint_color", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `red` | число | Красный (0-100) |
 | `green` | число | Зелёный (0-100) |
@@ -1447,9 +1447,9 @@ player.set_waypoint_color(1)
 player.give_potion_effect(potion("minecraft:speed", duration=100), potion("minecraft:speed", duration=100))
 ```
 
-Другие формы: `player.parameters.give_potion_effect` · `action("player_give_potion_effect", ...)`.
+Другие формы записи: `player.parameters.give_potion_effect` · `action("player_give_potion_effect", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `potions` | зелье, до 18 | Эффекты для выдачи |
 | `overwrite` | [вариант](../enums.md#enumsoverwrite) | Перезаписывать существующие эффекты:<br>`TRUE` Да<br>`FALSE` Нет<br>по умолчанию `TRUE` |
@@ -1464,9 +1464,9 @@ player.give_potion_effect(potion("minecraft:speed", duration=100), potion("minec
 player.heal(1)
 ```
 
-Другие формы: `player.parameters.heal` · `action("player_heal", ...)`.
+Другие формы записи: `player.parameters.heal` · `action("player_heal", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `heal` | число | Количество половинок сердец для исцеления |
 
@@ -1478,9 +1478,9 @@ player.heal(1)
 player.damage(1)
 ```
 
-Другие формы: `player.parameters.damage` · `action("player_damage", ...)`.
+Другие формы записи: `player.parameters.damage` · `action("player_damage", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `damage` | число | Количество урона |
 | `source` | текст | Источник урона (имя или UUID сущности) |
@@ -1493,7 +1493,7 @@ player.damage(1)
 player.clear_potion_effects()
 ```
 
-Другие формы: `player.parameters.clear_potion_effects` · `action("player_clear_potion_effects", ...)`.
+Другие формы записи: `player.parameters.clear_potion_effects` · `action("player_clear_potion_effects", ...)`.
 
 #### `player.set_fire_ticks`
 
@@ -1503,9 +1503,9 @@ player.clear_potion_effects()
 player.set_fire_ticks(1)
 ```
 
-Другие формы: `player.parameters.set_fire_ticks` · `action("player_set_fire_ticks", ...)`.
+Другие формы записи: `player.parameters.set_fire_ticks` · `action("player_set_fire_ticks", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `ticks` | число | Длительность (в тиках) |
 
@@ -1517,9 +1517,9 @@ player.set_fire_ticks(1)
 x = player.get_attribute(enums.attribute_type.GENERIC_MAX_HEALTH)
 ```
 
-Другие формы: `player.parameters.get_attribute` · `action("player_get_attribute", ...)`.
+Другие формы записи: `player.parameters.get_attribute` · `action("player_get_attribute", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `attribute_type` | [вариант](../enums.md#enumsattribute_type) | Тип атрибута:<br>`GENERIC_MAX_HEALTH` Максимальное здоровье (generic.max_health)<br>`GENERIC_MAX_ABSORPTION` Максимальное поглощение (generic.max_absorption)<br>`GENERIC_FOLLOW_RANGE` Расстояние следования (generic.follow_range)<br>`GENERIC_KNOCKBACK_RESISTANCE` Сопротивление отталкиванию (generic.knockback_resistance)<br>`GENERIC_MOVEMENT_SPEED` Скорость передвижения (generic.movement_speed)<br>`GENERIC_FLYING_SPEED` Скорость полёта (generic.flying_speed)<br>`GENERIC_ATTACK_DAMAGE` Урон атаки (generic.attack_damage)<br>`GENERIC_ATTACK_KNOCKBACK` Отталкивание атаки (generic.attack_knockback)<br>`GENERIC_ATTACK_SPEED` Скорость атаки (generic.attack_speed)<br>`GENERIC_ARMOR` Очки защиты (generic.armor)<br>`GENERIC_ARMOR_TOUGHNESS` Очки плотности защиты (generic.armor_toughness)<br>`GENERIC_LUCK` Удача (generic.luck)<br>`GENERIC_JUMP_STRENGTH` Сила прыжка<br>`ZOMBIE_SPAWN_REINFORCEMENTS` Шанс подкрепления зомби (zombie.spawn_reinforcements)<br>`GENERIC_FALL_DAMAGE_MULTIPLIER` Множитель урона от падения<br>`GENERIC_SAFE_FALL_DISTANCE` Безопасная высота падения<br>`GENERIC_SCALE` Масштаб<br>`GENERIC_STEP_HEIGHT` Высота шага<br>`GENERIC_GRAVITY` Гравитация<br>`PLAYER_BLOCK_INTERACTION_RANGE` Расстояние взаимодействия с блоками<br>`PLAYER_ENTITY_INTERACTION_RANGE` Расстояние взаимодействия с сущностями<br>`PLAYER_BLOCK_BREAK_SPEED` Скорость ломания блоков<br>`GENERIC_BURNING_TIME` Время горения<br>`GENERIC_EXPLOSION_KNOCKBACK_RESISTANCE` Сопротивление отталкиванию от взрывов<br>`GENERIC_MOVEMENT_EFFICIENCY` Скорость передвижения по замедляющим блокам<br>`GENERIC_OXYGEN_BONUS` Воздух под водой<br>`GENERIC_WATER_MOVEMENT_EFFICIENCY` Скорость передвижения под водой<br>`PLAYER_MINING_EFFICIENCY` Скорость копания<br>`PLAYER_SNEAKING_SPEED` Скорость передвижения крадучись<br>`PLAYER_SUBMERGED_MINING_SPEED` Скорость копания под водой<br>`PLAYER_SWEEPING_DAMAGE_RATIO` Коэффициент урона разящего удара<br>`TEMP_RANGE` Расстояние приманивания<br>`WAYPOINT_TRANSMIT_RANGE` Расстояние передачи локатором (waypoint_transmit_range)<br>`WAYPOINT_RECEIVE_RANGE` Расстояние улавливания локатора (waypoint_receive_range)<br>`CAMERA_DISTANCE` Расстояние камеры при виде от третьего лица<br>`BOUNCINESS` Упругость<br>`FRICTION_MODIFIER` Трение<br>`AIR_DRAG_MODIFIER` Сопротивление воздуха<br>`NAME_TAG_DISTANCE` Дальность видимости ника<br>`BELOW_NAME_DISTANCE` Дальность видимости строки под ником<br>по умолчанию `GENERIC_MAX_HEALTH` |
@@ -1533,9 +1533,9 @@ x = player.get_attribute(enums.attribute_type.GENERIC_MAX_HEALTH)
 player.give_experience(1)
 ```
 
-Другие формы: `player.parameters.give_experience` · `action("player_give_experience", ...)`.
+Другие формы записи: `player.parameters.give_experience` · `action("player_give_experience", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `experience` | число | Количество для прибавки |
 | `mode` | [вариант](../enums.md#enumsmode) | Тип прибавления:<br>`POINTS` Как очки опыта<br>`LEVEL` Как уровень<br>`LEVEL_PERCENTAGE` Как доля уровня<br>по умолчанию `POINTS` |
@@ -1548,9 +1548,9 @@ player.give_experience(1)
 player.remove_potion_effect(potion("minecraft:speed", duration=100), potion("minecraft:speed", duration=100))
 ```
 
-Другие формы: `player.parameters.remove_potion_effect` · `action("player_remove_potion_effect", ...)`.
+Другие формы записи: `player.parameters.remove_potion_effect` · `action("player_remove_potion_effect", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `potions` | зелье, до 18 | Эффекты для удаления |
 
@@ -1562,9 +1562,9 @@ player.remove_potion_effect(potion("minecraft:speed", duration=100), potion("min
 player.set_attribute(1)
 ```
 
-Другие формы: `player.parameters.set_attribute` · `action("player_set_attribute", ...)`.
+Другие формы записи: `player.parameters.set_attribute` · `action("player_set_attribute", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `value` | число | Значение атрибута |
 | `attribute_type` | [вариант](../enums.md#enumsattribute_type) | Тип атрибута:<br>`GENERIC_MAX_HEALTH` Максимальное здоровье (generic.max_health)<br>`GENERIC_MAX_ABSORPTION` Максимальное поглощение (generic.max_absorption)<br>`GENERIC_FOLLOW_RANGE` Расстояние следования (generic.follow_range)<br>`GENERIC_KNOCKBACK_RESISTANCE` Сопротивление отталкиванию (generic.knockback_resistance)<br>`GENERIC_MOVEMENT_SPEED` Скорость передвижения (generic.movement_speed)<br>`GENERIC_FLYING_SPEED` Скорость полёта (generic.flying_speed)<br>`GENERIC_ATTACK_DAMAGE` Урон атаки (generic.attack_damage)<br>`GENERIC_ATTACK_KNOCKBACK` Отталкивание атаки (generic.attack_knockback)<br>`GENERIC_ATTACK_SPEED` Скорость атаки (generic.attack_speed)<br>`GENERIC_ARMOR` Очки защиты (generic.armor)<br>`GENERIC_ARMOR_TOUGHNESS` Очки плотности защиты (generic.armor_toughness)<br>`GENERIC_LUCK` Удача (generic.luck)<br>`GENERIC_JUMP_STRENGTH` Сила прыжка<br>`ZOMBIE_SPAWN_REINFORCEMENTS` Шанс подкрепления зомби<br>`GENERIC_FALL_DAMAGE_MULTIPLIER` Множитель урона от падения<br>`GENERIC_SAFE_FALL_DISTANCE` Безопасная высота падения<br>`GENERIC_SCALE` Масштаб<br>`GENERIC_STEP_HEIGHT` Высота шага<br>`GENERIC_GRAVITY` Гравитация<br>`PLAYER_BLOCK_INTERACTION_RANGE` Расстояние взаимодействия с блоками<br>`PLAYER_ENTITY_INTERACTION_RANGE` Расстояние взаимодействия с сущностями<br>`PLAYER_BLOCK_BREAK_SPEED` Скорость ломания блоков<br>`GENERIC_BURNING_TIME` Время горения<br>`GENERIC_EXPLOSION_KNOCKBACK_RESISTANCE` Сопротивление отталкиванию от взрывов<br>`GENERIC_MOVEMENT_EFFICIENCY` Скорость передвижения по замедляющим блокам<br>`GENERIC_OXYGEN_BONUS` Воздух под водой<br>`GENERIC_WATER_MOVEMENT_EFFICIENCY` Скорость передвижения под водой<br>`PLAYER_MINING_EFFICIENCY` Скорость копания<br>`PLAYER_SNEAKING_SPEED` Скорость передвижения крадучись<br>`PLAYER_SUBMERGED_MINING_SPEED` Скорость копания под водой<br>`PLAYER_SWEEPING_DAMAGE_RATIO` Коэффициент урона разящего удара<br>`TEMP_RANGE` Расстояние приманивания<br>`WAYPOINT_TRANSMIT_RANGE` Расстояние передачи локатором (waypoint_transmit_range)<br>`WAYPOINT_RECEIVE_RANGE` Расстояние улавливания локатора (waypoint_receive_range)<br>`CAMERA_DISTANCE` Расстояние камеры при виде от третьего лица<br>`BOUNCINESS` Упругость<br>`FRICTION_MODIFIER` Трение<br>`AIR_DRAG_MODIFIER` Сопротивление воздуха<br>`NAME_TAG_DISTANCE` Дальность видимости ника<br>`BELOW_NAME_DISTANCE` Дальность видимости строки под ником<br>по умолчанию `GENERIC_MAX_HEALTH` |
@@ -1577,9 +1577,9 @@ player.set_attribute(1)
 player.set_freeze_ticks(1)
 ```
 
-Другие формы: `player.parameters.set_freeze_ticks` · `action("player_set_freeze_ticks", ...)`.
+Другие формы записи: `player.parameters.set_freeze_ticks` · `action("player_set_freeze_ticks", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `ticks` | число | Время заморозки в тиках |
 | `ticking_locked` | [вариант](../enums.md#enumsticking_locked) | Блокировка состояния (время не будет изменяться):<br>`TRUE` Включить<br>`FALSE` Выключить<br>по умолчанию `TRUE` |
@@ -1592,9 +1592,9 @@ player.set_freeze_ticks(1)
 player.set_food(1)
 ```
 
-Другие формы: `player.parameters.set_food` · `action("player_set_food", ...)`.
+Другие формы записи: `player.parameters.set_food` · `action("player_set_food", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `food` | число | Уровень голода |
 | `mode` | [вариант](../enums.md#enumsmode) | Режим установки:<br>`SET` Установка<br>`ADD` Прибавление<br>по умолчанию `SET` |
@@ -1607,9 +1607,9 @@ player.set_food(1)
 player.set_fall_distance(1)
 ```
 
-Другие формы: `player.parameters.set_fall_distance` · `action("player_set_fall_distance", ...)`.
+Другие формы записи: `player.parameters.set_fall_distance` · `action("player_set_fall_distance", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `distance` | число | Дистанция падения |
 
@@ -1621,9 +1621,9 @@ player.set_fall_distance(1)
 player.set_invulnerability_ticks(1)
 ```
 
-Другие формы: `player.parameters.set_invulnerability_ticks` · `action("player_set_invulnerability_ticks", ...)`.
+Другие формы записи: `player.parameters.set_invulnerability_ticks` · `action("player_set_invulnerability_ticks", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `ticks` | число | Длительность неуязвимости (в тиках) |
 
@@ -1635,9 +1635,9 @@ player.set_invulnerability_ticks(1)
 player.set_absorption_health(1)
 ```
 
-Другие формы: `player.parameters.set_absorption_health` · `action("player_set_absorption_health", ...)`.
+Другие формы записи: `player.parameters.set_absorption_health` · `action("player_set_absorption_health", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `health` | число | Количество дополнительного здоровья |
 
@@ -1649,9 +1649,9 @@ player.set_absorption_health(1)
 player.set_health(1)
 ```
 
-Другие формы: `player.parameters.set_health` · `action("player_set_health", ...)`.
+Другие формы записи: `player.parameters.set_health` · `action("player_set_health", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `health` | число | Количество здоровья |
 
@@ -1665,9 +1665,9 @@ player.set_health(1)
 player.set_death_screen_score(1)
 ```
 
-Другие формы: `player.parameters.set_death_screen_score` · `action("player_set_death_screen_score", ...)`.
+Другие формы записи: `player.parameters.set_death_screen_score` · `action("player_set_death_screen_score", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `score` | число | Количество очков |
 
@@ -1679,9 +1679,9 @@ player.set_death_screen_score(1)
 player.set_max_health(1)
 ```
 
-Другие формы: `player.parameters.set_max_health` · `action("player_set_max_health", ...)`.
+Другие формы записи: `player.parameters.set_max_health` · `action("player_set_max_health", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `health` | число | Максимальное количество здоровья |
 | `heal` | [вариант](../enums.md#enumsheal) | Исцелить игрока:<br>`TRUE` Да<br>`FALSE` Нет<br>по умолчанию `TRUE` |
@@ -1694,9 +1694,9 @@ player.set_max_health(1)
 player.set_max_invulnerability_ticks(1)
 ```
 
-Другие формы: `player.parameters.set_max_invulnerability_ticks` · `action("player_set_max_invulnerability_ticks", ...)`.
+Другие формы записи: `player.parameters.set_max_invulnerability_ticks` · `action("player_set_max_invulnerability_ticks", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `ticks` | число | Длительность (в тиках) |
 
@@ -1708,9 +1708,9 @@ player.set_max_invulnerability_ticks(1)
 player.set_saturation(1)
 ```
 
-Другие формы: `player.parameters.set_saturation` · `action("player_set_saturation", ...)`.
+Другие формы записи: `player.parameters.set_saturation` · `action("player_set_saturation", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `saturation` | число | Уровень насыщения |
 | `mode` | [вариант](../enums.md#enumsmode) | Режим установки:<br>`SET` Установка<br>`ADD` Прибавление<br>по умолчанию `SET` |
@@ -1723,9 +1723,9 @@ player.set_saturation(1)
 player.set_experience(1)
 ```
 
-Другие формы: `player.parameters.set_experience` · `action("player_set_experience", ...)`.
+Другие формы записи: `player.parameters.set_experience` · `action("player_set_experience", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `experience` | число | Количество для установки |
 | `mode` | [вариант](../enums.md#enumsmode) | Тип установки:<br>`POINTS` Как очки опыта<br>`LEVEL` Как уровень<br>`LEVEL_PERCENTAGE` Как доля уровня (от 0 до 1)<br>по умолчанию `POINTS` |
@@ -1738,9 +1738,9 @@ player.set_experience(1)
 player.set_air_ticks(1)
 ```
 
-Другие формы: `player.parameters.set_air_ticks` · `action("player_set_air_ticks", ...)`.
+Другие формы записи: `player.parameters.set_air_ticks` · `action("player_set_air_ticks", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `ticks` | число | Количество оставшегося воздуха (в тиках) |
 
@@ -1752,9 +1752,9 @@ player.set_air_ticks(1)
 player.set_enchantment_seed(1)
 ```
 
-Другие формы: `player.parameters.set_enchantment_seed` · `action("player_set_enchantment_seed", ...)`.
+Другие формы записи: `player.parameters.set_enchantment_seed` · `action("player_set_enchantment_seed", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `seed` | число | Сид зачарований |
 
@@ -1766,9 +1766,9 @@ player.set_enchantment_seed(1)
 player.set_attack_speed(1)
 ```
 
-Другие формы: `player.parameters.set_attack_speed` · `action("player_set_attack_speed", ...)`.
+Другие формы записи: `player.parameters.set_attack_speed` · `action("player_set_attack_speed", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `speed` | число | Скорость атаки |
 
@@ -1782,9 +1782,9 @@ player.set_attack_speed(1)
 player.set_starvation_rate(1)
 ```
 
-Другие формы: `player.parameters.set_starvation_rate` · `action("player_set_starvation_rate", ...)`.
+Другие формы записи: `player.parameters.set_starvation_rate` · `action("player_set_starvation_rate", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `rate` | число | Скорость голодания (в тиках) |
 
@@ -1796,9 +1796,9 @@ player.set_starvation_rate(1)
 player.set_movement_speed(1)
 ```
 
-Другие формы: `player.parameters.set_movement_speed` · `action("player_set_movement_speed", ...)`.
+Другие формы записи: `player.parameters.set_movement_speed` · `action("player_set_movement_speed", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `distance` | число | Скорость передвижения |
 | `movement_type` | [вариант](../enums.md#enumsmovement_type) | Тип передвижения:<br>`WALK` Ходьба<br>`FLY` Полёт<br>по умолчанию `WALK` |
@@ -1813,9 +1813,9 @@ player.set_movement_speed(1)
 player.set_unsaturated_regen_rate(1)
 ```
 
-Другие формы: `player.parameters.set_unsaturated_regen_rate` · `action("player_set_unsaturated_regen_rate", ...)`.
+Другие формы записи: `player.parameters.set_unsaturated_regen_rate` · `action("player_set_unsaturated_regen_rate", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `rate` | число | Скорость регенерации (в тиках) |
 
@@ -1829,9 +1829,9 @@ player.set_unsaturated_regen_rate(1)
 player.set_saturated_regen_rate(1)
 ```
 
-Другие формы: `player.parameters.set_saturated_regen_rate` · `action("player_set_saturated_regen_rate", ...)`.
+Другие формы записи: `player.parameters.set_saturated_regen_rate` · `action("player_set_saturated_regen_rate", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `rate` | число | Скорость регенерации (в тиках) |
 
@@ -1843,9 +1843,9 @@ player.set_saturated_regen_rate(1)
 player.set_hotbar_slot(1)
 ```
 
-Другие формы: `player.parameters.set_hotbar_slot` · `action("player_set_hotbar_slot", ...)`.
+Другие формы записи: `player.parameters.set_hotbar_slot` · `action("player_set_hotbar_slot", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `slot` | число | Номер слота |
 
@@ -1857,9 +1857,9 @@ player.set_hotbar_slot(1)
 player.set_exhaustion(1)
 ```
 
-Другие формы: `player.parameters.set_exhaustion` · `action("player_set_exhaustion", ...)`.
+Другие формы записи: `player.parameters.set_exhaustion` · `action("player_set_exhaustion", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `exhaustion` | число | Уровень истощения |
 | `mode` | [вариант](../enums.md#enumsmode) | Режим установки:<br>`SET` Установка<br>`ADD` Добавление<br>по умолчанию `SET` |
@@ -1876,7 +1876,7 @@ player.set_exhaustion(1)
 player.leave_vehicle()
 ```
 
-Другие формы: `player.movement.leave_vehicle` · `action("player_leave_vehicle", ...)`.
+Другие формы записи: `player.movement.leave_vehicle` · `action("player_leave_vehicle", ...)`.
 
 #### `player.launch_forward`
 
@@ -1886,9 +1886,9 @@ player.leave_vehicle()
 player.launch_forward(1)
 ```
 
-Другие формы: `player.movement.launch_forward` · `action("player_launch_forward", ...)`.
+Другие формы записи: `player.movement.launch_forward` · `action("player_launch_forward", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `power` | число | Сила подбрасывания |
 | `increment` | [вариант](../enums.md#enumsincrement) | Учитывать текущую инерцию:<br>`TRUE` Включено<br>`FALSE` Выключено<br>по умолчанию `TRUE` |
@@ -1902,9 +1902,9 @@ player.launch_forward(1)
 player.launch_to_location(location(0, 64, 0))
 ```
 
-Другие формы: `player.movement.launch_to_location` · `action("player_launch_to_location", ...)`.
+Другие формы записи: `player.movement.launch_to_location` · `action("player_launch_to_location", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `location` | местоположение | Конечная позиция |
 | `power` | число | Сила запуска |
@@ -1918,9 +1918,9 @@ player.launch_to_location(location(0, 64, 0))
 player.set_velocity(vector(0, 1, 0))
 ```
 
-Другие формы: `player.movement.set_velocity` · `action("player_set_velocity", ...)`.
+Другие формы записи: `player.movement.set_velocity` · `action("player_set_velocity", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `velocity` | вектор | Вектор движения |
 | `increment` | [вариант](../enums.md#enumsincrement) | Учитывать текущую инерцию:<br>`TRUE` Включено<br>`FALSE` Выключено<br>по умолчанию `TRUE` |
@@ -1933,9 +1933,9 @@ player.set_velocity(vector(0, 1, 0))
 player.face_location(location(0, 64, 0))
 ```
 
-Другие формы: `player.movement.face_location` · `action("player_face_location", ...)`.
+Другие формы записи: `player.movement.face_location` · `action("player_face_location", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `location` | местоположение | Местоположение |
 
@@ -1947,9 +1947,9 @@ player.face_location(location(0, 64, 0))
 player.launch_up(1)
 ```
 
-Другие формы: `player.movement.launch_up` · `action("player_launch_up", ...)`.
+Другие формы записи: `player.movement.launch_up` · `action("player_launch_up", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `power` | число | Сила подбрасывания |
 | `increment` | [вариант](../enums.md#enumsincrement) | Учитывать текущую инерцию:<br>`TRUE` Включено<br>`FALSE` Выключено<br>по умолчанию `TRUE` |
@@ -1962,9 +1962,9 @@ player.launch_up(1)
 player.ride_entity("Привет")
 ```
 
-Другие формы: `player.movement.ride_entity` · `action("player_ride_entity", ...)`.
+Другие формы записи: `player.movement.ride_entity` · `action("player_ride_entity", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `name_or_uuid` | текст | Имя или UUID цели |
 
@@ -1976,9 +1976,9 @@ player.ride_entity("Привет")
 player.teleport_sequence(1)
 ```
 
-Другие формы: `player.movement.teleport_sequence` · `action("player_teleport_sequence", ...)`.
+Другие формы записи: `player.movement.teleport_sequence` · `action("player_teleport_sequence", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `delay` | число | Задержка в тиках |
 | `locations` | местоположение, до 14 | Позиции для телепортации |
@@ -1991,9 +1991,9 @@ player.teleport_sequence(1)
 player.spectate_target("Привет")
 ```
 
-Другие формы: `player.movement.spectate_target` · `action("player_spectate_target", ...)`.
+Другие формы записи: `player.movement.spectate_target` · `action("player_spectate_target", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `name_or_uuid` | текст | Имя или UUID цели |
 
@@ -2005,9 +2005,9 @@ player.spectate_target("Привет")
 player.randomized_teleport(location(0, 64, 0), location(0, 64, 0))
 ```
 
-Другие формы: `player.movement.randomized_teleport` · `action("player_randomized_teleport", ...)`.
+Другие формы записи: `player.movement.randomized_teleport` · `action("player_randomized_teleport", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `locations` | местоположение, до 18 | Позиции для телепорта |
 | `keep_rotation` | [вариант](../enums.md#enumskeep_rotation) | Оставить текущий поворот:<br>`TRUE` Включено<br>`FALSE` Выключено<br>по умолчанию `TRUE` |
@@ -2024,9 +2024,9 @@ player.randomized_teleport(location(0, 64, 0), location(0, 64, 0))
 player.teleport(location(0, 64, 0))
 ```
 
-Другие формы: `player.movement.teleport` · `action("player_teleport", ...)`.
+Другие формы записи: `player.movement.teleport` · `action("player_teleport", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `location` | местоположение | Новая позиция |
 | `keep_rotation` | [вариант](../enums.md#enumskeep_rotation) | Оставить текущий поворот:<br>`TRUE` Включено<br>`FALSE` Выключено<br>по умолчанию `TRUE` |
@@ -2041,9 +2041,9 @@ player.teleport(location(0, 64, 0))
 player.boost_elytra(item("stone"))
 ```
 
-Другие формы: `player.movement.boost_elytra` · `action("player_boost_elytra", ...)`.
+Другие формы записи: `player.movement.boost_elytra` · `action("player_boost_elytra", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `firework` | предмет | Фейерверк для ускорения |
 
@@ -2055,9 +2055,9 @@ player.boost_elytra(item("stone"))
 player.set_rotation(1)
 ```
 
-Другие формы: `player.movement.set_rotation` · `action("player_set_rotation", ...)`.
+Другие формы записи: `player.movement.set_rotation` · `action("player_set_rotation", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `yaw` | число | Горизонтальный поворот (yaw) |
 | `pitch` | число | Вертикальный поворот (pitch) |
@@ -2070,9 +2070,9 @@ player.set_rotation(1)
 player.set_rotation_by_vector(vector(0, 1, 0))
 ```
 
-Другие формы: `player.movement.set_rotation_by_vector` · `action("player_set_rotation_by_vector", ...)`.
+Другие формы записи: `player.movement.set_rotation_by_vector` · `action("player_set_rotation_by_vector", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `vector` | вектор | Вектор для поворота |
 
@@ -2084,9 +2084,9 @@ player.set_rotation_by_vector(vector(0, 1, 0))
 player.set_flying(enums.is_flying.TRUE)
 ```
 
-Другие формы: `player.movement.set_flying` · `action("player_set_flying", ...)`.
+Другие формы записи: `player.movement.set_flying` · `action("player_set_flying", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `is_flying` | [вариант](../enums.md#enumsis_flying) | Полёт:<br>`TRUE` Включено<br>`FALSE` Выключено<br>по умолчанию `TRUE` |
 
@@ -2098,9 +2098,9 @@ player.set_flying(enums.is_flying.TRUE)
 player.set_gliding(enums.is_gliding.TRUE)
 ```
 
-Другие формы: `player.movement.set_gliding` · `action("player_set_gliding", ...)`.
+Другие формы записи: `player.movement.set_gliding` · `action("player_set_gliding", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `is_gliding` | [вариант](../enums.md#enumsis_gliding) | Полёт на элитрах:<br>`TRUE` Включено<br>`FALSE` Выключено<br>по умолчанию `TRUE` |
 
@@ -2116,7 +2116,7 @@ player.set_gliding(enums.is_gliding.TRUE)
 player.kick()
 ```
 
-Другие формы: `player.miscellaneous.kick` · `action("player_kick", ...)`.
+Другие формы записи: `player.miscellaneous.kick` · `action("player_kick", ...)`.
 
 #### `player.send_currency_transaction`
 
@@ -2126,9 +2126,9 @@ player.kick()
 player.send_currency_transaction(1)
 ```
 
-Другие формы: `player.miscellaneous.send_currency_transaction` · `action("send_currency_transaction", ...)`.
+Другие формы записи: `player.miscellaneous.send_currency_transaction` · `action("send_currency_transaction", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `amount` | число | Количество изумрудов |
 | `description` | текст | Описание транзакции |
@@ -2142,9 +2142,9 @@ player.send_currency_transaction(1)
 player.connect_to_server("Привет")
 ```
 
-Другие формы: `player.miscellaneous.connect_to_server` · `action("player_connect_to_server", ...)`.
+Другие формы записи: `player.miscellaneous.connect_to_server` · `action("player_connect_to_server", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `server_name` | текст | Имя сервера |
 
@@ -2156,9 +2156,9 @@ player.connect_to_server("Привет")
 player.redirect_world("Привет")
 ```
 
-Другие формы: `player.miscellaneous.redirect_world` · `action("player_redirect_world", ...)`.
+Другие формы записи: `player.miscellaneous.redirect_world` · `action("player_redirect_world", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `world_id` | текст | ID мира |
 
@@ -2172,9 +2172,9 @@ player.redirect_world("Привет")
 player.transfer_to_other_server("Привет")
 ```
 
-Другие формы: `player.miscellaneous.transfer_to_other_server` · `action("player_transfer_to_other_server", ...)`.
+Другие формы записи: `player.miscellaneous.transfer_to_other_server` · `action("player_transfer_to_other_server", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `domain` | текст | Домен/IP-адрес сервера |
 | `port` | число | Порт сервера |
@@ -2187,9 +2187,9 @@ player.transfer_to_other_server("Привет")
 player.show_custom_recipe("Привет", "Привет")
 ```
 
-Другие формы: `player.miscellaneous.show_custom_recipe` · `action("player_show_custom_recipe", ...)`.
+Другие формы записи: `player.miscellaneous.show_custom_recipe` · `action("player_show_custom_recipe", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `names` | текст, до 27 | ID рецептов |
 | `is_vanilla_recipe` | [вариант](../enums.md#enumsis_vanilla_recipe) | Тип рецепта:<br>`TRUE` Ванильный<br>`FALSE` Кастомный<br>по умолчанию `FALSE` |
@@ -2202,9 +2202,9 @@ player.show_custom_recipe("Привет", "Привет")
 player.show_scoreboard("Привет")
 ```
 
-Другие формы: `player.miscellaneous.show_scoreboard` · `action("player_show_scoreboard", ...)`.
+Другие формы записи: `player.miscellaneous.show_scoreboard` · `action("player_show_scoreboard", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `id` | текст | ID скорборда |
 
@@ -2216,9 +2216,9 @@ player.show_scoreboard("Привет")
 x = player.get_nbt("Привет", "Привет")
 ```
 
-Другие формы: `player.miscellaneous.get_nbt` · `action("player_get_nbt", ...)`.
+Другие формы записи: `player.miscellaneous.get_nbt` · `action("player_get_nbt", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `path` | текст, до 21 | Путь |
@@ -2232,9 +2232,9 @@ x = player.get_nbt("Привет", "Привет")
 player.hide_custom_recipe("Привет", "Привет")
 ```
 
-Другие формы: `player.miscellaneous.hide_custom_recipe` · `action("player_hide_custom_recipe", ...)`.
+Другие формы записи: `player.miscellaneous.hide_custom_recipe` · `action("player_hide_custom_recipe", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `names` | текст, до 27 | ID рецептов |
 | `is_vanilla_recipe` | [вариант](../enums.md#enumsis_vanilla_recipe) | Тип рецепта:<br>`TRUE` Ванильный<br>`FALSE` Кастомный<br>по умолчанию `FALSE` |
@@ -2247,7 +2247,7 @@ player.hide_custom_recipe("Привет", "Привет")
 player.hide_scoreboard()
 ```
 
-Другие формы: `player.miscellaneous.hide_scoreboard` · `action("player_hide_scoreboard", ...)`.
+Другие формы записи: `player.miscellaneous.hide_scoreboard` · `action("player_hide_scoreboard", ...)`.
 
 ### Управление инвентарём
 
@@ -2261,9 +2261,9 @@ player.hide_scoreboard()
 player.give_items(item("stone"), item("stone"))
 ```
 
-Другие формы: `player.item_management.give_items` · `action("player_give_items", ...)`.
+Другие формы записи: `player.item_management.give_items` · `action("player_give_items", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `items` | предмет, до 17 | Предметы для выдачи |
 | `amount` | число | Количество предметов для выдачи |
@@ -2276,9 +2276,9 @@ player.give_items(item("stone"), item("stone"))
 player.give_random_item(item("stone"), item("stone"))
 ```
 
-Другие формы: `player.item_management.give_random_item` · `action("player_give_random_item", ...)`.
+Другие формы записи: `player.item_management.give_random_item` · `action("player_give_random_item", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `items` | предмет, до 27 | Предметы для выбора |
 
@@ -2290,7 +2290,7 @@ player.give_random_item(item("stone"), item("stone"))
 player.complete_using_active_item()
 ```
 
-Другие формы: `player.item_management.complete_using_active_item` · `action("player_complete_using_active_item", ...)`.
+Другие формы записи: `player.item_management.complete_using_active_item` · `action("player_complete_using_active_item", ...)`.
 
 #### `player.load_inventory`
 
@@ -2302,7 +2302,7 @@ player.complete_using_active_item()
 player.load_inventory()
 ```
 
-Другие формы: `player.item_management.load_inventory` · `action("player_load_inventory", ...)`.
+Другие формы записи: `player.item_management.load_inventory` · `action("player_load_inventory", ...)`.
 
 #### `player.replace_items`
 
@@ -2312,9 +2312,9 @@ player.load_inventory()
 player.replace_items(item("stone"), item("stone"))
 ```
 
-Другие формы: `player.item_management.replace_items` · `action("player_replace_items", ...)`.
+Другие формы записи: `player.item_management.replace_items` · `action("player_replace_items", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `items` | предмет, до 28 | Заменяемые предметы |
 | `replace` | предмет | Заменяющий предмет |
@@ -2328,9 +2328,9 @@ player.replace_items(item("stone"), item("stone"))
 player.start_using_item(enums.equipment.MAIN_HAND)
 ```
 
-Другие формы: `player.item_management.start_using_item` · `action("player_start_using_item", ...)`.
+Другие формы записи: `player.item_management.start_using_item` · `action("player_start_using_item", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `equipment` | [вариант](../enums.md#enumsequipment) | Тип руки:<br>`MAIN_HAND` Основная рука<br>`OFF_HAND` Второстепенная рука<br>по умолчанию `MAIN_HAND` |
 
@@ -2342,9 +2342,9 @@ player.start_using_item(enums.equipment.MAIN_HAND)
 player.clear_inventory(enums.clear_mode.ENTIRE)
 ```
 
-Другие формы: `player.item_management.clear_inventory` · `action("player_clear_inventory", ...)`.
+Другие формы записи: `player.item_management.clear_inventory` · `action("player_clear_inventory", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `clear_mode` | [вариант](../enums.md#enumsclear_mode) | Режим очистки:<br>`ENTIRE` Весь инвентарь<br>`MAIN` Главный инвентарь<br>`UPPER` Верхний инвентарь<br>`HOTBAR` Хот-бар<br>`ARMOR` Броня<br>по умолчанию `ENTIRE` |
 
@@ -2356,9 +2356,9 @@ player.clear_inventory(enums.clear_mode.ENTIRE)
 player.clear_items(item("stone"), item("stone"))
 ```
 
-Другие формы: `player.item_management.clear_items` · `action("player_clear_items", ...)`.
+Другие формы записи: `player.item_management.clear_items` · `action("player_clear_items", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `items` | предмет, до 18 | Предметы для очистки |
 
@@ -2370,7 +2370,7 @@ player.clear_items(item("stone"), item("stone"))
 player.clear_ender_chest_contents()
 ```
 
-Другие формы: `player.item_management.clear_ender_chest_contents` · `action("player_clear_ender_chest_contents", ...)`.
+Другие формы записи: `player.item_management.clear_ender_chest_contents` · `action("player_clear_ender_chest_contents", ...)`.
 
 #### `player.clear_active_item`
 
@@ -2380,7 +2380,7 @@ player.clear_ender_chest_contents()
 player.clear_active_item()
 ```
 
-Другие формы: `player.item_management.clear_active_item` · `action("player_clear_active_item", ...)`.
+Другие формы записи: `player.item_management.clear_active_item` · `action("player_clear_active_item", ...)`.
 
 #### `player.save_inventory`
 
@@ -2390,7 +2390,7 @@ player.clear_active_item()
 player.save_inventory()
 ```
 
-Другие формы: `player.item_management.save_inventory` · `action("player_save_inventory", ...)`.
+Другие формы записи: `player.item_management.save_inventory` · `action("player_save_inventory", ...)`.
 
 #### `player.remove_items`
 
@@ -2400,9 +2400,9 @@ player.save_inventory()
 player.remove_items(item("stone"), item("stone"))
 ```
 
-Другие формы: `player.item_management.remove_items` · `action("player_remove_items", ...)`.
+Другие формы записи: `player.item_management.remove_items` · `action("player_remove_items", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `items` | предмет, до 18 | Предметы для удаления |
 
@@ -2416,9 +2416,9 @@ player.remove_items(item("stone"), item("stone"))
 player.set_armor(item("stone"))
 ```
 
-Другие формы: `player.item_management.set_armor` · `action("player_set_armor", ...)`.
+Другие формы записи: `player.item_management.set_armor` · `action("player_set_armor", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `helmet` | предмет | Головной убор |
 | `chestplate` | предмет | Нагрудник |
@@ -2435,9 +2435,9 @@ player.set_armor(item("stone"))
 player.set_item_group_cooldown("Привет")
 ```
 
-Другие формы: `player.item_management.set_item_group_cooldown` · `action("player_set_item_group_cooldown", ...)`.
+Другие формы записи: `player.item_management.set_item_group_cooldown` · `action("player_set_item_group_cooldown", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `key` | текст | Группа предметов |
 | `cooldown` | число | Задержка |
@@ -2452,9 +2452,9 @@ player.set_item_group_cooldown("Привет")
 player.set_item_cooldown(item("stone"))
 ```
 
-Другие формы: `player.item_management.set_item_cooldown` · `action("player_set_item_cooldown", ...)`.
+Другие формы записи: `player.item_management.set_item_cooldown` · `action("player_set_item_cooldown", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `item` | предмет | Тип предмета для задержки |
 | `cooldown` | число | Задержка в тиках |
@@ -2468,9 +2468,9 @@ player.set_item_cooldown(item("stone"))
 player.set_slot_item(item("stone"))
 ```
 
-Другие формы: `player.item_management.set_slot_item` · `action("player_set_slot_item", ...)`.
+Другие формы записи: `player.item_management.set_slot_item` · `action("player_set_slot_item", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `item` | предмет | Предмет для выдачи |
 | `slot` | число | Слот для выдачи |
@@ -2483,9 +2483,9 @@ player.set_slot_item(item("stone"))
 player.set_cursor_item(item("stone"))
 ```
 
-Другие формы: `player.item_management.set_cursor_item` · `action("player_set_cursor_item", ...)`.
+Другие формы записи: `player.item_management.set_cursor_item` · `action("player_set_cursor_item", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `item` | предмет | Предмет для установки |
 
@@ -2497,9 +2497,9 @@ player.set_cursor_item(item("stone"))
 player.set_items(item("stone"), item("stone"))
 ```
 
-Другие формы: `player.item_management.set_items` · `action("player_set_items", ...)`.
+Другие формы записи: `player.item_management.set_items` · `action("player_set_items", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `items` | предмет, до 36 | Предметы для установки в соответствующие слоты |
 
@@ -2511,9 +2511,9 @@ player.set_items(item("stone"), item("stone"))
 player.set_ender_chest_contents(item("stone"), item("stone"))
 ```
 
-Другие формы: `player.item_management.set_ender_chest_contents` · `action("player_set_ender_chest_contents", ...)`.
+Другие формы записи: `player.item_management.set_ender_chest_contents` · `action("player_set_ender_chest_contents", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `items` | предмет, до 27 | Предметы для установки |
 
@@ -2525,9 +2525,9 @@ player.set_ender_chest_contents(item("stone"), item("stone"))
 player.set_equipment(item("stone"))
 ```
 
-Другие формы: `player.item_management.set_equipment` · `action("player_set_equipment", ...)`.
+Другие формы записи: `player.item_management.set_equipment` · `action("player_set_equipment", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `item` | предмет | Предмет для выдачи |
 | `slot` | [вариант](../enums.md#enumsslot) | Слот снаряжения:<br>`HAND` Основная рука<br>`OFF_HAND` Второстепенная рука<br>`FEET` Ботинки<br>`LEGS` Поножи<br>`CHEST` Нагрудник<br>`HEAD` Шлем<br>`BODY` Тело<br>`SADDLE` Седло<br>по умолчанию `HAND` |
@@ -2544,9 +2544,9 @@ player.set_equipment(item("stone"))
 player.display_particle_cube(particle("FLAME"))
 ```
 
-Другие формы: `player.particle.display_particle_cube` · `action("player_display_particle_cube", ...)`.
+Другие формы записи: `player.particle.display_particle_cube` · `action("player_display_particle_cube", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `particle` | частица | Эффект частиц для отображения |
 | `first_corner` | местоположение | Первый угол куба |
@@ -2562,9 +2562,9 @@ player.display_particle_cube(particle("FLAME"))
 player.display_particle_line(particle("FLAME"))
 ```
 
-Другие формы: `player.particle.display_particle_line` · `action("player_display_particle_line", ...)`.
+Другие формы записи: `player.particle.display_particle_line` · `action("player_display_particle_line", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `particle` | частица | Эффект частиц для отображения |
 | `start` | местоположение | Начальное местоположение |
@@ -2580,9 +2580,9 @@ player.display_particle_line(particle("FLAME"))
 player.display_particle_ray(particle("FLAME"))
 ```
 
-Другие формы: `player.particle.display_particle_ray` · `action("player_display_particle_ray", ...)`.
+Другие формы записи: `player.particle.display_particle_ray` · `action("player_display_particle_ray", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `particle` | частица | Эффект частиц для отображения |
 | `start` | местоположение | Начальное местоположение |
@@ -2598,9 +2598,9 @@ player.display_particle_ray(particle("FLAME"))
 player.display_particle_circle(particle("FLAME"))
 ```
 
-Другие формы: `player.particle.display_particle_circle` · `action("player_display_particle_circle", ...)`.
+Другие формы записи: `player.particle.display_particle_circle` · `action("player_display_particle_circle", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `particle` | частица | Эффект частиц для отображения |
 | `center` | местоположение | Центр окружности |
@@ -2618,9 +2618,9 @@ player.display_particle_circle(particle("FLAME"))
 player.display_particle_spiral(particle("FLAME"))
 ```
 
-Другие формы: `player.particle.display_particle_spiral` · `action("player_display_particle_spiral", ...)`.
+Другие формы записи: `player.particle.display_particle_spiral` · `action("player_display_particle_spiral", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `particle` | частица | Эффект частиц для отображения |
 | `center` | местоположение | Центр спирали |
@@ -2639,9 +2639,9 @@ player.display_particle_spiral(particle("FLAME"))
 player.display_particle_sphere(particle("FLAME"))
 ```
 
-Другие формы: `player.particle.display_particle_sphere` · `action("player_display_particle_sphere", ...)`.
+Другие формы записи: `player.particle.display_particle_sphere` · `action("player_display_particle_sphere", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `particle` | частица | Эффект частиц для отображения |
 | `center` | местоположение | Центр сферы |
@@ -2656,9 +2656,9 @@ player.display_particle_sphere(particle("FLAME"))
 player.display_vibration(location(0, 64, 0))
 ```
 
-Другие формы: `player.particle.display_vibration` · `action("player_display_vibration", ...)`.
+Другие формы записи: `player.particle.display_vibration` · `action("player_display_vibration", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `from_` | местоположение | Начальное местоположение |
 | `to` | местоположение | Конечное местоположение |
@@ -2672,9 +2672,9 @@ player.display_vibration(location(0, 64, 0))
 player.display_lightning(location(0, 64, 0))
 ```
 
-Другие формы: `player.particle.display_lightning` · `action("player_display_lightning", ...)`.
+Другие формы записи: `player.particle.display_lightning` · `action("player_display_lightning", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `location` | местоположение | Место удара молнии |
 
@@ -2686,9 +2686,9 @@ player.display_lightning(location(0, 64, 0))
 player.display_particle(particle("FLAME"), particle("FLAME"))
 ```
 
-Другие формы: `player.particle.display_particle` · `action("player_display_particle", ...)`.
+Другие формы записи: `player.particle.display_particle` · `action("player_display_particle", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `particle` | частица, до 20 | Эффекты частиц для отображения |
 | `location` | местоположение, до 20 | Местоположения эффекта |
@@ -2703,9 +2703,9 @@ player.display_particle(particle("FLAME"), particle("FLAME"))
 player.send_hover("Привет")
 ```
 
-Другие формы: `player.other.send_hover` · `action("player_send_hover", ...)`.
+Другие формы записи: `player.other.send_hover` · `action("player_send_hover", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `message` | текст | Сообщение для отправки |
 | `hover` | текст | Сообщение при наведении курсором |
@@ -2718,9 +2718,9 @@ player.send_hover("Привет")
 player.send_minimessage("Привет")
 ```
 
-Другие формы: `player.other.send_minimessage` · `action("player_send_minimessage", ...)`.
+Другие формы записи: `player.other.send_minimessage` · `action("player_send_minimessage", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `minimessage` | текст | Сообщение формата MiniMessage |
 
@@ -2739,7 +2739,7 @@ if player.is_sprinting():
     player.send_message("Да")
 ```
 
-Другие формы: `player.if_toggleable.is_sprinting` · `action("if_player_is_sprinting", ...)`.
+Другие формы записи: `player.if_toggleable.is_sprinting` · `action("if_player_is_sprinting", ...)`.
 
 #### `player.is_disguised`
 
@@ -2750,7 +2750,7 @@ if player.is_disguised():
     player.send_message("Да")
 ```
 
-Другие формы: `player.if_toggleable.is_disguised` · `action("if_player_is_disguised", ...)`.
+Другие формы записи: `player.if_toggleable.is_disguised` · `action("if_player_is_disguised", ...)`.
 
 #### `player.is_self_disguised`
 
@@ -2761,7 +2761,7 @@ if player.is_self_disguised():
     player.send_message("Да")
 ```
 
-Другие формы: `player.if_toggleable.is_self_disguised` · `action("if_player_is_self_disguised", ...)`.
+Другие формы записи: `player.if_toggleable.is_self_disguised` · `action("if_player_is_self_disguised", ...)`.
 
 #### `player.is_transferred`
 
@@ -2772,7 +2772,7 @@ if player.is_transferred():
     player.send_message("Да")
 ```
 
-Другие формы: `player.if_toggleable.is_transferred` · `action("if_player_is_transferred", ...)`.
+Другие формы записи: `player.if_toggleable.is_transferred` · `action("if_player_is_transferred", ...)`.
 
 #### `player.is_online_mode`
 
@@ -2783,7 +2783,7 @@ if player.is_online_mode():
     player.send_message("Да")
 ```
 
-Другие формы: `player.if_toggleable.is_online_mode` · `action("if_player_is_online_mode", ...)`.
+Другие формы записи: `player.if_toggleable.is_online_mode` · `action("if_player_is_online_mode", ...)`.
 
 #### `player.text_filtering_enabled`
 
@@ -2794,7 +2794,7 @@ if player.text_filtering_enabled():
     player.send_message("Да")
 ```
 
-Другие формы: `player.if_toggleable.text_filtering_enabled` · `action("if_player_text_filtering_enabled", ...)`.
+Другие формы записи: `player.if_toggleable.text_filtering_enabled` · `action("if_player_text_filtering_enabled", ...)`.
 
 #### `player.chat_colors_enabled`
 
@@ -2805,7 +2805,7 @@ if player.chat_colors_enabled():
     player.send_message("Да")
 ```
 
-Другие формы: `player.if_toggleable.chat_colors_enabled` · `action("if_player_chat_colors_enabled", ...)`.
+Другие формы записи: `player.if_toggleable.chat_colors_enabled` · `action("if_player_chat_colors_enabled", ...)`.
 
 #### `player.is_blocking`
 
@@ -2816,7 +2816,7 @@ if player.is_blocking():
     player.send_message("Да")
 ```
 
-Другие формы: `player.if_toggleable.is_blocking` · `action("if_player_is_blocking", ...)`.
+Другие формы записи: `player.if_toggleable.is_blocking` · `action("if_player_is_blocking", ...)`.
 
 #### `player.is_sneaking`
 
@@ -2827,7 +2827,7 @@ if player.is_sneaking():
     player.send_message("Да")
 ```
 
-Другие формы: `player.if_toggleable.is_sneaking` · `action("if_player_is_sneaking", ...)`.
+Другие формы записи: `player.if_toggleable.is_sneaking` · `action("if_player_is_sneaking", ...)`.
 
 #### `player.is_flying`
 
@@ -2838,7 +2838,7 @@ if player.is_flying():
     player.send_message("Да")
 ```
 
-Другие формы: `player.if_toggleable.is_flying` · `action("if_player_is_flying", ...)`.
+Другие формы записи: `player.if_toggleable.is_flying` · `action("if_player_is_flying", ...)`.
 
 #### `player.is_allow_server_listing`
 
@@ -2849,7 +2849,7 @@ if player.is_allow_server_listing():
     player.send_message("Да")
 ```
 
-Другие формы: `player.if_toggleable.is_allow_server_listing` · `action("if_player_is_allow_server_listing", ...)`.
+Другие формы записи: `player.if_toggleable.is_allow_server_listing` · `action("if_player_is_allow_server_listing", ...)`.
 
 #### `player.is_gliding`
 
@@ -2860,7 +2860,7 @@ if player.is_gliding():
     player.send_message("Да")
 ```
 
-Другие формы: `player.if_toggleable.is_gliding` · `action("if_player_is_gliding", ...)`.
+Другие формы записи: `player.if_toggleable.is_gliding` · `action("if_player_is_gliding", ...)`.
 
 #### `player.is_swimming`
 
@@ -2871,7 +2871,7 @@ if player.is_swimming():
     player.send_message("Да")
 ```
 
-Другие формы: `player.if_toggleable.is_swimming` · `action("if_player_is_swimming", ...)`.
+Другие формы записи: `player.if_toggleable.is_swimming` · `action("if_player_is_swimming", ...)`.
 
 #### `player.is_sleeping`
 
@@ -2882,7 +2882,7 @@ if player.is_sleeping():
     player.send_message("Да")
 ```
 
-Другие формы: `player.if_toggleable.is_sleeping` · `action("if_player_is_sleeping", ...)`.
+Другие формы записи: `player.if_toggleable.is_sleeping` · `action("if_player_is_sleeping", ...)`.
 
 #### `player.is_on_ground`
 
@@ -2893,7 +2893,7 @@ if player.is_on_ground():
     player.send_message("Да")
 ```
 
-Другие формы: `player.if_toggleable.is_on_ground` · `action("if_player_is_on_ground", ...)`.
+Другие формы записи: `player.if_toggleable.is_on_ground` · `action("if_player_is_on_ground", ...)`.
 
 ### Предметные условия
 
@@ -2908,9 +2908,9 @@ if player.item_group_is_not_on_cooldown("Привет", "Привет"):
     player.send_message("Да")
 ```
 
-Другие формы: `player.if_item.item_group_is_not_on_cooldown` · `action("if_player_item_group_is_not_on_cooldown", ...)`.
+Другие формы записи: `player.if_item.item_group_is_not_on_cooldown` · `action("if_player_item_group_is_not_on_cooldown", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `item_keys` | текст, до 18 | Группы предметов |
 | `check_mode` | [вариант](../enums.md#enumscheck_mode) | Режим проверки предметов:<br>`ANY` Любые предметы<br>`ALL` Все предметы<br>по умолчанию `ALL` |
@@ -2924,9 +2924,9 @@ if player.is_holding(item("stone"), item("stone")):
     player.send_message("Да")
 ```
 
-Другие формы: `player.if_item.is_holding` · `action("if_player_is_holding", ...)`.
+Другие формы записи: `player.if_item.is_holding` · `action("if_player_is_holding", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `items` | предмет, до 18 | Предметы для проверки |
 | `hand_slot` | [вариант](../enums.md#enumshand_slot) | Рука:<br>`EITHER_HAND` Любая рука<br>`MAIN_HAND` Главная рука<br>`OFF_HAND` Второстепенная рука<br>по умолчанию `EITHER_HAND` |
@@ -2941,9 +2941,9 @@ if player.has_room_for_item(item("stone"), item("stone")):
     player.send_message("Да")
 ```
 
-Другие формы: `player.if_item.has_room_for_item` · `action("if_player_has_room_for_item", ...)`.
+Другие формы записи: `player.if_item.has_room_for_item` · `action("if_player_has_room_for_item", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `items` | предмет, до 18 | Предметы для проверки |
 | `check_mode` | [вариант](../enums.md#enumscheck_mode) | Режим проверки предметов:<br>`ANY` Любые предметы<br>`ALL` Все предметы<br>по умолчанию `ANY` |
@@ -2958,9 +2958,9 @@ if player.has_item(item("stone"), item("stone")):
     player.send_message("Да")
 ```
 
-Другие формы: `player.if_item.has_item` · `action("if_player_has_item", ...)`.
+Другие формы записи: `player.if_item.has_item` · `action("if_player_has_item", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `items` | предмет, до 18 | Предметы для проверки |
 | `check_mode` | [вариант](../enums.md#enumscheck_mode) | Режим проверки:<br>`ANY` Любой предмет<br>`ALL` Все предметы<br>по умолчанию `ANY` |
@@ -2975,9 +2975,9 @@ if player.has_item_at_least(item("stone")):
     player.send_message("Да")
 ```
 
-Другие формы: `player.if_item.has_item_at_least` · `action("if_player_has_item_at_least", ...)`.
+Другие формы записи: `player.if_item.has_item_at_least` · `action("if_player_has_item_at_least", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `item` | предмет | Предмет для проверки |
 | `count` | число | Минимальное количество |
@@ -2992,9 +2992,9 @@ if player.has_item_in_slot(item("stone"), item("stone")):
     player.send_message("Да")
 ```
 
-Другие формы: `player.if_item.has_item_in_slot` · `action("if_player_has_item_in_slot", ...)`.
+Другие формы записи: `player.if_item.has_item_in_slot` · `action("if_player_has_item_in_slot", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `items` | предмет, до 12 | Предметы для проверки |
 | `slots` | число, до 12 | Номера слотов для проверки |
@@ -3009,9 +3009,9 @@ if player.is_using_item(item("stone"), item("stone")):
     player.send_message("Да")
 ```
 
-Другие формы: `player.if_item.is_using_item` · `action("if_player_is_using_item", ...)`.
+Другие формы записи: `player.if_item.is_using_item` · `action("if_player_is_using_item", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `items` | предмет, до 18 | Предметы для проверки |
 | `comparison_mode` | [вариант](../enums.md#enumscomparison_mode) | Режим сравнения:<br>`EXACTLY` Полное сравнение<br>`IGNORE_STACK_SIZE` Игнорировать только количество<br>`IGNORE_DURABILITY_AND_STACK_SIZE` Игнорировать количество и прочность<br>`TYPE_ONLY` Только тип предмета<br>по умолчанию `EXACTLY` |
@@ -3025,9 +3025,9 @@ if player.is_wearing_item(item("stone"), item("stone")):
     player.send_message("Да")
 ```
 
-Другие формы: `player.if_item.is_wearing_item` · `action("if_player_is_wearing_item", ...)`.
+Другие формы записи: `player.if_item.is_wearing_item` · `action("if_player_is_wearing_item", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `items` | предмет, до 18 | Предметы для проверки |
 | `check_mode` | [вариант](../enums.md#enumscheck_mode) | Режим проверки:<br>`ANY` Одет во что-либо<br>`ALL` Одет во все<br>по умолчанию `ANY` |
@@ -3042,9 +3042,9 @@ if player.cursor_item_equals(item("stone"), item("stone")):
     player.send_message("Да")
 ```
 
-Другие формы: `player.if_item.cursor_item_equals` · `action("if_player_cursor_item_equals", ...)`.
+Другие формы записи: `player.if_item.cursor_item_equals` · `action("if_player_cursor_item_equals", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `items` | предмет, до 18 | Предметы для проверки |
 | `comparison_mode` | [вариант](../enums.md#enumscomparison_mode) | Режим сравнения:<br>`EXACTLY` Полное сравнение<br>`IGNORE_STACK_SIZE` Игнорировать только количество<br>`IGNORE_DURABILITY_AND_STACK_SIZE` Игнорировать количество и прочность<br>`TYPE_ONLY` Только тип предмета<br>по умолчанию `EXACTLY` |
@@ -3058,9 +3058,9 @@ if player.item_is_not_on_cooldown(item("stone"), item("stone")):
     player.send_message("Да")
 ```
 
-Другие формы: `player.if_item.item_is_not_on_cooldown` · `action("if_player_item_is_not_on_cooldown", ...)`.
+Другие формы записи: `player.if_item.item_is_not_on_cooldown` · `action("if_player_item_is_not_on_cooldown", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `items` | предмет, до 18 | Предметы для проверки |
 | `check_mode` | [вариант](../enums.md#enumscheck_mode) | Режим проверки предметов:<br>`ANY` Любые предметы<br>`ALL` Все предметы<br>по умолчанию `ALL` |
@@ -3074,9 +3074,9 @@ if player.inventory_menu_slot_equals(item("stone"), item("stone")):
     player.send_message("Да")
 ```
 
-Другие формы: `player.if_item.inventory_menu_slot_equals` · `action("if_player_inventory_menu_slot_equals", ...)`.
+Другие формы записи: `player.if_item.inventory_menu_slot_equals` · `action("if_player_inventory_menu_slot_equals", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `items` | предмет, до 12 | Предметы для проверки |
 | `slots` | число, до 12 | Номера слотов для проверки |
@@ -3095,9 +3095,9 @@ if player.in_area(location(0, 64, 0)):
     player.send_message("Да")
 ```
 
-Другие формы: `player.if_location.in_area` · `action("if_player_in_area", ...)`.
+Другие формы записи: `player.if_location.in_area` · `action("if_player_in_area", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `location_1` | местоположение | Первый угол региона |
 | `location_2` | местоположение | Второй угол региона |
@@ -3114,9 +3114,9 @@ if player.is_near(enums.ignore_y_axis.TRUE):
     player.send_message("Да")
 ```
 
-Другие формы: `player.if_location.is_near` · `action("if_player_is_near", ...)`.
+Другие формы записи: `player.if_location.is_near` · `action("if_player_is_near", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `ignore_y_axis` | [вариант](../enums.md#enumsignore_y_axis) | Игнорировать ось Y:<br>`TRUE` Игнорировать<br>`FALSE` Не игнорировать<br>по умолчанию `TRUE` |
 | `location` | местоположение | Местоположение для проверки |
@@ -3131,9 +3131,9 @@ if player.is_looking_at_block(block("minecraft:stone"), block("minecraft:stone")
     player.send_message("Да")
 ```
 
-Другие формы: `player.if_location.is_looking_at_block` · `action("if_player_is_looking_at_block", ...)`.
+Другие формы записи: `player.if_location.is_looking_at_block` · `action("if_player_is_looking_at_block", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `blocks` | блок, до 15 | Блоки для проверки |
 | `locations` | местоположение, до 15 | Местоположения для проверки |
@@ -3149,9 +3149,9 @@ if player.collides_at_location(location(0, 64, 0)):
     player.send_message("Да")
 ```
 
-Другие формы: `player.if_location.collides_at_location` · `action("if_player_collides_at_location", ...)`.
+Другие формы записи: `player.if_location.collides_at_location` · `action("if_player_collides_at_location", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `location` | местоположение | Местоположение для проверки |
 
@@ -3164,9 +3164,9 @@ if player.collides_with_entity("Привет"):
     player.send_message("Да")
 ```
 
-Другие формы: `player.if_location.collides_with_entity` · `action("if_player_collides_with_entity", ...)`.
+Другие формы записи: `player.if_location.collides_with_entity` · `action("if_player_collides_with_entity", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `name_or_uuid` | текст | Имя или UUID сущности |
 | `check_type` | [вариант](../enums.md#enumscheck_type) | Тип проверки столкновения:<br>`OVERLAPS` Пересекается<br>`CONTAINS` Содержит<br>по умолчанию `OVERLAPS` |
@@ -3180,9 +3180,9 @@ if player.collides_using_hitbox(location(0, 64, 0)):
     player.send_message("Да")
 ```
 
-Другие формы: `player.if_location.collides_using_hitbox` · `action("if_player_collides_using_hitbox", ...)`.
+Другие формы записи: `player.if_location.collides_using_hitbox` · `action("if_player_collides_using_hitbox", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `min` | местоположение | Первый угол хитбокса |
 | `max` | местоположение | Второй угол хитбокса |
@@ -3196,9 +3196,9 @@ if player.is_standing_on_block(block("minecraft:stone"), block("minecraft:stone"
     player.send_message("Да")
 ```
 
-Другие формы: `player.if_location.is_standing_on_block` · `action("if_player_is_standing_on_block", ...)`.
+Другие формы записи: `player.if_location.is_standing_on_block` · `action("if_player_is_standing_on_block", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `blocks` | блок, до 20 | Блоки для проверки |
 | `locations` | местоположение, до 20 | Местоположения для проверки |
@@ -3217,9 +3217,9 @@ if player.has_custom_recipe_discovered("Привет", "Привет"):
     player.send_message("Да")
 ```
 
-Другие формы: `player.if_misc.has_custom_recipe_discovered` · `action("if_player_has_custom_recipe_discovered", ...)`.
+Другие формы записи: `player.if_misc.has_custom_recipe_discovered` · `action("if_player_has_custom_recipe_discovered", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `names` | текст, до 27 | ID рецептов |
 | `is_vanilla_recipe` | [вариант](../enums.md#enumsis_vanilla_recipe) | Учитывать ванильные рецепты:<br>`TRUE` Да<br>`FALSE` Нет<br>по умолчанию `FALSE` |
@@ -3236,9 +3236,9 @@ if player.has_privilege(enums.privilege.BUILDER):
     player.send_message("Да")
 ```
 
-Другие формы: `player.if_misc.has_privilege` · `action("if_player_has_privilege", ...)`.
+Другие формы записи: `player.if_misc.has_privilege` · `action("if_player_has_privilege", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `privilege` | [вариант](../enums.md#enumsprivilege) | Права:<br>`BUILDER` Строитель<br>`DEVELOPER` Разработчик<br>`BUILDER_AND_DEVELOPER` Строитель и разработчик<br>`WHITELISTED` Оператор мира<br>`OWNER` Владелец мира<br>по умолчанию `BUILDER` |
 | `exact` | [вариант](../enums.md#enumsexact) | Точность проверки:<br>`TRUE` Включить<br>`FALSE` Выключить<br>по умолчанию `FALSE` |
@@ -3252,9 +3252,9 @@ if player.has_potion_effect(potion("minecraft:speed", duration=100), potion("min
     player.send_message("Да")
 ```
 
-Другие формы: `player.if_misc.has_potion_effect` · `action("if_player_has_potion_effect", ...)`.
+Другие формы записи: `player.if_misc.has_potion_effect` · `action("if_player_has_potion_effect", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `potions` | зелье, до 18 | Зелья для проверки |
 | `check_mode` | [вариант](../enums.md#enumscheck_mode) | Режим проверки:<br>`ANY` Любой эффект<br>`ALL` Все эффекты<br>по умолчанию `ANY` |
@@ -3268,9 +3268,9 @@ if player.name_equals("Привет", "Привет"):
     player.send_message("Да")
 ```
 
-Другие формы: `player.if_misc.name_equals` · `action("if_player_name_equals", ...)`.
+Другие формы записи: `player.if_misc.name_equals` · `action("if_player_name_equals", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `names_or_uuids` | текст, до 18 | Имена или UUID для проверки |
 
@@ -3283,9 +3283,9 @@ if player.has_input(enums.input_type.FORWARD):
     player.send_message("Да")
 ```
 
-Другие формы: `player.if_misc.has_input` · `action("if_player_has_input", ...)`.
+Другие формы записи: `player.if_misc.has_input` · `action("if_player_has_input", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `input_type` | [вариант](../enums.md#enumsinput_type) | Клавиша передвижения:<br>`FORWARD` Вперёд<br>`BACKWARDS` Назад<br>`LEFT` Влево<br>`RIGHT` Вправо<br>`JUMP` Прыжок<br>`SNEAK` Приседание<br>`SPRINT` Бег<br>по умолчанию `FORWARD` |
 
@@ -3298,9 +3298,9 @@ if player.is_riding_entity("Привет", "Привет"):
     player.send_message("Да")
 ```
 
-Другие формы: `player.if_misc.is_riding_entity` · `action("if_player_is_riding_entity", ...)`.
+Другие формы записи: `player.if_misc.is_riding_entity` · `action("if_player_is_riding_entity", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `entity_ids` | текст, до 18 | Имена, UUID или типы сущностей для проверки |
 | `compare_mode` | [вариант](../enums.md#enumscompare_mode) | Режим сравнения:<br>`TYPE` Тип существа<br>`NAME_OR_UUID` Имя или UUID<br>по умолчанию `TYPE` |
@@ -3314,9 +3314,9 @@ if player.inventory_type_open(enums.inventory_type.CHEST):
     player.send_message("Да")
 ```
 
-Другие формы: `player.if_misc.inventory_type_open` · `action("if_player_inventory_type_open", ...)`.
+Другие формы записи: `player.if_misc.inventory_type_open` · `action("if_player_inventory_type_open", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `inventory_type` | [вариант](../enums.md#enumsinventory_type) | Тип инвентаря:<br>`CHEST` Сундук<br>`DISPENSER` Раздатчик<br>`DROPPER` Выбрасыватель<br>`FURNACE` Печь<br>`WORKBENCH` Верстак<br>`CRAFTING` Не открыт<br>`ENCHANTING` Чародейский стол<br>`BREWING` Зельеварка<br>`PLAYER` Инвентарь игрока<br>`CREATIVE` Инвентарь креатива<br>`MERCHANT` Торговец<br>`ENDER_CHEST` Эндер-сундук<br>`ANVIL` Наковальня<br>`SMITHING` Стол кузнеца (старый)<br>`BEACON` Маяк<br>`HOPPER` Воронка<br>`SHULKER_BOX` Шалкеровый ящик<br>`BARREL` Бочка<br>`BLAST_FURNACE` Плавильная печь<br>`LECTERN` Кафедра<br>`SMOKER` Коптильня<br>`LOOM` Ткацкий станок<br>`CARTOGRAPHY` Стол картографа<br>`GRINDSTONE` Точило<br>`STONECUTTER` Камнерез<br>`COMPOSTER` Компостер<br>`CHISELED_BOOKSHELF` Резная книжная полка<br>`SHELF` Полка<br>`JUKEBOX` Проигрыватель<br>`DECORATED_POT` Ваза<br>`CRAFTER` Сборщик<br>`SMITHING_NEW` Стол кузнеца<br>по умолчанию `CHEST` |
 
@@ -3329,9 +3329,9 @@ if player.gamemode_equals(enums.gamemode.SURVIVAL):
     player.send_message("Да")
 ```
 
-Другие формы: `player.if_misc.gamemode_equals` · `action("if_player_gamemode_equals", ...)`.
+Другие формы записи: `player.if_misc.gamemode_equals` · `action("if_player_gamemode_equals", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `gamemode` | [вариант](../enums.md#enumsgamemode) | Режим игры:<br>`SURVIVAL` Выживание<br>`CREATIVE` Творческий<br>`ADVENTURE` Приключение<br>`SPECTATOR` Наблюдатель<br>по умолчанию `SURVIVAL` |
 
@@ -3344,9 +3344,9 @@ if player.hotbar_slot_equals(1):
     player.send_message("Да")
 ```
 
-Другие формы: `player.if_misc.hotbar_slot_equals` · `action("if_player_hotbar_slot_equals", ...)`.
+Другие формы записи: `player.if_misc.hotbar_slot_equals` · `action("if_player_hotbar_slot_equals", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `slot` | число | Номер слота для проверки |
 
@@ -3359,9 +3359,9 @@ if player.chat_message_equals("Привет", "Привет"):
     player.send_message("Да")
 ```
 
-Другие формы: `player.if_misc.chat_message_equals` · `action("if_player_chat_message_equals", ...)`.
+Другие формы записи: `player.if_misc.chat_message_equals` · `action("if_player_chat_message_equals", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `chat_messages` | текст, до 18 | Сообщение |
 | `ignore_case` | [вариант](../enums.md#enumsignore_case) | Игнорировать регистр:<br>`TRUE` Да<br>`FALSE` Нет<br>по умолчанию `TRUE` |

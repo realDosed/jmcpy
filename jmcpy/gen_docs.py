@@ -108,7 +108,7 @@ def class_nav(current: str | None) -> str:
 def _compiles_to(src: str, aid: str) -> bool:
     from .compiler import CompileError, compile_source
     try:
-        data = compile_source(HEAD + "".join("    " + l + "\n" for l in src.splitlines()), "<docs>")
+        data = compile_source(HEAD + "".join("    " + ln + "\n" for ln in src.splitlines()), "<docs>")
     except (CompileError, SyntaxError, ValueError, TypeError, KeyError):
         return False
 
@@ -217,7 +217,7 @@ def action_block(m, a) -> list[str]:
     if a.group:
         alt.append(f"`{a.cls}.{a.group}.{a.method}`")
     alt.append(f'`action("{a.id}", ...)`')
-    out.append("Другие формы: " + " · ".join(alt) + ".")
+    out.append("Другие формы записи: " + " · ".join(alt) + ".")
     out.append("")
     rows = []
     for g in a.args:
@@ -241,7 +241,7 @@ def action_block(m, a) -> list[str]:
             an += f"<br>по умолчанию `{default}`"
         rows.append(f"| `{method_name(g.id)}` | {kind} | {an} |")
     if rows:
-        out += ["| Аргумент | Вид | Описание |", "|:--|:--|:--|", *rows, ""]
+        out += ["| Аргумент | Тип | Описание |", "|:--|:--|:--|", *rows, ""]
     return out
 
 
@@ -285,9 +285,10 @@ def class_page(m, cls) -> str:
 
 def actions_index(m) -> str:
     out = ["# Действия", "", nav(1, "actions/README.md"), "", class_nav(None), "",
-           "Действие пишется как `раздел.имя(...)`: `player_send_message` → `player.send_message`,",
-           "`if_player_is_sneaking` → `player.is_sneaking`, `game_set_block` → `world.set_block`,",
-           "`set_variable_add` → `variable.add`. Первый аргумент - по позиции, остальные - по имени, цель - `select=`.", "",
+           "Имя действия в jmcpy состоит из раздела и идентификатора без префикса: `player_send_message` →",
+           "`player.send_message`, `if_player_is_sneaking` → `player.is_sneaking`, `game_set_block` →",
+           "`world.set_block`, `set_variable_add` → `variable.add`. Первый аргумент передаётся по позиции,",
+           "остальные - по имени, цель - параметром `select`.", "",
            "| Раздел | Действий | Условий |", "|:--|--:|--:|"]
     for cls in CLASSES:
         f, title = CLASS_PAGE[cls]
@@ -295,16 +296,17 @@ def actions_index(m) -> str:
         n_c = sum(a.is_condition for a in acts)
         out.append(f"| [{title}]({f}) (`{cls}`) | {len(acts) - n_c} | {n_c or '-'} |")
     out += ["", "## Цели", "",
-            "Кому действие: `select=target.killer_player` (или строкой `select=\"killer_player\"`), для блока целиком -",
-            "`with target.killer_player:`. Без `select` - цель события.", "",
-            "| Цель | В игре | Что значит |", "|:--|:--|:--|"]
+            "Цель действия задаётся параметром `select=target.killer_player` (допустима строка",
+            "`select=\"killer_player\"`), для целого блока - `with target.killer_player:`. Без параметра действие",
+            "выполняется для цели события.", "",
+            "| Цель | Название | Описание |", "|:--|:--|:--|"]
     for t in m.targets:
         if t == "default":
             out.append("| `target.default` | По умолчанию | Цель события. |")
             continue
         out.append(f"| `target.{t}` | {cell_text(m.ru.get(f'selection.{t}.name'))} | "
                    f"{cell_text(m.ru.get(f'selection.{t}.description'))} |")
-    out += ["", "## Всё по названию в игре", "", "| В игре | jmcpy | Раздел |", "|:--|:--|:--|"]
+    out += ["", "## Указатель по названиям", "", "| Название | jmcpy | Раздел |", "|:--|:--|:--|"]
     rows = []
     for a in m.by_py.values():
         name = clean(m.ru.get(f"action.{a.id}.name")) or a.id
@@ -321,8 +323,9 @@ def events_page(m) -> str:
     out = ["# События", "", nav(0, "events.md"), "",
            "```python", "@event.player.join          # по категориям; короче: @event.player_join",
            "def on_join():", '    player.send_message("Привет, %player%!")', "```", "",
-           "Настройки строки: `@event.player_join(position=3)`. Событие, которого нет в данных: `@event(\"id\")`.",
-           "Событие с пометкой \"отменяемое\" можно отменить: `world.cancel_event()`.", "",
+           "Настройки строки задаются аргументами декоратора: `@event.player_join(position=3)`. Событие, которого",
+           "нет в данных, записывается как `@event(\"id\")`. Отменяемое событие отменяется действием",
+           "`world.cancel_event()`.", "",
            "## Содержание", ""]
     order = ["player", "entity", "world"]
     cats = sorted(m.event_groups, key=lambda c: (order.index(c) if c in order else len(order), c))
@@ -333,7 +336,7 @@ def events_page(m) -> str:
         out.append(f"- [{titles[c]}](#{anchor(titles[c])}) (`event.{c}`) - {len(m.event_groups[c])}")
     out.append("")
     for c in cats:
-        out += [f"## {titles[c]}", "", "| Событие | Короче | В игре | Что значит |", "|:--|:--|:--|:--|"]
+        out += [f"## {titles[c]}", "", "| Событие | Краткая форма | Название | Описание |", "|:--|:--|:--|:--|"]
         for py, eid in sorted(m.event_groups[c].items(), key=lambda kv: clean(m.ru.get(f"trigger.{kv[1]}.name"))):
             e = m.events[eid]
             name = cell_text(m.ru.get(f"trigger.{eid}.name"))
@@ -351,8 +354,8 @@ def values_page(m) -> str:
            "    hp = value.current_health()                                # или value.statistic.current_health()",
            "    killer_hp = value.current_health(select=target.killer_entity)",
            '    player.send_message(f"Здоровье: {value.current_health()}")', "```", "",
-           "Значение с целью (`select=`) берётся у неё, без `select` - у цели события.",
-           "Значение, которого нет в данных: `value(\"id\", select=\"default\")`.", "", "## Содержание", ""]
+           "Значение с параметром `select` берётся у указанной цели, без него - у цели события. Значение, которого",
+           "нет в данных, записывается как `value(\"id\", select=\"default\")`.", "", "## Содержание", ""]
     groups = sorted(m.value_groups.items())
     def gtitle(g, ids):
         cat = m.values[next(iter(ids.values()))]["category"]
@@ -370,7 +373,7 @@ def values_page(m) -> str:
         d = clean(m.ru.get(f"menu.game_values.{cat}.description"))
         if d:
             out += [d, ""]
-        out += ["| Значение | В игре | Вид | Что значит |", "|:--|:--|:--|:--|"]
+        out += ["| Значение | Название | Тип | Описание |", "|:--|:--|:--|:--|"]
         for py, vid in sorted(ids.items(), key=lambda kv: clean(m.ru.get(f"game_value.{kv[1]}.name"))):
             v = m.values[vid]
             sel = "select=..." if v.get("selector") is not None else ""
@@ -385,12 +388,12 @@ def values_page(m) -> str:
 
 def enums_page(m) -> str:
     out = ["# Перечисления", "", nav(0, "enums.md"), "",
-           "Аргумент-перечисление: `enums.<аргумент>.<ВАРИАНТ>` (подсказки IDE) или просто строкой.", "",
+           "Вариант аргумента записывается как `enums.<аргумент>.<ВАРИАНТ>` (с подсказками редактора) или строкой.", "",
            "```python", "@event.player_join", "def on_join():",
            '    player.send_message("Привет", merging=enums.merging.SPACES)',
            '    player.send_message("Привет", merging="SPACES")          # то же самое', "```", "",
-           "Группа называется по id аргумента и объединяет варианты всех действий с таким аргументом:",
-           "у конкретного действия годятся только его варианты (они перечислены в справочнике действия).", ""]
+           "Группа названа по идентификатору аргумента и объединяет варианты всех действий с таким аргументом.",
+           "Конкретное действие принимает только свои варианты; они перечислены в справочнике действий.", ""]
     users: dict[str, list] = {}
     for a in m.by_py.values():
         for g in a.args:
@@ -406,8 +409,8 @@ def enums_page(m) -> str:
                 h = f"{a.cls}.{a.method}"
                 links.append(f"[`{h}`](actions/{f}#{slug(h)})")
             more = f" и ещё {len(us) - 20}" if len(us) > 20 else ""
-            out += ["Аргумент у: " + ", ".join(links) + more, ""]
-        out += ["| Вариант | В игре |", "|:--|:--|"]
+            out += ["Используется в: " + ", ".join(links) + more, ""]
+        out += ["| Вариант | Название |", "|:--|:--|"]
         for e, aid in m.enums[py].items():
             act = m.actions[aid]
             gid = next(g.id for g in act.args if method_name(g.id) == py or m.enum_arg_py.get(g.id) == py)

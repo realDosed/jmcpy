@@ -61,7 +61,7 @@ def doc_lines(m, key_prefix, act=None):
 def docstring(lines, indent):
     if not lines:
         return ""
-    body = "\n".join((indent + l if l else "") for l in lines)
+    body = "\n".join((indent + ln if ln else "") for ln in lines)
     body = body.replace("\\", "\\\\").replace('"""', '\\"\\"\\"')
     return f'{indent}"""\n{body}\n{indent}"""\n'
 

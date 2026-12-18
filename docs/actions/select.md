@@ -23,7 +23,7 @@
 select.add_all_entities()
 ```
 
-Другие формы: `select.add.add_all_entities` · `action("select_add_all_entities", ...)`.
+Другие формы записи: `select.add.add_all_entities` · `action("select_add_all_entities", ...)`.
 
 #### `select.add_all_players`
 
@@ -33,7 +33,7 @@ select.add_all_entities()
 select.add_all_players()
 ```
 
-Другие формы: `select.add.add_all_players` · `action("select_add_all_players", ...)`.
+Другие формы записи: `select.add.add_all_players` · `action("select_add_all_players", ...)`.
 
 #### `select.add_all_mobs`
 
@@ -43,7 +43,7 @@ select.add_all_players()
 select.add_all_mobs()
 ```
 
-Другие формы: `select.add.add_all_mobs` · `action("select_add_all_mobs", ...)`.
+Другие формы записи: `select.add.add_all_mobs` · `action("select_add_all_mobs", ...)`.
 
 #### `select.add_player_by_name`
 
@@ -53,9 +53,9 @@ select.add_all_mobs()
 select.add_player_by_name("Привет", "Привет")
 ```
 
-Другие формы: `select.add.add_player_by_name` · `action("select_add_player_by_name", ...)`.
+Другие формы записи: `select.add.add_player_by_name` · `action("select_add_player_by_name", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `name_or_uuid` | текст, до 18 | Имя или UUID игрока |
 
@@ -67,7 +67,7 @@ select.add_player_by_name("Привет", "Привет")
 select.add_player_by_conditional(player.is_sneaking())
 ```
 
-Другие формы: `select.add.add_player_by_conditional` · `action("select_add_player_by_conditional", ...)`.
+Другие формы записи: `select.add.add_player_by_conditional` · `action("select_add_player_by_conditional", ...)`.
 
 #### `select.add_mob_by_name`
 
@@ -77,9 +77,9 @@ select.add_player_by_conditional(player.is_sneaking())
 select.add_mob_by_name("Привет", "Привет")
 ```
 
-Другие формы: `select.add.add_mob_by_name` · `action("select_add_mob_by_name", ...)`.
+Другие формы записи: `select.add.add_mob_by_name` · `action("select_add_mob_by_name", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `name_or_uuid` | текст, до 18 | Имя или UUID моба |
 
@@ -91,7 +91,7 @@ select.add_mob_by_name("Привет", "Привет")
 select.add_last_mob()
 ```
 
-Другие формы: `select.add.add_last_mob` · `action("select_add_last_mob", ...)`.
+Другие формы записи: `select.add.add_last_mob` · `action("select_add_last_mob", ...)`.
 
 #### `select.add_last_entity`
 
@@ -101,7 +101,7 @@ select.add_last_mob()
 select.add_last_entity()
 ```
 
-Другие формы: `select.add.add_last_entity` · `action("select_add_last_entity", ...)`.
+Другие формы записи: `select.add.add_last_entity` · `action("select_add_last_entity", ...)`.
 
 #### `select.add_random_player`
 
@@ -111,7 +111,7 @@ select.add_last_entity()
 select.add_random_player()
 ```
 
-Другие формы: `select.add.add_random_player` · `action("select_add_random_player", ...)`.
+Другие формы записи: `select.add.add_random_player` · `action("select_add_random_player", ...)`.
 
 #### `select.add_random_mob`
 
@@ -121,7 +121,7 @@ select.add_random_player()
 select.add_random_mob()
 ```
 
-Другие формы: `select.add.add_random_mob` · `action("select_add_random_mob", ...)`.
+Другие формы записи: `select.add.add_random_mob` · `action("select_add_random_mob", ...)`.
 
 #### `select.add_random_entity`
 
@@ -131,7 +131,7 @@ select.add_random_mob()
 select.add_random_entity()
 ```
 
-Другие формы: `select.add.add_random_entity` · `action("select_add_random_entity", ...)`.
+Другие формы записи: `select.add.add_random_entity` · `action("select_add_random_entity", ...)`.
 
 #### `select.add_entity_by_name`
 
@@ -141,9 +141,9 @@ select.add_random_entity()
 select.add_entity_by_name("Привет", "Привет")
 ```
 
-Другие формы: `select.add.add_entity_by_name` · `action("select_add_entity_by_name", ...)`.
+Другие формы записи: `select.add.add_entity_by_name` · `action("select_add_entity_by_name", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `name_or_uuid` | текст, до 18 | Имя или UUID сущности |
 
@@ -155,7 +155,7 @@ select.add_entity_by_name("Привет", "Привет")
 select.add_entity_by_conditional(entity.is_mob())
 ```
 
-Другие формы: `select.add.add_entity_by_conditional` · `action("select_add_entity_by_conditional", ...)`.
+Другие формы записи: `select.add.add_entity_by_conditional` · `action("select_add_entity_by_conditional", ...)`.
 
 #### `select.add_event_target`
 
@@ -165,9 +165,9 @@ select.add_entity_by_conditional(entity.is_mob())
 select.add_event_target(enums.selection_type.DEFAULT)
 ```
 
-Другие формы: `select.add.add_event_target` · `action("select_add_event_target", ...)`.
+Другие формы записи: `select.add.add_event_target` · `action("select_add_event_target", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `selection_type` | [вариант](../enums.md#enumsselection_type) | Тип цели выборки:<br>`DEFAULT` По умолчанию<br>`KILLER` Убийца<br>`DAMAGER` Атакующий<br>`VICTIM` Жертва<br>`SHOOTER` Стрелок<br>`PROJECTILE` Снаряд стрелка<br>по умолчанию `DEFAULT` |
 
@@ -181,7 +181,7 @@ select.add_event_target(enums.selection_type.DEFAULT)
 select.all_entities()
 ```
 
-Другие формы: `select.creation.all_entities` · `action("select_all_entities", ...)`.
+Другие формы записи: `select.creation.all_entities` · `action("select_all_entities", ...)`.
 
 #### `select.all_players`
 
@@ -191,7 +191,7 @@ select.all_entities()
 select.all_players()
 ```
 
-Другие формы: `select.creation.all_players` · `action("select_all_players", ...)`.
+Другие формы записи: `select.creation.all_players` · `action("select_all_players", ...)`.
 
 #### `select.all_mobs`
 
@@ -201,7 +201,7 @@ select.all_players()
 select.all_mobs()
 ```
 
-Другие формы: `select.creation.all_mobs` · `action("select_all_mobs", ...)`.
+Другие формы записи: `select.creation.all_mobs` · `action("select_all_mobs", ...)`.
 
 #### `select.player_by_name`
 
@@ -211,9 +211,9 @@ select.all_mobs()
 select.player_by_name("Привет", "Привет")
 ```
 
-Другие формы: `select.creation.player_by_name` · `action("select_player_by_name", ...)`.
+Другие формы записи: `select.creation.player_by_name` · `action("select_player_by_name", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `name_or_uuid` | текст, до 18 | Имя или UUID цели |
 
@@ -225,7 +225,7 @@ select.player_by_name("Привет", "Привет")
 select.player_by_conditional(player.is_sneaking())
 ```
 
-Другие формы: `select.creation.player_by_conditional` · `action("select_player_by_conditional", ...)`.
+Другие формы записи: `select.creation.player_by_conditional` · `action("select_player_by_conditional", ...)`.
 
 #### `select.mob_by_name`
 
@@ -235,9 +235,9 @@ select.player_by_conditional(player.is_sneaking())
 select.mob_by_name("Привет", "Привет")
 ```
 
-Другие формы: `select.creation.mob_by_name` · `action("select_mob_by_name", ...)`.
+Другие формы записи: `select.creation.mob_by_name` · `action("select_mob_by_name", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `name_or_uuid` | текст, до 18 | Имя или UUID цели |
 
@@ -249,7 +249,7 @@ select.mob_by_name("Привет", "Привет")
 select.last_mob()
 ```
 
-Другие формы: `select.creation.last_mob` · `action("select_last_mob", ...)`.
+Другие формы записи: `select.creation.last_mob` · `action("select_last_mob", ...)`.
 
 #### `select.last_entity`
 
@@ -259,7 +259,7 @@ select.last_mob()
 select.last_entity()
 ```
 
-Другие формы: `select.creation.last_entity` · `action("select_last_entity", ...)`.
+Другие формы записи: `select.creation.last_entity` · `action("select_last_entity", ...)`.
 
 #### `select.random_player`
 
@@ -269,7 +269,7 @@ select.last_entity()
 select.random_player()
 ```
 
-Другие формы: `select.creation.random_player` · `action("select_random_player", ...)`.
+Другие формы записи: `select.creation.random_player` · `action("select_random_player", ...)`.
 
 #### `select.random_mob`
 
@@ -279,7 +279,7 @@ select.random_player()
 select.random_mob()
 ```
 
-Другие формы: `select.creation.random_mob` · `action("select_random_mob", ...)`.
+Другие формы записи: `select.creation.random_mob` · `action("select_random_mob", ...)`.
 
 #### `select.random_entity`
 
@@ -289,7 +289,7 @@ select.random_mob()
 select.random_entity()
 ```
 
-Другие формы: `select.creation.random_entity` · `action("select_random_entity", ...)`.
+Другие формы записи: `select.creation.random_entity` · `action("select_random_entity", ...)`.
 
 #### `select.entity_by_name`
 
@@ -299,9 +299,9 @@ select.random_entity()
 select.entity_by_name("Привет", "Привет")
 ```
 
-Другие формы: `select.creation.entity_by_name` · `action("select_entity_by_name", ...)`.
+Другие формы записи: `select.creation.entity_by_name` · `action("select_entity_by_name", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `name_or_uuid` | текст, до 18 | Имя или UUID цели |
 
@@ -313,7 +313,7 @@ select.entity_by_name("Привет", "Привет")
 select.entity_by_conditional(entity.is_mob())
 ```
 
-Другие формы: `select.creation.entity_by_conditional` · `action("select_entity_by_conditional", ...)`.
+Другие формы записи: `select.creation.entity_by_conditional` · `action("select_entity_by_conditional", ...)`.
 
 #### `select.event_target`
 
@@ -323,9 +323,9 @@ select.entity_by_conditional(entity.is_mob())
 select.event_target(enums.selection_type.DEFAULT)
 ```
 
-Другие формы: `select.creation.event_target` · `action("select_event_target", ...)`.
+Другие формы записи: `select.creation.event_target` · `action("select_event_target", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `selection_type` | [вариант](../enums.md#enumsselection_type) | Тип цели выборки:<br>`DEFAULT` По умолчанию<br>`KILLER` Убийца<br>`DAMAGER` Атакующий<br>`VICTIM` Жертва<br>`SHOOTER` Стрелок<br>`PROJECTILE` Снаряд стрелка<br>по умолчанию `DEFAULT` |
 
@@ -337,7 +337,7 @@ select.event_target(enums.selection_type.DEFAULT)
 select.invert()
 ```
 
-Другие формы: `select.creation.invert` · `action("select_invert", ...)`.
+Другие формы записи: `select.creation.invert` · `action("select_invert", ...)`.
 
 #### `select.reset`
 
@@ -347,7 +347,7 @@ select.invert()
 select.reset()
 ```
 
-Другие формы: `select.creation.reset` · `action("select_reset", ...)`.
+Другие формы записи: `select.creation.reset` · `action("select_reset", ...)`.
 
 ### Фильтрация выборки
 
@@ -359,9 +359,9 @@ select.reset()
 select.filter_by_distance(location(0, 64, 0))
 ```
 
-Другие формы: `select.filter.filter_by_distance` · `action("select_filter_by_distance", ...)`.
+Другие формы записи: `select.filter.filter_by_distance` · `action("select_filter_by_distance", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `location` | местоположение | Местоположение центра |
 | `selection_size` | число | Количество целей |
@@ -376,7 +376,7 @@ select.filter_by_distance(location(0, 64, 0))
 select.filter_by_conditional(entity.is_mob())
 ```
 
-Другие формы: `select.filter.filter_by_conditional` · `action("select_filter_by_conditional", ...)`.
+Другие формы записи: `select.filter.filter_by_conditional` · `action("select_filter_by_conditional", ...)`.
 
 #### `select.filter_randomly`
 
@@ -386,9 +386,9 @@ select.filter_by_conditional(entity.is_mob())
 select.filter_randomly(1)
 ```
 
-Другие формы: `select.filter.filter_randomly` · `action("select_filter_randomly", ...)`.
+Другие формы записи: `select.filter.filter_randomly` · `action("select_filter_randomly", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `size` | число | Количество целей |
 
@@ -400,9 +400,9 @@ select.filter_randomly(1)
 x = select.filter_by_raycast(location(0, 64, 0))
 ```
 
-Другие формы: `select.filter.filter_by_raycast` · `action("select_filter_by_raycast", ...)`.
+Другие формы записи: `select.filter.filter_by_raycast` · `action("select_filter_by_raycast", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Точка конца луча |
 | `origin` | местоположение | Начало луча |

@@ -14,9 +14,9 @@ from . import comptime, dsl, nbt
 from . import placeholders as P
 from .wrap import WIDEST, fit_lines
 from .meta import CLASSES, CONSTRUCTORS, RESERVED_GLOBAL, SCOPES, TYPES, TEXT_PARSINGS, Action, Arg, meta, py_ident
+from .consts import EMPTY_DESC, RESULT, TEMP
 
 DEFAULT_SELECTION = '{"type":"default"}'
-from .consts import EMPTY_DESC, RESULT, TEMP
 PARAM_TYPES = {
     "text": "text", "number": "number", "location": "location", "vector": "vector", "item": "item",
     "block": "block", "sound": "sound", "particle": "particle", "potion": "potion", "array": "array",
@@ -67,6 +67,17 @@ class CompileError(Exception):
 # x.items() / .keys() / .values() - циклы по словарю, не действия
 NOT_METHODS = {"items", "keys", "values"}
 NOT_VALUES = set(CLASSES) | {"value", "target", "enums", "event", "placeholder", "action", "call", "start"}
+
+
+class _ScopeAttrs(ast.NodeTransformer):
+    """local.x -> local["x"]: запись через точку - то же, что в скобках (имя-идентификатор)."""
+
+    def visit_Attribute(self, n):
+        self.generic_visit(n)
+        if isinstance(n.value, ast.Name) and n.value.id in SCOPES:
+            return ast.copy_location(ast.Subscript(value=n.value, slice=ast.copy_location(ast.Constant(n.attr), n),
+                                                   ctx=n.ctx), n)
+        return n
 
 
 _SIGS: dict = {}
@@ -180,7 +191,7 @@ class Compiler:
         self.src = source
         self.src_lines = source.splitlines(keepends=True)
         self.filename = filename
-        self.tree = ast.parse(source, filename)
+        self.tree = _ScopeAttrs().visit(ast.parse(source, filename))
         self.parsing = "plain"
         self.decl: dict[str, str] = {}
         self.local_decl: dict[str, str] = {}

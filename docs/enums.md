@@ -2,7 +2,7 @@
 
 [Документация](README.md) · [Язык](guide.md) · [Действия](actions/README.md) · [События](events.md) · [Игровые значения](values.md) · **Перечисления** · [Плейсхолдеры](placeholders.md)
 
-Аргумент-перечисление: `enums.<аргумент>.<ВАРИАНТ>` (подсказки IDE) или просто строкой.
+Вариант аргумента записывается как `enums.<аргумент>.<ВАРИАНТ>` (с подсказками редактора) или строкой.
 
 ```python
 @event.player_join
@@ -11,23 +11,23 @@ def on_join():
     player.send_message("Привет", merging="SPACES")          # то же самое
 ```
 
-Группа называется по id аргумента и объединяет варианты всех действий с таким аргументом:
-у конкретного действия годятся только его варианты (они перечислены в справочнике действия).
+Группа названа по идентификатору аргумента и объединяет варианты всех действий с таким аргументом.
+Конкретное действие принимает только свои варианты; они перечислены в справочнике действий.
 
 ## `enums.able`
 
-Аргумент у: [`entity.set_piglin_able_to_hunt`](actions/entity.md#entityset_piglin_able_to_hunt)
+Используется в: [`entity.set_piglin_able_to_hunt`](actions/entity.md#entityset_piglin_able_to_hunt)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `TRUE` | Охотится |
 | `FALSE` | Не охотится |
 
 ## `enums.addition_match`
 
-Аргумент у: [`world.add_custom_smithing_trim_recipe`](actions/world.md#worldadd_custom_smithing_trim_recipe)
+Используется в: [`world.add_custom_smithing_trim_recipe`](actions/world.md#worldadd_custom_smithing_trim_recipe)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `EXACT` | Полное соответствие |
 | `IGNORE_NAME_DURABILITY` | Игнорировать имя и прочность |
@@ -38,9 +38,9 @@ def on_join():
 
 ## `enums.after_action`
 
-Аргумент у: [`world.create_dialog`](actions/world.md#worldcreate_dialog)
+Используется в: [`world.create_dialog`](actions/world.md#worldcreate_dialog)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `CLOSE` | Закрыть окно |
 | `NONE` | Ничего не делать |
@@ -48,36 +48,36 @@ def on_join():
 
 ## `enums.age_lock`
 
-Аргумент у: [`entity.set_age_lock`](actions/entity.md#entityset_age_lock)
+Используется в: [`entity.set_age_lock`](actions/entity.md#entityset_age_lock)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `TRUE` | Включить |
 | `FALSE` | Выключить |
 
 ## `enums.aggressive`
 
-Аргумент у: [`entity.set_mob_aggressive`](actions/entity.md#entityset_mob_aggressive)
+Используется в: [`entity.set_mob_aggressive`](actions/entity.md#entityset_mob_aggressive)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `TRUE` | Да |
 | `FALSE` | Нет |
 
 ## `enums.ai`
 
-Аргумент у: [`entity.set_ai`](actions/entity.md#entityset_ai)
+Используется в: [`entity.set_ai`](actions/entity.md#entityset_ai)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `TRUE` | Включить |
 | `FALSE` | Выключить |
 
 ## `enums.algorithm`
 
-Аргумент у: [`variable.hash`](actions/variable.md#variablehash)
+Используется в: [`variable.hash`](actions/variable.md#variablehash)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `MD5` | MD5 |
 | `SHA1` | SHA-1 |
@@ -85,72 +85,72 @@ def on_join():
 
 ## `enums.align_mode`
 
-Аргумент у: [`variable.align_location`](actions/variable.md#variablealign_location)
+Используется в: [`variable.align_location`](actions/variable.md#variablealign_location)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `BLOCK_CENTER` | К центру блока |
 | `CORNER` | К углу блока |
 
 ## `enums.allow`
 
-Аргумент у: [`player.allow_placing_breaking_blocks`](actions/player.md#playerallow_placing_breaking_blocks)
+Используется в: [`player.allow_placing_breaking_blocks`](actions/player.md#playerallow_placing_breaking_blocks)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `TRUE` | Да |
 | `FALSE` | Нет |
 
 ## `enums.allow_flying`
 
-Аргумент у: [`player.set_allow_flying`](actions/player.md#playerset_allow_flying)
+Используется в: [`player.set_allow_flying`](actions/player.md#playerset_allow_flying)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `TRUE` | Да |
 | `FALSE` | Нет |
 
 ## `enums.allowed`
 
-Аргумент у: [`world.set_event_move_allowed`](actions/world.md#worldset_event_move_allowed)
+Используется в: [`world.set_event_move_allowed`](actions/world.md#worldset_event_move_allowed)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `TRUE` | Да |
 | `FALSE` | Нет |
 
 ## `enums.angle_unit`
 
-Аргумент у: [`player.display_particle_circle`](actions/player.md#playerdisplay_particle_circle), [`player.display_particle_spiral`](actions/player.md#playerdisplay_particle_spiral), [`repeat.on_circle`](actions/repeat.md#repeaton_circle)
+Используется в: [`player.display_particle_circle`](actions/player.md#playerdisplay_particle_circle), [`player.display_particle_spiral`](actions/player.md#playerdisplay_particle_spiral), [`repeat.on_circle`](actions/repeat.md#repeaton_circle)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `DEGREES` | Градусы |
 | `RADIANS` | Радианы |
 
 ## `enums.angle_units`
 
-Аргумент у: [`variable.get_angle_between_vectors`](actions/variable.md#variableget_angle_between_vectors), [`variable.rotate_vector_around_axis`](actions/variable.md#variablerotate_vector_around_axis), [`variable.rotate_vector_around_vector`](actions/variable.md#variablerotate_vector_around_vector)
+Используется в: [`variable.get_angle_between_vectors`](actions/variable.md#variableget_angle_between_vectors), [`variable.rotate_vector_around_axis`](actions/variable.md#variablerotate_vector_around_axis), [`variable.rotate_vector_around_vector`](actions/variable.md#variablerotate_vector_around_vector)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `DEGREES` | Градусы |
 | `RADIANS` | Радианы |
 
 ## `enums.angry`
 
-Аргумент у: [`entity.set_angry`](actions/entity.md#entityset_angry)
+Используется в: [`entity.set_angry`](actions/entity.md#entityset_angry)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `TRUE` | Включить |
 | `FALSE` | Выключить |
 
 ## `enums.animation`
 
-Аргумент у: [`player.play_animation_action`](actions/player.md#playerplay_animation_action), [`variable.set_item_swing_animation`](actions/variable.md#variableset_item_swing_animation)
+Используется в: [`player.play_animation_action`](actions/player.md#playerplay_animation_action), [`variable.set_item_swing_animation`](actions/variable.md#variableset_item_swing_animation)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `DAMAGE` | Получение урона |
 | `WAKE_UP` | Подъём с кровати |
@@ -162,18 +162,18 @@ def on_join():
 
 ## `enums.apply_motion`
 
-Аргумент у: [`world.spawn_item`](actions/world.md#worldspawn_item)
+Используется в: [`world.spawn_item`](actions/world.md#worldspawn_item)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `TRUE` | Да |
 | `FALSE` | Нет |
 
 ## `enums.arms`
 
-Аргумент у: [`entity.set_armor_stand_parts`](actions/entity.md#entityset_armor_stand_parts)
+Используется в: [`entity.set_armor_stand_parts`](actions/entity.md#entityset_armor_stand_parts)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `ENABLE` | Включить |
 | `DISABLE` | Выключить |
@@ -181,18 +181,18 @@ def on_join():
 
 ## `enums.arms_raised`
 
-Аргумент у: [`entity.set_zombie_arms_raised`](actions/entity.md#entityset_zombie_arms_raised)
+Используется в: [`entity.set_zombie_arms_raised`](actions/entity.md#entityset_zombie_arms_raised)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `TRUE` | Включить |
 | `FALSE` | Выключить |
 
 ## `enums.attribute`
 
-Аргумент у: [`variable.get_item_attribute`](actions/variable.md#variableget_item_attribute), [`variable.remove_item_attribute`](actions/variable.md#variableremove_item_attribute), [`variable.set_item_attribute`](actions/variable.md#variableset_item_attribute)
+Используется в: [`variable.get_item_attribute`](actions/variable.md#variableget_item_attribute), [`variable.remove_item_attribute`](actions/variable.md#variableremove_item_attribute), [`variable.set_item_attribute`](actions/variable.md#variableset_item_attribute)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `GENERIC_MAX_HEALTH` | Максимальное здоровье (generic.max_health) |
 | `GENERIC_MAX_ABSORPTION` | Максимальное поглощение (generic.max_absorption) |
@@ -237,9 +237,9 @@ def on_join():
 
 ## `enums.attribute_type`
 
-Аргумент у: [`entity.get_attribute`](actions/entity.md#entityget_attribute), [`entity.set_attribute`](actions/entity.md#entityset_attribute), [`player.get_attribute`](actions/player.md#playerget_attribute), [`player.set_attribute`](actions/player.md#playerset_attribute)
+Используется в: [`entity.get_attribute`](actions/entity.md#entityget_attribute), [`entity.set_attribute`](actions/entity.md#entityset_attribute), [`player.get_attribute`](actions/player.md#playerget_attribute), [`player.set_attribute`](actions/player.md#playerset_attribute)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `GENERIC_MAX_HEALTH` | Максимальное здоровье (generic.max_health) |
 | `GENERIC_MAX_ABSORPTION` | Максимальное поглощение (generic.max_absorption) |
@@ -284,18 +284,18 @@ def on_join():
 
 ## `enums.aware`
 
-Аргумент у: [`entity.set_aware`](actions/entity.md#entityset_aware)
+Используется в: [`entity.set_aware`](actions/entity.md#entityset_aware)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `TRUE` | Включить |
 | `FALSE` | Выключить |
 
 ## `enums.axis`
 
-Аргумент у: [`variable.rotate_vector_around_axis`](actions/variable.md#variablerotate_vector_around_axis)
+Используется в: [`variable.rotate_vector_around_axis`](actions/variable.md#variablerotate_vector_around_axis)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `X` | Координата X |
 | `Y` | Координата Y |
@@ -303,9 +303,9 @@ def on_join():
 
 ## `enums.axolotl_type`
 
-Аргумент у: [`entity.set_axolotl_type`](actions/entity.md#entityset_axolotl_type)
+Используется в: [`entity.set_axolotl_type`](actions/entity.md#entityset_axolotl_type)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `LUCY` | Лейкист |
 | `WILD` | Коричневый |
@@ -315,18 +315,18 @@ def on_join():
 
 ## `enums.baby`
 
-Аргумент у: [`entity.set_baby`](actions/entity.md#entityset_baby)
+Используется в: [`entity.set_baby`](actions/entity.md#entityset_baby)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `TRUE` | Включить |
 | `FALSE` | Выключить |
 
 ## `enums.base_match`
 
-Аргумент у: [`world.add_custom_smithing_transform_recipe`](actions/world.md#worldadd_custom_smithing_transform_recipe), [`world.add_custom_smithing_trim_recipe`](actions/world.md#worldadd_custom_smithing_trim_recipe)
+Используется в: [`world.add_custom_smithing_transform_recipe`](actions/world.md#worldadd_custom_smithing_transform_recipe), [`world.add_custom_smithing_trim_recipe`](actions/world.md#worldadd_custom_smithing_trim_recipe)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `EXACT` | Полное соответствие |
 | `IGNORE_NAME_DURABILITY` | Игнорировать имя и прочность |
@@ -337,9 +337,9 @@ def on_join():
 
 ## `enums.base_plate`
 
-Аргумент у: [`entity.set_armor_stand_parts`](actions/entity.md#entityset_armor_stand_parts), [`world.spawn_armor_stand`](actions/world.md#worldspawn_armor_stand)
+Используется в: [`entity.set_armor_stand_parts`](actions/entity.md#entityset_armor_stand_parts), [`world.spawn_armor_stand`](actions/world.md#worldspawn_armor_stand)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `ENABLE` | Включить |
 | `DISABLE` | Выключить |
@@ -349,9 +349,9 @@ def on_join():
 
 ## `enums.billboard_type`
 
-Аргумент у: [`entity.set_display_billboard`](actions/entity.md#entityset_display_billboard)
+Используется в: [`entity.set_display_billboard`](actions/entity.md#entityset_display_billboard)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `FIXED` | Фиксированный |
 | `VERTICAL` | Фиксированный по вертикали |
@@ -360,9 +360,9 @@ def on_join():
 
 ## `enums.biome`
 
-Аргумент у: [`entity.set_villager_biome`](actions/entity.md#entityset_villager_biome)
+Используется в: [`entity.set_villager_biome`](actions/entity.md#entityset_villager_biome)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `DESERT` | Пустынный |
 | `JUNGLE` | Джунгли |
@@ -374,9 +374,9 @@ def on_join():
 
 ## `enums.block_face`
 
-Аргумент у: [`variable.location_relative`](actions/variable.md#variablelocation_relative), [`world.spawn_item_frame`](actions/world.md#worldspawn_item_frame), [`world.spawn_painting`](actions/world.md#worldspawn_painting)
+Используется в: [`variable.location_relative`](actions/variable.md#variablelocation_relative), [`world.spawn_item_frame`](actions/world.md#worldspawn_item_frame), [`world.spawn_painting`](actions/world.md#worldspawn_painting)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `NORTH` | Север |
 | `EAST` | Восток |
@@ -391,9 +391,9 @@ def on_join():
 
 ## `enums.body_color`
 
-Аргумент у: [`entity.set_tropical_fish_pattern`](actions/entity.md#entityset_tropical_fish_pattern)
+Используется в: [`entity.set_tropical_fish_pattern`](actions/entity.md#entityset_tropical_fish_pattern)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `WHITE` | Белый |
 | `ORANGE` | Оранжевый |
@@ -415,9 +415,9 @@ def on_join():
 
 ## `enums.body_part`
 
-Аргумент у: [`entity.set_armor_stand_pose`](actions/entity.md#entityset_armor_stand_pose)
+Используется в: [`entity.set_armor_stand_pose`](actions/entity.md#entityset_armor_stand_pose)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `HEAD` | Голова |
 | `BODY` | Тело |
@@ -428,9 +428,9 @@ def on_join():
 
 ## `enums.bold`
 
-Аргумент у: [`variable.set_component_decorations`](actions/variable.md#variableset_component_decorations)
+Используется в: [`variable.set_component_decorations`](actions/variable.md#variableset_component_decorations)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `NOT_SET` | Не установлено |
 | `FALSE` | Нет |
@@ -438,9 +438,9 @@ def on_join():
 
 ## `enums.border_handling`
 
-Аргумент у: [`variable.location_in_range`](actions/variable.md#variablelocation_in_range)
+Используется в: [`variable.location_in_range`](actions/variable.md#variablelocation_in_range)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `EXACT` | Точные координаты |
 | `BLOCK` | Округление до координат блока |
@@ -448,18 +448,18 @@ def on_join():
 
 ## `enums.break_blocks`
 
-Аргумент у: [`world.create_explosion`](actions/world.md#worldcreate_explosion)
+Используется в: [`world.create_explosion`](actions/world.md#worldcreate_explosion)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `TRUE` | Включить |
 | `FALSE` | Выключить |
 
 ## `enums.button_type`
 
-Аргумент у: [`world.add_dialog_button`](actions/world.md#worldadd_dialog_button)
+Используется в: [`world.add_dialog_button`](actions/world.md#worldadd_dialog_button)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `ID` | Кастомный клик с ID из значения |
 | `SUGGEST_TEXT` | Вставить значение в чат |
@@ -469,27 +469,27 @@ def on_join():
 
 ## `enums.bypass_cost`
 
-Аргумент у: [`world.set_event_anvil_repair_cost`](actions/world.md#worldset_event_anvil_repair_cost)
+Используется в: [`world.set_event_anvil_repair_cost`](actions/world.md#worldset_event_anvil_repair_cost)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `TRUE` | Да |
 | `FALSE` | Нет |
 
 ## `enums.can_always_eat`
 
-Аргумент у: [`variable.set_item_food_properties`](actions/variable.md#variableset_item_food_properties)
+Используется в: [`variable.set_item_food_properties`](actions/variable.md#variableset_item_food_properties)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `TRUE` | Да |
 | `FALSE` | Нет |
 
 ## `enums.can_float`
 
-Аргумент у: [`entity.set_pathfinder_settings`](actions/entity.md#entityset_pathfinder_settings)
+Используется в: [`entity.set_pathfinder_settings`](actions/entity.md#entityset_pathfinder_settings)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `NOT_SET` | Не задано |
 | `FALSE` | Нет |
@@ -497,18 +497,18 @@ def on_join():
 
 ## `enums.can_mob_pickup`
 
-Аргумент у: [`entity.set_pickup`](actions/entity.md#entityset_pickup), [`world.spawn_item`](actions/world.md#worldspawn_item)
+Используется в: [`entity.set_pickup`](actions/entity.md#entityset_pickup), [`world.spawn_item`](actions/world.md#worldspawn_item)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `TRUE` | Включён |
 | `FALSE` | Отключен |
 
 ## `enums.can_open_door`
 
-Аргумент у: [`entity.set_pathfinder_settings`](actions/entity.md#entityset_pathfinder_settings)
+Используется в: [`entity.set_pathfinder_settings`](actions/entity.md#entityset_pathfinder_settings)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `NOT_SET` | Не задано |
 | `FALSE` | Нет |
@@ -516,9 +516,9 @@ def on_join():
 
 ## `enums.can_pass_door`
 
-Аргумент у: [`entity.set_pathfinder_settings`](actions/entity.md#entityset_pathfinder_settings)
+Используется в: [`entity.set_pathfinder_settings`](actions/entity.md#entityset_pathfinder_settings)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `NOT_SET` | Не задано |
 | `FALSE` | Нет |
@@ -526,45 +526,45 @@ def on_join():
 
 ## `enums.can_player_pickup`
 
-Аргумент у: [`entity.set_pickup`](actions/entity.md#entityset_pickup), [`world.spawn_item`](actions/world.md#worldspawn_item)
+Используется в: [`entity.set_pickup`](actions/entity.md#entityset_pickup), [`world.spawn_item`](actions/world.md#worldspawn_item)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `TRUE` | Включён |
 | `FALSE` | Отключен |
 
 ## `enums.can_sprint`
 
-Аргумент у: [`variable.set_item_use_effects`](actions/variable.md#variableset_item_use_effects)
+Используется в: [`variable.set_item_use_effects`](actions/variable.md#variableset_item_use_effects)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `TRUE` | Да |
 | `FALSE` | Нет |
 
 ## `enums.can_summon`
 
-Аргумент у: [`world.set_sculk_shrieker_can_summon`](actions/world.md#worldset_sculk_shrieker_can_summon)
+Используется в: [`world.set_sculk_shrieker_can_summon`](actions/world.md#worldset_sculk_shrieker_can_summon)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `TRUE` | Может призывать |
 | `FALSE` | Не может призывать |
 
 ## `enums.cannon_eq`
 
-Аргумент у: [`variable.get_text_regex_groups`](actions/variable.md#variableget_text_regex_groups), [`variable.regex_replace_text`](actions/variable.md#variableregex_replace_text)
+Используется в: [`variable.get_text_regex_groups`](actions/variable.md#variableget_text_regex_groups), [`variable.regex_replace_text`](actions/variable.md#variableregex_replace_text)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `TRUE` | Включено |
 | `FALSE` | Выключено |
 
 ## `enums.cape`
 
-Аргумент у: [`entity.set_mannequin_skin_parts`](actions/entity.md#entityset_mannequin_skin_parts)
+Используется в: [`entity.set_mannequin_skin_parts`](actions/entity.md#entityset_mannequin_skin_parts)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `NOT_SET` | По умолчанию |
 | `FALSE` | Не отображать |
@@ -572,18 +572,18 @@ def on_join():
 
 ## `enums.carrying`
 
-Аргумент у: [`entity.set_carrying_chest`](actions/entity.md#entityset_carrying_chest)
+Используется в: [`entity.set_carrying_chest`](actions/entity.md#entityset_carrying_chest)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `TRUE` | Включить |
 | `FALSE` | Выключить |
 
 ## `enums.case_type`
 
-Аргумент у: [`variable.text_case`](actions/variable.md#variabletext_case)
+Используется в: [`variable.text_case`](actions/variable.md#variabletext_case)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `UPPER` | Верхний |
 | `LOWER` | Нижний |
@@ -593,9 +593,9 @@ def on_join():
 
 ## `enums.cat_type`
 
-Аргумент у: [`entity.set_cat_type`](actions/entity.md#entityset_cat_type)
+Используется в: [`entity.set_cat_type`](actions/entity.md#entityset_cat_type)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `TABBY` | Полосатая |
 | `BLACK` | Чёрно-белая |
@@ -611,9 +611,9 @@ def on_join():
 
 ## `enums.category`
 
-Аргумент у: [`world.add_custom_cooking_recipe`](actions/world.md#worldadd_custom_cooking_recipe), [`world.add_custom_crafting_recipe`](actions/world.md#worldadd_custom_crafting_recipe), [`world.add_custom_transmute_recipe`](actions/world.md#worldadd_custom_transmute_recipe)
+Используется в: [`world.add_custom_cooking_recipe`](actions/world.md#worldadd_custom_cooking_recipe), [`world.add_custom_crafting_recipe`](actions/world.md#worldadd_custom_crafting_recipe), [`world.add_custom_transmute_recipe`](actions/world.md#worldadd_custom_transmute_recipe)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `FOOD` | Еда |
 | `BLOCKS` | Блоки |
@@ -624,9 +624,9 @@ def on_join():
 
 ## `enums.cause`
 
-Аргумент у: [`world.damage_cause_equals`](actions/world.md#worlddamage_cause_equals), [`world.ignite_cause_equals`](actions/world.md#worldignite_cause_equals)
+Используется в: [`world.damage_cause_equals`](actions/world.md#worlddamage_cause_equals), [`world.ignite_cause_equals`](actions/world.md#worldignite_cause_equals)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `KILL` | Команда |
 | `WORLD_BORDER` | Граница мира |
@@ -670,45 +670,45 @@ def on_join():
 
 ## `enums.celebrating`
 
-Аргумент у: [`entity.set_celebrating`](actions/entity.md#entityset_celebrating)
+Используется в: [`entity.set_celebrating`](actions/entity.md#entityset_celebrating)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `TRUE` | Включить |
 | `FALSE` | Выключить |
 
 ## `enums.change_rotation`
 
-Аргумент у: [`repeat.adjacently`](actions/repeat.md#repeatadjacently)
+Используется в: [`repeat.adjacently`](actions/repeat.md#repeatadjacently)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `TRUE` | Поворачивать |
 | `FALSE` | Не поворачивать |
 
 ## `enums.charged`
 
-Аргумент у: [`entity.set_creeper_charge`](actions/entity.md#entityset_creeper_charge)
+Используется в: [`entity.set_creeper_charge`](actions/entity.md#entityset_creeper_charge)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `TRUE` | Заряжен |
 | `FALSE` | Не заряжен |
 
 ## `enums.charging`
 
-Аргумент у: [`entity.set_piglin_charging_crossbow`](actions/entity.md#entityset_piglin_charging_crossbow), [`entity.set_vex_charging`](actions/entity.md#entityset_vex_charging)
+Используется в: [`entity.set_piglin_charging_crossbow`](actions/entity.md#entityset_piglin_charging_crossbow), [`entity.set_vex_charging`](actions/entity.md#entityset_vex_charging)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `TRUE` | Заряжает |
 | `FALSE` | Не заряжает |
 
 ## `enums.chars_type`
 
-Аргумент у: [`variable.text_to_chars`](actions/variable.md#variabletext_to_chars)
+Используется в: [`variable.text_to_chars`](actions/variable.md#variabletext_to_chars)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `CHARS` | Символы (UTF-16) |
 | `CODES` | Коды символов (UTF-16) |
@@ -717,9 +717,9 @@ def on_join():
 
 ## `enums.charset`
 
-Аргумент у: [`variable.bytes_to_text`](actions/variable.md#variablebytes_to_text), [`variable.text_to_bytes`](actions/variable.md#variabletext_to_bytes)
+Используется в: [`variable.bytes_to_text`](actions/variable.md#variablebytes_to_text), [`variable.text_to_bytes`](actions/variable.md#variabletext_to_bytes)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `UTF_16` | UTF-16 |
 | `UTF_8` | UTF-8 |
@@ -727,9 +727,9 @@ def on_join():
 
 ## `enums.check_mode`
 
-Аргумент у: [`entity.has_potion_effect`](actions/entity.md#entityhas_potion_effect), [`player.has_item`](actions/player.md#playerhas_item), [`player.has_potion_effect`](actions/player.md#playerhas_potion_effect), [`player.has_room_for_item`](actions/player.md#playerhas_room_for_item), [`player.is_wearing_item`](actions/player.md#playeris_wearing_item), [`player.item_group_is_not_on_cooldown`](actions/player.md#playeritem_group_is_not_on_cooldown), [`player.item_is_not_on_cooldown`](actions/player.md#playeritem_is_not_on_cooldown), [`variable.list_contains_value`](actions/variable.md#variablelist_contains_value), [`variable.map_has_key`](actions/variable.md#variablemap_has_key), [`world.container_has`](actions/world.md#worldcontainer_has), [`world.container_has_room_for_item`](actions/world.md#worldcontainer_has_room_for_item), [`world.has_entity`](actions/world.md#worldhas_entity), [`world.has_player`](actions/world.md#worldhas_player), [`world.sign_contains`](actions/world.md#worldsign_contains)
+Используется в: [`entity.has_potion_effect`](actions/entity.md#entityhas_potion_effect), [`player.has_item`](actions/player.md#playerhas_item), [`player.has_potion_effect`](actions/player.md#playerhas_potion_effect), [`player.has_room_for_item`](actions/player.md#playerhas_room_for_item), [`player.is_wearing_item`](actions/player.md#playeris_wearing_item), [`player.item_group_is_not_on_cooldown`](actions/player.md#playeritem_group_is_not_on_cooldown), [`player.item_is_not_on_cooldown`](actions/player.md#playeritem_is_not_on_cooldown), [`variable.list_contains_value`](actions/variable.md#variablelist_contains_value), [`variable.map_has_key`](actions/variable.md#variablemap_has_key), [`world.container_has`](actions/world.md#worldcontainer_has), [`world.container_has_room_for_item`](actions/world.md#worldcontainer_has_room_for_item), [`world.has_entity`](actions/world.md#worldhas_entity), [`world.has_player`](actions/world.md#worldhas_player), [`world.sign_contains`](actions/world.md#worldsign_contains)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `ANY` | Любой эффект |
 | `ALL` | Все эффекты |
@@ -738,9 +738,9 @@ def on_join():
 
 ## `enums.check_side`
 
-Аргумент у: [`variable.get_sign_text`](actions/variable.md#variableget_sign_text), [`world.sign_contains`](actions/world.md#worldsign_contains)
+Используется в: [`variable.get_sign_text`](actions/variable.md#variableget_sign_text), [`world.sign_contains`](actions/world.md#worldsign_contains)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `ANY` | Любая |
 | `FRONT` | Передняя |
@@ -749,18 +749,18 @@ def on_join():
 
 ## `enums.check_type`
 
-Аргумент у: [`entity.collides_with_entity`](actions/entity.md#entitycollides_with_entity), [`entity.in_area`](actions/entity.md#entityin_area), [`player.collides_with_entity`](actions/player.md#playercollides_with_entity), [`player.in_area`](actions/player.md#playerin_area), [`variable.range_intersects_range`](actions/variable.md#variablerange_intersects_range)
+Используется в: [`entity.collides_with_entity`](actions/entity.md#entitycollides_with_entity), [`entity.in_area`](actions/entity.md#entityin_area), [`player.collides_with_entity`](actions/player.md#playercollides_with_entity), [`player.in_area`](actions/player.md#playerin_area), [`variable.range_intersects_range`](actions/variable.md#variablerange_intersects_range)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `OVERLAPS` | Пересекается |
 | `CONTAINS` | Содержит |
 
 ## `enums.checked_slots`
 
-Аргумент у: [`player.has_room_for_item`](actions/player.md#playerhas_room_for_item)
+Используется в: [`player.has_room_for_item`](actions/player.md#playerhas_room_for_item)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `ENTIRE_INVENTORY` | Весь инвентарь |
 | `MAIN_INVENTORY` | Главный инвентарь |
@@ -770,9 +770,9 @@ def on_join():
 
 ## `enums.clear_mode`
 
-Аргумент у: [`player.clear_inventory`](actions/player.md#playerclear_inventory)
+Используется в: [`player.clear_inventory`](actions/player.md#playerclear_inventory)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `ENTIRE` | Весь инвентарь |
 | `MAIN` | Главный инвентарь |
@@ -782,9 +782,9 @@ def on_join():
 
 ## `enums.click_action`
 
-Аргумент у: [`variable.set_component_click`](actions/variable.md#variableset_component_click)
+Используется в: [`variable.set_component_click`](actions/variable.md#variableset_component_click)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `COPY_TO_CLIPBOARD` | Скопировать в буфер обмена |
 | `SUGGEST_COMMAND` | Предложить сообщение |
@@ -793,18 +793,18 @@ def on_join():
 
 ## `enums.close_with_escape`
 
-Аргумент у: [`world.create_dialog`](actions/world.md#worldcreate_dialog)
+Используется в: [`world.create_dialog`](actions/world.md#worldcreate_dialog)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `TRUE` | Да |
 | `FALSE` | Нет |
 
 ## `enums.codec`
 
-Аргумент у: [`variable.code_bytes`](actions/variable.md#variablecode_bytes)
+Используется в: [`variable.code_bytes`](actions/variable.md#variablecode_bytes)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `BASE64_ENCODE` | Кодирование в Base64 |
 | `BASE64_DECODE` | Раскодирование из Base64 |
@@ -813,18 +813,18 @@ def on_join():
 
 ## `enums.collidable`
 
-Аргумент у: [`entity.set_collidable`](actions/entity.md#entityset_collidable), [`player.set_collidable`](actions/player.md#playerset_collidable)
+Используется в: [`entity.set_collidable`](actions/entity.md#entityset_collidable), [`player.set_collidable`](actions/player.md#playerset_collidable)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `TRUE` | Сталкивается с другими сущностями |
 | `FALSE` | Не сталкивается с другими сущностями |
 
 ## `enums.collision_mode`
 
-Аргумент у: [`variable.raycast_result`](actions/variable.md#variableraycast_result)
+Используется в: [`variable.raycast_result`](actions/variable.md#variableraycast_result)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `ONLY_BLOCKS` | Только с блоками |
 | `BLOCKS_AND_ENTITIES` | С блоками и сущностями |
@@ -832,9 +832,9 @@ def on_join():
 
 ## `enums.color`
 
-Аргумент у: [`entity.set_dye_color`](actions/entity.md#entityset_dye_color), [`player.display_end_gateway_beam`](actions/player.md#playerdisplay_end_gateway_beam), [`player.set_boss_bar`](actions/player.md#playerset_boss_bar), [`player.set_entity_glowing`](actions/player.md#playerset_entity_glowing)
+Используется в: [`entity.set_dye_color`](actions/entity.md#entityset_dye_color), [`player.display_end_gateway_beam`](actions/player.md#playerdisplay_end_gateway_beam), [`player.set_boss_bar`](actions/player.md#playerset_boss_bar), [`player.set_entity_glowing`](actions/player.md#playerset_entity_glowing)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `WHITE` | Белый |
 | `ORANGE` | Оранжевый |
@@ -864,9 +864,9 @@ def on_join():
 
 ## `enums.color_channels`
 
-Аргумент у: [`variable.get_color_channels`](actions/variable.md#variableget_color_channels)
+Используется в: [`variable.get_color_channels`](actions/variable.md#variableget_color_channels)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `RGB` | RGB |
 | `HSB` | HSB |
@@ -874,27 +874,27 @@ def on_join():
 
 ## `enums.color_type`
 
-Аргумент у: [`variable.get_particle_color`](actions/variable.md#variableget_particle_color), [`variable.set_particle_color`](actions/variable.md#variableset_particle_color)
+Используется в: [`variable.get_particle_color`](actions/variable.md#variableget_particle_color), [`variable.set_particle_color`](actions/variable.md#variableset_particle_color)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `COLOR` | Обычный цвет |
 | `TO_COLOR` | Цвет перехода |
 
 ## `enums.comments`
 
-Аргумент у: [`variable.get_text_regex_groups`](actions/variable.md#variableget_text_regex_groups), [`variable.regex_replace_text`](actions/variable.md#variableregex_replace_text)
+Используется в: [`variable.get_text_regex_groups`](actions/variable.md#variableget_text_regex_groups), [`variable.regex_replace_text`](actions/variable.md#variableregex_replace_text)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `TRUE` | Включено |
 | `FALSE` | Выключено |
 
 ## `enums.compare_mode`
 
-Аргумент у: [`entity.is_riding_entity`](actions/entity.md#entityis_riding_entity), [`player.is_riding_entity`](actions/player.md#playeris_riding_entity), [`select.filter_by_distance`](actions/select.md#selectfilter_by_distance), [`variable.find_nearest_location`](actions/variable.md#variablefind_nearest_location)
+Используется в: [`entity.is_riding_entity`](actions/entity.md#entityis_riding_entity), [`player.is_riding_entity`](actions/player.md#playeris_riding_entity), [`select.filter_by_distance`](actions/select.md#selectfilter_by_distance), [`variable.find_nearest_location`](actions/variable.md#variablefind_nearest_location)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `TYPE` | Тип существа |
 | `NAME_OR_UUID` | Имя или UUID |
@@ -903,9 +903,9 @@ def on_join():
 
 ## `enums.compare_type`
 
-Аргумент у: [`entity.has_custom_tag`](actions/entity.md#entityhas_custom_tag), [`player.has_custom_recipe_discovered`](actions/player.md#playerhas_custom_recipe_discovered), [`variable.equals`](actions/variable.md#variableequals), [`variable.exists`](actions/variable.md#variableexists), [`variable.is_type`](actions/variable.md#variableis_type), [`variable.item_has_tag`](actions/variable.md#variableitem_has_tag), [`variable.list_is_empty`](actions/variable.md#variablelist_is_empty), [`variable.multiple_equals`](actions/variable.md#variablemultiple_equals), [`variable.not_equals`](actions/variable.md#variablenot_equals), [`world.chunk_has_custom_tag`](actions/world.md#worldchunk_has_custom_tag), [`world.has_custom_recipe`](actions/world.md#worldhas_custom_recipe), [`world.tile_block_has_custom_tag`](actions/world.md#worldtile_block_has_custom_tag)
+Используется в: [`entity.has_custom_tag`](actions/entity.md#entityhas_custom_tag), [`player.has_custom_recipe_discovered`](actions/player.md#playerhas_custom_recipe_discovered), [`variable.equals`](actions/variable.md#variableequals), [`variable.exists`](actions/variable.md#variableexists), [`variable.is_type`](actions/variable.md#variableis_type), [`variable.item_has_tag`](actions/variable.md#variableitem_has_tag), [`variable.list_is_empty`](actions/variable.md#variablelist_is_empty), [`variable.multiple_equals`](actions/variable.md#variablemultiple_equals), [`variable.not_equals`](actions/variable.md#variablenot_equals), [`world.chunk_has_custom_tag`](actions/world.md#worldchunk_has_custom_tag), [`world.has_custom_recipe`](actions/world.md#worldhas_custom_recipe), [`world.tile_block_has_custom_tag`](actions/world.md#worldtile_block_has_custom_tag)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `EQUALS` | Точное соответствие |
 | `CONTAINS` | Содержит |
@@ -916,9 +916,9 @@ def on_join():
 
 ## `enums.comparison_mode`
 
-Аргумент у: [`player.cursor_item_equals`](actions/player.md#playercursor_item_equals), [`player.has_item`](actions/player.md#playerhas_item), [`player.has_item_at_least`](actions/player.md#playerhas_item_at_least), [`player.has_item_in_slot`](actions/player.md#playerhas_item_in_slot), [`player.inventory_menu_slot_equals`](actions/player.md#playerinventory_menu_slot_equals), [`player.is_holding`](actions/player.md#playeris_holding), [`player.is_using_item`](actions/player.md#playeris_using_item), [`player.is_wearing_item`](actions/player.md#playeris_wearing_item), [`variable.item_equals`](actions/variable.md#variableitem_equals), [`world.container_has`](actions/world.md#worldcontainer_has), [`world.event_item_equals`](actions/world.md#worldevent_item_equals)
+Используется в: [`player.cursor_item_equals`](actions/player.md#playercursor_item_equals), [`player.has_item`](actions/player.md#playerhas_item), [`player.has_item_at_least`](actions/player.md#playerhas_item_at_least), [`player.has_item_in_slot`](actions/player.md#playerhas_item_in_slot), [`player.inventory_menu_slot_equals`](actions/player.md#playerinventory_menu_slot_equals), [`player.is_holding`](actions/player.md#playeris_holding), [`player.is_using_item`](actions/player.md#playeris_using_item), [`player.is_wearing_item`](actions/player.md#playeris_wearing_item), [`variable.item_equals`](actions/variable.md#variableitem_equals), [`world.container_has`](actions/world.md#worldcontainer_has), [`world.event_item_equals`](actions/world.md#worldevent_item_equals)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `EXACTLY` | Полное сравнение |
 | `IGNORE_STACK_SIZE` | Игнорировать только количество |
@@ -927,27 +927,27 @@ def on_join():
 
 ## `enums.consider_blocks`
 
-Аргумент у: [`select.filter_by_raycast`](actions/select.md#selectfilter_by_raycast)
+Используется в: [`select.filter_by_raycast`](actions/select.md#selectfilter_by_raycast)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `TRUE` | Учитывать |
 | `FALSE` | Не учитывать |
 
 ## `enums.content_type`
 
-Аргумент у: [`world.send_web_request`](actions/world.md#worldsend_web_request)
+Используется в: [`world.send_web_request`](actions/world.md#worldsend_web_request)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `TEXT_PLAIN` | Обычный текст (text/plain) |
 | `APPLICATION_JSON` | JSON (application/json) |
 
 ## `enums.coordinates_mode`
 
-Аргумент у: [`variable.align_location`](actions/variable.md#variablealign_location), [`variable.clamp_location`](actions/variable.md#variableclamp_location)
+Используется в: [`variable.align_location`](actions/variable.md#variablealign_location), [`variable.clamp_location`](actions/variable.md#variableclamp_location)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `ALL` | Все координаты |
 | `X_Z` | Координаты X и Z |
@@ -957,36 +957,36 @@ def on_join():
 
 ## `enums.copy_data_components`
 
-Аргумент у: [`world.add_custom_smithing_transform_recipe`](actions/world.md#worldadd_custom_smithing_transform_recipe), [`world.add_custom_smithing_trim_recipe`](actions/world.md#worldadd_custom_smithing_trim_recipe)
+Используется в: [`world.add_custom_smithing_transform_recipe`](actions/world.md#worldadd_custom_smithing_transform_recipe), [`world.add_custom_smithing_trim_recipe`](actions/world.md#worldadd_custom_smithing_trim_recipe)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `TRUE` | Да |
 | `FALSE` | Нет |
 
 ## `enums.copy_entity`
 
-Аргумент у: [`world.clone_region`](actions/world.md#worldclone_region)
+Используется в: [`world.clone_region`](actions/world.md#worldclone_region)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `TRUE` | Клонировать |
 | `FALSE` | Не клонировать |
 
 ## `enums.cow_type`
 
-Аргумент у: [`entity.set_mushroom_cow_type`](actions/entity.md#entityset_mushroom_cow_type)
+Используется в: [`entity.set_mushroom_cow_type`](actions/entity.md#entityset_mushroom_cow_type)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `RED` | Красная |
 | `BROWN` | Коричневая |
 
 ## `enums.damage_state`
 
-Аргумент у: [`world.set_event_anvil_damage_state`](actions/world.md#worldset_event_anvil_damage_state)
+Используется в: [`world.set_event_anvil_damage_state`](actions/world.md#worldset_event_anvil_damage_state)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `FULL` | Целая (full) |
 | `CHIPPED` | Сколотая (chipped) |
@@ -995,9 +995,9 @@ def on_join():
 
 ## `enums.damage_type`
 
-Аргумент у: [`entity.play_damage_animation`](actions/entity.md#entityplay_damage_animation)
+Используется в: [`entity.play_damage_animation`](actions/entity.md#entityplay_damage_animation)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `DAMAGE` | Обычный |
 | `CRITICAL_DAMAGE` | Критический |
@@ -1005,72 +1005,72 @@ def on_join():
 
 ## `enums.dance`
 
-Аргумент у: [`entity.set_allay_dancing`](actions/entity.md#entityset_allay_dancing)
+Используется в: [`entity.set_allay_dancing`](actions/entity.md#entityset_allay_dancing)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `TRUE` | Включить |
 | `FALSE` | Выключить |
 
 ## `enums.dashing`
 
-Аргумент у: [`entity.set_camel_dashing`](actions/entity.md#entityset_camel_dashing)
+Используется в: [`entity.set_camel_dashing`](actions/entity.md#entityset_camel_dashing)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `TRUE` | Включить |
 | `FALSE` | Выключить |
 
 ## `enums.deals_knockback`
 
-Аргумент у: [`variable.set_item_piercing_weapon`](actions/variable.md#variableset_item_piercing_weapon)
+Используется в: [`variable.set_item_piercing_weapon`](actions/variable.md#variableset_item_piercing_weapon)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `TRUE` | Да |
 | `FALSE` | Нет |
 
 ## `enums.death_drops`
 
-Аргумент у: [`player.set_death_drops`](actions/player.md#playerset_death_drops)
+Используется в: [`player.set_death_drops`](actions/player.md#playerset_death_drops)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `TRUE` | Выпадают |
 | `FALSE` | Не выпадают |
 
 ## `enums.deep`
 
-Аргумент у: [`variable.flatten_list`](actions/variable.md#variableflatten_list)
+Используется в: [`variable.flatten_list`](actions/variable.md#variableflatten_list)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `TRUE` | Да |
 | `FALSE` | Нет |
 
 ## `enums.default_visible`
 
-Аргумент у: [`entity.set_default_visible`](actions/entity.md#entityset_default_visible), [`player.set_default_visible`](actions/player.md#playerset_default_visible)
+Используется в: [`entity.set_default_visible`](actions/entity.md#entityset_default_visible), [`player.set_default_visible`](actions/player.md#playerset_default_visible)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `TRUE` | Видимый |
 | `FALSE` | Невидимый |
 
 ## `enums.despawning`
 
-Аргумент у: [`entity.set_despawning`](actions/entity.md#entityset_despawning)
+Используется в: [`entity.set_despawning`](actions/entity.md#entityset_despawning)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `TRUE` | Включить |
 | `FALSE` | Выключить |
 
 ## `enums.difficulty`
 
-Аргумент у: [`world.set_world_difficulty`](actions/world.md#worldset_world_difficulty)
+Используется в: [`world.set_world_difficulty`](actions/world.md#worldset_world_difficulty)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `PEACEFUL` | Мирная |
 | `EASY` | Лёгкая |
@@ -1079,18 +1079,18 @@ def on_join():
 
 ## `enums.digging`
 
-Аргумент у: [`entity.set_warden_digging`](actions/entity.md#entityset_warden_digging)
+Используется в: [`entity.set_warden_digging`](actions/entity.md#entityset_warden_digging)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `EMERGE` | Появление |
 | `DIG_DOWN` | Закапывание |
 
 ## `enums.direction`
 
-Аргумент у: [`player.display_bell_ring`](actions/player.md#playerdisplay_bell_ring), [`variable.shift_location_in_direction`](actions/variable.md#variableshift_location_in_direction)
+Используется в: [`player.display_bell_ring`](actions/player.md#playerdisplay_bell_ring), [`variable.shift_location_in_direction`](actions/variable.md#variableshift_location_in_direction)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `DOWN` | Вниз (down) |
 | `NORTH` | Север (north) |
@@ -1103,9 +1103,9 @@ def on_join():
 
 ## `enums.disguise`
 
-Аргумент у: [`player.mimic_disguise_from_entity`](actions/player.md#playermimic_disguise_from_entity)
+Используется в: [`player.mimic_disguise_from_entity`](actions/player.md#playermimic_disguise_from_entity)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `ALL` | Все |
 | `EVERYONE_BUT_NOT_SELF` | Все, кроме игрока |
@@ -1113,27 +1113,27 @@ def on_join():
 
 ## `enums.dismount`
 
-Аргумент у: [`player.randomized_teleport`](actions/player.md#playerrandomized_teleport), [`player.teleport`](actions/player.md#playerteleport)
+Используется в: [`player.randomized_teleport`](actions/player.md#playerrandomized_teleport), [`player.teleport`](actions/player.md#playerteleport)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `TRUE` | Да |
 | `FALSE` | Нет |
 
 ## `enums.dismounts`
 
-Аргумент у: [`variable.set_item_piercing_weapon`](actions/variable.md#variableset_item_piercing_weapon)
+Используется в: [`variable.set_item_piercing_weapon`](actions/variable.md#variableset_item_piercing_weapon)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `TRUE` | Да |
 | `FALSE` | Нет |
 
 ## `enums.display_model_type`
 
-Аргумент у: [`entity.set_item_display_model_type`](actions/entity.md#entityset_item_display_model_type)
+Используется в: [`entity.set_item_display_model_type`](actions/entity.md#entityset_item_display_model_type)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `NONE` | Стандартный |
 | `THIRDPERSON_LEFTHAND` | Левая рука от третьего лица |
@@ -1147,9 +1147,9 @@ def on_join():
 
 ## `enums.distance_type`
 
-Аргумент у: [`variable.find_nearest_location`](actions/variable.md#variablefind_nearest_location)
+Используется в: [`variable.find_nearest_location`](actions/variable.md#variablefind_nearest_location)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `XYZ` | В объёме |
 | `XZ` | В плоскости |
@@ -1157,18 +1157,18 @@ def on_join():
 
 ## `enums.distribution`
 
-Аргумент у: [`variable.gaussian_distribution`](actions/variable.md#variablegaussian_distribution)
+Используется в: [`variable.gaussian_distribution`](actions/variable.md#variablegaussian_distribution)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `NORMAL` | Полное отклонение |
 | `FOLDER_NORMAL` | Отклонение только в сторону >= μ |
 
 ## `enums.division_mode`
 
-Аргумент у: [`variable.divide`](actions/variable.md#variabledivide)
+Используется в: [`variable.divide`](actions/variable.md#variabledivide)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `DEFAULT` | Без округления |
 | `ROUND_TO_INT` | Обычное округление |
@@ -1177,36 +1177,36 @@ def on_join():
 
 ## `enums.dot_matches_all`
 
-Аргумент у: [`variable.get_text_regex_groups`](actions/variable.md#variableget_text_regex_groups), [`variable.regex_replace_text`](actions/variable.md#variableregex_replace_text)
+Используется в: [`variable.get_text_regex_groups`](actions/variable.md#variableget_text_regex_groups), [`variable.regex_replace_text`](actions/variable.md#variableregex_replace_text)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `TRUE` | Включено |
 | `FALSE` | Выключено |
 
 ## `enums.drop_exp`
 
-Аргумент у: [`world.break_block`](actions/world.md#worldbreak_block)
+Используется в: [`world.break_block`](actions/world.md#worldbreak_block)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `TRUE` | Включить |
 | `FALSE` | Выключить |
 
 ## `enums.drops`
 
-Аргумент у: [`entity.set_death_drops`](actions/entity.md#entityset_death_drops)
+Используется в: [`entity.set_death_drops`](actions/entity.md#entityset_death_drops)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `TRUE` | Включить |
 | `FALSE` | Выключить |
 
 ## `enums.durability_type`
 
-Аргумент у: [`variable.get_item_durability`](actions/variable.md#variableget_item_durability), [`variable.set_item_durability`](actions/variable.md#variableset_item_durability)
+Используется в: [`variable.get_item_durability`](actions/variable.md#variableget_item_durability), [`variable.set_item_durability`](actions/variable.md#variableset_item_durability)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `DAMAGE` | Потраченная прочность |
 | `DAMAGE_PERCENTAGE` | Процент потраченной прочности |
@@ -1217,9 +1217,9 @@ def on_join():
 
 ## `enums.duration`
 
-Аргумент у: [`controller.measure_time`](actions/controller.md#controllermeasure_time)
+Используется в: [`controller.measure_time`](actions/controller.md#controllermeasure_time)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `NANOSECONDS` | Наносекунды |
 | `MICROSECONDS` | Микросекунды |
@@ -1227,9 +1227,9 @@ def on_join():
 
 ## `enums.easing`
 
-Аргумент у: [`variable.lerp_number`](actions/variable.md#variablelerp_number)
+Используется в: [`variable.lerp_number`](actions/variable.md#variablelerp_number)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `NONE` | Без плавности |
 | `EASE_IN_SINE` | Синусоидальное ускорение |
@@ -1259,45 +1259,45 @@ def on_join():
 
 ## `enums.enable`
 
-Аргумент у: [`entity.use_item`](actions/entity.md#entityuse_item), [`world.set_block_drops_enabled`](actions/world.md#worldset_block_drops_enabled)
+Используется в: [`entity.use_item`](actions/entity.md#entityuse_item), [`world.set_block_drops_enabled`](actions/world.md#worldset_block_drops_enabled)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `TRUE` | Включить |
 | `FALSE` | Выключить |
 
 ## `enums.enable_distance`
 
-Аргумент у: [`variable.voronoi_noise_3d`](actions/variable.md#variablevoronoi_noise_3d)
+Используется в: [`variable.voronoi_noise_3d`](actions/variable.md#variablevoronoi_noise_3d)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `TRUE` | Включить |
 | `FALSE` | Выключить |
 
 ## `enums.enable_see_through`
 
-Аргумент у: [`entity.set_text_display_see_through`](actions/entity.md#entityset_text_display_see_through)
+Используется в: [`entity.set_text_display_see_through`](actions/entity.md#entityset_text_display_see_through)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `TRUE` | Включить |
 | `FALSE` | Выключить |
 
 ## `enums.enable_text_shadow`
 
-Аргумент у: [`entity.set_text_display_text_shadow`](actions/entity.md#entityset_text_display_text_shadow)
+Используется в: [`entity.set_text_display_text_shadow`](actions/entity.md#entityset_text_display_text_shadow)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `TRUE` | Включить |
 | `FALSE` | Выключить |
 
 ## `enums.enchantment_type`
 
-Аргумент у: [`variable.add_item_enchantment`](actions/variable.md#variableadd_item_enchantment), [`variable.get_item_enchantment`](actions/variable.md#variableget_item_enchantment), [`variable.get_item_enchantments`](actions/variable.md#variableget_item_enchantments), [`variable.item_has_enchantment`](actions/variable.md#variableitem_has_enchantment), [`variable.remove_enchantment`](actions/variable.md#variableremove_enchantment), [`variable.set_item_enchantments`](actions/variable.md#variableset_item_enchantments)
+Используется в: [`variable.add_item_enchantment`](actions/variable.md#variableadd_item_enchantment), [`variable.get_item_enchantment`](actions/variable.md#variableget_item_enchantment), [`variable.get_item_enchantments`](actions/variable.md#variableget_item_enchantments), [`variable.item_has_enchantment`](actions/variable.md#variableitem_has_enchantment), [`variable.remove_enchantment`](actions/variable.md#variableremove_enchantment), [`variable.set_item_enchantments`](actions/variable.md#variableset_item_enchantments)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `NORMAL` | Нормальное |
 | `STORED` | Хранящийся |
@@ -1305,9 +1305,9 @@ def on_join():
 
 ## `enums.end_of_lifespan`
 
-Аргумент у: [`world.spawn_eye_of_ender`](actions/world.md#worldspawn_eye_of_ender)
+Используется в: [`world.spawn_eye_of_ender`](actions/world.md#worldspawn_eye_of_ender)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `DROP` | Выпасть предметом |
 | `SHATTER` | Расколоться |
@@ -1315,36 +1315,36 @@ def on_join():
 
 ## `enums.equipment`
 
-Аргумент у: [`player.start_using_item`](actions/player.md#playerstart_using_item)
+Используется в: [`player.start_using_item`](actions/player.md#playerstart_using_item)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `MAIN_HAND` | Основная рука |
 | `OFF_HAND` | Второстепенная рука |
 
 ## `enums.exact`
 
-Аргумент у: [`player.has_privilege`](actions/player.md#playerhas_privilege)
+Используется в: [`player.has_privilege`](actions/player.md#playerhas_privilege)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `TRUE` | Включить |
 | `FALSE` | Выключить |
 
 ## `enums.experience_reward`
 
-Аргумент у: [`entity.set_merchant_recipe`](actions/entity.md#entityset_merchant_recipe)
+Используется в: [`entity.set_merchant_recipe`](actions/entity.md#entityset_merchant_recipe)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `TRUE` | Включить |
 | `FALSE` | Выключить |
 
 ## `enums.facing`
 
-Аргумент у: [`entity.set_hanging_facing_location`](actions/entity.md#entityset_hanging_facing_location)
+Используется в: [`entity.set_hanging_facing_location`](actions/entity.md#entityset_hanging_facing_location)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `NORTH` | Север |
 | `EAST` | Восток |
@@ -1355,18 +1355,18 @@ def on_join():
 
 ## `enums.fetch_mode`
 
-Аргумент у: [`variable.get_item_nbt_tags`](actions/variable.md#variableget_item_nbt_tags)
+Используется в: [`variable.get_item_nbt_tags`](actions/variable.md#variableget_item_nbt_tags)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `ALL` | Все |
 | `CUSTOM_DATA` | Кастомные теги |
 
 ## `enums.find_mode`
 
-Аргумент у: [`variable.get_map_keys_by_value`](actions/variable.md#variableget_map_keys_by_value)
+Используется в: [`variable.get_map_keys_by_value`](actions/variable.md#variableget_map_keys_by_value)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `FIRST` | С начала (получает первый ключ) |
 | `LAST` | С конца (получает последний ключ) |
@@ -1374,45 +1374,45 @@ def on_join():
 
 ## `enums.fire`
 
-Аргумент у: [`world.create_explosion`](actions/world.md#worldcreate_explosion)
+Используется в: [`world.create_explosion`](actions/world.md#worldcreate_explosion)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `TRUE` | Включить |
 | `FALSE` | Выключить |
 
 ## `enums.first`
 
-Аргумент у: [`variable.regex_replace_text`](actions/variable.md#variableregex_replace_text), [`variable.replace_text`](actions/variable.md#variablereplace_text)
+Используется в: [`variable.regex_replace_text`](actions/variable.md#variableregex_replace_text), [`variable.replace_text`](actions/variable.md#variablereplace_text)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `ANY` | Заменить все совпадения |
 | `FIRST` | Заменить только первое совпадение |
 
 ## `enums.fixed`
 
-Аргумент у: [`world.spawn_item_frame`](actions/world.md#worldspawn_item_frame)
+Используется в: [`world.spawn_item_frame`](actions/world.md#worldspawn_item_frame)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `TRUE` | Да |
 | `FALSE` | Нет |
 
 ## `enums.flight_mode`
 
-Аргумент у: [`player.set_gamemode`](actions/player.md#playerset_gamemode)
+Используется в: [`player.set_gamemode`](actions/player.md#playerset_gamemode)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `RESPECT_GAMEMODE` | Учитывать режим игры |
 | `KEEP_ORIGINAL` | Оставить изначальный |
 
 ## `enums.fluid_collision_mode`
 
-Аргумент у: [`select.filter_by_raycast`](actions/select.md#selectfilter_by_raycast), [`variable.ray_trace_result`](actions/variable.md#variableray_trace_result), [`variable.raycast_result`](actions/variable.md#variableraycast_result)
+Используется в: [`select.filter_by_raycast`](actions/select.md#selectfilter_by_raycast), [`variable.ray_trace_result`](actions/variable.md#variableray_trace_result), [`variable.raycast_result`](actions/variable.md#variableraycast_result)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `NEVER` | Полностью игнорировать |
 | `SOURCE_ONLY` | Учитывать только источник жидкости |
@@ -1420,9 +1420,9 @@ def on_join():
 
 ## `enums.fluid_mode`
 
-Аргумент у: [`player.is_looking_at_block`](actions/player.md#playeris_looking_at_block)
+Используется в: [`player.is_looking_at_block`](actions/player.md#playeris_looking_at_block)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `NEVER` | Игнорировать жидкости |
 | `SOURCE_ONLY` | Только источники жидкостей |
@@ -1430,18 +1430,18 @@ def on_join():
 
 ## `enums.force`
 
-Аргумент у: [`entity.set_hanging_facing_location`](actions/entity.md#entityset_hanging_facing_location), [`entity.set_painting_art`](actions/entity.md#entityset_painting_art)
+Используется в: [`entity.set_hanging_facing_location`](actions/entity.md#entityset_hanging_facing_location), [`entity.set_painting_art`](actions/entity.md#entityset_painting_art)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `TRUE` | Да |
 | `FALSE` | Нет |
 
 ## `enums.format`
 
-Аргумент у: [`variable.format_timestamp`](actions/variable.md#variableformat_timestamp), [`world.set_scoreboard_line`](actions/world.md#worldset_scoreboard_line), [`world.set_scoreboard_line_format`](actions/world.md#worldset_scoreboard_line_format), [`world.set_scoreboard_number_format`](actions/world.md#worldset_scoreboard_number_format)
+Используется в: [`variable.format_timestamp`](actions/variable.md#variableformat_timestamp), [`world.set_scoreboard_line`](actions/world.md#worldset_scoreboard_line), [`world.set_scoreboard_line_format`](actions/world.md#worldset_scoreboard_line_format), [`world.set_scoreboard_number_format`](actions/world.md#worldset_scoreboard_number_format)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `BLANK` | Пустое |
 | `FIXED` | Текстовое |
@@ -1462,18 +1462,18 @@ def on_join():
 
 ## `enums.fox_type`
 
-Аргумент у: [`entity.set_fox_type`](actions/entity.md#entityset_fox_type)
+Используется в: [`entity.set_fox_type`](actions/entity.md#entityset_fox_type)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `RED` | Стандартный |
 | `SNOW` | Зимний |
 
 ## `enums.frame`
 
-Аргумент у: [`player.add_advancement`](actions/player.md#playeradd_advancement), [`player.send_advancement`](actions/player.md#playersend_advancement)
+Используется в: [`player.add_advancement`](actions/player.md#playeradd_advancement), [`player.send_advancement`](actions/player.md#playersend_advancement)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `TASK` | Обычное достижение |
 | `CHALLENGE` | Испытание |
@@ -1481,9 +1481,9 @@ def on_join():
 
 ## `enums.friction`
 
-Аргумент у: [`entity.set_friction`](actions/entity.md#entityset_friction)
+Используется в: [`entity.set_friction`](actions/entity.md#entityset_friction)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `NOT_SET` | По умолчанию |
 | `FALSE` | Нет |
@@ -1491,9 +1491,9 @@ def on_join():
 
 ## `enums.frog_variant`
 
-Аргумент у: [`entity.set_frog_type`](actions/entity.md#entityset_frog_type)
+Используется в: [`entity.set_frog_type`](actions/entity.md#entityset_frog_type)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `TEMPERATE` | Умеренный |
 | `WARM` | Тёплый |
@@ -1501,9 +1501,9 @@ def on_join():
 
 ## `enums.gamemode`
 
-Аргумент у: [`player.gamemode_equals`](actions/player.md#playergamemode_equals), [`player.set_gamemode`](actions/player.md#playerset_gamemode), [`world.set_event_gamemode`](actions/world.md#worldset_event_gamemode)
+Используется в: [`player.gamemode_equals`](actions/player.md#playergamemode_equals), [`player.set_gamemode`](actions/player.md#playerset_gamemode), [`world.set_event_gamemode`](actions/world.md#worldset_event_gamemode)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `SURVIVAL` | Выживание |
 | `CREATIVE` | Творческий |
@@ -1512,9 +1512,9 @@ def on_join():
 
 ## `enums.gamerule`
 
-Аргумент у: [`world.set_world_gamerule`](actions/world.md#worldset_world_gamerule)
+Используется в: [`world.set_world_gamerule`](actions/world.md#worldset_world_gamerule)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `DISABLE_RAIDS` | Рейды (raids) |
 | `DO_DAYLIGHT_CYCLE` | Смена дня и ночи (advance_time) |
@@ -1564,9 +1564,9 @@ def on_join():
 
 ## `enums.gene`
 
-Аргумент у: [`entity.set_panda_gene`](actions/entity.md#entityset_panda_gene)
+Используется в: [`entity.set_panda_gene`](actions/entity.md#entityset_panda_gene)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `MAIN` | Главный ген |
 | `HIDDEN` | Скрытый ген |
@@ -1574,9 +1574,9 @@ def on_join():
 
 ## `enums.gene_type`
 
-Аргумент у: [`entity.set_panda_gene`](actions/entity.md#entityset_panda_gene)
+Используется в: [`entity.set_panda_gene`](actions/entity.md#entityset_panda_gene)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `NORMAL` | Нормальный |
 | `LAZY` | Ленивый |
@@ -1588,36 +1588,36 @@ def on_join():
 
 ## `enums.get_group_by`
 
-Аргумент у: [`variable.get_text_regex_groups`](actions/variable.md#variableget_text_regex_groups)
+Используется в: [`variable.get_text_regex_groups`](actions/variable.md#variableget_text_regex_groups)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `INDEX` | Номеру |
 | `NAME` | Имени |
 
 ## `enums.glider`
 
-Аргумент у: [`variable.set_item_glider`](actions/variable.md#variableset_item_glider)
+Используется в: [`variable.set_item_glider`](actions/variable.md#variableset_item_glider)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `TRUE` | Да |
 | `FALSE` | Нет |
 
 ## `enums.glow`
 
-Аргумент у: [`player.set_entity_glowing`](actions/player.md#playerset_entity_glowing)
+Используется в: [`player.set_entity_glowing`](actions/player.md#playerset_entity_glowing)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `TRUE` | Включить |
 | `FALSE` | Выключить |
 
 ## `enums.glowing`
 
-Аргумент у: [`entity.set_glowing`](actions/entity.md#entityset_glowing), [`variable.set_item_glint_override`](actions/variable.md#variableset_item_glint_override), [`world.set_sign_text_color`](actions/world.md#worldset_sign_text_color), [`world.spawn_item_frame`](actions/world.md#worldspawn_item_frame)
+Используется в: [`entity.set_glowing`](actions/entity.md#entityset_glowing), [`variable.set_item_glint_override`](actions/variable.md#variableset_item_glint_override), [`world.set_sign_text_color`](actions/world.md#worldset_sign_text_color), [`world.spawn_item_frame`](actions/world.md#worldspawn_item_frame)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `TRUE` | Включить |
 | `FALSE` | Выключить |
@@ -1625,45 +1625,45 @@ def on_join():
 
 ## `enums.granted`
 
-Аргумент у: [`player.add_advancement`](actions/player.md#playeradd_advancement), [`player.set_advancement_granted`](actions/player.md#playerset_advancement_granted)
+Используется в: [`player.add_advancement`](actions/player.md#playeradd_advancement), [`player.set_advancement_granted`](actions/player.md#playerset_advancement_granted)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `TRUE` | Да |
 | `FALSE` | Нет |
 
 ## `enums.gravity`
 
-Аргумент у: [`entity.set_gravity`](actions/entity.md#entityset_gravity), [`world.spawn_armor_stand`](actions/world.md#worldspawn_armor_stand)
+Используется в: [`entity.set_gravity`](actions/entity.md#entityset_gravity), [`world.spawn_armor_stand`](actions/world.md#worldspawn_armor_stand)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `TRUE` | Включить |
 | `FALSE` | Выключить |
 
 ## `enums.growth_type`
 
-Аргумент у: [`world.block_growth`](actions/world.md#worldblock_growth)
+Используется в: [`world.block_growth`](actions/world.md#worldblock_growth)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `STAGE_NUMBER` | Номер стадии роста |
 | `PERCENTAGE` | Процент роста |
 
 ## `enums.growth_unit`
 
-Аргумент у: [`variable.get_block_growth`](actions/variable.md#variableget_block_growth)
+Используется в: [`variable.get_block_growth`](actions/variable.md#variableget_block_growth)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `GROWTH_STAGE` | Стадия роста |
 | `GROWTH_PERCENTAGE` | Процент роста |
 
 ## `enums.hand`
 
-Аргумент у: [`entity.set_mannequin_main_hand`](actions/entity.md#entityset_mannequin_main_hand), [`entity.use_item`](actions/entity.md#entityuse_item)
+Используется в: [`entity.set_mannequin_main_hand`](actions/entity.md#entityset_mannequin_main_hand), [`entity.use_item`](actions/entity.md#entityuse_item)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `RIGHT` | Правая |
 | `LEFT` | Левая |
@@ -1672,9 +1672,9 @@ def on_join():
 
 ## `enums.hand_slot`
 
-Аргумент у: [`player.is_holding`](actions/player.md#playeris_holding)
+Используется в: [`player.is_holding`](actions/player.md#playeris_holding)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `EITHER_HAND` | Любая рука |
 | `MAIN_HAND` | Главная рука |
@@ -1682,27 +1682,27 @@ def on_join():
 
 ## `enums.hand_type`
 
-Аргумент у: [`entity.swing_hand`](actions/entity.md#entityswing_hand), [`player.swing_hand`](actions/player.md#playerswing_hand)
+Используется в: [`entity.swing_hand`](actions/entity.md#entityswing_hand), [`player.swing_hand`](actions/player.md#playerswing_hand)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `MAIN` | Главная |
 | `OFF` | Второстепенная |
 
 ## `enums.hardcore`
 
-Аргумент у: [`world.set_hardcore`](actions/world.md#worldset_hardcore)
+Используется в: [`world.set_hardcore`](actions/world.md#worldset_hardcore)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `TRUE` |  |
 | `FALSE` |  |
 
 ## `enums.hat`
 
-Аргумент у: [`entity.set_mannequin_skin_parts`](actions/entity.md#entityset_mannequin_skin_parts), [`variable.create_head_object_component`](actions/variable.md#variablecreate_head_object_component)
+Используется в: [`entity.set_mannequin_skin_parts`](actions/entity.md#entityset_mannequin_skin_parts), [`variable.create_head_object_component`](actions/variable.md#variablecreate_head_object_component)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `NOT_SET` | По умолчанию |
 | `FALSE` | Не отображать |
@@ -1710,18 +1710,18 @@ def on_join():
 
 ## `enums.heal`
 
-Аргумент у: [`player.set_max_health`](actions/player.md#playerset_max_health)
+Используется в: [`player.set_max_health`](actions/player.md#playerset_max_health)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `TRUE` | Да |
 | `FALSE` | Нет |
 
 ## `enums.heal_cause`
 
-Аргумент у: [`world.heal_cause_equals`](actions/world.md#worldheal_cause_equals)
+Используется в: [`world.heal_cause_equals`](actions/world.md#worldheal_cause_equals)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `REGEN` | Исцеление в мирном режиме |
 | `SATIATED` | Исцеление при утолённом голоде |
@@ -1735,18 +1735,18 @@ def on_join():
 
 ## `enums.heal_to_max`
 
-Аргумент у: [`entity.set_max_health`](actions/entity.md#entityset_max_health)
+Используется в: [`entity.set_max_health`](actions/entity.md#entityset_max_health)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `TRUE` | Да |
 | `FALSE` | Нет |
 
 ## `enums.heart_state`
 
-Аргумент у: [`world.set_creaking_heart_state`](actions/world.md#worldset_creaking_heart_state)
+Используется в: [`world.set_creaking_heart_state`](actions/world.md#worldset_creaking_heart_state)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `UPROOTED` | Неактивная |
 | `DORMANT` | Спящая |
@@ -1754,27 +1754,27 @@ def on_join():
 
 ## `enums.hidden`
 
-Аргумент у: [`player.add_advancement`](actions/player.md#playeradd_advancement)
+Используется в: [`player.add_advancement`](actions/player.md#playeradd_advancement)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `TRUE` | Да |
 | `FALSE` | Нет |
 
 ## `enums.hide`
 
-Аргумент у: [`player.hide_entity`](actions/player.md#playerhide_entity), [`world.hide_event_message`](actions/world.md#worldhide_event_message)
+Используется в: [`player.hide_entity`](actions/player.md#playerhide_entity), [`world.hide_event_message`](actions/world.md#worldhide_event_message)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `TRUE` | Да |
 | `FALSE` | Нет |
 
 ## `enums.hide_armor_trim`
 
-Аргумент у: [`variable.set_item_visibility_flags`](actions/variable.md#variableset_item_visibility_flags)
+Используется в: [`variable.set_item_visibility_flags`](actions/variable.md#variableset_item_visibility_flags)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `ON` | Включено |
 | `NO_CHANGE` | Без изменений |
@@ -1782,9 +1782,9 @@ def on_join():
 
 ## `enums.hide_attributes`
 
-Аргумент у: [`variable.set_item_visibility_flags`](actions/variable.md#variableset_item_visibility_flags)
+Используется в: [`variable.set_item_visibility_flags`](actions/variable.md#variableset_item_visibility_flags)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `ON` | Включено |
 | `NO_CHANGE` | Без изменений |
@@ -1792,9 +1792,9 @@ def on_join():
 
 ## `enums.hide_destroys`
 
-Аргумент у: [`variable.set_item_visibility_flags`](actions/variable.md#variableset_item_visibility_flags)
+Используется в: [`variable.set_item_visibility_flags`](actions/variable.md#variableset_item_visibility_flags)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `ON` | Включено |
 | `NO_CHANGE` | Без изменений |
@@ -1802,9 +1802,9 @@ def on_join():
 
 ## `enums.hide_dye`
 
-Аргумент у: [`variable.set_item_visibility_flags`](actions/variable.md#variableset_item_visibility_flags)
+Используется в: [`variable.set_item_visibility_flags`](actions/variable.md#variableset_item_visibility_flags)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `ON` | Включено |
 | `NO_CHANGE` | Без изменений |
@@ -1812,9 +1812,9 @@ def on_join():
 
 ## `enums.hide_enchantments`
 
-Аргумент у: [`variable.set_item_visibility_flags`](actions/variable.md#variableset_item_visibility_flags)
+Используется в: [`variable.set_item_visibility_flags`](actions/variable.md#variableset_item_visibility_flags)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `ON` | Включено |
 | `NO_CHANGE` | Без изменений |
@@ -1822,9 +1822,9 @@ def on_join():
 
 ## `enums.hide_place_on`
 
-Аргумент у: [`variable.set_item_visibility_flags`](actions/variable.md#variableset_item_visibility_flags)
+Используется в: [`variable.set_item_visibility_flags`](actions/variable.md#variableset_item_visibility_flags)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `ON` | Включено |
 | `NO_CHANGE` | Без изменений |
@@ -1832,9 +1832,9 @@ def on_join():
 
 ## `enums.hide_potion_effects`
 
-Аргумент у: [`variable.set_item_visibility_flags`](actions/variable.md#variableset_item_visibility_flags)
+Используется в: [`variable.set_item_visibility_flags`](actions/variable.md#variableset_item_visibility_flags)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `ON` | Включено |
 | `NO_CHANGE` | Без изменений |
@@ -1842,9 +1842,9 @@ def on_join():
 
 ## `enums.hide_unbreakable`
 
-Аргумент у: [`variable.set_item_visibility_flags`](actions/variable.md#variableset_item_visibility_flags)
+Используется в: [`variable.set_item_visibility_flags`](actions/variable.md#variableset_item_visibility_flags)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `ON` | Включено |
 | `NO_CHANGE` | Без изменений |
@@ -1852,18 +1852,18 @@ def on_join():
 
 ## `enums.hide_unspecified`
 
-Аргумент у: [`variable.get_all_block_data`](actions/variable.md#variableget_all_block_data)
+Используется в: [`variable.get_all_block_data`](actions/variable.md#variableget_all_block_data)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `TRUE` | Включить |
 | `FALSE` | Выключить |
 
 ## `enums.horse_color`
 
-Аргумент у: [`entity.set_horse_pattern`](actions/entity.md#entityset_horse_pattern)
+Используется в: [`entity.set_horse_pattern`](actions/entity.md#entityset_horse_pattern)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `WHITE` | Белый |
 | `CREAMY` | Бежевый |
@@ -1876,9 +1876,9 @@ def on_join():
 
 ## `enums.horse_style`
 
-Аргумент у: [`entity.set_horse_pattern`](actions/entity.md#entityset_horse_pattern)
+Используется в: [`entity.set_horse_pattern`](actions/entity.md#entityset_horse_pattern)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `NONE` | Без узора |
 | `WHITE` | Белые полосы на ногах и голове |
@@ -1889,90 +1889,90 @@ def on_join():
 
 ## `enums.ignore_air`
 
-Аргумент у: [`world.clone_region`](actions/world.md#worldclone_region)
+Используется в: [`world.clone_region`](actions/world.md#worldclone_region)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `TRUE` | Игнорировать |
 | `FALSE` | Не игнорировать |
 
 ## `enums.ignore_case`
 
-Аргумент у: [`player.chat_message_equals`](actions/player.md#playerchat_message_equals), [`variable.get_list_variables`](actions/variable.md#variableget_list_variables), [`variable.get_text_regex_groups`](actions/variable.md#variableget_text_regex_groups), [`variable.purge`](actions/variable.md#variablepurge), [`variable.regex_replace_text`](actions/variable.md#variableregex_replace_text), [`variable.replace_text`](actions/variable.md#variablereplace_text), [`variable.text_contains`](actions/variable.md#variabletext_contains), [`variable.text_ends_with`](actions/variable.md#variabletext_ends_with), [`variable.text_matches`](actions/variable.md#variabletext_matches), [`variable.text_starts_with`](actions/variable.md#variabletext_starts_with)
+Используется в: [`player.chat_message_equals`](actions/player.md#playerchat_message_equals), [`variable.get_list_variables`](actions/variable.md#variableget_list_variables), [`variable.get_text_regex_groups`](actions/variable.md#variableget_text_regex_groups), [`variable.purge`](actions/variable.md#variablepurge), [`variable.regex_replace_text`](actions/variable.md#variableregex_replace_text), [`variable.replace_text`](actions/variable.md#variablereplace_text), [`variable.text_contains`](actions/variable.md#variabletext_contains), [`variable.text_ends_with`](actions/variable.md#variabletext_ends_with), [`variable.text_matches`](actions/variable.md#variabletext_matches), [`variable.text_starts_with`](actions/variable.md#variabletext_starts_with)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `TRUE` | Да |
 | `FALSE` | Нет |
 
 ## `enums.ignore_discounts`
 
-Аргумент у: [`entity.set_merchant_recipe`](actions/entity.md#entityset_merchant_recipe)
+Используется в: [`entity.set_merchant_recipe`](actions/entity.md#entityset_merchant_recipe)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `TRUE` | Включить |
 | `FALSE` | Выключить |
 
 ## `enums.ignore_empty_slots`
 
-Аргумент у: [`variable.get_container_contents`](actions/variable.md#variableget_container_contents)
+Используется в: [`variable.get_container_contents`](actions/variable.md#variableget_container_contents)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `TRUE` | Игнорировать |
 | `FALSE` | Не игнорировать |
 
 ## `enums.ignore_passable_blocks`
 
-Аргумент у: [`select.filter_by_raycast`](actions/select.md#selectfilter_by_raycast), [`variable.ray_trace_result`](actions/variable.md#variableray_trace_result), [`variable.raycast_result`](actions/variable.md#variableraycast_result)
+Используется в: [`select.filter_by_raycast`](actions/select.md#selectfilter_by_raycast), [`variable.ray_trace_result`](actions/variable.md#variableray_trace_result), [`variable.raycast_result`](actions/variable.md#variableraycast_result)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `TRUE` | Игнорировать |
 | `FALSE` | Не игнорировать |
 
 ## `enums.ignore_y_axis`
 
-Аргумент у: [`entity.in_area`](actions/entity.md#entityin_area), [`entity.is_near_location`](actions/entity.md#entityis_near_location), [`player.in_area`](actions/player.md#playerin_area), [`player.is_near`](actions/player.md#playeris_near), [`select.filter_by_distance`](actions/select.md#selectfilter_by_distance)
+Используется в: [`entity.in_area`](actions/entity.md#entityin_area), [`entity.is_near_location`](actions/entity.md#entityis_near_location), [`player.in_area`](actions/player.md#playerin_area), [`player.is_near`](actions/player.md#playeris_near), [`select.filter_by_distance`](actions/select.md#selectfilter_by_distance)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `TRUE` | Игнорировать |
 | `FALSE` | Не игнорировать |
 
 ## `enums.immovable`
 
-Аргумент у: [`entity.set_mannequin_immovable`](actions/entity.md#entityset_mannequin_immovable)
+Используется в: [`entity.set_mannequin_immovable`](actions/entity.md#entityset_mannequin_immovable)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `TRUE` | Да |
 | `FALSE` | Нет |
 
 ## `enums.include_disguise`
 
-Аргумент у: [`entity.mimic_disguise_from_entity`](actions/entity.md#entitymimic_disguise_from_entity), [`player.mimic_disguise_from_entity`](actions/player.md#playermimic_disguise_from_entity)
+Используется в: [`entity.mimic_disguise_from_entity`](actions/entity.md#entitymimic_disguise_from_entity), [`player.mimic_disguise_from_entity`](actions/player.md#playermimic_disguise_from_entity)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `TRUE` | Да |
 | `FALSE` | Нет |
 
 ## `enums.include_self`
 
-Аргумент у: [`repeat.adjacently`](actions/repeat.md#repeatadjacently)
+Используется в: [`repeat.adjacently`](actions/repeat.md#repeatadjacently)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `TRUE` | Учитывать |
 | `FALSE` | Не учитывать |
 
 ## `enums.including`
 
-Аргумент у: [`variable.number_in_range`](actions/variable.md#variablenumber_in_range)
+Используется в: [`variable.number_in_range`](actions/variable.md#variablenumber_in_range)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `NOT_INCLUDE` | Не учитывать "от" и "до" |
 | `INCLUDE_FIRST` | Учитывать "от" |
@@ -1981,36 +1981,36 @@ def on_join():
 
 ## `enums.increment`
 
-Аргумент у: [`entity.launch_forward`](actions/entity.md#entitylaunch_forward), [`entity.launch_to_location`](actions/entity.md#entitylaunch_to_location), [`entity.launch_up`](actions/entity.md#entitylaunch_up), [`entity.set_location`](actions/entity.md#entityset_location), [`player.launch_forward`](actions/player.md#playerlaunch_forward), [`player.launch_to_location`](actions/player.md#playerlaunch_to_location), [`player.launch_up`](actions/player.md#playerlaunch_up), [`player.set_velocity`](actions/player.md#playerset_velocity)
+Используется в: [`entity.launch_forward`](actions/entity.md#entitylaunch_forward), [`entity.launch_to_location`](actions/entity.md#entitylaunch_to_location), [`entity.launch_up`](actions/entity.md#entitylaunch_up), [`entity.set_location`](actions/entity.md#entityset_location), [`player.launch_forward`](actions/player.md#playerlaunch_forward), [`player.launch_to_location`](actions/player.md#playerlaunch_to_location), [`player.launch_up`](actions/player.md#playerlaunch_up), [`player.set_velocity`](actions/player.md#playerset_velocity)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `TRUE` | Включено |
 | `FALSE` | Выключено |
 
 ## `enums.initial_value`
 
-Аргумент у: [`world.add_boolean_option_dialog_input`](actions/world.md#worldadd_boolean_option_dialog_input)
+Используется в: [`world.add_boolean_option_dialog_input`](actions/world.md#worldadd_boolean_option_dialog_input)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `TRUE` | Включено |
 | `FALSE` | Выключено |
 
 ## `enums.input`
 
-Аргумент у: [`entity.set_display_rotation_from_axis_angle`](actions/entity.md#entityset_display_rotation_from_axis_angle), [`entity.set_display_rotation_from_euler_angles`](actions/entity.md#entityset_display_rotation_from_euler_angles), [`variable.cosine`](actions/variable.md#variablecosine), [`variable.cotangent`](actions/variable.md#variablecotangent), [`variable.sine`](actions/variable.md#variablesine), [`variable.tangent`](actions/variable.md#variabletangent)
+Используется в: [`entity.set_display_rotation_from_axis_angle`](actions/entity.md#entityset_display_rotation_from_axis_angle), [`entity.set_display_rotation_from_euler_angles`](actions/entity.md#entityset_display_rotation_from_euler_angles), [`variable.cosine`](actions/variable.md#variablecosine), [`variable.cotangent`](actions/variable.md#variablecotangent), [`variable.sine`](actions/variable.md#variablesine), [`variable.tangent`](actions/variable.md#variabletangent)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `DEGREES` | Градусы |
 | `RADIANS` | Радианы |
 
 ## `enums.input_match`
 
-Аргумент у: [`world.add_custom_cooking_recipe`](actions/world.md#worldadd_custom_cooking_recipe), [`world.add_custom_stonecutting_recipe`](actions/world.md#worldadd_custom_stonecutting_recipe), [`world.add_custom_transmute_recipe`](actions/world.md#worldadd_custom_transmute_recipe)
+Используется в: [`world.add_custom_cooking_recipe`](actions/world.md#worldadd_custom_cooking_recipe), [`world.add_custom_stonecutting_recipe`](actions/world.md#worldadd_custom_stonecutting_recipe), [`world.add_custom_transmute_recipe`](actions/world.md#worldadd_custom_transmute_recipe)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `EXACT` | Полное соответствие |
 | `IGNORE_NAME_DURABILITY` | Игнорировать имя и прочность |
@@ -2021,9 +2021,9 @@ def on_join():
 
 ## `enums.input_type`
 
-Аргумент у: [`player.has_input`](actions/player.md#playerhas_input), [`world.event_has_input`](actions/world.md#worldevent_has_input)
+Используется в: [`player.has_input`](actions/player.md#playerhas_input), [`world.event_has_input`](actions/world.md#worldevent_has_input)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `FORWARD` | Вперёд |
 | `BACKWARDS` | Назад |
@@ -2035,27 +2035,27 @@ def on_join():
 
 ## `enums.instant`
 
-Аргумент у: [`world.launch_firework`](actions/world.md#worldlaunch_firework)
+Используется в: [`world.launch_firework`](actions/world.md#worldlaunch_firework)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `TRUE` | Да |
 | `FALSE` | Нет |
 
 ## `enums.instant_respawn`
 
-Аргумент у: [`player.set_instant_respawn`](actions/player.md#playerset_instant_respawn)
+Используется в: [`player.set_instant_respawn`](actions/player.md#playerset_instant_respawn)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `TRUE` | Включено |
 | `FALSE` | Выключено |
 
 ## `enums.instrument`
 
-Аргумент у: [`world.instrument_equals`](actions/world.md#worldinstrument_equals)
+Используется в: [`world.instrument_equals`](actions/world.md#worldinstrument_equals)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `PIANO` | Пианино |
 | `BASS_DRUM` | Бас-барабан |
@@ -2087,36 +2087,36 @@ def on_join():
 
 ## `enums.integer`
 
-Аргумент у: [`variable.random_location`](actions/variable.md#variablerandom_location), [`variable.random_number`](actions/variable.md#variablerandom_number)
+Используется в: [`variable.random_location`](actions/variable.md#variablerandom_location), [`variable.random_number`](actions/variable.md#variablerandom_number)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `TRUE` | Включить |
 | `FALSE` | Выключить |
 
 ## `enums.interact_vibrations`
 
-Аргумент у: [`variable.set_item_use_effects`](actions/variable.md#variableset_item_use_effects)
+Используется в: [`variable.set_item_use_effects`](actions/variable.md#variableset_item_use_effects)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `TRUE` | Да |
 | `FALSE` | Нет |
 
 ## `enums.intersect_type`
 
-Аргумент у: [`entity.in_area`](actions/entity.md#entityin_area), [`player.in_area`](actions/player.md#playerin_area)
+Используется в: [`entity.in_area`](actions/entity.md#entityin_area), [`player.in_area`](actions/player.md#playerin_area)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `POINT` | Местоположение |
 | `HITBOX` | Хитбокс |
 
 ## `enums.inventory_type`
 
-Аргумент у: [`player.inventory_type_open`](actions/player.md#playerinventory_type_open), [`player.show_inventory_menu`](actions/player.md#playershow_inventory_menu)
+Используется в: [`player.inventory_type_open`](actions/player.md#playerinventory_type_open), [`player.show_inventory_menu`](actions/player.md#playershow_inventory_menu)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `CHEST` | Сундук |
 | `DISPENSER` | Раздатчик |
@@ -2153,99 +2153,99 @@ def on_join():
 
 ## `enums.invert_block_filter`
 
-Аргумент у: [`variable.raycast_result`](actions/variable.md#variableraycast_result)
+Используется в: [`variable.raycast_result`](actions/variable.md#variableraycast_result)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `TRUE` | Да |
 | `FALSE` | Нет |
 
 ## `enums.invert_entity_filter`
 
-Аргумент у: [`variable.raycast_result`](actions/variable.md#variableraycast_result)
+Используется в: [`variable.raycast_result`](actions/variable.md#variableraycast_result)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `TRUE` | Да |
 | `FALSE` | Нет |
 
 ## `enums.invisible`
 
-Аргумент у: [`entity.set_invisible`](actions/entity.md#entityset_invisible), [`world.spawn_armor_stand`](actions/world.md#worldspawn_armor_stand)
+Используется в: [`entity.set_invisible`](actions/entity.md#entityset_invisible), [`world.spawn_armor_stand`](actions/world.md#worldspawn_armor_stand)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `TRUE` | Включить |
 | `FALSE` | Выключить |
 
 ## `enums.invulnerable`
 
-Аргумент у: [`entity.set_invulnerable`](actions/entity.md#entityset_invulnerable)
+Используется в: [`entity.set_invulnerable`](actions/entity.md#entityset_invulnerable)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `TRUE` | Включить |
 | `FALSE` | Выключить |
 
 ## `enums.is_flying`
 
-Аргумент у: [`player.set_flying`](actions/player.md#playerset_flying)
+Используется в: [`player.set_flying`](actions/player.md#playerset_flying)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `TRUE` | Включено |
 | `FALSE` | Выключено |
 
 ## `enums.is_gliding`
 
-Аргумент у: [`entity.set_gliding`](actions/entity.md#entityset_gliding), [`player.set_gliding`](actions/player.md#playerset_gliding)
+Используется в: [`entity.set_gliding`](actions/entity.md#entityset_gliding), [`player.set_gliding`](actions/player.md#playerset_gliding)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `TRUE` | Включено |
 | `FALSE` | Выключено |
 
 ## `enums.is_immune`
 
-Аргумент у: [`entity.set_immune_to_zombification`](actions/entity.md#entityset_immune_to_zombification)
+Используется в: [`entity.set_immune_to_zombification`](actions/entity.md#entityset_immune_to_zombification)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `TRUE` | Включить |
 | `FALSE` | Выключить |
 
 ## `enums.is_opened`
 
-Аргумент у: [`player.set_block_opened_state`](actions/player.md#playerset_block_opened_state)
+Используется в: [`player.set_block_opened_state`](actions/player.md#playerset_block_opened_state)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `TRUE` | Открытый |
 | `FALSE` | Закрытый |
 
 ## `enums.is_vanilla_recipe`
 
-Аргумент у: [`player.has_custom_recipe_discovered`](actions/player.md#playerhas_custom_recipe_discovered), [`player.hide_custom_recipe`](actions/player.md#playerhide_custom_recipe), [`player.show_custom_recipe`](actions/player.md#playershow_custom_recipe), [`world.has_custom_recipe`](actions/world.md#worldhas_custom_recipe)
+Используется в: [`player.has_custom_recipe_discovered`](actions/player.md#playerhas_custom_recipe_discovered), [`player.hide_custom_recipe`](actions/player.md#playerhide_custom_recipe), [`player.show_custom_recipe`](actions/player.md#playershow_custom_recipe), [`world.has_custom_recipe`](actions/world.md#worldhas_custom_recipe)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `TRUE` | Да |
 | `FALSE` | Нет |
 
 ## `enums.is_vanilla_recipes`
 
-Аргумент у: [`variable.get_custom_recipes`](actions/variable.md#variableget_custom_recipes)
+Используется в: [`variable.get_custom_recipes`](actions/variable.md#variableget_custom_recipes)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `TRUE` | Ванильные |
 | `FALSE` | Кастомные |
 
 ## `enums.italic`
 
-Аргумент у: [`variable.set_component_decorations`](actions/variable.md#variableset_component_decorations)
+Используется в: [`variable.set_component_decorations`](actions/variable.md#variableset_component_decorations)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `NOT_SET` | Не установлено |
 | `FALSE` | Нет |
@@ -2253,9 +2253,9 @@ def on_join():
 
 ## `enums.jacket`
 
-Аргумент у: [`entity.set_mannequin_skin_parts`](actions/entity.md#entityset_mannequin_skin_parts)
+Используется в: [`entity.set_mannequin_skin_parts`](actions/entity.md#entityset_mannequin_skin_parts)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `NOT_SET` | По умолчанию |
 | `FALSE` | Не отображать |
@@ -2263,54 +2263,54 @@ def on_join():
 
 ## `enums.keep_rotation`
 
-Аргумент у: [`entity.teleport`](actions/entity.md#entityteleport), [`player.randomized_teleport`](actions/player.md#playerrandomized_teleport), [`player.teleport`](actions/player.md#playerteleport)
+Используется в: [`entity.teleport`](actions/entity.md#entityteleport), [`player.randomized_teleport`](actions/player.md#playerrandomized_teleport), [`player.teleport`](actions/player.md#playerteleport)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `TRUE` | Включено |
 | `FALSE` | Выключено |
 
 ## `enums.keep_velocity`
 
-Аргумент у: [`player.randomized_teleport`](actions/player.md#playerrandomized_teleport), [`player.teleport`](actions/player.md#playerteleport)
+Используется в: [`player.randomized_teleport`](actions/player.md#playerrandomized_teleport), [`player.teleport`](actions/player.md#playerteleport)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `TRUE` | Включить |
 | `FALSE` | Выключить |
 
 ## `enums.kept`
 
-Аргумент у: [`player.set_inventory_kept`](actions/player.md#playerset_inventory_kept)
+Используется в: [`player.set_inventory_kept`](actions/player.md#playerset_inventory_kept)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `TRUE` | Включено |
 | `FALSE` | Выключено |
 
 ## `enums.launch_axis`
 
-Аргумент у: [`entity.launch_forward`](actions/entity.md#entitylaunch_forward), [`player.launch_forward`](actions/player.md#playerlaunch_forward)
+Используется в: [`entity.launch_forward`](actions/entity.md#entitylaunch_forward), [`player.launch_forward`](actions/player.md#playerlaunch_forward)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `YAW_AND_PITCH` | Все оси |
 | `YAW` | Только по горизонтали |
 
 ## `enums.leaping`
 
-Аргумент у: [`entity.set_fox_leaping`](actions/entity.md#entityset_fox_leaping)
+Используется в: [`entity.set_fox_leaping`](actions/entity.md#entityset_fox_leaping)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `TRUE` | Включить |
 | `FALSE` | Выключить |
 
 ## `enums.left_pants`
 
-Аргумент у: [`entity.set_mannequin_skin_parts`](actions/entity.md#entityset_mannequin_skin_parts)
+Используется в: [`entity.set_mannequin_skin_parts`](actions/entity.md#entityset_mannequin_skin_parts)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `NOT_SET` | По умолчанию |
 | `FALSE` | Не отображать |
@@ -2318,9 +2318,9 @@ def on_join():
 
 ## `enums.left_sleeve`
 
-Аргумент у: [`entity.set_mannequin_skin_parts`](actions/entity.md#entityset_mannequin_skin_parts)
+Используется в: [`entity.set_mannequin_skin_parts`](actions/entity.md#entityset_mannequin_skin_parts)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `NOT_SET` | По умолчанию |
 | `FALSE` | Не отображать |
@@ -2328,18 +2328,18 @@ def on_join():
 
 ## `enums.length_type`
 
-Аргумент у: [`variable.get_vector_length`](actions/variable.md#variableget_vector_length)
+Используется в: [`variable.get_vector_length`](actions/variable.md#variableget_vector_length)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `LENGTH` | Реальная длина |
 | `LENGTH_SQUARED` | Длина в квадрате |
 
 ## `enums.lines`
 
-Аргумент у: [`world.sign_contains`](actions/world.md#worldsign_contains)
+Используется в: [`world.sign_contains`](actions/world.md#worldsign_contains)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `FIRST` | 1 строка |
 | `SECOND` | 2 строка |
@@ -2349,16 +2349,16 @@ def on_join():
 
 ## `enums.literal`
 
-Аргумент у: [`variable.get_text_regex_groups`](actions/variable.md#variableget_text_regex_groups), [`variable.regex_replace_text`](actions/variable.md#variableregex_replace_text)
+Используется в: [`variable.get_text_regex_groups`](actions/variable.md#variableget_text_regex_groups), [`variable.regex_replace_text`](actions/variable.md#variableregex_replace_text)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `TRUE` | Включено |
 | `FALSE` | Выключено |
 
 ## `enums.local_variables_mode`
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `DONT_COPY` | Не дублировать |
 | `COPY` | Дублировать |
@@ -2366,9 +2366,9 @@ def on_join():
 
 ## `enums.lock`
 
-Аргумент у: [`entity.set_animal_age`](actions/entity.md#entityset_animal_age), [`variable.cell_load`](actions/variable.md#variablecell_load), [`variable.cell_load_all`](actions/variable.md#variablecell_load_all)
+Используется в: [`entity.set_animal_age`](actions/entity.md#entityset_animal_age), [`variable.cell_load`](actions/variable.md#variablecell_load), [`variable.cell_load_all`](actions/variable.md#variablecell_load_all)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `ENABLE` | Включено |
 | `DISABLE` | Выключено |
@@ -2378,36 +2378,36 @@ def on_join():
 
 ## `enums.locked`
 
-Аргумент у: [`player.set_pose`](actions/player.md#playerset_pose)
+Используется в: [`player.set_pose`](actions/player.md#playerset_pose)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `TRUE` | Включить |
 | `FALSE` | Выключить |
 
 ## `enums.lying_down`
 
-Аргумент у: [`entity.set_cat_lying_down`](actions/entity.md#entityset_cat_lying_down)
+Используется в: [`entity.set_cat_lying_down`](actions/entity.md#entityset_cat_lying_down)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `TRUE` | Включить |
 | `FALSE` | Выключить |
 
 ## `enums.marker`
 
-Аргумент у: [`entity.set_marker`](actions/entity.md#entityset_marker), [`world.spawn_armor_stand`](actions/world.md#worldspawn_armor_stand)
+Используется в: [`entity.set_marker`](actions/entity.md#entityset_marker), [`world.spawn_armor_stand`](actions/world.md#worldspawn_armor_stand)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `TRUE` | Включить |
 | `FALSE` | Выключить |
 
 ## `enums.match`
 
-Аргумент у: [`variable.get_list_variables`](actions/variable.md#variableget_list_variables), [`variable.purge`](actions/variable.md#variablepurge)
+Используется в: [`variable.get_list_variables`](actions/variable.md#variableget_list_variables), [`variable.purge`](actions/variable.md#variablepurge)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `EQUALS` | Точное соответствие |
 | `NAME_CONTAINS` | Содержит |
@@ -2417,18 +2417,18 @@ def on_join():
 
 ## `enums.match_mode`
 
-Аргумент у: [`variable.get_text_regex_groups`](actions/variable.md#variableget_text_regex_groups)
+Используется в: [`variable.get_text_regex_groups`](actions/variable.md#variableget_text_regex_groups)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `ALL` | Все совпадения |
 | `FIRST` | Только первое совпадение |
 
 ## `enums.material_match`
 
-Аргумент у: [`world.add_custom_transmute_recipe`](actions/world.md#worldadd_custom_transmute_recipe)
+Используется в: [`world.add_custom_transmute_recipe`](actions/world.md#worldadd_custom_transmute_recipe)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `EXACT` | Полное соответствие |
 | `IGNORE_NAME_DURABILITY` | Игнорировать имя и прочность |
@@ -2439,9 +2439,9 @@ def on_join():
 
 ## `enums.menu_type`
 
-Аргумент у: [`player.open_working_menu`](actions/player.md#playeropen_working_menu)
+Используется в: [`player.open_working_menu`](actions/player.md#playeropen_working_menu)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `CRAFTING` | Верстак |
 | `ANVIL` | Наковальня |
@@ -2454,9 +2454,9 @@ def on_join():
 
 ## `enums.merging`
 
-Аргумент у: [`player.send_action_bar`](actions/player.md#playersend_action_bar), [`player.send_message`](actions/player.md#playersend_message), [`player.set_player_list_info`](actions/player.md#playerset_player_list_info), [`variable.append_component`](actions/variable.md#variableappend_component), [`variable.text`](actions/variable.md#variabletext)
+Используется в: [`player.send_action_bar`](actions/player.md#playersend_action_bar), [`player.send_message`](actions/player.md#playersend_message), [`player.set_player_list_info`](actions/player.md#playerset_player_list_info), [`variable.append_component`](actions/variable.md#variableappend_component), [`variable.text`](actions/variable.md#variabletext)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `SPACES` | Разделение пробелом |
 | `CONCATENATION` | Объединение |
@@ -2464,9 +2464,9 @@ def on_join():
 
 ## `enums.merging_mode`
 
-Аргумент у: [`entity.set_text_display_text`](actions/entity.md#entityset_text_display_text), [`world.spawn_text_display`](actions/world.md#worldspawn_text_display)
+Используется в: [`entity.set_text_display_text`](actions/entity.md#entityset_text_display_text), [`world.spawn_text_display`](actions/world.md#worldspawn_text_display)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `SPACES` | Разделение пробелом |
 | `CONCATENATION` | Объединение |
@@ -2474,9 +2474,9 @@ def on_join():
 
 ## `enums.mode`
 
-Аргумент у: [`entity.set_display_rotation_from_axis_angle`](actions/entity.md#entityset_display_rotation_from_axis_angle), [`entity.set_display_rotation_from_euler_angles`](actions/entity.md#entityset_display_rotation_from_euler_angles), [`entity.set_display_scale`](actions/entity.md#entityset_display_scale), [`entity.set_display_translation`](actions/entity.md#entityset_display_translation), [`entity.set_merchant_recipe`](actions/entity.md#entityset_merchant_recipe), [`player.give_experience`](actions/player.md#playergive_experience), [`player.set_exhaustion`](actions/player.md#playerset_exhaustion), [`player.set_experience`](actions/player.md#playerset_experience), [`player.set_food`](actions/player.md#playerset_food), [`player.set_saturation`](actions/player.md#playerset_saturation), [`variable.cell_save`](actions/variable.md#variablecell_save), [`variable.cell_unload`](actions/variable.md#variablecell_unload), [`variable.hide_item_components`](actions/variable.md#variablehide_item_components), [`variable.set_book_page`](actions/variable.md#variableset_book_page), [`variable.set_item_lore_line`](actions/variable.md#variableset_item_lore_line)
+Используется в: [`entity.set_display_rotation_from_axis_angle`](actions/entity.md#entityset_display_rotation_from_axis_angle), [`entity.set_display_rotation_from_euler_angles`](actions/entity.md#entityset_display_rotation_from_euler_angles), [`entity.set_display_scale`](actions/entity.md#entityset_display_scale), [`entity.set_display_translation`](actions/entity.md#entityset_display_translation), [`entity.set_merchant_recipe`](actions/entity.md#entityset_merchant_recipe), [`player.give_experience`](actions/player.md#playergive_experience), [`player.set_exhaustion`](actions/player.md#playerset_exhaustion), [`player.set_experience`](actions/player.md#playerset_experience), [`player.set_food`](actions/player.md#playerset_food), [`player.set_saturation`](actions/player.md#playerset_saturation), [`variable.cell_save`](actions/variable.md#variablecell_save), [`variable.cell_unload`](actions/variable.md#variablecell_unload), [`variable.hide_item_components`](actions/variable.md#variablehide_item_components), [`variable.set_book_page`](actions/variable.md#variableset_book_page), [`variable.set_item_lore_line`](actions/variable.md#variableset_item_lore_line)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `SET` | Установка |
 | `ADD` | Добавление |
@@ -2491,9 +2491,9 @@ def on_join():
 
 ## `enums.model`
 
-Аргумент у: [`entity.set_mannequin_skin_model`](actions/entity.md#entityset_mannequin_skin_model)
+Используется в: [`entity.set_mannequin_skin_model`](actions/entity.md#entityset_mannequin_skin_model)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `CLASSIC` | Классическая (Стив) |
 | `SLIM` | Тонкая (Алекс) |
@@ -2501,72 +2501,72 @@ def on_join():
 
 ## `enums.modification_mode`
 
-Аргумент у: [`entity.modify_piglin_barter_materials`](actions/entity.md#entitymodify_piglin_barter_materials), [`entity.modify_piglin_interested_materials`](actions/entity.md#entitymodify_piglin_interested_materials)
+Используется в: [`entity.modify_piglin_barter_materials`](actions/entity.md#entitymodify_piglin_barter_materials), [`entity.modify_piglin_interested_materials`](actions/entity.md#entitymodify_piglin_interested_materials)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `ADD` | Добавление |
 | `REMOVE` | Удаление |
 
 ## `enums.movement`
 
-Аргумент у: [`world.launch_firework`](actions/world.md#worldlaunch_firework)
+Используется в: [`world.launch_firework`](actions/world.md#worldlaunch_firework)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `UPWARDS` | Вверх |
 | `DIRECTIONAL` | Направленное |
 
 ## `enums.movement_type`
 
-Аргумент у: [`player.set_movement_speed`](actions/player.md#playerset_movement_speed)
+Используется в: [`player.set_movement_speed`](actions/player.md#playerset_movement_speed)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `WALK` | Ходьба |
 | `FLY` | Полёт |
 
 ## `enums.multiline`
 
-Аргумент у: [`variable.get_text_regex_groups`](actions/variable.md#variableget_text_regex_groups), [`variable.regex_replace_text`](actions/variable.md#variableregex_replace_text)
+Используется в: [`variable.get_text_regex_groups`](actions/variable.md#variableget_text_regex_groups), [`variable.regex_replace_text`](actions/variable.md#variableregex_replace_text)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `TRUE` | Включено |
 | `FALSE` | Выключено |
 
 ## `enums.natural`
 
-Аргумент у: [`world.set_creaking_heart_natural`](actions/world.md#worldset_creaking_heart_natural)
+Используется в: [`world.set_creaking_heart_natural`](actions/world.md#worldset_creaking_heart_natural)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `TRUE` | Да |
 | `FALSE` | Нет |
 
 ## `enums.natural_equipment`
 
-Аргумент у: [`world.spawn_mob`](actions/world.md#worldspawn_mob)
+Используется в: [`world.spawn_mob`](actions/world.md#worldspawn_mob)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `TRUE` | Включить |
 | `FALSE` | Выключить |
 
 ## `enums.navigation_mode`
 
-Аргумент у: [`entity.move_to_location`](actions/entity.md#entitymove_to_location)
+Используется в: [`entity.move_to_location`](actions/entity.md#entitymove_to_location)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `PATHFINDING` | Поиск пути |
 | `WAYPOINTS` | Точки маршрута |
 
 ## `enums.navigation_type`
 
-Аргумент у: [`entity.set_pathfinder_settings`](actions/entity.md#entityset_pathfinder_settings)
+Используется в: [`entity.set_pathfinder_settings`](actions/entity.md#entityset_pathfinder_settings)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `DEFAULT` | Стандартный |
 | `GROUND` | Наземный |
@@ -2578,45 +2578,45 @@ def on_join():
 
 ## `enums.nectar`
 
-Аргумент у: [`entity.set_bee_nectar`](actions/entity.md#entityset_bee_nectar)
+Используется в: [`entity.set_bee_nectar`](actions/entity.md#entityset_bee_nectar)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `TRUE` | Включить |
 | `FALSE` | Выключить |
 
 ## `enums.no_physics`
 
-Аргумент у: [`entity.set_no_physics`](actions/entity.md#entityset_no_physics)
+Используется в: [`entity.set_no_physics`](actions/entity.md#entityset_no_physics)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `TRUE` | Нет |
 | `FALSE` | Да |
 
 ## `enums.normalize`
 
-Аргумент у: [`variable.align_to_axis_vector`](actions/variable.md#variablealign_to_axis_vector), [`variable.get_random_vector`](actions/variable.md#variableget_random_vector)
+Используется в: [`variable.align_to_axis_vector`](actions/variable.md#variablealign_to_axis_vector), [`variable.get_random_vector`](actions/variable.md#variableget_random_vector)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `TRUE` | Нормализованный |
 | `FALSE` | Исходной длины |
 
 ## `enums.normalized`
 
-Аргумент у: [`variable.perlin_noise_3d`](actions/variable.md#variableperlin_noise_3d), [`variable.simplex_noise_3d`](actions/variable.md#variablesimplex_noise_3d)
+Используется в: [`variable.perlin_noise_3d`](actions/variable.md#variableperlin_noise_3d), [`variable.simplex_noise_3d`](actions/variable.md#variablesimplex_noise_3d)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `TRUE` | Нормализовать |
 | `FALSE` | Не нормализовать |
 
 ## `enums.obfuscated`
 
-Аргумент у: [`variable.set_component_decorations`](actions/variable.md#variableset_component_decorations)
+Используется в: [`variable.set_component_decorations`](actions/variable.md#variableset_component_decorations)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `NOT_SET` | Не установлено |
 | `FALSE` | Нет |
@@ -2624,27 +2624,27 @@ def on_join():
 
 ## `enums.on_back`
 
-Аргумент у: [`entity.set_panda_on_back`](actions/entity.md#entityset_panda_on_back)
+Используется в: [`entity.set_panda_on_back`](actions/entity.md#entityset_panda_on_back)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `TRUE` | Да |
 | `FALSE` | Нет |
 
 ## `enums.only_solid`
 
-Аргумент у: [`entity.is_standing_on_block`](actions/entity.md#entityis_standing_on_block), [`player.is_standing_on_block`](actions/player.md#playeris_standing_on_block)
+Используется в: [`entity.is_standing_on_block`](actions/entity.md#entityis_standing_on_block), [`player.is_standing_on_block`](actions/player.md#playeris_standing_on_block)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `TRUE` | Не учитывать |
 | `FALSE` | Учитывать |
 
 ## `enums.operation`
 
-Аргумент у: [`variable.set_item_attribute`](actions/variable.md#variableset_item_attribute)
+Используется в: [`variable.set_item_attribute`](actions/variable.md#variableset_item_attribute)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `ADD_NUMBER` | Количество (amount) |
 | `ADD_SCALAR` | Процент (percentage) |
@@ -2652,9 +2652,9 @@ def on_join():
 
 ## `enums.operator`
 
-Аргумент у: [`variable.bitwise_operation`](actions/variable.md#variablebitwise_operation)
+Используется в: [`variable.bitwise_operation`](actions/variable.md#variablebitwise_operation)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `OR` | ИЛИ (or) |
 | `AND` | И (and) |
@@ -2668,27 +2668,27 @@ def on_join():
 
 ## `enums.overwrite`
 
-Аргумент у: [`entity.give_potion_effects`](actions/entity.md#entitygive_potion_effects), [`player.give_potion_effect`](actions/player.md#playergive_potion_effect), [`variable.add_item_potion_effects`](actions/variable.md#variableadd_item_potion_effects)
+Используется в: [`entity.give_potion_effects`](actions/entity.md#entitygive_potion_effects), [`player.give_potion_effect`](actions/player.md#playergive_potion_effect), [`variable.add_item_potion_effects`](actions/variable.md#variableadd_item_potion_effects)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `TRUE` | Да |
 | `FALSE` | Нет |
 
 ## `enums.oxidizing_state`
 
-Аргумент у: [`entity.set_copper_golem_oxidizing`](actions/entity.md#entityset_copper_golem_oxidizing)
+Используется в: [`entity.set_copper_golem_oxidizing`](actions/entity.md#entityset_copper_golem_oxidizing)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `WAXED` | Да |
 | `UNSET` | Нет |
 
 ## `enums.parrot_type`
 
-Аргумент у: [`entity.set_parrot_type`](actions/entity.md#entityset_parrot_type)
+Используется в: [`entity.set_parrot_type`](actions/entity.md#entityset_parrot_type)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `RED` | Красный |
 | `BLUE` | Синий |
@@ -2698,9 +2698,9 @@ def on_join():
 
 ## `enums.parsing`
 
-Аргумент у: [`variable.change_component_parsing`](actions/variable.md#variablechange_component_parsing), [`variable.parse_to_component`](actions/variable.md#variableparse_to_component)
+Используется в: [`variable.change_component_parsing`](actions/variable.md#variablechange_component_parsing), [`variable.parse_to_component`](actions/variable.md#variableparse_to_component)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `PLAIN` | Обычный |
 | `LEGACY` | Цветной (&) |
@@ -2709,9 +2709,9 @@ def on_join():
 
 ## `enums.particle_mode`
 
-Аргумент у: [`entity.give_potion_effects`](actions/entity.md#entitygive_potion_effects), [`player.give_potion_effect`](actions/player.md#playergive_potion_effect), [`variable.add_item_potion_effects`](actions/variable.md#variableadd_item_potion_effects)
+Используется в: [`entity.give_potion_effects`](actions/entity.md#entitygive_potion_effects), [`player.give_potion_effect`](actions/player.md#playergive_potion_effect), [`variable.add_item_potion_effects`](actions/variable.md#variableadd_item_potion_effects)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `REGULAR` | Да |
 | `AMBIENT` | Прозрачными |
@@ -2719,9 +2719,9 @@ def on_join():
 
 ## `enums.patch_target`
 
-Аргумент у: [`entity.set_mannequin_skin_patch`](actions/entity.md#entityset_mannequin_skin_patch)
+Используется в: [`entity.set_mannequin_skin_patch`](actions/entity.md#entityset_mannequin_skin_patch)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `BODY` | Тело |
 | `CAPE` | Плащ |
@@ -2729,9 +2729,9 @@ def on_join():
 
 ## `enums.pattern`
 
-Аргумент у: [`entity.set_tropical_fish_pattern`](actions/entity.md#entityset_tropical_fish_pattern), [`repeat.adjacently`](actions/repeat.md#repeatadjacently)
+Используется в: [`entity.set_tropical_fish_pattern`](actions/entity.md#entityset_tropical_fish_pattern), [`repeat.adjacently`](actions/repeat.md#repeatadjacently)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `KOB` | Kob |
 | `SUNSTREAK` | Sunstreak |
@@ -2753,9 +2753,9 @@ def on_join():
 
 ## `enums.pattern_color`
 
-Аргумент у: [`entity.set_tropical_fish_pattern`](actions/entity.md#entityset_tropical_fish_pattern)
+Используется в: [`entity.set_tropical_fish_pattern`](actions/entity.md#entityset_tropical_fish_pattern)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `WHITE` | Белый |
 | `ORANGE` | Оранжевый |
@@ -2777,27 +2777,27 @@ def on_join():
 
 ## `enums.persistence`
 
-Аргумент у: [`entity.set_persistence`](actions/entity.md#entityset_persistence)
+Используется в: [`entity.set_persistence`](actions/entity.md#entityset_persistence)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `TRUE` | Не будет исчезать |
 | `FALSE` | Будет исчезать |
 
 ## `enums.persistent`
 
-Аргумент у: [`entity.set_persistent`](actions/entity.md#entityset_persistent)
+Используется в: [`entity.set_persistent`](actions/entity.md#entityset_persistent)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `TRUE` | Сохранять |
 | `FALSE` | Удалять |
 
 ## `enums.phase`
 
-Аргумент у: [`entity.set_dragon_phase`](actions/entity.md#entityset_dragon_phase)
+Используется в: [`entity.set_dragon_phase`](actions/entity.md#entityset_dragon_phase)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `CIRCLING` | Кружение |
 | `STRAFING` | Обстрел |
@@ -2813,18 +2813,18 @@ def on_join():
 
 ## `enums.play_sound`
 
-Аргумент у: [`entity.set_item_in_frame`](actions/entity.md#entityset_item_in_frame)
+Используется в: [`entity.set_item_in_frame`](actions/entity.md#entityset_item_in_frame)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `TRUE` | Да |
 | `FALSE` | Нет |
 
 ## `enums.pose`
 
-Аргумент у: [`entity.set_pose`](actions/entity.md#entityset_pose), [`player.set_pose`](actions/player.md#playerset_pose), [`world.set_copper_golem_statue_pose`](actions/world.md#worldset_copper_golem_statue_pose)
+Используется в: [`entity.set_pose`](actions/entity.md#entityset_pose), [`player.set_pose`](actions/player.md#playerset_pose), [`world.set_copper_golem_statue_pose`](actions/world.md#worldset_copper_golem_statue_pose)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `STANDING` | Обычное состояние |
 | `FALL_FLYING` | Полёт на элитрах |
@@ -2849,9 +2849,9 @@ def on_join():
 
 ## `enums.position`
 
-Аргумент у: [`player.add_inventory_menu_row`](actions/player.md#playeradd_inventory_menu_row), [`player.remove_inventory_menu_row`](actions/player.md#playerremove_inventory_menu_row), [`player.set_player_list_info`](actions/player.md#playerset_player_list_info)
+Используется в: [`player.add_inventory_menu_row`](actions/player.md#playeradd_inventory_menu_row), [`player.remove_inventory_menu_row`](actions/player.md#playerremove_inventory_menu_row), [`player.set_player_list_info`](actions/player.md#playerset_player_list_info)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `HEADER` | Сверху |
 | `FOOTER` | Снизу |
@@ -2860,36 +2860,36 @@ def on_join():
 
 ## `enums.power_mode`
 
-Аргумент у: [`world.block_powered`](actions/world.md#worldblock_powered)
+Используется в: [`world.block_powered`](actions/world.md#worldblock_powered)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `DIRECT` | Прямое запитывание |
 | `INDIRECT` | Непрямое запитывание |
 
 ## `enums.powered`
 
-Аргумент у: [`world.set_block_powered`](actions/world.md#worldset_block_powered)
+Используется в: [`world.set_block_powered`](actions/world.md#worldset_block_powered)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `TRUE` | Включить |
 | `FALSE` | Выключить |
 
 ## `enums.pretty_print`
 
-Аргумент у: [`variable.to_json`](actions/variable.md#variableto_json)
+Используется в: [`variable.to_json`](actions/variable.md#variableto_json)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `TRUE` | Включить |
 | `FALSE` | Выключить |
 
 ## `enums.privilege`
 
-Аргумент у: [`player.has_privilege`](actions/player.md#playerhas_privilege)
+Используется в: [`player.has_privilege`](actions/player.md#playerhas_privilege)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `BUILDER` | Строитель |
 | `DEVELOPER` | Разработчик |
@@ -2899,9 +2899,9 @@ def on_join():
 
 ## `enums.profession`
 
-Аргумент у: [`entity.set_villager_profession`](actions/entity.md#entityset_villager_profession)
+Используется в: [`entity.set_villager_profession`](actions/entity.md#entityset_villager_profession)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `NONE` | Без профессии |
 | `ARMORER` | Бронник |
@@ -2921,9 +2921,9 @@ def on_join():
 
 ## `enums.property`
 
-Аргумент у: [`variable.get_block_material_property`](actions/variable.md#variableget_block_material_property), [`variable.get_item_attack_range`](actions/variable.md#variableget_item_attack_range), [`variable.get_item_food_properties`](actions/variable.md#variableget_item_food_properties), [`variable.get_item_swing_animation`](actions/variable.md#variableget_item_swing_animation), [`variable.get_item_weapon`](actions/variable.md#variableget_item_weapon)
+Используется в: [`variable.get_block_material_property`](actions/variable.md#variableget_block_material_property), [`variable.get_item_attack_range`](actions/variable.md#variableget_item_attack_range), [`variable.get_item_food_properties`](actions/variable.md#variableget_item_food_properties), [`variable.get_item_swing_animation`](actions/variable.md#variableget_item_swing_animation), [`variable.get_item_weapon`](actions/variable.md#variableget_item_weapon)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `HARDNESS` | Прочность |
 | `BLAST_RESISTANCE` | Устойчивость к взрыву |
@@ -2943,27 +2943,27 @@ def on_join():
 
 ## `enums.pumpkin`
 
-Аргумент у: [`entity.set_snowman_pumpkin`](actions/entity.md#entityset_snowman_pumpkin)
+Используется в: [`entity.set_snowman_pumpkin`](actions/entity.md#entityset_snowman_pumpkin)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `TRUE` | Включить |
 | `FALSE` | Выключить |
 
 ## `enums.pvp`
 
-Аргумент у: [`player.set_pvp`](actions/player.md#playerset_pvp)
+Используется в: [`player.set_pvp`](actions/player.md#playerset_pvp)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `TRUE` | Да |
 | `FALSE` | Нет |
 
 ## `enums.rabbit_type`
 
-Аргумент у: [`entity.set_rabbit_type`](actions/entity.md#entityset_rabbit_type)
+Используется в: [`entity.set_rabbit_type`](actions/entity.md#entityset_rabbit_type)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `BROWN` | Коричневый |
 | `WHITE` | Белый |
@@ -2975,18 +2975,18 @@ def on_join():
 
 ## `enums.range_mode`
 
-Аргумент у: [`variable.perlin_noise_3d`](actions/variable.md#variableperlin_noise_3d), [`variable.simplex_noise_3d`](actions/variable.md#variablesimplex_noise_3d), [`variable.voronoi_noise_3d`](actions/variable.md#variablevoronoi_noise_3d)
+Используется в: [`variable.perlin_noise_3d`](actions/variable.md#variableperlin_noise_3d), [`variable.simplex_noise_3d`](actions/variable.md#variablesimplex_noise_3d), [`variable.voronoi_noise_3d`](actions/variable.md#variablevoronoi_noise_3d)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `ZERO_TO_ONE` | От 0 до 1 |
 | `FULL_RANGE` | Полный диапазон (от -1 до 1 или больше) |
 
 ## `enums.rarity`
 
-Аргумент у: [`variable.set_item_rarity`](actions/variable.md#variableset_item_rarity)
+Используется в: [`variable.set_item_rarity`](actions/variable.md#variableset_item_rarity)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `NONE` | Никакая (none) |
 | `COMMON` | Обычная (common) |
@@ -2996,9 +2996,9 @@ def on_join():
 
 ## `enums.ray_collision_mode`
 
-Аргумент у: [`variable.ray_trace_result`](actions/variable.md#variableray_trace_result)
+Используется в: [`variable.ray_trace_result`](actions/variable.md#variableray_trace_result)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `ONLY_BLOCKS` | Только с блоками |
 | `BLOCKS_AND_ENTITIES` | С блоками и сущностями |
@@ -3006,18 +3006,18 @@ def on_join():
 
 ## `enums.rearing`
 
-Аргумент у: [`entity.set_rearing`](actions/entity.md#entityset_rearing)
+Используется в: [`entity.set_rearing`](actions/entity.md#entityset_rearing)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `TRUE` | Стоит на задних ногах |
 | `FALSE` | Обычное состояние |
 
 ## `enums.reason`
 
-Аргумент у: [`entity.spawn_reason_equals`](actions/entity.md#entityspawn_reason_equals)
+Используется в: [`entity.spawn_reason_equals`](actions/entity.md#entityspawn_reason_equals)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `BEEHIVE` | Появление из улья |
 | `BREEDING` | От размножения |
@@ -3057,18 +3057,18 @@ def on_join():
 
 ## `enums.receive_type`
 
-Аргумент у: [`variable.get_player_head`](actions/variable.md#variableget_player_head), [`world.set_player_head`](actions/world.md#worldset_player_head)
+Используется в: [`variable.get_player_head`](actions/variable.md#variableget_player_head), [`world.set_player_head`](actions/world.md#worldset_player_head)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `NAME_OR_UUID` | Имя или UUID игрока |
 | `VALUE` | Параметр "value" скина |
 
 ## `enums.recipe_match`
 
-Аргумент у: [`world.add_custom_smithing_transform_recipe`](actions/world.md#worldadd_custom_smithing_transform_recipe)
+Используется в: [`world.add_custom_smithing_transform_recipe`](actions/world.md#worldadd_custom_smithing_transform_recipe)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `EXACT` | Полное соответствие |
 | `IGNORE_NAME_DURABILITY` | Игнорировать имя и прочность |
@@ -3079,9 +3079,9 @@ def on_join():
 
 ## `enums.recipe_match_slot_1`
 
-Аргумент у: [`world.add_custom_crafting_recipe`](actions/world.md#worldadd_custom_crafting_recipe)
+Используется в: [`world.add_custom_crafting_recipe`](actions/world.md#worldadd_custom_crafting_recipe)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `EXACT` | Полное соответствие |
 | `IGNORE_NAME_DURABILITY` | Игнорировать имя и прочность |
@@ -3092,9 +3092,9 @@ def on_join():
 
 ## `enums.recipe_match_slot_2`
 
-Аргумент у: [`world.add_custom_crafting_recipe`](actions/world.md#worldadd_custom_crafting_recipe)
+Используется в: [`world.add_custom_crafting_recipe`](actions/world.md#worldadd_custom_crafting_recipe)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `EXACT` | Полное соответствие |
 | `IGNORE_NAME_DURABILITY` | Игнорировать имя и прочность |
@@ -3105,9 +3105,9 @@ def on_join():
 
 ## `enums.recipe_match_slot_3`
 
-Аргумент у: [`world.add_custom_crafting_recipe`](actions/world.md#worldadd_custom_crafting_recipe)
+Используется в: [`world.add_custom_crafting_recipe`](actions/world.md#worldadd_custom_crafting_recipe)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `EXACT` | Полное соответствие |
 | `IGNORE_NAME_DURABILITY` | Игнорировать имя и прочность |
@@ -3118,9 +3118,9 @@ def on_join():
 
 ## `enums.recipe_match_slot_4`
 
-Аргумент у: [`world.add_custom_crafting_recipe`](actions/world.md#worldadd_custom_crafting_recipe)
+Используется в: [`world.add_custom_crafting_recipe`](actions/world.md#worldadd_custom_crafting_recipe)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `EXACT` | Полное соответствие |
 | `IGNORE_NAME_DURABILITY` | Игнорировать имя и прочность |
@@ -3131,9 +3131,9 @@ def on_join():
 
 ## `enums.recipe_match_slot_5`
 
-Аргумент у: [`world.add_custom_crafting_recipe`](actions/world.md#worldadd_custom_crafting_recipe)
+Используется в: [`world.add_custom_crafting_recipe`](actions/world.md#worldadd_custom_crafting_recipe)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `EXACT` | Полное соответствие |
 | `IGNORE_NAME_DURABILITY` | Игнорировать имя и прочность |
@@ -3144,9 +3144,9 @@ def on_join():
 
 ## `enums.recipe_match_slot_6`
 
-Аргумент у: [`world.add_custom_crafting_recipe`](actions/world.md#worldadd_custom_crafting_recipe)
+Используется в: [`world.add_custom_crafting_recipe`](actions/world.md#worldadd_custom_crafting_recipe)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `EXACT` | Полное соответствие |
 | `IGNORE_NAME_DURABILITY` | Игнорировать имя и прочность |
@@ -3157,9 +3157,9 @@ def on_join():
 
 ## `enums.recipe_match_slot_7`
 
-Аргумент у: [`world.add_custom_crafting_recipe`](actions/world.md#worldadd_custom_crafting_recipe)
+Используется в: [`world.add_custom_crafting_recipe`](actions/world.md#worldadd_custom_crafting_recipe)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `EXACT` | Полное соответствие |
 | `IGNORE_NAME_DURABILITY` | Игнорировать имя и прочность |
@@ -3170,9 +3170,9 @@ def on_join():
 
 ## `enums.recipe_match_slot_8`
 
-Аргумент у: [`world.add_custom_crafting_recipe`](actions/world.md#worldadd_custom_crafting_recipe)
+Используется в: [`world.add_custom_crafting_recipe`](actions/world.md#worldadd_custom_crafting_recipe)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `EXACT` | Полное соответствие |
 | `IGNORE_NAME_DURABILITY` | Игнорировать имя и прочность |
@@ -3183,9 +3183,9 @@ def on_join():
 
 ## `enums.recipe_match_slot_9`
 
-Аргумент у: [`world.add_custom_crafting_recipe`](actions/world.md#worldadd_custom_crafting_recipe)
+Используется в: [`world.add_custom_crafting_recipe`](actions/world.md#worldadd_custom_crafting_recipe)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `EXACT` | Полное соответствие |
 | `IGNORE_NAME_DURABILITY` | Игнорировать имя и прочность |
@@ -3196,9 +3196,9 @@ def on_join():
 
 ## `enums.recipe_type`
 
-Аргумент у: [`world.add_custom_cooking_recipe`](actions/world.md#worldadd_custom_cooking_recipe), [`world.add_custom_crafting_recipe`](actions/world.md#worldadd_custom_crafting_recipe)
+Используется в: [`world.add_custom_cooking_recipe`](actions/world.md#worldadd_custom_cooking_recipe), [`world.add_custom_crafting_recipe`](actions/world.md#worldadd_custom_crafting_recipe)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `FURNACE` | Печь |
 | `BLASTING` | Плавильная печь |
@@ -3209,36 +3209,36 @@ def on_join():
 
 ## `enums.regex`
 
-Аргумент у: [`variable.remove_text`](actions/variable.md#variableremove_text)
+Используется в: [`variable.remove_text`](actions/variable.md#variableremove_text)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `TRUE` | Включить |
 | `FALSE` | Выключить |
 
 ## `enums.regular_expressions`
 
-Аргумент у: [`variable.text_matches`](actions/variable.md#variabletext_matches)
+Используется в: [`variable.text_matches`](actions/variable.md#variabletext_matches)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `TRUE` | Регулярное выражение |
 | `FALSE` | Текст |
 
 ## `enums.remainder_mode`
 
-Аргумент у: [`variable.remainder`](actions/variable.md#variableremainder)
+Используется в: [`variable.remainder`](actions/variable.md#variableremainder)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `REMAINDER` | Остаток от деления (оставляет знак делимого) |
 | `MODULO` | Остаток по модулю (оставляет знак делителя) |
 
 ## `enums.remove_mode`
 
-Аргумент у: [`variable.remove_list_value`](actions/variable.md#variableremove_list_value)
+Используется в: [`variable.remove_list_value`](actions/variable.md#variableremove_list_value)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `FIRST` | Первое совпадение |
 | `LAST` | Последнее совпадение |
@@ -3246,27 +3246,27 @@ def on_join():
 
 ## `enums.remove_original_entity`
 
-Аргумент у: [`entity.mimic_disguise_from_entity`](actions/entity.md#entitymimic_disguise_from_entity), [`player.mimic_disguise_from_entity`](actions/player.md#playermimic_disguise_from_entity)
+Используется в: [`entity.mimic_disguise_from_entity`](actions/entity.md#entitymimic_disguise_from_entity), [`player.mimic_disguise_from_entity`](actions/player.md#playermimic_disguise_from_entity)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `TRUE` | Да |
 | `FALSE` | Нет |
 
 ## `enums.remove_vanilla`
 
-Аргумент у: [`world.remove_custom_recipe`](actions/world.md#worldremove_custom_recipe)
+Используется в: [`world.remove_custom_recipe`](actions/world.md#worldremove_custom_recipe)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `TRUE` | Ванильный |
 | `FALSE` | Кастомный |
 
 ## `enums.repair_cost_type`
 
-Аргумент у: [`world.set_event_anvil_repair_cost`](actions/world.md#worldset_event_anvil_repair_cost)
+Используется в: [`world.set_event_anvil_repair_cost`](actions/world.md#worldset_event_anvil_repair_cost)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `REPAIR_COST` | Конечная стоимость |
 | `REPAIR_ITEM_COUNT_COST` | Расход предметов для починки |
@@ -3274,18 +3274,18 @@ def on_join():
 
 ## `enums.replace_vanilla`
 
-Аргумент у: [`world.add_custom_cooking_recipe`](actions/world.md#worldadd_custom_cooking_recipe), [`world.add_custom_crafting_recipe`](actions/world.md#worldadd_custom_crafting_recipe), [`world.add_custom_smithing_transform_recipe`](actions/world.md#worldadd_custom_smithing_transform_recipe), [`world.add_custom_smithing_trim_recipe`](actions/world.md#worldadd_custom_smithing_trim_recipe), [`world.add_custom_stonecutting_recipe`](actions/world.md#worldadd_custom_stonecutting_recipe), [`world.add_custom_transmute_recipe`](actions/world.md#worldadd_custom_transmute_recipe)
+Используется в: [`world.add_custom_cooking_recipe`](actions/world.md#worldadd_custom_cooking_recipe), [`world.add_custom_crafting_recipe`](actions/world.md#worldadd_custom_crafting_recipe), [`world.add_custom_smithing_transform_recipe`](actions/world.md#worldadd_custom_smithing_transform_recipe), [`world.add_custom_smithing_trim_recipe`](actions/world.md#worldadd_custom_smithing_trim_recipe), [`world.add_custom_stonecutting_recipe`](actions/world.md#worldadd_custom_stonecutting_recipe), [`world.add_custom_transmute_recipe`](actions/world.md#worldadd_custom_transmute_recipe)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `TRUE` | Да |
 | `FALSE` | Нет |
 
 ## `enums.request_type`
 
-Аргумент у: [`world.send_web_request`](actions/world.md#worldsend_web_request)
+Используется в: [`world.send_web_request`](actions/world.md#worldsend_web_request)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `GET` | GET |
 | `HEAD` | HEAD |
@@ -3296,18 +3296,18 @@ def on_join():
 
 ## `enums.responsive`
 
-Аргумент у: [`entity.set_interaction_responsive`](actions/entity.md#entityset_interaction_responsive), [`world.spawn_interaction_entity`](actions/world.md#worldspawn_interaction_entity)
+Используется в: [`entity.set_interaction_responsive`](actions/entity.md#entityset_interaction_responsive), [`world.spawn_interaction_entity`](actions/world.md#worldspawn_interaction_entity)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `TRUE` | Включить |
 | `FALSE` | Выключить |
 
 ## `enums.result_type`
 
-Аргумент у: [`variable.get_blocks_by_tag`](actions/variable.md#variableget_blocks_by_tag), [`variable.get_entity_types_by_tag`](actions/variable.md#variableget_entity_types_by_tag), [`variable.get_items_by_tag`](actions/variable.md#variableget_items_by_tag)
+Используется в: [`variable.get_blocks_by_tag`](actions/variable.md#variableget_blocks_by_tag), [`variable.get_entity_types_by_tag`](actions/variable.md#variableget_entity_types_by_tag), [`variable.get_items_by_tag`](actions/variable.md#variableget_items_by_tag)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `ID` | ID блока |
 | `TRANSLATION_KEY` | Переводимое название блока |
@@ -3315,18 +3315,18 @@ def on_join():
 
 ## `enums.return_type`
 
-Аргумент у: [`variable.get_template_code`](actions/variable.md#variableget_template_code)
+Используется в: [`variable.get_template_code`](actions/variable.md#variableget_template_code)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `TEXT` | Текст JSON |
 | `MAP` | Словарь |
 
 ## `enums.return_value`
 
-Аргумент у: [`entity.get_attribute`](actions/entity.md#entityget_attribute), [`player.get_attribute`](actions/player.md#playerget_attribute), [`variable.get_player_head_owner`](actions/variable.md#variableget_player_head_owner), [`variable.get_player_head_value`](actions/variable.md#variableget_player_head_value)
+Используется в: [`entity.get_attribute`](actions/entity.md#entityget_attribute), [`player.get_attribute`](actions/player.md#playerget_attribute), [`variable.get_player_head_owner`](actions/variable.md#variableget_player_head_owner), [`variable.get_player_head_value`](actions/variable.md#variableget_player_head_value)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `VALUE` | Текущее значение |
 | `BASE_VALUE` | Базовое значение |
@@ -3336,9 +3336,9 @@ def on_join():
 
 ## `enums.right_pants`
 
-Аргумент у: [`entity.set_mannequin_skin_parts`](actions/entity.md#entityset_mannequin_skin_parts)
+Используется в: [`entity.set_mannequin_skin_parts`](actions/entity.md#entityset_mannequin_skin_parts)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `NOT_SET` | По умолчанию |
 | `FALSE` | Не отображать |
@@ -3346,9 +3346,9 @@ def on_join():
 
 ## `enums.right_sleeve`
 
-Аргумент у: [`entity.set_mannequin_skin_parts`](actions/entity.md#entityset_mannequin_skin_parts)
+Используется в: [`entity.set_mannequin_skin_parts`](actions/entity.md#entityset_mannequin_skin_parts)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `NOT_SET` | По умолчанию |
 | `FALSE` | Не отображать |
@@ -3356,36 +3356,36 @@ def on_join():
 
 ## `enums.riptiding`
 
-Аргумент у: [`entity.set_riptiding`](actions/entity.md#entityset_riptiding)
+Используется в: [`entity.set_riptiding`](actions/entity.md#entityset_riptiding)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `TRUE` | Включить |
 | `FALSE` | Выключить |
 
 ## `enums.roll`
 
-Аргумент у: [`entity.roll_armadillo`](actions/entity.md#entityroll_armadillo)
+Используется в: [`entity.roll_armadillo`](actions/entity.md#entityroll_armadillo)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `ROLL_OUT` | Развёрнутый |
 | `ROLL_UP` | Свёрнутый |
 
 ## `enums.rolling`
 
-Аргумент у: [`entity.set_panda_rolling`](actions/entity.md#entityset_panda_rolling)
+Используется в: [`entity.set_panda_rolling`](actions/entity.md#entityset_panda_rolling)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `TRUE` | Да |
 | `FALSE` | Нет |
 
 ## `enums.rotate_location`
 
-Аргумент у: [`repeat.on_sphere`](actions/repeat.md#repeaton_sphere)
+Используется в: [`repeat.on_sphere`](actions/repeat.md#repeaton_sphere)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `NO_CHANGES` | Как в местоположении |
 | `INWARDS` | К центру |
@@ -3393,9 +3393,9 @@ def on_join():
 
 ## `enums.rotation`
 
-Аргумент у: [`entity.set_display_rotation_from_axis_angle`](actions/entity.md#entityset_display_rotation_from_axis_angle), [`entity.set_display_rotation_from_euler_angles`](actions/entity.md#entityset_display_rotation_from_euler_angles), [`entity.set_display_rotation_from_vector`](actions/entity.md#entityset_display_rotation_from_vector), [`repeat.on_path`](actions/repeat.md#repeaton_path), [`world.spawn_item_frame`](actions/world.md#worldspawn_item_frame)
+Используется в: [`entity.set_display_rotation_from_axis_angle`](actions/entity.md#entityset_display_rotation_from_axis_angle), [`entity.set_display_rotation_from_euler_angles`](actions/entity.md#entityset_display_rotation_from_euler_angles), [`entity.set_display_rotation_from_vector`](actions/entity.md#entityset_display_rotation_from_vector), [`repeat.on_path`](actions/repeat.md#repeaton_path), [`world.spawn_item_frame`](actions/world.md#worldspawn_item_frame)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `LEFT_ROTATION` | Левый поворот (Поворот x Масштаб) |
 | `RIGHT_ROTATION` | Правый поворот (Масштаб x Поворот) |
@@ -3412,18 +3412,18 @@ def on_join():
 
 ## `enums.rotation_mode`
 
-Аргумент у: [`variable.align_location`](actions/variable.md#variablealign_location)
+Используется в: [`variable.align_location`](actions/variable.md#variablealign_location)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `KEEP` | Включить |
 | `REMOVE` | Выключить |
 
 ## `enums.round_type`
 
-Аргумент у: [`variable.round`](actions/variable.md#variableround)
+Используется в: [`variable.round`](actions/variable.md#variableround)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `ROUND` | Обычное округление |
 | `FLOOR` | Округление до меньшего |
@@ -3431,9 +3431,9 @@ def on_join():
 
 ## `enums.scope`
 
-Аргумент у: [`variable.cell_load_all`](actions/variable.md#variablecell_load_all), [`variable.get_list_variables`](actions/variable.md#variableget_list_variables), [`variable.purge`](actions/variable.md#variablepurge)
+Используется в: [`variable.cell_load_all`](actions/variable.md#variablecell_load_all), [`variable.get_list_variables`](actions/variable.md#variableget_list_variables), [`variable.purge`](actions/variable.md#variablepurge)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `GAME` | Игровые |
 | `SAVE` | Сохранённые |
@@ -3442,27 +3442,27 @@ def on_join():
 
 ## `enums.screams`
 
-Аргумент у: [`entity.set_goat_screaming`](actions/entity.md#entityset_goat_screaming)
+Используется в: [`entity.set_goat_screaming`](actions/entity.md#entityset_goat_screaming)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `TRUE` | Включить |
 | `FALSE` | Выключить |
 
 ## `enums.search_mode`
 
-Аргумент у: [`variable.get_index_of_subtext`](actions/variable.md#variableget_index_of_subtext), [`variable.get_list_index_of_value`](actions/variable.md#variableget_list_index_of_value)
+Используется в: [`variable.get_index_of_subtext`](actions/variable.md#variableget_index_of_subtext), [`variable.get_list_index_of_value`](actions/variable.md#variableget_list_index_of_value)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `FIRST` | С начала (первый индекс) |
 | `LAST` | С конца (последний индекс) |
 
 ## `enums.selection_mode`
 
-Аргумент у: [`controller.isolated_selection`](actions/controller.md#controllerisolated_selection)
+Используется в: [`controller.isolated_selection`](actions/controller.md#controllerisolated_selection)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `DEFAULT` | По умолчанию |
 | `CURRENT` | Текущая выборка |
@@ -3471,9 +3471,9 @@ def on_join():
 
 ## `enums.selection_type`
 
-Аргумент у: [`select.add_event_target`](actions/select.md#selectadd_event_target), [`select.event_target`](actions/select.md#selectevent_target)
+Используется в: [`select.add_event_target`](actions/select.md#selectadd_event_target), [`select.event_target`](actions/select.md#selectevent_target)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `DEFAULT` | По умолчанию |
 | `KILLER` | Убийца |
@@ -3484,9 +3484,9 @@ def on_join():
 
 ## `enums.server_type`
 
-Аргумент у: [`entity.disguise_as_player`](actions/entity.md#entitydisguise_as_player), [`entity.set_mannequin_skin`](actions/entity.md#entityset_mannequin_skin), [`player.set_skin`](actions/player.md#playerset_skin)
+Используется в: [`entity.disguise_as_player`](actions/entity.md#entitydisguise_as_player), [`entity.set_mannequin_skin`](actions/entity.md#entityset_mannequin_skin), [`player.set_skin`](actions/player.md#playerset_skin)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `MOJANG` | Скин Mojang |
 | `SERVER` | Скин JustMC |
@@ -3494,9 +3494,9 @@ def on_join():
 
 ## `enums.setting_mode`
 
-Аргумент у: [`player.set_chat_completions`](actions/player.md#playerset_chat_completions), [`variable.set_bundle_items`](actions/variable.md#variableset_bundle_items), [`variable.set_item_contents`](actions/variable.md#variableset_item_contents)
+Используется в: [`player.set_chat_completions`](actions/player.md#playerset_chat_completions), [`variable.set_bundle_items`](actions/variable.md#variableset_bundle_items), [`variable.set_item_contents`](actions/variable.md#variableset_item_contents)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `ADD` | Добавить |
 | `SET` | Установить |
@@ -3504,9 +3504,9 @@ def on_join():
 
 ## `enums.setup_mode`
 
-Аргумент у: [`variable.edit_item_custom_model_data`](actions/variable.md#variableedit_item_custom_model_data)
+Используется в: [`variable.edit_item_custom_model_data`](actions/variable.md#variableedit_item_custom_model_data)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `SET` | Установка |
 | `ADD` | Добавление |
@@ -3516,9 +3516,9 @@ def on_join():
 
 ## `enums.shape`
 
-Аргумент у: [`variable.location_is_near`](actions/variable.md#variablelocation_is_near)
+Используется в: [`variable.location_is_near`](actions/variable.md#variablelocation_is_near)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `SPHERE` | Сфера |
 | `CIRCLE` | Круг |
@@ -3527,117 +3527,117 @@ def on_join():
 
 ## `enums.sheared`
 
-Аргумент у: [`entity.set_sheep_sheared`](actions/entity.md#entityset_sheep_sheared)
+Используется в: [`entity.set_sheep_sheared`](actions/entity.md#entityset_sheep_sheared)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `TRUE` | Без шерсти |
 | `FALSE` | С шерстью |
 
 ## `enums.should_burn`
 
-Аргумент у: [`entity.set_should_burn_in_day`](actions/entity.md#entityset_should_burn_in_day)
+Используется в: [`entity.set_should_burn_in_day`](actions/entity.md#entityset_should_burn_in_day)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `TRUE` | Да |
 | `FALSE` | Нет |
 
 ## `enums.should_drop_leash`
 
-Аргумент у: [`world.set_event_should_drop_leash`](actions/world.md#worldset_event_should_drop_leash)
+Используется в: [`world.set_event_should_drop_leash`](actions/world.md#worldset_event_should_drop_leash)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `TRUE` | Да |
 | `FALSE` | Нет |
 
 ## `enums.should_expire`
 
-Аргумент у: [`world.spawn_falling_block`](actions/world.md#worldspawn_falling_block)
+Используется в: [`world.spawn_falling_block`](actions/world.md#worldspawn_falling_block)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `TRUE` | Да |
 | `FALSE` | Нет |
 
 ## `enums.should_play_effect`
 
-Аргумент у: [`world.set_event_should_play_effect`](actions/world.md#worldset_event_should_play_effect)
+Используется в: [`world.set_event_should_play_effect`](actions/world.md#worldset_event_should_play_effect)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `TRUE` | Да |
 | `FALSE` | Нет |
 
 ## `enums.show_arms`
 
-Аргумент у: [`world.spawn_armor_stand`](actions/world.md#worldspawn_armor_stand)
+Используется в: [`world.spawn_armor_stand`](actions/world.md#worldspawn_armor_stand)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `TRUE` | Включить |
 | `FALSE` | Выключить |
 
 ## `enums.show_bottom`
 
-Аргумент у: [`world.spawn_end_crystal`](actions/world.md#worldspawn_end_crystal)
+Используется в: [`world.spawn_end_crystal`](actions/world.md#worldspawn_end_crystal)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `TRUE` | Да |
 | `FALSE` | Нет |
 
 ## `enums.show_decorations`
 
-Аргумент у: [`world.add_item_dialog_body`](actions/world.md#worldadd_item_dialog_body)
+Используется в: [`world.add_item_dialog_body`](actions/world.md#worldadd_item_dialog_body)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `TRUE` | Да |
 | `FALSE` | Нет |
 
 ## `enums.show_icon`
 
-Аргумент у: [`entity.give_potion_effects`](actions/entity.md#entitygive_potion_effects), [`player.give_potion_effect`](actions/player.md#playergive_potion_effect), [`variable.add_item_potion_effects`](actions/variable.md#variableadd_item_potion_effects)
+Используется в: [`entity.give_potion_effects`](actions/entity.md#entitygive_potion_effects), [`player.give_potion_effect`](actions/player.md#playergive_potion_effect), [`variable.add_item_potion_effects`](actions/variable.md#variableadd_item_potion_effects)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `TRUE` | Да |
 | `FALSE` | Нет |
 
 ## `enums.show_label`
 
-Аргумент у: [`world.add_single_option_dialog_input`](actions/world.md#worldadd_single_option_dialog_input), [`world.add_text_box_dialog_input`](actions/world.md#worldadd_text_box_dialog_input)
+Используется в: [`world.add_single_option_dialog_input`](actions/world.md#worldadd_single_option_dialog_input), [`world.add_text_box_dialog_input`](actions/world.md#worldadd_text_box_dialog_input)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `TRUE` | Да |
 | `FALSE` | Нет |
 
 ## `enums.show_tooltip`
 
-Аргумент у: [`world.add_item_dialog_body`](actions/world.md#worldadd_item_dialog_body)
+Используется в: [`world.add_item_dialog_body`](actions/world.md#worldadd_item_dialog_body)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `TRUE` | Да |
 | `FALSE` | Нет |
 
 ## `enums.shrieking`
 
-Аргумент у: [`world.set_sculk_shrieker_shrieking`](actions/world.md#worldset_sculk_shrieker_shrieking)
+Используется в: [`world.set_sculk_shrieker_shrieking`](actions/world.md#worldset_sculk_shrieker_shrieking)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `TRUE` | Кричащий |
 | `FALSE` | Не кричит |
 
 ## `enums.side`
 
-Аргумент у: [`player.display_sign_text`](actions/player.md#playerdisplay_sign_text), [`variable.get_decorate_pot_sherd`](actions/variable.md#variableget_decorate_pot_sherd), [`world.set_decorate_pot_sherd`](actions/world.md#worldset_decorate_pot_sherd), [`world.set_sign_text`](actions/world.md#worldset_sign_text), [`world.set_sign_text_color`](actions/world.md#worldset_sign_text_color)
+Используется в: [`player.display_sign_text`](actions/player.md#playerdisplay_sign_text), [`variable.get_decorate_pot_sherd`](actions/variable.md#variableget_decorate_pot_sherd), [`world.set_decorate_pot_sherd`](actions/world.md#worldset_decorate_pot_sherd), [`world.set_sign_text`](actions/world.md#worldset_sign_text), [`world.set_sign_text_color`](actions/world.md#worldset_sign_text_color)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `BACK` | Задняя сторона |
 | `LEFT` | Левая сторона |
@@ -3647,9 +3647,9 @@ def on_join():
 
 ## `enums.sign_line`
 
-Аргумент у: [`variable.get_sign_text`](actions/variable.md#variableget_sign_text)
+Используется в: [`variable.get_sign_text`](actions/variable.md#variableget_sign_text)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `FIRST` | Первая строка |
 | `SECOND` | Вторая строка |
@@ -3659,9 +3659,9 @@ def on_join():
 
 ## `enums.sign_text_color`
 
-Аргумент у: [`world.set_sign_text_color`](actions/world.md#worldset_sign_text_color)
+Используется в: [`world.set_sign_text_color`](actions/world.md#worldset_sign_text_color)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `WHITE` | Белый |
 | `ORANGE` | Оранжевый |
@@ -3682,36 +3682,36 @@ def on_join():
 
 ## `enums.silenced`
 
-Аргумент у: [`entity.set_silenced`](actions/entity.md#entityset_silenced)
+Используется в: [`entity.set_silenced`](actions/entity.md#entityset_silenced)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `TRUE` | Включить |
 | `FALSE` | Выключить |
 
 ## `enums.silent`
 
-Аргумент у: [`entity.set_armor_items`](actions/entity.md#entityset_armor_items), [`entity.set_shulker_peek`](actions/entity.md#entityset_shulker_peek)
+Используется в: [`entity.set_armor_items`](actions/entity.md#entityset_armor_items), [`entity.set_shulker_peek`](actions/entity.md#entityset_shulker_peek)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `TRUE` | Нет |
 | `FALSE` | Да |
 
 ## `enums.sitting`
 
-Аргумент у: [`entity.set_sitting`](actions/entity.md#entityset_sitting)
+Используется в: [`entity.set_sitting`](actions/entity.md#entityset_sitting)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `TRUE` | Включить |
 | `FALSE` | Выключить |
 
 ## `enums.sky_effect`
 
-Аргумент у: [`player.set_boss_bar`](actions/player.md#playerset_boss_bar)
+Используется в: [`player.set_boss_bar`](actions/player.md#playerset_boss_bar)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `NONE` | Отсутствует |
 | `FOG` | Туман |
@@ -3720,18 +3720,18 @@ def on_join():
 
 ## `enums.sleep`
 
-Аргумент у: [`entity.sleep`](actions/entity.md#entitysleep)
+Используется в: [`entity.sleep`](actions/entity.md#entitysleep)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `TRUE` | Включить |
 | `FALSE` | Выключить |
 
 ## `enums.slot`
 
-Аргумент у: [`entity.get_equipment_item`](actions/entity.md#entityget_equipment_item), [`entity.retrieve_fishing_hook`](actions/entity.md#entityretrieve_fishing_hook), [`entity.set_equipment_item`](actions/entity.md#entityset_equipment_item), [`player.set_equipment`](actions/player.md#playerset_equipment), [`variable.get_item_attribute`](actions/variable.md#variableget_item_attribute), [`variable.set_item_attribute`](actions/variable.md#variableset_item_attribute), [`world.set_campfire_item`](actions/world.md#worldset_campfire_item)
+Используется в: [`entity.get_equipment_item`](actions/entity.md#entityget_equipment_item), [`entity.retrieve_fishing_hook`](actions/entity.md#entityretrieve_fishing_hook), [`entity.set_equipment_item`](actions/entity.md#entityset_equipment_item), [`player.set_equipment`](actions/player.md#playerset_equipment), [`variable.get_item_attribute`](actions/variable.md#variableget_item_attribute), [`variable.set_item_attribute`](actions/variable.md#variableset_item_attribute), [`world.set_campfire_item`](actions/world.md#worldset_campfire_item)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `MAIN_HAND` | Основная рука |
 | `OFF_HAND` | Второстепенная рука |
@@ -3753,45 +3753,45 @@ def on_join():
 
 ## `enums.small`
 
-Аргумент у: [`world.spawn_armor_stand`](actions/world.md#worldspawn_armor_stand)
+Используется в: [`world.spawn_armor_stand`](actions/world.md#worldspawn_armor_stand)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `TRUE` | Включить |
 | `FALSE` | Выключить |
 
 ## `enums.sort_mode`
 
-Аргумент у: [`variable.sort_any_list`](actions/variable.md#variablesort_any_list)
+Используется в: [`variable.sort_any_list`](actions/variable.md#variablesort_any_list)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `ASCENDING` | По возрастанию |
 | `DESCENDING` | По убыванию |
 
 ## `enums.sort_order`
 
-Аргумент у: [`variable.sort_any_map`](actions/variable.md#variablesort_any_map)
+Используется в: [`variable.sort_any_map`](actions/variable.md#variablesort_any_map)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `ASCENDING` | По возрастанию |
 | `DESCENDING` | По убыванию |
 
 ## `enums.sort_type`
 
-Аргумент у: [`variable.sort_any_map`](actions/variable.md#variablesort_any_map)
+Используется в: [`variable.sort_any_map`](actions/variable.md#variablesort_any_map)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `KEYS` | По ключам |
 | `VALUES` | По значениям |
 
 ## `enums.sound_variant`
 
-Аргумент у: [`entity.set_wolf_sound_variant`](actions/entity.md#entityset_wolf_sound_variant)
+Используется в: [`entity.set_wolf_sound_variant`](actions/entity.md#entityset_wolf_sound_variant)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `ANGRY` | Злой |
 | `BIG` | Большой |
@@ -3803,9 +3803,9 @@ def on_join():
 
 ## `enums.source`
 
-Аргумент у: [`player.stop_sounds_by_source`](actions/player.md#playerstop_sounds_by_source), [`variable.get_block_sound`](actions/variable.md#variableget_block_sound), [`variable.set_sound_source`](actions/variable.md#variableset_sound_source)
+Используется в: [`player.stop_sounds_by_source`](actions/player.md#playerstop_sounds_by_source), [`variable.get_block_sound`](actions/variable.md#variableget_block_sound), [`variable.set_sound_source`](actions/variable.md#variableset_sound_source)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `MASTER` | Общий (master) |
 | `MUSIC` | Музыка (music) |
@@ -3826,9 +3826,9 @@ def on_join():
 
 ## `enums.state`
 
-Аргумент у: [`entity.set_sniffer_state`](actions/entity.md#entityset_sniffer_state), [`world.set_potent_sulfur_state`](actions/world.md#worldset_potent_sulfur_state)
+Используется в: [`entity.set_sniffer_state`](actions/entity.md#entityset_sniffer_state), [`world.set_potent_sulfur_state`](actions/world.md#worldset_potent_sulfur_state)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `IDLING` | Обычное состояние |
 | `FEELING_HAPPY` | Чувствует себя счастливым |
@@ -3845,27 +3845,27 @@ def on_join():
 
 ## `enums.stinger`
 
-Аргумент у: [`entity.set_bee_has_stinger`](actions/entity.md#entityset_bee_has_stinger)
+Используется в: [`entity.set_bee_has_stinger`](actions/entity.md#entityset_bee_has_stinger)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `TRUE` | Есть |
 | `FALSE` | Нет |
 
 ## `enums.stop_on_arrival`
 
-Аргумент у: [`entity.move_to_location`](actions/entity.md#entitymove_to_location)
+Используется в: [`entity.move_to_location`](actions/entity.md#entitymove_to_location)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `TRUE` | Да |
 | `FALSE` | Нет |
 
 ## `enums.strikethrough`
 
-Аргумент у: [`variable.set_component_decorations`](actions/variable.md#variableset_component_decorations)
+Используется в: [`variable.set_component_decorations`](actions/variable.md#variableset_component_decorations)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `NOT_SET` | Не установлено |
 | `FALSE` | Нет |
@@ -3873,9 +3873,9 @@ def on_join():
 
 ## `enums.strip_type`
 
-Аргумент у: [`variable.strip_text`](actions/variable.md#variablestrip_text)
+Используется в: [`variable.strip_text`](actions/variable.md#variablestrip_text)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `ALL` | В начале и в конце |
 | `START` | В начале |
@@ -3884,9 +3884,9 @@ def on_join():
 
 ## `enums.style`
 
-Аргумент у: [`player.set_boss_bar`](actions/player.md#playerset_boss_bar), [`world.wobble_decorated_pot`](actions/world.md#worldwobble_decorated_pot)
+Используется в: [`player.set_boss_bar`](actions/player.md#playerset_boss_bar), [`world.wobble_decorated_pot`](actions/world.md#worldwobble_decorated_pot)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `POSITIVE` | Позитивное |
 | `NEGATIVE` | Негативное |
@@ -3898,7 +3898,7 @@ def on_join():
 
 ## `enums.target_mode`
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `CURRENT_TARGET` | Цель события |
 | `CURRENT_SELECTION` | Текущая цель |
@@ -3907,9 +3907,9 @@ def on_join():
 
 ## `enums.template_match`
 
-Аргумент у: [`world.add_custom_smithing_transform_recipe`](actions/world.md#worldadd_custom_smithing_transform_recipe), [`world.add_custom_smithing_trim_recipe`](actions/world.md#worldadd_custom_smithing_trim_recipe)
+Используется в: [`world.add_custom_smithing_transform_recipe`](actions/world.md#worldadd_custom_smithing_transform_recipe), [`world.add_custom_smithing_trim_recipe`](actions/world.md#worldadd_custom_smithing_trim_recipe)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `EXACT` | Полное соответствие |
 | `IGNORE_NAME_DURABILITY` | Игнорировать имя и прочность |
@@ -3920,9 +3920,9 @@ def on_join():
 
 ## `enums.text_alignment`
 
-Аргумент у: [`entity.set_text_display_alignment`](actions/entity.md#entityset_text_display_alignment)
+Используется в: [`entity.set_text_display_alignment`](actions/entity.md#entityset_text_display_alignment)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `CENTER` | По центру |
 | `LEFT` | Слева |
@@ -3930,18 +3930,18 @@ def on_join():
 
 ## `enums.ticking_locked`
 
-Аргумент у: [`entity.set_freeze_ticks`](actions/entity.md#entityset_freeze_ticks), [`player.set_freeze_ticks`](actions/player.md#playerset_freeze_ticks)
+Используется в: [`entity.set_freeze_ticks`](actions/entity.md#entityset_freeze_ticks), [`player.set_freeze_ticks`](actions/player.md#playerset_freeze_ticks)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `TRUE` | Включить |
 | `FALSE` | Выключить |
 
 ## `enums.time_unit`
 
-Аргумент у: [`code.wait`](actions/code.md#codewait)
+Используется в: [`code.wait`](actions/code.md#codewait)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `TICKS` | Тики |
 | `SECONDS` | Секунды |
@@ -3949,27 +3949,27 @@ def on_join():
 
 ## `enums.tooltip_hidden`
 
-Аргумент у: [`variable.set_item_hidden_tooltip`](actions/variable.md#variableset_item_hidden_tooltip)
+Используется в: [`variable.set_item_hidden_tooltip`](actions/variable.md#variableset_item_hidden_tooltip)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `TRUE` | Да |
 | `FALSE` | Нет |
 
 ## `enums.tracked`
 
-Аргумент у: [`variable.set_compass_lodestone`](actions/variable.md#variableset_compass_lodestone)
+Используется в: [`variable.set_compass_lodestone`](actions/variable.md#variableset_compass_lodestone)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `TRUE` | Проверять |
 | `FALSE` | Не проверять |
 
 ## `enums.tree_type`
 
-Аргумент у: [`world.generate_tree`](actions/world.md#worldgenerate_tree)
+Используется в: [`world.generate_tree`](actions/world.md#worldgenerate_tree)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `TREE` | Обычное дерево |
 | `BIG_TREE` | Большое дерево |
@@ -4000,9 +4000,9 @@ def on_join():
 
 ## `enums.type`
 
-Аргумент у: [`code.call_exception`](actions/code.md#codecall_exception), [`entity.set_llama_type`](actions/entity.md#entityset_llama_type), [`player.display_particle_cube`](actions/player.md#playerdisplay_particle_cube), [`variable.average`](actions/variable.md#variableaverage), [`variable.get_coordinate`](actions/variable.md#variableget_coordinate), [`variable.get_particle_spread`](actions/variable.md#variableget_particle_spread), [`variable.locations_distance`](actions/variable.md#variablelocations_distance), [`variable.set_coordinate`](actions/variable.md#variableset_coordinate), [`variable.shift_coordinate`](actions/variable.md#variableshift_coordinate), [`world.create_dialog`](actions/world.md#worldcreate_dialog), [`world.set_dialog_type`](actions/world.md#worldset_dialog_type)
+Используется в: [`code.call_exception`](actions/code.md#codecall_exception), [`entity.set_llama_type`](actions/entity.md#entityset_llama_type), [`player.display_particle_cube`](actions/player.md#playerdisplay_particle_cube), [`variable.average`](actions/variable.md#variableaverage), [`variable.get_coordinate`](actions/variable.md#variableget_coordinate), [`variable.get_particle_spread`](actions/variable.md#variableget_particle_spread), [`variable.locations_distance`](actions/variable.md#variablelocations_distance), [`variable.set_coordinate`](actions/variable.md#variableset_coordinate), [`variable.shift_coordinate`](actions/variable.md#variableshift_coordinate), [`world.create_dialog`](actions/world.md#worldcreate_dialog), [`world.set_dialog_type`](actions/world.md#worldset_dialog_type)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `WARNING` | Предупреждение |
 | `ERROR` | Ошибка |
@@ -4037,18 +4037,18 @@ def on_join():
 
 ## `enums.unbreakable`
 
-Аргумент у: [`variable.set_item_unbreakable`](actions/variable.md#variableset_item_unbreakable)
+Используется в: [`variable.set_item_unbreakable`](actions/variable.md#variableset_item_unbreakable)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `TRUE` | Включить |
 | `FALSE` | Выключить |
 
 ## `enums.underlined`
 
-Аргумент у: [`variable.set_component_decorations`](actions/variable.md#variableset_component_decorations)
+Используется в: [`variable.set_component_decorations`](actions/variable.md#variableset_component_decorations)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `NOT_SET` | Не установлено |
 | `FALSE` | Нет |
@@ -4056,36 +4056,36 @@ def on_join():
 
 ## `enums.unit_of_measurement`
 
-Аргумент у: [`player.display_particle_line`](actions/player.md#playerdisplay_particle_line), [`player.display_particle_ray`](actions/player.md#playerdisplay_particle_ray)
+Используется в: [`player.display_particle_line`](actions/player.md#playerdisplay_particle_line), [`player.display_particle_ray`](actions/player.md#playerdisplay_particle_ray)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `POINTS` | По количеству |
 | `DISTANCE` | По расстоянию |
 
 ## `enums.unix_lines`
 
-Аргумент у: [`variable.get_text_regex_groups`](actions/variable.md#variableget_text_regex_groups), [`variable.regex_replace_text`](actions/variable.md#variableregex_replace_text)
+Используется в: [`variable.get_text_regex_groups`](actions/variable.md#variableget_text_regex_groups), [`variable.regex_replace_text`](actions/variable.md#variableregex_replace_text)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `TRUE` | Включено |
 | `FALSE` | Выключено |
 
 ## `enums.update_blocks`
 
-Аргумент у: [`world.set_block`](actions/world.md#worldset_block)
+Используется в: [`world.set_block`](actions/world.md#worldset_block)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `TRUE` | Обновлять |
 | `FALSE` | Не обновлять |
 
 ## `enums.value`
 
-Аргумент у: [`variable.get_item_type`](actions/variable.md#variableget_item_type)
+Используется в: [`variable.get_item_type`](actions/variable.md#variableget_item_type)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `ID` | ID предмета |
 | `NAME` | Имя предмета |
@@ -4093,9 +4093,9 @@ def on_join():
 
 ## `enums.value_type`
 
-Аргумент у: [`entity.get_nbt`](actions/entity.md#entityget_nbt), [`player.get_nbt`](actions/player.md#playerget_nbt), [`variable.edit_item_custom_model_data`](actions/variable.md#variableedit_item_custom_model_data), [`variable.get_block_material`](actions/variable.md#variableget_block_material), [`variable.get_light_level`](actions/variable.md#variableget_light_level), [`variable.get_text_similarity`](actions/variable.md#variableget_text_similarity), [`variable.get_tile_block_nbt`](actions/variable.md#variableget_tile_block_nbt), [`variable.obtain_item_custom_model_data`](actions/variable.md#variableobtain_item_custom_model_data)
+Используется в: [`entity.get_nbt`](actions/entity.md#entityget_nbt), [`player.get_nbt`](actions/player.md#playerget_nbt), [`variable.edit_item_custom_model_data`](actions/variable.md#variableedit_item_custom_model_data), [`variable.get_block_material`](actions/variable.md#variableget_block_material), [`variable.get_light_level`](actions/variable.md#variableget_light_level), [`variable.get_text_similarity`](actions/variable.md#variableget_text_similarity), [`variable.get_tile_block_nbt`](actions/variable.md#variableget_tile_block_nbt), [`variable.obtain_item_custom_model_data`](actions/variable.md#variableobtain_item_custom_model_data)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `ANY_VALUE` | Любое значение |
 | `NBT_STRING` | NBT-строка |
@@ -4115,9 +4115,9 @@ def on_join():
 
 ## `enums.variable_type`
 
-Аргумент у: [`variable.is_type`](actions/variable.md#variableis_type)
+Используется в: [`variable.is_type`](actions/variable.md#variableis_type)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `NUMBER` | Число |
 | `TEXT` | Текст |
@@ -4132,9 +4132,9 @@ def on_join():
 
 ## `enums.variant`
 
-Аргумент у: [`entity.set_chicken_type`](actions/entity.md#entityset_chicken_type), [`entity.set_cow_type`](actions/entity.md#entityset_cow_type), [`entity.set_pig_type`](actions/entity.md#entityset_pig_type), [`entity.set_zombie_nautilus_variant`](actions/entity.md#entityset_zombie_nautilus_variant), [`variable.cosine`](actions/variable.md#variablecosine), [`variable.cotangent`](actions/variable.md#variablecotangent), [`variable.sine`](actions/variable.md#variablesine), [`variable.tangent`](actions/variable.md#variabletangent)
+Используется в: [`entity.set_chicken_type`](actions/entity.md#entityset_chicken_type), [`entity.set_cow_type`](actions/entity.md#entityset_cow_type), [`entity.set_pig_type`](actions/entity.md#entityset_pig_type), [`entity.set_zombie_nautilus_variant`](actions/entity.md#entityset_zombie_nautilus_variant), [`variable.cosine`](actions/variable.md#variablecosine), [`variable.cotangent`](actions/variable.md#variablecotangent), [`variable.sine`](actions/variable.md#variablesine), [`variable.tangent`](actions/variable.md#variabletangent)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `COLD` | Снежная |
 | `WARM` | Тропическая |
@@ -4158,9 +4158,9 @@ def on_join():
 
 ## `enums.vector_component`
 
-Аргумент у: [`variable.get_vector_component`](actions/variable.md#variableget_vector_component), [`variable.set_vector_component`](actions/variable.md#variableset_vector_component)
+Используется в: [`variable.get_vector_component`](actions/variable.md#variableget_vector_component), [`variable.set_vector_component`](actions/variable.md#variableset_vector_component)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `X` | Координата X |
 | `Y` | Координата Y |
@@ -4168,36 +4168,36 @@ def on_join():
 
 ## `enums.visibility`
 
-Аргумент у: [`entity.set_custom_name_visibility`](actions/entity.md#entityset_custom_name_visibility)
+Используется в: [`entity.set_custom_name_visibility`](actions/entity.md#entityset_custom_name_visibility)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `TRUE` | Включить |
 | `FALSE` | Выключить |
 
 ## `enums.visible`
 
-Аргумент у: [`player.set_nametag_visible`](actions/player.md#playerset_nametag_visible), [`world.spawn_item_frame`](actions/world.md#worldspawn_item_frame)
+Используется в: [`player.set_nametag_visible`](actions/player.md#playerset_nametag_visible), [`world.spawn_item_frame`](actions/world.md#worldspawn_item_frame)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `TRUE` | Да |
 | `FALSE` | Нет |
 
 ## `enums.visible_to_self`
 
-Аргумент у: [`player.disguise_as_block`](actions/player.md#playerdisguise_as_block), [`player.disguise_as_entity`](actions/player.md#playerdisguise_as_entity), [`player.disguise_as_item`](actions/player.md#playerdisguise_as_item)
+Используется в: [`player.disguise_as_block`](actions/player.md#playerdisguise_as_block), [`player.disguise_as_entity`](actions/player.md#playerdisguise_as_entity), [`player.disguise_as_item`](actions/player.md#playerdisguise_as_item)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `TRUE` | Видно |
 | `FALSE` | Не видно |
 
 ## `enums.visual_fire`
 
-Аргумент у: [`entity.set_visual_fire`](actions/entity.md#entityset_visual_fire), [`player.set_visual_fire`](actions/player.md#playerset_visual_fire)
+Используется в: [`entity.set_visual_fire`](actions/entity.md#entityset_visual_fire), [`player.set_visual_fire`](actions/player.md#playerset_visual_fire)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `NOT_SET` | По умолчанию |
 | `FALSE` | Выключить |
@@ -4205,9 +4205,9 @@ def on_join():
 
 ## `enums.wait_type`
 
-Аргумент у: [`entity.set_fishing_wait`](actions/entity.md#entityset_fishing_wait)
+Используется в: [`entity.set_fishing_wait`](actions/entity.md#entityset_fishing_wait)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `MIN_MAX_WAIT` | Минимальная и максимальная задержка |
 | `WAIT` | Текущая задержка |
@@ -4216,27 +4216,27 @@ def on_join():
 
 ## `enums.waxed`
 
-Аргумент у: [`world.set_sign_waxed`](actions/world.md#worldset_sign_waxed)
+Используется в: [`world.set_sign_waxed`](actions/world.md#worldset_sign_waxed)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `TRUE` | Включить |
 | `FALSE` | Выключить |
 
 ## `enums.wearing`
 
-Аргумент у: [`entity.set_wearing_saddle`](actions/entity.md#entityset_wearing_saddle)
+Используется в: [`entity.set_wearing_saddle`](actions/entity.md#entityset_wearing_saddle)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `TRUE` | Включить |
 | `FALSE` | Выключить |
 
 ## `enums.weather_type`
 
-Аргумент у: [`player.set_weather`](actions/player.md#playerset_weather), [`world.set_world_weather`](actions/world.md#worldset_world_weather)
+Используется в: [`player.set_weather`](actions/player.md#playerset_weather), [`world.set_world_weather`](actions/world.md#worldset_world_weather)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `CLEAR` | Ясная |
 | `RAINING` | Дождливая |
@@ -4245,9 +4245,9 @@ def on_join():
 
 ## `enums.weathering_state`
 
-Аргумент у: [`entity.set_copper_golem_weathering`](actions/entity.md#entityset_copper_golem_weathering)
+Используется в: [`entity.set_copper_golem_weathering`](actions/entity.md#entityset_copper_golem_weathering)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `UNAFFECTED` | Нет (unaffected) |
 | `EXPOSED` | Небольшое окисление (exposed) |
@@ -4256,9 +4256,9 @@ def on_join():
 
 ## `enums.wolf_type`
 
-Аргумент у: [`entity.set_wolf_type`](actions/entity.md#entityset_wolf_type)
+Используется в: [`entity.set_wolf_type`](actions/entity.md#entityset_wolf_type)
 
-| Вариант | В игре |
+| Вариант | Название |
 |:--|:--|
 | `ASHEN` | Пепельный |
 | `SNOWY` | Снежный |

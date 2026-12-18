@@ -27,7 +27,7 @@ def price_of(name: text) -> number:
 
 def can_buy(name: text):
     p = price_of(name)
-    return 1 if p >= 0 and money[f"%player%"] >= p else 0
+    return 1 if p >= 0 and money["%player%"] >= p else 0
 
 
 @event.player_right_click

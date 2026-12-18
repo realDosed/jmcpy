@@ -20,7 +20,7 @@
 code.return_function()
 ```
 
-Другие формы: `action("control_return_function", ...)`.
+Другие формы записи: `action("control_return_function", ...)`.
 
 #### `code.call_exception`
 
@@ -32,9 +32,9 @@ code.return_function()
 code.call_exception("Привет")
 ```
 
-Другие формы: `action("control_call_exception", ...)`.
+Другие формы записи: `action("control_call_exception", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `id` | текст | ID ошибки |
 | `message` | текст | Сообщение ошибки |
@@ -50,9 +50,9 @@ code.call_exception("Привет")
 code.break_label("Привет")
 ```
 
-Другие формы: `action("control_break_label", ...)`.
+Другие формы записи: `action("control_break_label", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `label` | текст | Название метки |
 
@@ -66,9 +66,9 @@ code.break_label("Привет")
 code.wait(1)
 ```
 
-Другие формы: `action("control_wait", ...)`.
+Другие формы записи: `action("control_wait", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `duration` | число | Длительность ожидания |
 | `time_unit` | [вариант](../enums.md#enumstime_unit) | Единица времени:<br>`TICKS` Тики<br>`SECONDS` Секунды<br>`MINUTES` Минуты<br>по умолчанию `TICKS` |
@@ -83,7 +83,7 @@ code.wait(1)
 code.stop_repeat()
 ```
 
-Другие формы: `action("control_stop_repeat", ...)`.
+Другие формы записи: `action("control_stop_repeat", ...)`.
 
 #### `code.end_thread`
 
@@ -95,7 +95,7 @@ code.stop_repeat()
 code.end_thread()
 ```
 
-Другие формы: `action("control_end_thread", ...)`.
+Другие формы записи: `action("control_end_thread", ...)`.
 
 #### `code.skip_iteration`
 
@@ -107,4 +107,4 @@ code.end_thread()
 code.skip_iteration()
 ```
 
-Другие формы: `action("control_skip_iteration", ...)`.
+Другие формы записи: `action("control_skip_iteration", ...)`.

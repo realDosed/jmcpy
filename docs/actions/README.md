@@ -4,9 +4,10 @@
 
 **Все действия** · [Игрок](player.md) · [Сущность](entity.md) · [Мир](world.md) · [Переменные](variable.md) · [Выборка](select.md) · [Повторения](repeat.md) · [Контроллер](controller.md) · [Код](code.md)
 
-Действие пишется как `раздел.имя(...)`: `player_send_message` → `player.send_message`,
-`if_player_is_sneaking` → `player.is_sneaking`, `game_set_block` → `world.set_block`,
-`set_variable_add` → `variable.add`. Первый аргумент - по позиции, остальные - по имени, цель - `select=`.
+Имя действия в jmcpy состоит из раздела и идентификатора без префикса: `player_send_message` →
+`player.send_message`, `if_player_is_sneaking` → `player.is_sneaking`, `game_set_block` →
+`world.set_block`, `set_variable_add` → `variable.add`. Первый аргумент передаётся по позиции,
+остальные - по имени, цель - параметром `select`.
 
 | Раздел | Действий | Условий |
 |:--|--:|--:|
@@ -21,10 +22,11 @@
 
 ## Цели
 
-Кому действие: `select=target.killer_player` (или строкой `select="killer_player"`), для блока целиком -
-`with target.killer_player:`. Без `select` - цель события.
+Цель действия задаётся параметром `select=target.killer_player` (допустима строка
+`select="killer_player"`), для целого блока - `with target.killer_player:`. Без параметра действие
+выполняется для цели события.
 
-| Цель | В игре | Что значит |
+| Цель | Название | Описание |
 |:--|:--|:--|
 | `target.all_entities` | Все сущности | Все сущности в мире, кроме игроков. |
 | `target.all_mobs` | Все мобы | Все мобы в мире. |
@@ -46,9 +48,9 @@
 | `target.victim_entity` | Жертва | Сущность, которая получила урон или погибла в этом событии. |
 | `target.victim_player` | Жертва | Игрок, который получил урон или погиб в этом событии. |
 
-## Всё по названию в игре
+## Указатель по названиям
 
-| В игре | jmcpy | Раздел |
+| Название | jmcpy | Раздел |
 |:--|:--|:--|
 | game_set_hardcore | [`world.set_hardcore`](world.md#worldset_hardcore) | Мир |
 | Адамарово произведение векторов | [`variable.hadamard_vector_product`](variable.md#variablehadamard_vector_product) | Переменные |

@@ -179,7 +179,7 @@ def source_of(data: dict, trust=False):
     if ct and not trust:
         return None, stripped
     files = payload["files"]
-    from .compiler import CompileError, compile_project
+    from .compiler import compile_project
     from .normalize import diff, normalize
     try:
         back, _ = compile_project(list(files.items()), optimize=bool(payload.get("optimize")), compile_time=ct)

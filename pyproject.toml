@@ -36,3 +36,16 @@ version = { attr = "jmcpy.__version__" }
 
 [tool.setuptools.package-data]
 jmcpy = ["data/*.json"]
+
+# Примеры - код jmcpy: обычные проверки Python на нём не годятся (см. jmcpy/editor.py, `jmcpy init`)
+[tool.pyright]
+executionEnvironments = [
+  { root = "examples", extraPaths = ["."], reportInvalidTypeForm = "none", reportUndefinedVariable = "none", reportUnboundVariable = "none", reportPossiblyUnboundVariable = "none", reportAttributeAccessIssue = "none", reportGeneralTypeIssues = "none", reportCallIssue = "none", reportArgumentType = "none", reportAssignmentType = "none", reportOperatorIssue = "none", reportIndexIssue = "none", reportRedeclaration = "none", reportOptionalMemberAccess = "none", reportCallInDefaultInitializer = "none" },
+  { root = "." },
+]
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F"]
+
+[tool.ruff.lint.per-file-ignores]
+"examples/**" = ["F821", "F823", "F403", "F405", "F841", "E741"]

@@ -27,7 +27,7 @@ def ops(src):
 
 
 def ev(body):
-    return "@event.player_join\ndef f():\n" + "".join("    " + l + "\n" for l in body.strip().splitlines())
+    return "@event.player_join\ndef f():\n" + "".join("    " + ln + "\n" for ln in body.strip().splitlines())
 
 
 def V(name, scope="line"):
@@ -614,6 +614,22 @@ def test_review9_fixes():
     # number(...) - не конструктор: понятная ошибка, а не сбой
     with raises(CompileError):
         compile_source(F + "    x = number(5)\n")
+
+
+def test_scope_attrs_and_return_types():
+    # local.x - то же, что local["x"]; декомпилятор пишет точку для занятых имён
+    a = compile_source("from jmcpy import *\n@event.player_join\ndef j():\n    local.item = 1\n    game.v += 2\n")
+    b = compile_source("from jmcpy import *\n@event.player_join\ndef j():\n    local['item'] = 1\n    game['v'] += 2\n")
+    assert a == b
+    src = decompile(a)
+    assert "local.item = 1" in src, src
+    # тип результата функции выводится, если все return одного типа
+    d = compile_source("from jmcpy import *\ndef f(x: number):\n    return x * 2\n"
+                       "def g(x: number):\n    if x:\n        return 1\n    return 'a'\n"
+                       "@event.player_join\ndef j():\n    player.send_message(f'{f(1)} {g(1)}')\n")
+    out = decompile(d)
+    assert "def f(x: number) -> number:" in out and "def g(x: number):" in out, out
+    assert diff(normalize(compile_source(out)), normalize(d)) is None
 
 
 if __name__ == "__main__":

@@ -32,9 +32,9 @@
 world.send_web_request("Привет")
 ```
 
-Другие формы: `world.web.send_web_request` · `action("game_send_web_request", ...)`.
+Другие формы записи: `world.web.send_web_request` · `action("game_send_web_request", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `url` | текст | URL |
 | `content_body` | текст | Тело запроса |
@@ -56,9 +56,9 @@ world.send_web_request("Привет")
 world.set_block_powered(location(0, 64, 0))
 ```
 
-Другие формы: `world.block.set_block_powered` · `action("game_set_block_powered", ...)`.
+Другие формы записи: `world.block.set_block_powered` · `action("game_set_block_powered", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `location` | местоположение | Местоположение блока |
 | `powered` | [вариант](../enums.md#enumspowered) | Активация:<br>`TRUE` Включить<br>`FALSE` Выключить<br>по умолчанию `TRUE` |
@@ -71,9 +71,9 @@ world.set_block_powered(location(0, 64, 0))
 world.random_tick_block(location(0, 64, 0))
 ```
 
-Другие формы: `world.block.random_tick_block` · `action("game_random_tick_block", ...)`.
+Другие формы записи: `world.block.random_tick_block` · `action("game_random_tick_block", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `location` | местоположение | Местоположение блока |
 | `times` | число | Количество тиков |
@@ -86,9 +86,9 @@ world.random_tick_block(location(0, 64, 0))
 world.replace_blocks_in_region(block("minecraft:stone"), block("minecraft:stone"))
 ```
 
-Другие формы: `world.block.replace_blocks_in_region` · `action("game_replace_blocks_in_region", ...)`.
+Другие формы записи: `world.block.replace_blocks_in_region` · `action("game_replace_blocks_in_region", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `old_block` | блок, до 10 | Блоки для замены |
 | `pos_1` | местоположение | Угол региона |
@@ -105,9 +105,9 @@ world.replace_blocks_in_region(block("minecraft:stone"), block("minecraft:stone"
 world.replace_container_items(item("stone"), item("stone"))
 ```
 
-Другие формы: `world.block.replace_container_items` · `action("game_replace_container_items", ...)`.
+Другие формы записи: `world.block.replace_container_items` · `action("game_replace_container_items", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `items` | предмет, до 10 | Заменяемые предметы |
 | `location` | местоположение | Местоположение контейнера |
@@ -124,9 +124,9 @@ world.replace_container_items(item("stone"), item("stone"))
 world.fill_container(location(0, 64, 0))
 ```
 
-Другие формы: `world.block.fill_container` · `action("game_fill_container", ...)`.
+Другие формы записи: `world.block.fill_container` · `action("game_fill_container", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `location` | местоположение | Местоположение контейнера |
 | `items` | предмет, до 14 | Предметы для добавления |
@@ -139,9 +139,9 @@ world.fill_container(location(0, 64, 0))
 world.clone_region(location(0, 64, 0))
 ```
 
-Другие формы: `world.block.clone_region` · `action("game_clone_region", ...)`.
+Другие формы записи: `world.block.clone_region` · `action("game_clone_region", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `pos_1` | местоположение | Угол региона |
 | `pos_2` | местоположение | Противоположный угол региона |
@@ -158,9 +158,9 @@ world.clone_region(location(0, 64, 0))
 world.update_block(location(0, 64, 0))
 ```
 
-Другие формы: `world.block.update_block` · `action("game_update_block", ...)`.
+Другие формы записи: `world.block.update_block` · `action("game_update_block", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `location` | местоположение | Местоположение |
 
@@ -174,9 +174,9 @@ world.update_block(location(0, 64, 0))
 world.clear_container(location(0, 64, 0))
 ```
 
-Другие формы: `world.block.clear_container` · `action("game_clear_container", ...)`.
+Другие формы записи: `world.block.clear_container` · `action("game_clear_container", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `location` | местоположение | Местоположение контейнера |
 
@@ -190,9 +190,9 @@ world.clear_container(location(0, 64, 0))
 world.clear_container_items(location(0, 64, 0))
 ```
 
-Другие формы: `world.block.clear_container_items` · `action("game_clear_container_items", ...)`.
+Другие формы записи: `world.block.clear_container_items` · `action("game_clear_container_items", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `location` | местоположение | Местоположение контейнера |
 | `items` | предмет, до 35 | Предметы |
@@ -205,9 +205,9 @@ world.clear_container_items(location(0, 64, 0))
 world.clear_region(location(0, 64, 0))
 ```
 
-Другие формы: `world.block.clear_region` · `action("game_clear_region", ...)`.
+Другие формы записи: `world.block.clear_region` · `action("game_clear_region", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `pos_1` | местоположение | Угол региона |
 | `pos_2` | местоположение | Противоположный угол региона |
@@ -222,9 +222,9 @@ world.clear_region(location(0, 64, 0))
 x = world.get_tile_block_custom_tags(location(0, 64, 0))
 ```
 
-Другие формы: `world.block.get_tile_block_custom_tags` · `action("game_get_tile_block_custom_tags", ...)`.
+Другие формы записи: `world.block.get_tile_block_custom_tags` · `action("game_get_tile_block_custom_tags", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `location` | местоположение | Местоположение блока-сущности |
@@ -237,9 +237,9 @@ x = world.get_tile_block_custom_tags(location(0, 64, 0))
 x = world.chunk_get_custom_tags(location(0, 64, 0))
 ```
 
-Другие формы: `world.block.chunk_get_custom_tags` · `action("game_chunk_get_custom_tags", ...)`.
+Другие формы записи: `world.block.chunk_get_custom_tags` · `action("game_chunk_get_custom_tags", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `location` | местоположение | Местоположение чанка |
@@ -252,9 +252,9 @@ x = world.chunk_get_custom_tags(location(0, 64, 0))
 x = world.chunk_get_custom_tag(location(0, 64, 0))
 ```
 
-Другие формы: `world.block.chunk_get_custom_tag` · `action("game_chunk_get_custom_tag", ...)`.
+Другие формы записи: `world.block.chunk_get_custom_tag` · `action("game_chunk_get_custom_tag", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `variable` | результат: переменная | Переменная для присвоения |
 | `location` | местоположение | Местоположение чанка |
@@ -271,9 +271,9 @@ x = world.chunk_get_custom_tag(location(0, 64, 0))
 world.bloom_skulk_catalyst(location(0, 64, 0))
 ```
 
-Другие формы: `world.block.bloom_skulk_catalyst` · `action("game_bloom_skulk_catalyst", ...)`.
+Другие формы записи: `world.block.bloom_skulk_catalyst` · `action("game_bloom_skulk_catalyst", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `location` | местоположение | Местоположение скалк-катализатора |
 | `bloom_location` | местоположение | Конечное местоположение |
@@ -287,9 +287,9 @@ world.bloom_skulk_catalyst(location(0, 64, 0))
 world.break_block(location(0, 64, 0), location(0, 64, 0))
 ```
 
-Другие формы: `world.block.break_block` · `action("game_break_block", ...)`.
+Другие формы записи: `world.block.break_block` · `action("game_break_block", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `locations` | местоположение, до 16 | Местоположения блоков |
 | `tool` | предмет | Инструмент |
@@ -303,9 +303,9 @@ world.break_block(location(0, 64, 0), location(0, 64, 0))
 world.generate_tree(location(0, 64, 0))
 ```
 
-Другие формы: `world.block.generate_tree` · `action("game_generate_tree", ...)`.
+Другие формы записи: `world.block.generate_tree` · `action("game_generate_tree", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `location` | местоположение | Местоположение дерева |
 | `tree_type` | [вариант](../enums.md#enumstree_type) | Тип дерева:<br>`TREE` Обычное дерево<br>`BIG_TREE` Большое дерево<br>`REDWOOD` Обычная ель<br>`TALL_REDWOOD` Высокая ель<br>`BIRCH` Обычная берёза<br>`JUNGLE` Дерево джунглей<br>`SMALL_JUNGLE` Маленькое дерево джунглей<br>`COCOA_TREE` Дерево джунглей с какао-бобами<br>`JUNGLE_BUSH` Куст джунглей<br>`RED_MUSHROOM` Красный гриб<br>`BROWN_MUSHROOM` Коричневый гриб<br>`SWAMP` Болотное дерево<br>`ACACIA` Акация<br>`DARK_OAK` Тёмный дуб<br>`MEGA_REDWOOD` Огромная секвойя<br>`MEGA_PINE` Огромная сосна<br>`TALL_BIRCH` Высокая берёза<br>`CHORUS_PLANT` Дерево хоруса<br>`CRIMSON_FUNGUS` Багровый гриб<br>`WARPED_FUNGUS` Искажённый гриб<br>`AZALEA` Азалия<br>`MANGROVE` Мангровое дерево<br>`TALL_MANGROVE` Высокое мангровое дерево<br>`CHERRY` Вишня<br>`PALE_OAK` Бледный дуб<br>`PALE_OAK_CREAKING` Бледный дуб со скрипцевиной<br>по умолчанию `TREE` |
@@ -320,9 +320,9 @@ world.generate_tree(location(0, 64, 0))
 world.remove_tile_block_custom_tags(location(0, 64, 0))
 ```
 
-Другие формы: `world.block.remove_tile_block_custom_tags` · `action("game_remove_tile_block_custom_tags", ...)`.
+Другие формы записи: `world.block.remove_tile_block_custom_tags` · `action("game_remove_tile_block_custom_tags", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `location` | местоположение | Местоположение блока-сущности |
 
@@ -334,9 +334,9 @@ world.remove_tile_block_custom_tags(location(0, 64, 0))
 world.chunk_remove_custom_tags(location(0, 64, 0))
 ```
 
-Другие формы: `world.block.chunk_remove_custom_tags` · `action("game_chunk_remove_custom_tags", ...)`.
+Другие формы записи: `world.block.chunk_remove_custom_tags` · `action("game_chunk_remove_custom_tags", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `location` | местоположение | Местоположение чанка |
 
@@ -350,9 +350,9 @@ world.chunk_remove_custom_tags(location(0, 64, 0))
 world.remove_tile_block_custom_tag(location(0, 64, 0))
 ```
 
-Другие формы: `world.block.remove_tile_block_custom_tag` · `action("game_remove_tile_block_custom_tag", ...)`.
+Другие формы записи: `world.block.remove_tile_block_custom_tag` · `action("game_remove_tile_block_custom_tag", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `location` | местоположение | Местоположение блока-сущности |
 | `tag_name` | текст, до 21 | Имя кастомного тега |
@@ -365,9 +365,9 @@ world.remove_tile_block_custom_tag(location(0, 64, 0))
 world.chunk_remove_custom_tag(location(0, 64, 0))
 ```
 
-Другие формы: `world.block.chunk_remove_custom_tag` · `action("game_chunk_remove_custom_tag", ...)`.
+Другие формы записи: `world.block.chunk_remove_custom_tag` · `action("game_chunk_remove_custom_tag", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `location` | местоположение | Местоположение чанка |
 | `tag_names` | текст, до 21 | Названия тегов |
@@ -382,9 +382,9 @@ world.chunk_remove_custom_tag(location(0, 64, 0))
 world.remove_container_items(location(0, 64, 0))
 ```
 
-Другие формы: `world.block.remove_container_items` · `action("game_remove_container_items", ...)`.
+Другие формы записи: `world.block.remove_container_items` · `action("game_remove_container_items", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `location` | местоположение | Местоположение контейнера |
 | `items` | предмет, до 35 | Предметы |
@@ -397,9 +397,9 @@ world.remove_container_items(location(0, 64, 0))
 world.bone_meal_block(location(0, 64, 0))
 ```
 
-Другие формы: `world.block.bone_meal_block` · `action("game_bone_meal_block", ...)`.
+Другие формы записи: `world.block.bone_meal_block` · `action("game_bone_meal_block", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `location` | местоположение | Местоположение блока |
 | `count` | число | Количество попыток удобрить |
@@ -415,9 +415,9 @@ world.bone_meal_block(location(0, 64, 0))
 world.set_block_nbt(location(0, 64, 0))
 ```
 
-Другие формы: `world.block.set_block_nbt` · `action("game_set_block_nbt", ...)`.
+Другие формы записи: `world.block.set_block_nbt` · `action("game_set_block_nbt", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `location` | местоположение | Местоположение блока-сущности |
 | `tag_names` | текст, до 15 | Названия NBT-тегов |
@@ -431,9 +431,9 @@ world.set_block_nbt(location(0, 64, 0))
 world.set_block(block("minecraft:stone"))
 ```
 
-Другие формы: `world.block.set_block` · `action("game_set_block", ...)`.
+Другие формы записи: `world.block.set_block` · `action("game_set_block", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `block` | блок | Блок |
 | `locations` | местоположение, до 14 | Местоположения для установки блока |
@@ -447,9 +447,9 @@ world.set_block(block("minecraft:stone"))
 world.set_region(block("minecraft:stone"))
 ```
 
-Другие формы: `world.block.set_region` · `action("game_set_region", ...)`.
+Другие формы записи: `world.block.set_region` · `action("game_set_region", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `block` | блок | Блок |
 | `pos_1` | местоположение | Угол региона |
@@ -465,9 +465,9 @@ world.set_region(block("minecraft:stone"))
 world.set_dried_ghast_hydration(location(0, 64, 0))
 ```
 
-Другие формы: `world.block.set_dried_ghast_hydration` · `action("game_set_dried_ghast_hydration", ...)`.
+Другие формы записи: `world.block.set_dried_ghast_hydration` · `action("game_set_dried_ghast_hydration", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `location` | местоположение | Местоположение |
 | `hydration` | число | Влажность |
@@ -482,9 +482,9 @@ world.set_dried_ghast_hydration(location(0, 64, 0))
 world.set_age(location(0, 64, 0))
 ```
 
-Другие формы: `world.block.set_age` · `action("game_set_age", ...)`.
+Другие формы записи: `world.block.set_age` · `action("game_set_age", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `location` | местоположение | Местоположение блока |
 | `tick` | число | Возраст |
@@ -499,9 +499,9 @@ world.set_age(location(0, 64, 0))
 world.set_sign_waxed(location(0, 64, 0))
 ```
 
-Другие формы: `world.block.set_sign_waxed` · `action("game_set_sign_waxed", ...)`.
+Другие формы записи: `world.block.set_sign_waxed` · `action("game_set_sign_waxed", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `location` | местоположение | Местоположение таблички |
 | `waxed` | [вариант](../enums.md#enumswaxed) | Вощённость:<br>`TRUE` Включить<br>`FALSE` Выключить<br>по умолчанию `TRUE` |
@@ -516,9 +516,9 @@ world.set_sign_waxed(location(0, 64, 0))
 world.set_furnace_cook_time(location(0, 64, 0))
 ```
 
-Другие формы: `world.block.set_furnace_cook_time` · `action("game_set_furnace_cook_time", ...)`.
+Другие формы записи: `world.block.set_furnace_cook_time` · `action("game_set_furnace_cook_time", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `location` | местоположение | Местоположение печи |
 | `time` | число | Время готовки |
@@ -535,9 +535,9 @@ world.set_furnace_cook_time(location(0, 64, 0))
 world.set_vault_next_state_update_time(location(0, 64, 0))
 ```
 
-Другие формы: `world.block.set_vault_next_state_update_time` · `action("game_set_vault_next_state_update_time", ...)`.
+Другие формы записи: `world.block.set_vault_next_state_update_time` · `action("game_set_vault_next_state_update_time", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `location` | местоположение | Местоположение сокровищницы |
 | `time` | число | Время |
@@ -552,9 +552,9 @@ world.set_vault_next_state_update_time(location(0, 64, 0))
 world.set_player_head(location(0, 64, 0))
 ```
 
-Другие формы: `world.block.set_player_head` · `action("game_set_player_head", ...)`.
+Другие формы записи: `world.block.set_player_head` · `action("game_set_player_head", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `location` | местоположение | Местоположение головы |
 | `name_or_uuid` | текст | Значение |
@@ -570,9 +570,9 @@ world.set_player_head(location(0, 64, 0))
 world.set_container_name(location(0, 64, 0))
 ```
 
-Другие формы: `world.block.set_container_name` · `action("game_set_container_name", ...)`.
+Другие формы записи: `world.block.set_container_name` · `action("game_set_container_name", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `location` | местоположение | Местоположение контейнера |
 | `name` | текст | Имя контейнера |
@@ -587,9 +587,9 @@ world.set_container_name(location(0, 64, 0))
 world.set_tile_block_custom_tag(location(0, 64, 0))
 ```
 
-Другие формы: `world.block.set_tile_block_custom_tag` · `action("game_set_tile_block_custom_tag", ...)`.
+Другие формы записи: `world.block.set_tile_block_custom_tag` · `action("game_set_tile_block_custom_tag", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `location` | местоположение | Местоположение блока-сущности |
 | `tag_name` | текст, до 15 | Имя кастомного тега |
@@ -603,9 +603,9 @@ world.set_tile_block_custom_tag(location(0, 64, 0))
 world.chunk_set_custom_tag(location(0, 64, 0))
 ```
 
-Другие формы: `world.block.chunk_set_custom_tag` · `action("game_chunk_set_custom_tag", ...)`.
+Другие формы записи: `world.block.chunk_set_custom_tag` · `action("game_chunk_set_custom_tag", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `location` | местоположение | Местоположение чанка |
 | `tag_names` | текст, до 15 | Названия тегов |
@@ -621,9 +621,9 @@ world.chunk_set_custom_tag(location(0, 64, 0))
 world.wobble_decorated_pot(location(0, 64, 0))
 ```
 
-Другие формы: `world.block.wobble_decorated_pot` · `action("game_wobble_decorated_pot", ...)`.
+Другие формы записи: `world.block.wobble_decorated_pot` · `action("game_wobble_decorated_pot", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `location` | местоположение | Местоположение вазы |
 | `style` | [вариант](../enums.md#enumsstyle) | Тип качания:<br>`POSITIVE` Позитивное<br>`NEGATIVE` Негативное<br>по умолчанию `POSITIVE` |
@@ -638,9 +638,9 @@ world.wobble_decorated_pot(location(0, 64, 0))
 world.set_container_lock(location(0, 64, 0))
 ```
 
-Другие формы: `world.block.set_container_lock` · `action("game_set_container_lock", ...)`.
+Другие формы записи: `world.block.set_container_lock` · `action("game_set_container_lock", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `location` | местоположение | Местоположение контейнера |
 | `container_key` | текст | Имя ключа контейнера |
@@ -655,9 +655,9 @@ world.set_container_lock(location(0, 64, 0))
 world.set_lectern_book(location(0, 64, 0))
 ```
 
-Другие формы: `world.block.set_lectern_book` · `action("game_set_lectern_book", ...)`.
+Другие формы записи: `world.block.set_lectern_book` · `action("game_set_lectern_book", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `location` | местоположение | Местоположение кафедры |
 | `item` | предмет | Книга для установки |
@@ -674,9 +674,9 @@ world.set_lectern_book(location(0, 64, 0))
 world.set_creaking_heart_natural(location(0, 64, 0))
 ```
 
-Другие формы: `world.block.set_creaking_heart_natural` · `action("game_set_creaking_heart_natural", ...)`.
+Другие формы записи: `world.block.set_creaking_heart_natural` · `action("game_set_creaking_heart_natural", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `location` | местоположение | Местоположение |
 | `natural` | [вариант](../enums.md#enumsnatural) | Натуральность:<br>`TRUE` Да<br>`FALSE` Нет<br>по умолчанию `TRUE` |
@@ -692,9 +692,9 @@ world.set_creaking_heart_natural(location(0, 64, 0))
 world.set_vault_displayed_item(location(0, 64, 0))
 ```
 
-Другие формы: `world.block.set_vault_displayed_item` · `action("game_set_vault_displayed_item", ...)`.
+Другие формы записи: `world.block.set_vault_displayed_item` · `action("game_set_vault_displayed_item", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `location` | местоположение | Местоположение сокровищницы |
 | `item` | предмет | Отображаемый предмет |
@@ -707,9 +707,9 @@ world.set_vault_displayed_item(location(0, 64, 0))
 world.set_block_single_data(location(0, 64, 0))
 ```
 
-Другие формы: `world.block.set_block_single_data` · `action("game_set_block_single_data", ...)`.
+Другие формы записи: `world.block.set_block_single_data` · `action("game_set_block_single_data", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `location` | местоположение | Местоположение блока |
 | `data` | текст | Изменяемый параметр |
@@ -725,9 +725,9 @@ world.set_block_single_data(location(0, 64, 0))
 world.set_copper_golem_statue_pose(location(0, 64, 0))
 ```
 
-Другие формы: `world.block.set_copper_golem_statue_pose` · `action("game_set_copper_golem_statue_pose", ...)`.
+Другие формы записи: `world.block.set_copper_golem_statue_pose` · `action("game_set_copper_golem_statue_pose", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `location` | местоположение | Местоположение статуи |
 | `pose` | [вариант](../enums.md#enumspose) | Поза:<br>`STANDING` Стояние<br>`SITTING` Сидение<br>`RUNNING` Бег<br>`STAR` Поза "Звёздочка"<br>по умолчанию `STANDING` |
@@ -742,9 +742,9 @@ world.set_copper_golem_statue_pose(location(0, 64, 0))
 world.set_campfire_item(location(0, 64, 0))
 ```
 
-Другие формы: `world.block.set_campfire_item` · `action("game_set_campfire_item", ...)`.
+Другие формы записи: `world.block.set_campfire_item` · `action("game_set_campfire_item", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `location` | местоположение | Местоположение костра |
 | `item` | предмет | Предмет |
@@ -761,9 +761,9 @@ world.set_campfire_item(location(0, 64, 0))
 world.set_brushable_block_item(location(0, 64, 0))
 ```
 
-Другие формы: `world.block.set_brushable_block_item` · `action("game_set_brushable_block_item", ...)`.
+Другие формы записи: `world.block.set_brushable_block_item` · `action("game_set_brushable_block_item", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `location` | местоположение | Местоположение блока |
 | `item` | предмет | Предмет |
@@ -778,9 +778,9 @@ world.set_brushable_block_item(location(0, 64, 0))
 world.set_item_in_container_slot(location(0, 64, 0))
 ```
 
-Другие формы: `world.block.set_item_in_container_slot` · `action("game_set_item_in_container_slot", ...)`.
+Другие формы записи: `world.block.set_item_in_container_slot` · `action("game_set_item_in_container_slot", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `location` | местоположение | Местоположение контейнера |
 | `item` | предмет | Предмет |
@@ -796,9 +796,9 @@ world.set_item_in_container_slot(location(0, 64, 0))
 world.set_container(location(0, 64, 0), location(0, 64, 0))
 ```
 
-Другие формы: `world.block.set_container` · `action("game_set_container", ...)`.
+Другие формы записи: `world.block.set_container` · `action("game_set_container", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `location` | местоположение, до 9 | Местоположения контейнеров |
 | `items` | предмет, до 27 | Предметы для установки |
@@ -813,9 +813,9 @@ world.set_container(location(0, 64, 0), location(0, 64, 0))
 world.set_block_analogue_power(location(0, 64, 0))
 ```
 
-Другие формы: `world.block.set_block_analogue_power` · `action("game_set_block_analogue_power", ...)`.
+Другие формы записи: `world.block.set_block_analogue_power` · `action("game_set_block_analogue_power", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `location` | местоположение | Местоположение блока |
 | `power_level` | число | Новая сила сигнала |
@@ -830,9 +830,9 @@ world.set_block_analogue_power(location(0, 64, 0))
 world.set_sculk_shrieker_can_summon(location(0, 64, 0))
 ```
 
-Другие формы: `world.block.set_sculk_shrieker_can_summon` · `action("game_set_sculk_shrieker_can_summon", ...)`.
+Другие формы записи: `world.block.set_sculk_shrieker_can_summon` · `action("game_set_sculk_shrieker_can_summon", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `location` | местоположение | Местоположение скалк-крикуна |
 | `can_summon` | [вариант](../enums.md#enumscan_summon) | Возможность призыва:<br>`TRUE` Может призывать<br>`FALSE` Не может призывать<br>по умолчанию `TRUE` |
@@ -847,9 +847,9 @@ world.set_sculk_shrieker_can_summon(location(0, 64, 0))
 world.set_sculk_shrieker_warning_level(location(0, 64, 0))
 ```
 
-Другие формы: `world.block.set_sculk_shrieker_warning_level` · `action("game_set_sculk_shrieker_warning_level", ...)`.
+Другие формы записи: `world.block.set_sculk_shrieker_warning_level` · `action("game_set_sculk_shrieker_warning_level", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `location` | местоположение | Местоположение скалк-крикуна |
 | `warning_level` | число | Уровень опасности |
@@ -864,9 +864,9 @@ world.set_sculk_shrieker_warning_level(location(0, 64, 0))
 world.set_potent_sulfur_state(location(0, 64, 0))
 ```
 
-Другие формы: `world.block.set_potent_sulfur_state` · `action("game_set_potent_sulfur_state", ...)`.
+Другие формы записи: `world.block.set_potent_sulfur_state` · `action("game_set_potent_sulfur_state", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `location` | местоположение | Местоположение активной серы |
 | `state` | [вариант](../enums.md#enumsstate) | Новое состояние активной серы:<br>`DRY` Сухое<br>`WET` Мокрое<br>`DORMANT` Бездействующее<br>`ERUPTING` Извергающееся<br>`CONTINUOUS` Непрерывное<br>по умолчанию `DRY` |
@@ -881,9 +881,9 @@ world.set_potent_sulfur_state(location(0, 64, 0))
 world.set_sculk_shrieker_shrieking(location(0, 64, 0))
 ```
 
-Другие формы: `world.block.set_sculk_shrieker_shrieking` · `action("game_set_sculk_shrieker_shrieking", ...)`.
+Другие формы записи: `world.block.set_sculk_shrieker_shrieking` · `action("game_set_sculk_shrieker_shrieking", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `location` | местоположение | Местоположение скалк-крикуна |
 | `shrieking` | [вариант](../enums.md#enumsshrieking) | Состояние:<br>`TRUE` Кричащий<br>`FALSE` Не кричит<br>по умолчанию `TRUE` |
@@ -898,9 +898,9 @@ world.set_sculk_shrieker_shrieking(location(0, 64, 0))
 world.set_creaking_heart_state(location(0, 64, 0))
 ```
 
-Другие формы: `world.block.set_creaking_heart_state` · `action("game_set_creaking_heart_state", ...)`.
+Другие формы записи: `world.block.set_creaking_heart_state` · `action("game_set_creaking_heart_state", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `location` | местоположение | Местоположение |
 | `heart_state` | [вариант](../enums.md#enumsheart_state) | Состояние:<br>`UPROOTED` Неактивная<br>`DORMANT` Спящая<br>`AWAKE` Активная<br>по умолчанию `UPROOTED` |
@@ -913,9 +913,9 @@ world.set_creaking_heart_state(location(0, 64, 0))
 world.block_growth(location(0, 64, 0))
 ```
 
-Другие формы: `world.block.block_growth` · `action("game_block_growth", ...)`.
+Другие формы записи: `world.block.block_growth` · `action("game_block_growth", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `location` | местоположение | Местоположение блока |
 | `growth_stage` | число | Стадия роста |
@@ -931,9 +931,9 @@ world.block_growth(location(0, 64, 0))
 world.set_spawner_entity(location(0, 64, 0))
 ```
 
-Другие формы: `world.block.set_spawner_entity` · `action("game_set_spawner_entity", ...)`.
+Другие формы записи: `world.block.set_spawner_entity` · `action("game_set_spawner_entity", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `location` | местоположение | Местоположение спавнера |
 | `entity` | предмет | Яйцо призыва сущности |
@@ -948,9 +948,9 @@ world.set_spawner_entity(location(0, 64, 0))
 world.set_sign_text(location(0, 64, 0))
 ```
 
-Другие формы: `world.block.set_sign_text` · `action("game_set_sign_text", ...)`.
+Другие формы записи: `world.block.set_sign_text` · `action("game_set_sign_text", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `location` | местоположение | Местоположение таблички |
 | `text` | текст | Текст для установки |
@@ -967,9 +967,9 @@ world.set_sign_text(location(0, 64, 0))
 world.set_decorate_pot_sherd(location(0, 64, 0))
 ```
 
-Другие формы: `world.block.set_decorate_pot_sherd` · `action("game_set_decorate_pot_sherd", ...)`.
+Другие формы записи: `world.block.set_decorate_pot_sherd` · `action("game_set_decorate_pot_sherd", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `location` | местоположение | Местоположение вазы |
 | `item` | предмет | Черепок для установки |
@@ -985,9 +985,9 @@ world.set_decorate_pot_sherd(location(0, 64, 0))
 world.set_sign_text_color(location(0, 64, 0))
 ```
 
-Другие формы: `world.block.set_sign_text_color` · `action("game_set_sign_text_color", ...)`.
+Другие формы записи: `world.block.set_sign_text_color` · `action("game_set_sign_text_color", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `location` | местоположение | Местоположение таблички |
 | `side` | [вариант](../enums.md#enumsside) | Сторона таблички:<br>`FRONT` Передняя<br>`BACK` Задняя<br>`ALL` Все<br>по умолчанию `FRONT` |
@@ -1006,9 +1006,9 @@ world.set_sign_text_color(location(0, 64, 0))
 world.add_custom_smithing_trim_recipe("Привет")
 ```
 
-Другие формы: `world.recipe.add_custom_smithing_trim_recipe` · `action("game_add_custom_smithing_trim_recipe", ...)`.
+Другие формы записи: `world.recipe.add_custom_smithing_trim_recipe` · `action("game_add_custom_smithing_trim_recipe", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `name` | текст | ID рецепта |
 | `template` | предмет | Кузнечный шаблон |
@@ -1029,9 +1029,9 @@ world.add_custom_smithing_trim_recipe("Привет")
 world.add_custom_smithing_transform_recipe("Привет")
 ```
 
-Другие формы: `world.recipe.add_custom_smithing_transform_recipe` · `action("game_add_custom_smithing_transform_recipe", ...)`.
+Другие формы записи: `world.recipe.add_custom_smithing_transform_recipe` · `action("game_add_custom_smithing_transform_recipe", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `name` | текст | ID рецепта |
 | `template` | предмет | Кузнечный шаблон |
@@ -1052,9 +1052,9 @@ world.add_custom_smithing_transform_recipe("Привет")
 world.add_custom_cooking_recipe("Привет")
 ```
 
-Другие формы: `world.recipe.add_custom_cooking_recipe` · `action("game_add_custom_cooking_recipe", ...)`.
+Другие формы записи: `world.recipe.add_custom_cooking_recipe` · `action("game_add_custom_cooking_recipe", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `name` | текст | ID рецепта |
 | `input` | предмет | Ингредиент для переплавки |
@@ -1074,9 +1074,9 @@ world.add_custom_cooking_recipe("Привет")
 world.add_custom_stonecutting_recipe("Привет")
 ```
 
-Другие формы: `world.recipe.add_custom_stonecutting_recipe` · `action("game_add_custom_stonecutting_recipe", ...)`.
+Другие формы записи: `world.recipe.add_custom_stonecutting_recipe` · `action("game_add_custom_stonecutting_recipe", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `name` | текст | ID рецепта |
 | `input` | предмет | Исходный блок |
@@ -1092,9 +1092,9 @@ world.add_custom_stonecutting_recipe("Привет")
 world.add_custom_crafting_recipe("Привет")
 ```
 
-Другие формы: `world.recipe.add_custom_crafting_recipe` · `action("game_add_custom_crafting_recipe", ...)`.
+Другие формы записи: `world.recipe.add_custom_crafting_recipe` · `action("game_add_custom_crafting_recipe", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `name` | текст | ID рецепта |
 | `items` | предмет, до 9 | Ингредиенты |
@@ -1120,9 +1120,9 @@ world.add_custom_crafting_recipe("Привет")
 world.add_custom_transmute_recipe("Привет")
 ```
 
-Другие формы: `world.recipe.add_custom_transmute_recipe` · `action("game_add_custom_transmute_recipe", ...)`.
+Другие формы записи: `world.recipe.add_custom_transmute_recipe` · `action("game_add_custom_transmute_recipe", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `name` | текст | ID рецепта |
 | `input` | предмет | Исходный предмет |
@@ -1141,7 +1141,7 @@ world.add_custom_transmute_recipe("Привет")
 world.clear_custom_recipes()
 ```
 
-Другие формы: `world.recipe.clear_custom_recipes` · `action("game_clear_custom_recipes", ...)`.
+Другие формы записи: `world.recipe.clear_custom_recipes` · `action("game_clear_custom_recipes", ...)`.
 
 #### `world.remove_custom_recipe`
 
@@ -1151,9 +1151,9 @@ world.clear_custom_recipes()
 world.remove_custom_recipe("Привет", "Привет")
 ```
 
-Другие формы: `world.recipe.remove_custom_recipe` · `action("game_remove_custom_recipe", ...)`.
+Другие формы записи: `world.recipe.remove_custom_recipe` · `action("game_remove_custom_recipe", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `names` | текст, до 27 | ID рецептов |
 | `remove_vanilla` | [вариант](../enums.md#enumsremove_vanilla) | Тип рецепта:<br>`TRUE` Ванильный<br>`FALSE` Кастомный<br>по умолчанию `FALSE` |
@@ -1170,7 +1170,7 @@ world.remove_custom_recipe("Привет", "Привет")
 world.uncancel_event()
 ```
 
-Другие формы: `world.event.uncancel_event` · `action("game_uncancel_event", ...)`.
+Другие формы записи: `world.event.uncancel_event` · `action("game_uncancel_event", ...)`.
 
 #### `world.cancel_event`
 
@@ -1180,7 +1180,7 @@ world.uncancel_event()
 world.cancel_event()
 ```
 
-Другие формы: `world.event.cancel_event` · `action("game_cancel_event", ...)`.
+Другие формы записи: `world.event.cancel_event` · `action("game_cancel_event", ...)`.
 
 #### `world.clear_exploded_blocks`
 
@@ -1192,9 +1192,9 @@ world.cancel_event()
 world.clear_exploded_blocks(location(0, 64, 0), location(0, 64, 0))
 ```
 
-Другие формы: `world.event.clear_exploded_blocks` · `action("game_clear_exploded_blocks", ...)`.
+Другие формы записи: `world.event.clear_exploded_blocks` · `action("game_clear_exploded_blocks", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `location` | местоположение, до 27 | Местоположения блоков |
 
@@ -1208,9 +1208,9 @@ world.clear_exploded_blocks(location(0, 64, 0), location(0, 64, 0))
 world.set_event_move_allowed(enums.allowed.TRUE)
 ```
 
-Другие формы: `world.event.set_event_move_allowed` · `action("game_set_event_move_allowed", ...)`.
+Другие формы записи: `world.event.set_event_move_allowed` · `action("game_set_event_move_allowed", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `allowed` | [вариант](../enums.md#enumsallowed) | Разрешить передвижение:<br>`TRUE` Да<br>`FALSE` Нет<br>по умолчанию `TRUE` |
 
@@ -1224,9 +1224,9 @@ world.set_event_move_allowed(enums.allowed.TRUE)
 world.hide_event_message(enums.hide.TRUE)
 ```
 
-Другие формы: `world.event.hide_event_message` · `action("game_hide_event_message", ...)`.
+Другие формы записи: `world.event.hide_event_message` · `action("game_hide_event_message", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `hide` | [вариант](../enums.md#enumshide) | Убрать сообщение:<br>`TRUE` Да<br>`FALSE` Нет<br>по умолчанию `TRUE` |
 
@@ -1240,9 +1240,9 @@ world.hide_event_message(enums.hide.TRUE)
 world.set_event_knockback_vector(vector(0, 1, 0))
 ```
 
-Другие формы: `world.event.set_event_knockback_vector` · `action("game_set_event_knockback_vector", ...)`.
+Другие формы записи: `world.event.set_event_knockback_vector` · `action("game_set_event_knockback_vector", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `knockback` | вектор | Вектор отталкивания |
 
@@ -1256,9 +1256,9 @@ world.set_event_knockback_vector(vector(0, 1, 0))
 world.set_event_velocity(vector(0, 1, 0))
 ```
 
-Другие формы: `world.event.set_event_velocity` · `action("game_set_event_velocity", ...)`.
+Другие формы записи: `world.event.set_event_velocity` · `action("game_set_event_velocity", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `velocity` | вектор | Вектор скорости |
 
@@ -1272,9 +1272,9 @@ world.set_event_velocity(vector(0, 1, 0))
 world.set_event_combust_duration(1)
 ```
 
-Другие формы: `world.event.set_event_combust_duration` · `action("game_set_event_combust_duration", ...)`.
+Другие формы записи: `world.event.set_event_combust_duration` · `action("game_set_event_combust_duration", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `duration` | число | Время горения |
 
@@ -1288,9 +1288,9 @@ world.set_event_combust_duration(1)
 world.set_event_should_drop_leash(enums.should_drop_leash.TRUE)
 ```
 
-Другие формы: `world.event.set_event_should_drop_leash` · `action("game_set_event_should_drop_leash", ...)`.
+Другие формы записи: `world.event.set_event_should_drop_leash` · `action("game_set_event_should_drop_leash", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `should_drop_leash` | [вариант](../enums.md#enumsshould_drop_leash) | Выпадение поводка:<br>`TRUE` Да<br>`FALSE` Нет<br>по умолчанию `TRUE` |
 
@@ -1304,9 +1304,9 @@ world.set_event_should_drop_leash(enums.should_drop_leash.TRUE)
 world.set_event_item_cooldown(1)
 ```
 
-Другие формы: `world.event.set_event_item_cooldown` · `action("game_set_event_item_cooldown", ...)`.
+Другие формы записи: `world.event.set_event_item_cooldown` · `action("game_set_event_item_cooldown", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `cooldown` | число | Задержка в тиках |
 
@@ -1318,9 +1318,9 @@ world.set_event_item_cooldown(1)
 world.set_event_sound(sound("minecraft:entity.experience_orb.pickup"))
 ```
 
-Другие формы: `world.event.set_event_sound` · `action("game_set_event_sound", ...)`.
+Другие формы записи: `world.event.set_event_sound` · `action("game_set_event_sound", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `sound` | звук | Проигрываемый звук |
 
@@ -1334,9 +1334,9 @@ world.set_event_sound(sound("minecraft:entity.experience_orb.pickup"))
 world.set_event_exhaustion(1)
 ```
 
-Другие формы: `world.event.set_event_exhaustion` · `action("game_set_event_exhaustion", ...)`.
+Другие формы записи: `world.event.set_event_exhaustion` · `action("game_set_event_exhaustion", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `exhaustion` | число | Количество истощения |
 
@@ -1350,9 +1350,9 @@ world.set_event_exhaustion(1)
 world.set_event_target_slot(1)
 ```
 
-Другие формы: `world.event.set_event_target_slot` · `action("game_set_event_target_slot", ...)`.
+Другие формы записи: `world.event.set_event_target_slot` · `action("game_set_event_target_slot", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `target` | число | Слот для установки |
 
@@ -1366,9 +1366,9 @@ world.set_event_target_slot(1)
 world.set_event_heal(1)
 ```
 
-Другие формы: `world.event.set_event_heal` · `action("game_set_event_heal", ...)`.
+Другие формы записи: `world.event.set_event_heal` · `action("game_set_event_heal", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `heal` | число | Количество лечения |
 
@@ -1382,9 +1382,9 @@ world.set_event_heal(1)
 world.set_event_source_slot(1)
 ```
 
-Другие формы: `world.event.set_event_source_slot` · `action("game_set_event_source_slot", ...)`.
+Другие формы записи: `world.event.set_event_source_slot` · `action("game_set_event_source_slot", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `source_slot` | число | Слот для установки |
 
@@ -1398,9 +1398,9 @@ world.set_event_source_slot(1)
 world.set_event_experience(1)
 ```
 
-Другие формы: `world.event.set_event_experience` · `action("game_set_event_experience", ...)`.
+Другие формы записи: `world.event.set_event_experience` · `action("game_set_event_experience", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `experience` | число | Количество опыта |
 
@@ -1414,9 +1414,9 @@ world.set_event_experience(1)
 world.set_event_enchantment_offers("Привет", "Привет")
 ```
 
-Другие формы: `world.event.set_event_enchantment_offers` · `action("game_set_event_enchantment_offers", ...)`.
+Другие формы записи: `world.event.set_event_enchantment_offers` · `action("game_set_event_enchantment_offers", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `enchantments` | текст, до 3 | Предлагаемые зачарования |
 | `levels` | число, до 3 | Уровни зачарований |
@@ -1432,9 +1432,9 @@ world.set_event_enchantment_offers("Привет", "Привет")
 world.set_event_item(item("stone"))
 ```
 
-Другие формы: `world.event.set_event_item` · `action("game_set_event_item", ...)`.
+Другие формы записи: `world.event.set_event_item` · `action("game_set_event_item", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `item` | предмет | Новый предмет события |
 
@@ -1448,9 +1448,9 @@ world.set_event_item(item("stone"))
 world.set_event_items(item("stone"), item("stone"))
 ```
 
-Другие формы: `world.event.set_event_items` · `action("game_set_event_items", ...)`.
+Другие формы записи: `world.event.set_event_items` · `action("game_set_event_items", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `items` | предмет, до 36 | Предметы для установки |
 
@@ -1464,9 +1464,9 @@ world.set_event_items(item("stone"), item("stone"))
 world.set_event_gamemode(enums.gamemode.SURVIVAL)
 ```
 
-Другие формы: `world.event.set_event_gamemode` · `action("game_set_event_gamemode", ...)`.
+Другие формы записи: `world.event.set_event_gamemode` · `action("game_set_event_gamemode", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `gamemode` | [вариант](../enums.md#enumsgamemode) | Режим игры:<br>`SURVIVAL` Выживание<br>`CREATIVE` Творческий<br>`ADVENTURE` Приключение<br>`SPECTATOR` Наблюдатель<br>по умолчанию `SURVIVAL` |
 
@@ -1478,9 +1478,9 @@ world.set_event_gamemode(enums.gamemode.SURVIVAL)
 world.set_event_projectile(item("stone"))
 ```
 
-Другие формы: `world.event.set_event_projectile` · `action("game_set_event_projectile", ...)`.
+Другие формы записи: `world.event.set_event_projectile` · `action("game_set_event_projectile", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `projectile` | предмет | Снаряд |
 | `name` | текст | Отображаемое имя снаряда |
@@ -1495,9 +1495,9 @@ world.set_event_projectile(item("stone"))
 world.set_event_should_play_effect(enums.should_play_effect.TRUE)
 ```
 
-Другие формы: `world.event.set_event_should_play_effect` · `action("game_set_event_should_play_effect", ...)`.
+Другие формы записи: `world.event.set_event_should_play_effect` · `action("game_set_event_should_play_effect", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `should_play_effect` | [вариант](../enums.md#enumsshould_play_effect) | Создание частиц:<br>`TRUE` Да<br>`FALSE` Нет<br>по умолчанию `TRUE` |
 
@@ -1513,9 +1513,9 @@ world.set_event_should_play_effect(enums.should_play_effect.TRUE)
 world.set_event_death_screen_message("Привет")
 ```
 
-Другие формы: `world.event.set_event_death_screen_message` · `action("game_set_event_death_screen_message", ...)`.
+Другие формы записи: `world.event.set_event_death_screen_message` · `action("game_set_event_death_screen_message", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `message` | текст | Сообщение |
 
@@ -1529,9 +1529,9 @@ world.set_event_death_screen_message("Привет")
 world.set_event_anvil_damage_state(enums.damage_state.FULL)
 ```
 
-Другие формы: `world.event.set_event_anvil_damage_state` · `action("game_set_event_anvil_damage_state", ...)`.
+Другие формы записи: `world.event.set_event_anvil_damage_state` · `action("game_set_event_anvil_damage_state", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `damage_state` | [вариант](../enums.md#enumsdamage_state) | Состояние поломки:<br>`FULL` Целая (full)<br>`CHIPPED` Сколотая (chipped)<br>`DAMAGED` Повреждённая (damaged)<br>`BROKEN` Сломанная (broken)<br>по умолчанию `FULL` |
 
@@ -1545,9 +1545,9 @@ world.set_event_anvil_damage_state(enums.damage_state.FULL)
 world.set_event_anvil_repair_cost(1)
 ```
 
-Другие формы: `world.event.set_event_anvil_repair_cost` · `action("game_set_event_anvil_repair_cost", ...)`.
+Другие формы записи: `world.event.set_event_anvil_repair_cost` · `action("game_set_event_anvil_repair_cost", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `repair_cost` | число | Стоимость |
 | `repair_cost_type` | [вариант](../enums.md#enumsrepair_cost_type) | Тип стоимости:<br>`REPAIR_COST` Конечная стоимость<br>`REPAIR_ITEM_COUNT_COST` Расход предметов для починки<br>`MAXIMUM_REPAIR_COST` Максимальная стоимость<br>по умолчанию `REPAIR_COST` |
@@ -1564,9 +1564,9 @@ world.set_event_anvil_repair_cost(1)
 world.set_event_uery_info("Привет")
 ```
 
-Другие формы: `world.event.set_event_uery_info` · `action("game_set_event_uery_info", ...)`.
+Другие формы записи: `world.event.set_event_uery_info` · `action("game_set_event_uery_info", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `information` | текст | Дополнительные теги |
 
@@ -1580,9 +1580,9 @@ world.set_event_uery_info("Привет")
 world.set_event_damage(1)
 ```
 
-Другие формы: `world.event.set_event_damage` · `action("game_set_event_damage", ...)`.
+Другие формы записи: `world.event.set_event_damage` · `action("game_set_event_damage", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `damage` | число | Количество урона |
 
@@ -1598,9 +1598,9 @@ world.set_event_damage(1)
 world.set_scoreboard_title("Привет")
 ```
 
-Другие формы: `world.scoreboard.set_scoreboard_title` · `action("game_set_scoreboard_title", ...)`.
+Другие формы записи: `world.scoreboard.set_scoreboard_title` · `action("game_set_scoreboard_title", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `id` | текст | ID скорборда |
 | `title` | текст | Новый заголовок |
@@ -1613,9 +1613,9 @@ world.set_scoreboard_title("Привет")
 world.clear_scoreboard_scores("Привет")
 ```
 
-Другие формы: `world.scoreboard.clear_scoreboard_scores` · `action("game_clear_scoreboard_scores", ...)`.
+Другие формы записи: `world.scoreboard.clear_scoreboard_scores` · `action("game_clear_scoreboard_scores", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `id` | текст | ID скорборда |
 
@@ -1627,9 +1627,9 @@ world.clear_scoreboard_scores("Привет")
 world.create_scoreboard("Привет")
 ```
 
-Другие формы: `world.scoreboard.create_scoreboard` · `action("game_create_scoreboard", ...)`.
+Другие формы записи: `world.scoreboard.create_scoreboard` · `action("game_create_scoreboard", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `id` | текст | ID скорборда |
 | `display_name` | текст | Заголовок |
@@ -1642,9 +1642,9 @@ world.create_scoreboard("Привет")
 world.remove_scoreboard_score_by_score("Привет")
 ```
 
-Другие формы: `world.scoreboard.remove_scoreboard_score_by_score` · `action("game_remove_scoreboard_score_by_score", ...)`.
+Другие формы записи: `world.scoreboard.remove_scoreboard_score_by_score` · `action("game_remove_scoreboard_score_by_score", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `id` | текст | ID скорборда |
 | `score` | число | Счёт линий для удаления |
@@ -1657,9 +1657,9 @@ world.remove_scoreboard_score_by_score("Привет")
 world.remove_scoreboard_score_by_name("Привет")
 ```
 
-Другие формы: `world.scoreboard.remove_scoreboard_score_by_name` · `action("game_remove_scoreboard_score_by_name", ...)`.
+Другие формы записи: `world.scoreboard.remove_scoreboard_score_by_name` · `action("game_remove_scoreboard_score_by_name", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `id` | текст | ID скорборда |
 | `text` | текст | ID линии |
@@ -1672,9 +1672,9 @@ world.remove_scoreboard_score_by_name("Привет")
 world.remove_scoreboard("Привет")
 ```
 
-Другие формы: `world.scoreboard.remove_scoreboard` · `action("game_remove_scoreboard", ...)`.
+Другие формы записи: `world.scoreboard.remove_scoreboard` · `action("game_remove_scoreboard", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `id` | текст | ID скорборда |
 
@@ -1686,9 +1686,9 @@ world.remove_scoreboard("Привет")
 world.set_scoreboard_score("Привет")
 ```
 
-Другие формы: `world.scoreboard.set_scoreboard_score` · `action("game_set_scoreboard_score", ...)`.
+Другие формы записи: `world.scoreboard.set_scoreboard_score` · `action("game_set_scoreboard_score", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `id` | текст | ID скорборда |
 | `text` | текст | ID линии |
@@ -1702,9 +1702,9 @@ world.set_scoreboard_score("Привет")
 world.set_scoreboard_line("Привет")
 ```
 
-Другие формы: `world.scoreboard.set_scoreboard_line` · `action("game_set_scoreboard_line", ...)`.
+Другие формы записи: `world.scoreboard.set_scoreboard_line` · `action("game_set_scoreboard_line", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `id` | текст | ID скорборда |
 | `line` | текст | ID линии |
@@ -1721,9 +1721,9 @@ world.set_scoreboard_line("Привет")
 world.set_scoreboard_line_display("Привет")
 ```
 
-Другие формы: `world.scoreboard.set_scoreboard_line_display` · `action("game_set_scoreboard_line_display", ...)`.
+Другие формы записи: `world.scoreboard.set_scoreboard_line_display` · `action("game_set_scoreboard_line_display", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `id` | текст | ID скорборда |
 | `line` | текст | ID линии |
@@ -1737,9 +1737,9 @@ world.set_scoreboard_line_display("Привет")
 world.set_scoreboard_line_format("Привет")
 ```
 
-Другие формы: `world.scoreboard.set_scoreboard_line_format` · `action("game_set_scoreboard_line_format", ...)`.
+Другие формы записи: `world.scoreboard.set_scoreboard_line_format` · `action("game_set_scoreboard_line_format", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `id` | текст | ID скорборда |
 | `line` | текст | ID линии |
@@ -1754,9 +1754,9 @@ world.set_scoreboard_line_format("Привет")
 world.set_scoreboard_number_format("Привет")
 ```
 
-Другие формы: `world.scoreboard.set_scoreboard_number_format` · `action("game_set_scoreboard_number_format", ...)`.
+Другие формы записи: `world.scoreboard.set_scoreboard_number_format` · `action("game_set_scoreboard_number_format", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `id` | текст | ID скорборда |
 | `format_content` | текст | Формат текста |
@@ -1774,9 +1774,9 @@ world.set_scoreboard_number_format("Привет")
 world.add_single_option_dialog_input("Привет")
 ```
 
-Другие формы: `world.dialog.add_single_option_dialog_input` · `action("game_add_single_option_dialog_input", ...)`.
+Другие формы записи: `world.dialog.add_single_option_dialog_input` · `action("game_add_single_option_dialog_input", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `dialog_id` | текст | ID диалогового окна |
 | `input_id` | текст | ID поля |
@@ -1795,9 +1795,9 @@ world.add_single_option_dialog_input("Привет")
 world.add_dialog_button("Привет")
 ```
 
-Другие формы: `world.dialog.add_dialog_button` · `action("game_add_dialog_button", ...)`.
+Другие формы записи: `world.dialog.add_dialog_button` · `action("game_add_dialog_button", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `dialog_id` | текст | ID диалогового окна |
 | `label` | текст | Надпись |
@@ -1814,9 +1814,9 @@ world.add_dialog_button("Привет")
 world.add_boolean_option_dialog_input("Привет")
 ```
 
-Другие формы: `world.dialog.add_boolean_option_dialog_input` · `action("game_add_boolean_option_dialog_input", ...)`.
+Другие формы записи: `world.dialog.add_boolean_option_dialog_input` · `action("game_add_boolean_option_dialog_input", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `dialog_id` | текст | ID диалогового окна |
 | `input_id` | текст | ID поля |
@@ -1831,9 +1831,9 @@ world.add_boolean_option_dialog_input("Привет")
 world.add_text_box_dialog_input("Привет")
 ```
 
-Другие формы: `world.dialog.add_text_box_dialog_input` · `action("game_add_text_box_dialog_input", ...)`.
+Другие формы записи: `world.dialog.add_text_box_dialog_input` · `action("game_add_text_box_dialog_input", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `dialog_id` | текст | ID диалогового окна |
 | `input_id` | текст | ID поля |
@@ -1853,9 +1853,9 @@ world.add_text_box_dialog_input("Привет")
 world.add_number_range_dialog_input("Привет")
 ```
 
-Другие формы: `world.dialog.add_number_range_dialog_input` · `action("game_add_number_range_dialog_input", ...)`.
+Другие формы записи: `world.dialog.add_number_range_dialog_input` · `action("game_add_number_range_dialog_input", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `dialog_id` | текст | ID диалогового окна |
 | `input_id` | текст | ID поля |
@@ -1875,9 +1875,9 @@ world.add_number_range_dialog_input("Привет")
 world.add_item_dialog_body("Привет")
 ```
 
-Другие формы: `world.dialog.add_item_dialog_body` · `action("game_add_item_dialog_body", ...)`.
+Другие формы записи: `world.dialog.add_item_dialog_body` · `action("game_add_item_dialog_body", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `dialog_id` | текст | ID диалогового окна |
 | `item` | предмет | Предмет |
@@ -1896,9 +1896,9 @@ world.add_item_dialog_body("Привет")
 world.add_text_dialog_body("Привет")
 ```
 
-Другие формы: `world.dialog.add_text_dialog_body` · `action("game_add_text_dialog_body", ...)`.
+Другие формы записи: `world.dialog.add_text_dialog_body` · `action("game_add_text_dialog_body", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `dialog_id` | текст | ID диалогового окна |
 | `text` | текст | Текст |
@@ -1912,9 +1912,9 @@ world.add_text_dialog_body("Привет")
 world.create_dialog("Привет")
 ```
 
-Другие формы: `world.dialog.create_dialog` · `action("game_create_dialog", ...)`.
+Другие формы записи: `world.dialog.create_dialog` · `action("game_create_dialog", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `dialog_id` | текст | ID диалогового окна |
 | `title` | текст | Заголовок |
@@ -1930,9 +1930,9 @@ world.create_dialog("Привет")
 world.remove_dialog_input_by_id("Привет")
 ```
 
-Другие формы: `world.dialog.remove_dialog_input_by_id` · `action("game_remove_dialog_input_by_id", ...)`.
+Другие формы записи: `world.dialog.remove_dialog_input_by_id` · `action("game_remove_dialog_input_by_id", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `dialog_id` | текст | ID диалогового окна |
 | `input_id` | текст | ID поля |
@@ -1945,9 +1945,9 @@ world.remove_dialog_input_by_id("Привет")
 world.set_dialog_title("Привет")
 ```
 
-Другие формы: `world.dialog.set_dialog_title` · `action("game_set_dialog_title", ...)`.
+Другие формы записи: `world.dialog.set_dialog_title` · `action("game_set_dialog_title", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `dialog_id` | текст | ID диалогового окна |
 | `title` | текст | Заголовок |
@@ -1960,9 +1960,9 @@ world.set_dialog_title("Привет")
 world.set_dialog_button_columns("Привет")
 ```
 
-Другие формы: `world.dialog.set_dialog_button_columns` · `action("game_set_dialog_button_columns", ...)`.
+Другие формы записи: `world.dialog.set_dialog_button_columns` · `action("game_set_dialog_button_columns", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `dialog_id` | текст | ID диалогового окна |
 | `columns` | число | Количество столбцов |
@@ -1975,9 +1975,9 @@ world.set_dialog_button_columns("Привет")
 world.set_dialog_type("Привет")
 ```
 
-Другие формы: `world.dialog.set_dialog_type` · `action("game_set_dialog_type", ...)`.
+Другие формы записи: `world.dialog.set_dialog_type` · `action("game_set_dialog_type", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `dialog_id` | текст | ID диалогового окна |
 | `type` | [вариант](../enums.md#enumstype) | Тип окна:<br>`MULTI_ACTION` Несколько кнопок<br>`MULTI_ACTION_WITH_EXIT` Несколько кнопок и кнопка выхода<br>`CONFIRMATION` Подтверждение (да/нет)<br>`NOTICE` Уведомление (одна кнопка)<br>по умолчанию `MULTI_ACTION` |
@@ -1994,9 +1994,9 @@ world.set_dialog_type("Привет")
 world.set_world_time(1)
 ```
 
-Другие формы: `world.settings.set_world_time` · `action("game_set_world_time", ...)`.
+Другие формы записи: `world.settings.set_world_time` · `action("game_set_world_time", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `time` | число | Время в тиках |
 
@@ -2008,9 +2008,9 @@ world.set_world_time(1)
 world.set_block_drops_enabled(enums.enable.TRUE)
 ```
 
-Другие формы: `world.settings.set_block_drops_enabled` · `action("game_set_block_drops_enabled", ...)`.
+Другие формы записи: `world.settings.set_block_drops_enabled` · `action("game_set_block_drops_enabled", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `enable` | [вариант](../enums.md#enumsenable) | Выпадение блоков:<br>`TRUE` Включено<br>`FALSE` Выключено<br>по умолчанию `TRUE` |
 
@@ -2022,9 +2022,9 @@ world.set_block_drops_enabled(enums.enable.TRUE)
 world.set_world_simulation_distance(1)
 ```
 
-Другие формы: `world.settings.set_world_simulation_distance` · `action("game_set_world_simulation_distance", ...)`.
+Другие формы записи: `world.settings.set_world_simulation_distance` · `action("game_set_world_simulation_distance", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `distance` | число | Дистанция симуляции в чанках (2-32) |
 
@@ -2038,9 +2038,9 @@ world.set_world_simulation_distance(1)
 world.set_world_gamerule(enums.gamerule.DISABLE_RAIDS)
 ```
 
-Другие формы: `world.settings.set_world_gamerule` · `action("game_set_world_gamerule", ...)`.
+Другие формы записи: `world.settings.set_world_gamerule` · `action("game_set_world_gamerule", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `gamerule` | [вариант](../enums.md#enumsgamerule) | Игровое правило:<br>`DISABLE_RAIDS` Рейды (raids)<br>`DO_DAYLIGHT_CYCLE` Смена дня и ночи (advance_time)<br>`DO_ENTITY_DROPS` Выпадение предметов из сущностей (entity_drops)<br>`DO_FIRE_TICK` Радиус распространения огня вокруг игроков (fire_spread_radius_around_player)<br>`DO_IMMEDIATE_RESPAWN` Мгновенное возрождение (immediate_respawn)<br>`DO_INSOMNIA` Появление фантомов (spawn_phantoms)<br>`DO_MOB_LOOT` Выпадение добычи с мобов (mob_drops)<br>`DO_MOB_SPAWNING` Появление мобов (spawn_mobs)<br>`DO_PATROL_SPAWNING` Патрули Разбойников (spawn_patrols)<br>`DO_TILE_DROPS` Выпадение блоков (block_drops)<br>`DO_TRADER_SPAWNING` Странствующие торговцы (spawn_wandering_traders)<br>`DO_WEATHER_CYCLE` Изменения погоды (advance_weather)<br>`DROWNING_DAMAGE` Урон от утопления (drowning_damage)<br>`FALL_DAMAGE` Урон от падения (fall_damage)<br>`FIRE_DAMAGE` Урон от огня (fire_damage)<br>`FORGIVE_DEAD_PLAYERS` Прощение умерших игроков (forgive_dead_players)<br>`KEEP_INVENTORY` Сохранение инвентаря при смерти (keep_inventory)<br>`MOB_GRIEFING` Разрушительные действия мобов (mob_griefing)<br>`PROJECTILES_CAN_BREAK_BLOCKS` Снаряды могут разрушать блоки (projectiles_can_break_blocks)<br>`SHOW_DEATH_MESSAGES` Сообщения о смерти (show_death_messages)<br>`NATURAL_REGENERATION` Регенерация здоровья (natural_health_regeneration)<br>`UNIVERSAL_ANGER` Слепая ярость (universal_anger)<br>`PLAYERS_SLEEPING_PERCENTAGE` Процент спящих игроков (players_sleeping_percentage)<br>`REDUCED_DEBUG_INFO` Сокращённый экран отладки (reduced_debug_info)<br>`FREEZE_DAMAGE` Урон от замерзания (freeze_damage)<br>`RANDOM_TICK_SPEED` Частота случайных тиков (random_tick_speed)<br>`MAX_ENTITY_CRAMMING` Предел сущностей в одном блоке (max_entity_cramming)<br>`SPAWN_RADIUS` Радиус возрождения (respawn_radius)<br>`LAVA_SOURCE_CONVERSION` Возобновление источников лавы (lava_source_conversion)<br>`WATER_SOURCE_CONVERSION` Возобновление источников воды (water_source_conversion)<br>`TNT_EXPLOSION_DROP_DECAY` Потеря части добычи при взрыве динамита (tnt_explosion_drop_decay)<br>`BLOCK_EXPLOSION_DROP_DECAY` Потеря части добычи при взрыве от взаимодействия с блоком (block_explosion_drop_decay)<br>`MOB_EXPLOSION_DROP_DECAY` Потеря части добычи при взрыве от моба (mob_explosion_drop_decay)<br>`DO_LIMITED_CRAFTING` Создание только по рецепту (limited_crafting)<br>`PLAYERS_NETHER_PORTAL_DEFAULT_DELAY` Время прохождения портала Незера вне творческого режима (players_nether_portal_default_delay)<br>`PLAYERS_NETHER_PORTAL_CREATIVE_DELAY` Время прохождения портала Незера в творческом режиме (players_nether_portal_creative_delay)<br>`SNOW_ACCUMULATION_HEIGHT` Высота снежного покрова (max_snow_accumulation_height)<br>`DO_WARDEN_SPAWNING` Появление Хранителей (spawn_wardens)<br>`ENDER_PEARLS_VANISH_ON_DEATH` Исчезновение брошенных эндер-жемчугов при смерти (ender_pearls_vanish_on_death)<br>`DO_VINES_SPREAD` Распространение лозы (spread_vines)<br>`TNT_EXPLODER` Активация и взрыв динамита (tnt_explodes)<br>`LOCATOR_BAR` Видимость локатора (locator_bar)<br>`SPAWN_MONSTERS` Появление монстров (spawn_monsters)<br>`PVP` PvP (pvp)<br>`SPAWNER_BLOCKS_WORK` Работа спавнеров (spawner_blocks_work)<br>по умолчанию `DISABLE_RAIDS` |
 | `value` | текст | Значение |
@@ -2055,9 +2055,9 @@ world.set_world_gamerule(enums.gamerule.DISABLE_RAIDS)
 world.set_world_weather(enums.weather_type.CLEAR)
 ```
 
-Другие формы: `world.settings.set_world_weather` · `action("game_set_world_weather", ...)`.
+Другие формы записи: `world.settings.set_world_weather` · `action("game_set_world_weather", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `weather_type` | [вариант](../enums.md#enumsweather_type) | Тип погоды:<br>`CLEAR` Ясная<br>`RAINING` Дождливая<br>`THUNDER` Гроза<br>по умолчанию `CLEAR` |
 | `weather_duration` | число | Длительность |
@@ -2070,9 +2070,9 @@ world.set_world_weather(enums.weather_type.CLEAR)
 world.set_world_difficulty(enums.difficulty.PEACEFUL)
 ```
 
-Другие формы: `world.settings.set_world_difficulty` · `action("game_set_world_difficulty", ...)`.
+Другие формы записи: `world.settings.set_world_difficulty` · `action("game_set_world_difficulty", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `difficulty` | [вариант](../enums.md#enumsdifficulty) | Сложность:<br>`PEACEFUL` Мирная<br>`EASY` Лёгкая<br>`NORMAL` Нормальная<br>`HARD` Сложная<br>по умолчанию `PEACEFUL` |
 
@@ -2088,9 +2088,9 @@ world.set_world_difficulty(enums.difficulty.PEACEFUL)
 world.launch_projectile(item("stone"))
 ```
 
-Другие формы: `world.entity.launch_projectile` · `action("game_launch_projectile", ...)`.
+Другие формы записи: `world.entity.launch_projectile` · `action("game_launch_projectile", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `projectile` | предмет | Снаряд для запуска |
 | `location` | местоположение | Место запуска |
@@ -2107,9 +2107,9 @@ world.launch_projectile(item("stone"))
 world.create_explosion(location(0, 64, 0))
 ```
 
-Другие формы: `world.entity.create_explosion` · `action("game_create_explosion", ...)`.
+Другие формы записи: `world.entity.create_explosion` · `action("game_create_explosion", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `location` | местоположение | Место создания |
 | `power` | число | Сила взрыва (от 0 до 10) |
@@ -2125,9 +2125,9 @@ world.create_explosion(location(0, 64, 0))
 world.spawn_block_display(location(0, 64, 0))
 ```
 
-Другие формы: `world.entity.spawn_block_display` · `action("game_spawn_block_display", ...)`.
+Другие формы записи: `world.entity.spawn_block_display` · `action("game_spawn_block_display", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `spawn_location` | местоположение | Место создания |
 | `custom_name` | текст | Имя |
@@ -2141,9 +2141,9 @@ world.spawn_block_display(location(0, 64, 0))
 world.spawn_item_display(location(0, 64, 0))
 ```
 
-Другие формы: `world.entity.spawn_item_display` · `action("game_spawn_item_display", ...)`.
+Другие формы записи: `world.entity.spawn_item_display` · `action("game_spawn_item_display", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `spawn_location` | местоположение | Место создания |
 | `custom_name` | текст | Имя |
@@ -2157,9 +2157,9 @@ world.spawn_item_display(location(0, 64, 0))
 world.spawn_text_display(location(0, 64, 0))
 ```
 
-Другие формы: `world.entity.spawn_text_display` · `action("game_spawn_text_display", ...)`.
+Другие формы записи: `world.entity.spawn_text_display` · `action("game_spawn_text_display", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `spawn_location` | местоположение | Место создания |
 | `custom_name` | текст | Имя |
@@ -2174,9 +2174,9 @@ world.spawn_text_display(location(0, 64, 0))
 world.spawn_painting(location(0, 64, 0))
 ```
 
-Другие формы: `world.entity.spawn_painting` · `action("game_spawn_painting", ...)`.
+Другие формы записи: `world.entity.spawn_painting` · `action("game_spawn_painting", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `spawn_location` | местоположение | Местоположение |
 | `art` | текст | Название картины |
@@ -2190,9 +2190,9 @@ world.spawn_painting(location(0, 64, 0))
 world.spawn_end_crystal(location(0, 64, 0))
 ```
 
-Другие формы: `world.entity.spawn_end_crystal` · `action("game_spawn_end_crystal", ...)`.
+Другие формы записи: `world.entity.spawn_end_crystal` · `action("game_spawn_end_crystal", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `location` | местоположение | Место создания |
 | `custom_name` | текст | Имя |
@@ -2206,9 +2206,9 @@ world.spawn_end_crystal(location(0, 64, 0))
 world.spawn_mob(item("stone"))
 ```
 
-Другие формы: `world.entity.spawn_mob` · `action("game_spawn_mob", ...)`.
+Другие формы записи: `world.entity.spawn_mob` · `action("game_spawn_mob", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `mob` | предмет | Тип моба |
 | `location` | местоположение | Место создания |
@@ -2231,9 +2231,9 @@ world.spawn_mob(item("stone"))
 world.spawn_lightning_bolt(location(0, 64, 0))
 ```
 
-Другие формы: `world.entity.spawn_lightning_bolt` · `action("game_spawn_lightning_bolt", ...)`.
+Другие формы записи: `world.entity.spawn_lightning_bolt` · `action("game_spawn_lightning_bolt", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `location` | местоположение | Место создания |
 
@@ -2245,9 +2245,9 @@ world.spawn_lightning_bolt(location(0, 64, 0))
 world.spawn_effect_cloud(location(0, 64, 0))
 ```
 
-Другие формы: `world.entity.spawn_effect_cloud` · `action("game_spawn_effect_cloud", ...)`.
+Другие формы записи: `world.entity.spawn_effect_cloud` · `action("game_spawn_effect_cloud", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `location` | местоположение | Место создания |
 | `effects` | зелье, до 6 | Эффекты зелья |
@@ -2264,9 +2264,9 @@ world.spawn_effect_cloud(location(0, 64, 0))
 world.spawn_eye_of_ender(location(0, 64, 0))
 ```
 
-Другие формы: `world.entity.spawn_eye_of_ender` · `action("game_spawn_eye_of_ender", ...)`.
+Другие формы записи: `world.entity.spawn_eye_of_ender` · `action("game_spawn_eye_of_ender", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `location` | местоположение | Место создания |
 | `destination` | местоположение | Цель |
@@ -2282,9 +2282,9 @@ world.spawn_eye_of_ender(location(0, 64, 0))
 world.spawn_falling_block(block("minecraft:stone"))
 ```
 
-Другие формы: `world.entity.spawn_falling_block` · `action("game_spawn_falling_block", ...)`.
+Другие формы записи: `world.entity.spawn_falling_block` · `action("game_spawn_falling_block", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `block` | блок | Блок для создания |
 | `location` | местоположение | Место создания |
@@ -2299,9 +2299,9 @@ world.spawn_falling_block(block("minecraft:stone"))
 world.spawn_primed_tnt(location(0, 64, 0))
 ```
 
-Другие формы: `world.entity.spawn_primed_tnt` · `action("game_spawn_primed_tnt", ...)`.
+Другие формы записи: `world.entity.spawn_primed_tnt` · `action("game_spawn_primed_tnt", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `location` | местоположение | Место создания |
 | `tnt_power` | число | Мощность динамита (от 0 до 10) |
@@ -2317,9 +2317,9 @@ world.spawn_primed_tnt(location(0, 64, 0))
 world.spawn_item(item("stone"))
 ```
 
-Другие формы: `world.entity.spawn_item` · `action("game_spawn_item", ...)`.
+Другие формы записи: `world.entity.spawn_item` · `action("game_spawn_item", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `item` | предмет | Предмет для создания |
 | `location` | местоположение | Место создания |
@@ -2336,9 +2336,9 @@ world.spawn_item(item("stone"))
 world.spawn_item_frame(location(0, 64, 0))
 ```
 
-Другие формы: `world.entity.spawn_item_frame` · `action("game_spawn_item_frame", ...)`.
+Другие формы записи: `world.entity.spawn_item_frame` · `action("game_spawn_item_frame", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `spawn_location` | местоположение | Местоположение |
 | `item` | предмет | Предмет в рамке |
@@ -2356,9 +2356,9 @@ world.spawn_item_frame(location(0, 64, 0))
 world.spawn_shulker_bullet(location(0, 64, 0))
 ```
 
-Другие формы: `world.entity.spawn_shulker_bullet` · `action("game_spawn_shulker_bullet", ...)`.
+Другие формы записи: `world.entity.spawn_shulker_bullet` · `action("game_spawn_shulker_bullet", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `location` | местоположение | Место создания |
 | `custom_name` | текст | Имя |
@@ -2371,9 +2371,9 @@ world.spawn_shulker_bullet(location(0, 64, 0))
 world.spawn_armor_stand(item("stone"))
 ```
 
-Другие формы: `world.entity.spawn_armor_stand` · `action("game_spawn_armor_stand", ...)`.
+Другие формы записи: `world.entity.spawn_armor_stand` · `action("game_spawn_armor_stand", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `helmet` | предмет | Головной убор |
 | `chestplate` | предмет | Нагрудник |
@@ -2400,9 +2400,9 @@ world.spawn_armor_stand(item("stone"))
 world.spawn_interaction_entity(location(0, 64, 0))
 ```
 
-Другие формы: `world.entity.spawn_interaction_entity` · `action("game_spawn_interaction_entity", ...)`.
+Другие формы записи: `world.entity.spawn_interaction_entity` · `action("game_spawn_interaction_entity", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `location` | местоположение | Место создания |
 | `custom_name` | текст | Имя |
@@ -2418,9 +2418,9 @@ world.spawn_interaction_entity(location(0, 64, 0))
 world.spawn_experience_orb(location(0, 64, 0))
 ```
 
-Другие формы: `world.entity.spawn_experience_orb` · `action("game_spawn_experience_orb", ...)`.
+Другие формы записи: `world.entity.spawn_experience_orb` · `action("game_spawn_experience_orb", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `location` | местоположение | Место создания |
 | `experience_amount` | число | Количество очков опыта |
@@ -2434,9 +2434,9 @@ world.spawn_experience_orb(location(0, 64, 0))
 world.spawn_vehicle(item("stone"))
 ```
 
-Другие формы: `world.entity.spawn_vehicle` · `action("game_spawn_vehicle", ...)`.
+Другие формы записи: `world.entity.spawn_vehicle` · `action("game_spawn_vehicle", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `vehicle` | предмет | Тип транспорта |
 | `location` | местоположение | Место создания |
@@ -2450,9 +2450,9 @@ world.spawn_vehicle(item("stone"))
 world.launch_firework(item("stone"))
 ```
 
-Другие формы: `world.entity.launch_firework` · `action("game_launch_firework", ...)`.
+Другие формы записи: `world.entity.launch_firework` · `action("game_launch_firework", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `firework` | предмет | Фейерверк для создания |
 | `location` | местоположение | Место создания |
@@ -2467,9 +2467,9 @@ world.launch_firework(item("stone"))
 world.spawn_evoker_fangs(location(0, 64, 0))
 ```
 
-Другие формы: `world.entity.spawn_evoker_fangs` · `action("game_spawn_evoker_fangs", ...)`.
+Другие формы записи: `world.entity.spawn_evoker_fangs` · `action("game_spawn_evoker_fangs", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `location` | местоположение | Место создания |
 | `custom_name` | текст | Имя |
@@ -2484,9 +2484,9 @@ world.spawn_evoker_fangs(location(0, 64, 0))
 world.set_hardcore(enums.hardcore.TRUE)
 ```
 
-Другие формы: `world.other.set_hardcore` · `action("game_set_hardcore", ...)`.
+Другие формы записи: `world.other.set_hardcore` · `action("game_set_hardcore", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `hardcore` | [вариант](../enums.md#enumshardcore) | `TRUE`<br>`FALSE`<br>по умолчанию `TRUE` |
 
@@ -2498,9 +2498,9 @@ world.set_hardcore(enums.hardcore.TRUE)
 world.set_block_data(location(0, 64, 0))
 ```
 
-Другие формы: `world.other.set_block_data` · `action("game_set_block_data", ...)`.
+Другие формы записи: `world.other.set_block_data` · `action("game_set_block_data", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `location` | местоположение | Местоположение блока |
 | `block_data` | текст | Новые параметры блока |
@@ -2516,7 +2516,7 @@ if world.event_attack_is_critical():
     player.send_message("Да")
 ```
 
-Другие формы: `world.conditions.event_attack_is_critical` · `action("if_game_event_attack_is_critical", ...)`.
+Другие формы записи: `world.conditions.event_attack_is_critical` · `action("if_game_event_attack_is_critical", ...)`.
 
 #### `world.block_powered`
 
@@ -2527,9 +2527,9 @@ if world.block_powered(location(0, 64, 0), location(0, 64, 0)):
     player.send_message("Да")
 ```
 
-Другие формы: `world.conditions.block_powered` · `action("if_game_block_powered", ...)`.
+Другие формы записи: `world.conditions.block_powered` · `action("if_game_block_powered", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `locations` | местоположение, до 18 | Местоположения блоков |
 | `power_mode` | [вариант](../enums.md#enumspower_mode) | Вид запитывания редстоуном:<br>`DIRECT` Прямое запитывание<br>`INDIRECT` Непрямое запитывание<br>по умолчанию `DIRECT` |
@@ -2543,9 +2543,9 @@ if world.block_equals(location(0, 64, 0)):
     player.send_message("Да")
 ```
 
-Другие формы: `world.conditions.block_equals` · `action("if_game_block_equals", ...)`.
+Другие формы записи: `world.conditions.block_equals` · `action("if_game_block_equals", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `location` | местоположение | Местоположение блока |
 | `blocks` | блок, до 26 | Типы блоков для проверки |
@@ -2559,9 +2559,9 @@ if world.event_block_equals(block("minecraft:stone"), block("minecraft:stone")):
     player.send_message("Да")
 ```
 
-Другие формы: `world.conditions.event_block_equals` · `action("if_game_event_block_equals", ...)`.
+Другие формы записи: `world.conditions.event_block_equals` · `action("if_game_event_block_equals", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `blocks` | блок, до 20 | Типы блоков для проверки |
 | `locations` | местоположение, до 20 | Местоположения блоков для проверки |
@@ -2575,9 +2575,9 @@ if world.tile_block_has_custom_tag(location(0, 64, 0)):
     player.send_message("Да")
 ```
 
-Другие формы: `world.conditions.tile_block_has_custom_tag` · `action("if_game_tile_block_has_custom_tag", ...)`.
+Другие формы записи: `world.conditions.tile_block_has_custom_tag` · `action("if_game_tile_block_has_custom_tag", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `location` | местоположение | Местоположение блока-сущности |
 | `tag` | текст | Название тега |
@@ -2593,9 +2593,9 @@ if world.has_player("Привет", "Привет"):
     player.send_message("Да")
 ```
 
-Другие формы: `world.conditions.has_player` · `action("if_game_has_player", ...)`.
+Другие формы записи: `world.conditions.has_player` · `action("if_game_has_player", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `names_or_uuids` | текст, до 18 | Ник игрока или UUID |
 | `check_mode` | [вариант](../enums.md#enumscheck_mode) | Режим проверки:<br>`ANY` Любой игрок<br>`ALL` Все игроки<br>по умолчанию `ANY` |
@@ -2609,9 +2609,9 @@ if world.instrument_equals(enums.instrument.PIANO):
     player.send_message("Да")
 ```
 
-Другие формы: `world.conditions.instrument_equals` · `action("if_game_instrument_equals", ...)`.
+Другие формы записи: `world.conditions.instrument_equals` · `action("if_game_instrument_equals", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `instrument` | [вариант](../enums.md#enumsinstrument) | Инструмент:<br>`PIANO` Пианино<br>`BASS_DRUM` Бас-барабан<br>`SNARE_DRUM` Малый барабан<br>`STICKS` Клаве<br>`BASS_GUITAR` Бас-гитара<br>`FLUTE` Флейта<br>`BELL` Колокол<br>`GUITAR` Гитара<br>`CHIME` Чаймс<br>`XYLOPHONE` Ксилофон<br>`IRON_XYLOPHONE` Железный ксилофон<br>`COW_BELL` Ковбелл<br>`DIDGERIDOO` Диджериду<br>`BIT` Бит<br>`BANJO` Банджо<br>`PLING` Плинг<br>`TRUMPET` Труба<br>`TRUMPET_EXPOSED` Потускневшая труба<br>`TRUMPET_OXIDIZED` Окислившаяся труба<br>`TRUMPET_WEATHERED` Состаренная труба<br>`ZOMBIE` Зомби<br>`SKELETON` Скелет<br>`CREEPER` Крипер<br>`DRAGON` Эндер-дракон<br>`WITHER_SKELETON` Визер-скелет<br>`PIGLIN` Пиглин<br>`CUSTOM_HEAD` Кастомная голова<br>по умолчанию `PIANO` |
 
@@ -2624,9 +2624,9 @@ if world.heal_cause_equals(enums.heal_cause.REGEN):
     player.send_message("Да")
 ```
 
-Другие формы: `world.conditions.heal_cause_equals` · `action("if_game_heal_cause_equals", ...)`.
+Другие формы записи: `world.conditions.heal_cause_equals` · `action("if_game_heal_cause_equals", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `heal_cause` | [вариант](../enums.md#enumsheal_cause) | Источник исцеления:<br>`REGEN` Исцеление в мирном режиме<br>`SATIATED` Исцеление при утолённом голоде<br>`EATING` От употребления пищи<br>`ENDER_CRYSTAL` От кристалла Энда<br>`MAGIC` От зелья или заклинания<br>`MAGIC_REGEN` Со временем от зелья или заклинания<br>`WITHER_SPAWN` При появлении иссушителя<br>`WITHER` От эффекта иссушения<br>`CUSTOM` Кастомный<br>по умолчанию `REGEN` |
 
@@ -2639,9 +2639,9 @@ if world.ignite_cause_equals(enums.cause.LAVA):
     player.send_message("Да")
 ```
 
-Другие формы: `world.conditions.ignite_cause_equals` · `action("if_game_ignite_cause_equals", ...)`.
+Другие формы записи: `world.conditions.ignite_cause_equals` · `action("if_game_ignite_cause_equals", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `cause` | [вариант](../enums.md#enumscause) | Источник огня:<br>`LAVA` Лава<br>`FLINT_AND_STEEL` Зажигалка<br>`SPREAD` Распространение огня<br>`LIGHTNING` Молния<br>`FIREBALL` Огненный шар<br>`ENDER_CRYSTAL` Кристалл Энда<br>`EXPLOSION` Взрыв<br>`ARROW` Стрела<br>по умолчанию `LAVA` |
 
@@ -2654,9 +2654,9 @@ if world.damage_cause_equals(enums.cause.KILL):
     player.send_message("Да")
 ```
 
-Другие формы: `world.conditions.damage_cause_equals` · `action("if_game_damage_cause_equals", ...)`.
+Другие формы записи: `world.conditions.damage_cause_equals` · `action("if_game_damage_cause_equals", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `cause` | [вариант](../enums.md#enumscause) | Источник урона:<br>`KILL` Команда<br>`WORLD_BORDER` Граница мира<br>`CONTACT` Контакт<br>`ENTITY_ATTACK` Атака сущности<br>`ENTITY_SWEEP_ATTACK` Обширная атака сущности<br>`PROJECTILE` Снаряд<br>`SUFFOCATION` Удушение<br>`FALL` Падение<br>`FIRE` Прямой огонь<br>`FIRE_TICK` Горение<br>`MELTING` Таяние<br>`LAVA` Лава<br>`DROWNING` Утопление<br>`BLOCK_EXPLOSION` Взрыв блока<br>`ENTITY_EXPLOSION` Взрыв сущности<br>`VOID` Бездна<br>`LIGHTNING` Молния<br>`SUICIDE` Суицид (грех)<br>`STARVATION` Голод<br>`POISON` Отравление<br>`MAGIC` Магия<br>`WITHER` Иссушение<br>`FALLING_BLOCK` Падающий блок<br>`THORNS` Шипы<br>`DRAGON_BREATH` Дыхание дракона<br>`FLY_INTO_WALL` Кинетическая энергия<br>`HOT_FLOOR` Магма<br>`CAMPFIRE` Костёр<br>`CRAMMING` Толпёжка<br>`DRYOUT` Высыхание<br>`FREEZE` Замерзание<br>`SONIC_BOOM` Взрывная волна<br>`CUSTOM` Кастомный<br>по умолчанию `KILL` |
 
@@ -2671,9 +2671,9 @@ if world.event_has_input(enums.input_type.FORWARD):
     player.send_message("Да")
 ```
 
-Другие формы: `world.conditions.event_has_input` · `action("if_game_event_has_input", ...)`.
+Другие формы записи: `world.conditions.event_has_input` · `action("if_game_event_has_input", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `input_type` | [вариант](../enums.md#enumsinput_type) | Клавиша передвижения:<br>`FORWARD` Вперёд<br>`BACKWARDS` Назад<br>`LEFT` Влево<br>`RIGHT` Вправо<br>`JUMP` Прыжок<br>`SNEAK` Приседание<br>`SPRINT` Бег<br>по умолчанию `FORWARD` |
 
@@ -2686,9 +2686,9 @@ if world.container_has_room_for_item(location(0, 64, 0)):
     player.send_message("Да")
 ```
 
-Другие формы: `world.conditions.container_has_room_for_item` · `action("if_game_container_has_room_for_item", ...)`.
+Другие формы записи: `world.conditions.container_has_room_for_item` · `action("if_game_container_has_room_for_item", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `location` | местоположение | Местоположение контейнера |
 | `items` | предмет, до 16 | Предметы для проверки |
@@ -2703,9 +2703,9 @@ if world.container_has(location(0, 64, 0)):
     player.send_message("Да")
 ```
 
-Другие формы: `world.conditions.container_has` · `action("if_game_container_has", ...)`.
+Другие формы записи: `world.conditions.container_has` · `action("if_game_container_has", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `location` | местоположение | Местоположение контейнера |
 | `items` | предмет, до 16 | Предметы для проверки |
@@ -2721,9 +2721,9 @@ if world.location_in_block(location(0, 64, 0)):
     player.send_message("Да")
 ```
 
-Другие формы: `world.conditions.location_in_block` · `action("if_game_location_in_block", ...)`.
+Другие формы записи: `world.conditions.location_in_block` · `action("if_game_location_in_block", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `location` | местоположение | Местоположение для проверки |
 
@@ -2736,9 +2736,9 @@ if world.dialog_input_is_true("Привет"):
     player.send_message("Да")
 ```
 
-Другие формы: `world.conditions.dialog_input_is_true` · `action("if_game_dialog_input_is_true", ...)`.
+Другие формы записи: `world.conditions.dialog_input_is_true` · `action("if_game_dialog_input_is_true", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `input_id` | текст | ID поля |
 
@@ -2751,9 +2751,9 @@ if world.event_item_equals(item("stone"), item("stone")):
     player.send_message("Да")
 ```
 
-Другие формы: `world.conditions.event_item_equals` · `action("if_game_event_item_equals", ...)`.
+Другие формы записи: `world.conditions.event_item_equals` · `action("if_game_event_item_equals", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `items` | предмет, до 18 | Предметы для проверки |
 | `comparison_mode` | [вариант](../enums.md#enumscomparison_mode) | Режим сравнения:<br>`EXACTLY` Полное сравнение<br>`IGNORE_STACK_SIZE` Игнорировать только количество<br>`IGNORE_DURABILITY_AND_STACK_SIZE` Игнорировать количество и прочность<br>`TYPE_ONLY` Только тип предмета<br>по умолчанию `EXACTLY` |
@@ -2767,9 +2767,9 @@ if world.has_custom_recipe("Привет", "Привет"):
     player.send_message("Да")
 ```
 
-Другие формы: `world.conditions.has_custom_recipe` · `action("if_game_has_custom_recipe", ...)`.
+Другие формы записи: `world.conditions.has_custom_recipe` · `action("if_game_has_custom_recipe", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `names` | текст, до 27 | ID рецептов |
 | `is_vanilla_recipe` | [вариант](../enums.md#enumsis_vanilla_recipe) | Учитывать ванильные рецепты:<br>`TRUE` Да<br>`FALSE` Нет<br>по умолчанию `FALSE` |
@@ -2786,7 +2786,7 @@ if world.event_is_age_locked():
     player.send_message("Да")
 ```
 
-Другие формы: `world.conditions.event_is_age_locked` · `action("if_game_event_is_age_locked", ...)`.
+Другие формы записи: `world.conditions.event_is_age_locked` · `action("if_game_event_is_age_locked", ...)`.
 
 #### `world.event_is_canceled`
 
@@ -2797,7 +2797,7 @@ if world.event_is_canceled():
     player.send_message("Да")
 ```
 
-Другие формы: `world.conditions.event_is_canceled` · `action("if_game_event_is_canceled", ...)`.
+Другие формы записи: `world.conditions.event_is_canceled` · `action("if_game_event_is_canceled", ...)`.
 
 #### `world.has_entity`
 
@@ -2808,9 +2808,9 @@ if world.has_entity("Привет", "Привет"):
     player.send_message("Да")
 ```
 
-Другие формы: `world.conditions.has_entity` · `action("if_game_has_entity", ...)`.
+Другие формы записи: `world.conditions.has_entity` · `action("if_game_has_entity", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `names_or_uuids` | текст, до 18 | Имя сущности или UUID |
 | `check_mode` | [вариант](../enums.md#enumscheck_mode) | Режим проверки:<br>`ANY` Любая сущность<br>`ALL` Все сущности<br>по умолчанию `ANY` |
@@ -2824,9 +2824,9 @@ if world.sign_contains(location(0, 64, 0)):
     player.send_message("Да")
 ```
 
-Другие формы: `world.conditions.sign_contains` · `action("if_game_sign_contains", ...)`.
+Другие формы записи: `world.conditions.sign_contains` · `action("if_game_sign_contains", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `location` | местоположение | Местоположение таблички |
 | `texts` | текст, до 16 | Текст для проверки |
@@ -2843,9 +2843,9 @@ if world.chunk_is_loaded(location(0, 64, 0)):
     player.send_message("Да")
 ```
 
-Другие формы: `world.conditions.chunk_is_loaded` · `action("if_game_chunk_is_loaded", ...)`.
+Другие формы записи: `world.conditions.chunk_is_loaded` · `action("if_game_chunk_is_loaded", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `location` | местоположение | Местоположение чанка |
 
@@ -2858,9 +2858,9 @@ if world.chunk_has_custom_tag(location(0, 64, 0)):
     player.send_message("Да")
 ```
 
-Другие формы: `world.conditions.chunk_has_custom_tag` · `action("if_game_chunk_has_custom_tag", ...)`.
+Другие формы записи: `world.conditions.chunk_has_custom_tag` · `action("if_game_chunk_has_custom_tag", ...)`.
 
-| Аргумент | Вид | Описание |
+| Аргумент | Тип | Описание |
 |:--|:--|:--|
 | `location` | местоположение | Местоположение чанка |
 | `tag` | текст | Название тега |

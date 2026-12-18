@@ -19,11 +19,16 @@ def program(code: str) -> str:
     if TOP.search(code):
         return code if "from jmcpy import" in code else "from jmcpy import *\n" + code
     return "from jmcpy import *\n@event.player_join\ndef _doc():\n" + "".join(
-        "    " + l + "\n" for l in code.splitlines())
+        "    " + ln + "\n" for ln in code.splitlines())
+
+
+def pages():
+    """Страницы документации: docs/ и README.md."""
+    return [ROOT / "README.md", *sorted(p for p in DOCS.rglob("*.md") if p.name != "ROADMAP.md")]
 
 
 def examples():
-    for p in sorted(DOCS.rglob("*.md")):
+    for p in pages():
         if p.name == "ROADMAP.md":
             continue
         text = p.read_text(encoding="utf-8")
@@ -61,7 +66,7 @@ def test_links():
     """Ссылки между страницами docs/ ведут на существующие файлы и якоря."""
     from jmcpy.gen_docs import slug
     anchors = {}
-    for p in DOCS.rglob("*.md"):
+    for p in pages():
         seen, out = {}, set()
         for h in re.findall(r"^#+ (.+)$", p.read_text(encoding="utf-8"), re.M):
             s = slug(h)
@@ -70,7 +75,7 @@ def test_links():
             out.add(s if n == 0 else f"{s}-{n}")
         anchors[p.resolve()] = out
     bad = []
-    for p in DOCS.rglob("*.md"):
+    for p in pages():
         for target in re.findall(r"\]\(([^)\s]+)\)", p.read_text(encoding="utf-8")):
             if target.startswith(("http://", "https://", "mailto:")):
                 continue
@@ -81,6 +86,23 @@ def test_links():
             elif frag and dest.suffix == ".md" and frag not in anchors.get(dest, set()):
                 bad.append(f"{p.name}: нет якоря {target}")
     assert not bad, "\n".join(bad[:30])
+
+
+def test_editor_config(tmp_path=None):
+    """jmcpy init: настройки редактора и main.py; существующие файлы не трогаются, JSON без комментариев читается."""
+    import json
+    import tempfile
+    from jmcpy.__main__ import main
+    from jmcpy.editor import PYRIGHTCONFIG
+    folder = Path(tmp_path or tempfile.mkdtemp()) / "proj"
+    assert main(["init", str(folder)]) == 0
+    assert {p.name for p in folder.iterdir()} == {"pyrightconfig.json", "ruff.toml", "main.py"}
+    compile_source((folder / "main.py").read_text(encoding="utf-8"))
+    (folder / "ruff.toml").write_text("# свой", encoding="utf-8")
+    assert main(["init", str(folder)]) == 0
+    assert (folder / "ruff.toml").read_text(encoding="utf-8") == "# свой"
+    body = "\n".join(ln for ln in PYRIGHTCONFIG.splitlines() if not ln.strip().startswith("//"))
+    assert json.loads(body)["typeCheckingMode"] == "off"
 
 
 if __name__ == "__main__":
