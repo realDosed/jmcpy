@@ -244,4 +244,8 @@ def run(check=False, assets=None, loc=None, out=print) -> int:
     installed_guard()
     save(new)
     out("обновлено: jmcpy/data и jmcpy/api.py")
+    from . import gen_docs
+    if gen_docs.DOCS.is_dir():  # копия исходников со справочником
+        gen_docs.gen()
+        out("обновлено: справочник docs/")
     return 0

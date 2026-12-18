@@ -1,2 +1,4 @@
+recursive-include docs *.md
 recursive-include examples *.py
 include README.md LICENSE
+exclude docs/ROADMAP.md
