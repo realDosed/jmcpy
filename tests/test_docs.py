@@ -89,14 +89,13 @@ def test_links():
 
 
 def test_editor_config(tmp_path=None):
-    """jmcpy init: .vscode/settings.json и main.py; свой settings.json дополняется, вложенная папка - без копии."""
+    """jmcpy init: .vscode/settings.json; свой settings.json дополняется, вложенная папка - без копии."""
     import tempfile
     from jmcpy.__main__ import main
     from jmcpy.editor import SETTINGS, has_config, read_settings, write_config
     folder = Path(tmp_path or tempfile.mkdtemp()) / "proj"
     assert main(["init", str(folder)]) == 0
-    assert {p.name for p in folder.iterdir()} == {".vscode", "main.py"}
-    compile_source((folder / "main.py").read_text(encoding="utf-8"))
+    assert {p.name for p in folder.iterdir()} == {".vscode"}
     settings = folder / ".vscode" / "settings.json"
     assert read_settings(settings) == SETTINGS
     assert main(["init", str(folder)]) == 0 and read_settings(settings) == SETTINGS

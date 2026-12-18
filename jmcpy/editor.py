@@ -54,18 +54,6 @@ SETTINGS_PATH = Path(".vscode") / "settings.json"
 _HEADER = ("// Код jmcpy проверяет `jmcpy compile`. Pylance и Ruff нужны для подсказок и описаний,\n"
            "// а их проверки, которые спорят с jmcpy, здесь выключены.")
 
-STARTER = '''from jmcpy import *
-
-coins: save                                   # сохраняемая переменная
-
-@event.player.join
-def on_join():
-    player.communication.send_message("Привет, %player%!")
-    coins += 10
-    player.communication.send_message(f"Монет: {coins}")
-'''
-
-
 def _strip_jsonc(text: str) -> str:
     """JSON с комментариями и запятыми в конце (как settings.json VS Code) -> обычный JSON."""
     out, i, n = [], 0, len(text)

@@ -71,7 +71,7 @@ jmcpy decompile world.json --split -o world
 | `jmcpy decompile <world.json> --split [group] [-o папка]` | Разложить код мира по файлам: каждый обработчик, функция и процесс в своём файле; `group` - файл на группу функций |
 | `jmcpy roundtrip <world.json> [--split]` | Проверить, что JSON → Python → JSON даёт тот же код |
 | `jmcpy optimize <world.json> [-o out.json]` | Убрать лишние блоки из готового JSON |
-| `jmcpy init [папка]` | Создать настройки редактора и файл `main.py` |
+| `jmcpy init [папка]` | Создать настройки редактора для папки с кодом |
 | `jmcpy update [--check]` | Обновить данные о действиях, событиях и значениях |
 
 Основные параметры `compile`:

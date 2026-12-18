@@ -6,7 +6,7 @@
     python -m jmcpy optimize world.json [-o out.json]       # оптимизировать готовый JSON
     python -m jmcpy roundtrip world.json [--split]           # JSON -> py -> JSON, сравнение по смыслу
     python -m jmcpy update [--check]                         # свежие данные действий/событий
-    python -m jmcpy init [папка]                             # новая папка: настройки редактора + main.py
+    python -m jmcpy init [папка]                             # настройки редактора для папки с кодом
 
 Коды выхода: 0 - успех, 1 - ошибка или расхождение (update --check: есть обновление),
 2 - неверные аргументы или ошибка update.
@@ -101,7 +101,7 @@ def _main(argv=None):
     u.add_argument("--check", action="store_true", help="только проверить (код выхода 1 - есть обновление)")
     u.add_argument("--assets", help="локальная копия justmc-assets вместо скачивания")
     u.add_argument("--loc", help="локальная копия justmc-localization вместо скачивания")
-    i = sub.add_parser("init", help="настройки редактора (Pylance, Ruff) для кода jmcpy и main.py в новой папке")
+    i = sub.add_parser("init", help="настройки редактора (Pylance, Ruff) для кода jmcpy")
     i.add_argument("folder", nargs="?", default=".")
     a = ap.parse_args(argv)
     if hasattr(sys.stdout, "reconfigure"):
@@ -115,16 +115,13 @@ def _main(argv=None):
             print(f"ошибка: {e}", file=sys.stderr)
             return 2
     if a.cmd == "init":
-        from .editor import STARTER, write_config
+        from .editor import write_config
         root = Path(a.folder)
         try:
             made = write_config(root)
         except ValueError as e:
             print(f"ошибка: {e}", file=sys.stderr)
             return 1
-        if not any(project_files(root)):
-            (root / "main.py").write_text(STARTER, encoding="utf-8")
-            made.append(root / "main.py")
         for p in made:
             print(f"записан {p}")
         if not made:
