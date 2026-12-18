@@ -34,7 +34,11 @@ CAT_LOC = {
 }
 
 
+_ENUM_INLINE = 6  # варианты аргумента в описании действия, если их не больше; иначе - ссылка на enums
+
+
 def doc_lines(m, key_prefix, act=None):
+    """Строки описания: название, описание, аргументы списком, id. Оформление - в docstring()."""
     ru = m.ru
     out = []
     name = ru.get(f"{key_prefix}.name")
@@ -44,24 +48,37 @@ def doc_lines(m, key_prefix, act=None):
     if desc:
         out.append(desc.replace("\\n", " "))
     if act is not None:
-        out.append(f"id: {act.id}")
+        if act.args:
+            out.append("Аргументы:")
         for g in act.args:
             an = ru.get(f"{key_prefix}.argument.{g.id}.name", "")
-            line = f"{g.id}: {an}".rstrip(": ")
-            if g.enum:
+            line = f"- `{g.id}`" + (f" - {an}" if an else "")
+            if g.enum and len(g.enum) <= _ENUM_INLINE:
                 parts = []
                 for e in g.enum:
                     en = ru.get(f"{key_prefix}.argument.{g.id}.enum.{e.lower()}.name")
-                    parts.append(f"{e} ({en})" if en else e)
-                line += " - " + ", ".join(parts)
+                    parts.append(f"`{e}`" + (f" ({en})" if en else ""))
+                line += ": " + ", ".join(parts)
+            elif g.enum:
+                line += f": `enums.{m.enum_arg_py.get(g.id, g.id)}`, вариантов: {len(g.enum)}"
             out.append(line)
+        out.append(f"id: `{act.id}`")
     return out
 
 
 def docstring(lines, indent):
+    """Описание для подсказок редактора. Редактор показывает его как Markdown: строки без пустой строки между
+    ними склеиваются в абзац, поэтому абзацы разделены пустой строкой, а пункты списка (`- `) идут подряд."""
+    lines = [ln for ln in lines if ln is not None]
     if not lines:
         return ""
-    body = "\n".join((indent + ln if ln else "") for ln in lines)
+    md = []
+    for ln in lines:
+        item = ln.startswith("- ")
+        if md and not (item and md[-1].startswith("- ")) and ln:
+            md.append("")
+        md.append(ln)
+    body = "\n".join((indent + ln if ln else "") for ln in md)
     body = body.replace("\\", "\\\\").replace('"""', '\\"\\"\\"')
     return f'{indent}"""\n{body}\n{indent}"""\n'
 
@@ -100,7 +117,7 @@ def method(a, m, indent):
         ret = "None"
     lines = doc_lines(m, f"action.{a.id}", a)
     if a.returns:
-        lines.append("Возвращает: " + ", ".join(a.returns))
+        lines.append("Возвращает: " + ", ".join(f"`{r}`" for r in a.returns))
     return (f"{indent}@staticmethod\n{indent}def {a.method}({', '.join(params)}) -> {ret}:\n"
             + docstring(lines, indent + "    ") + f"{indent}    ...\n\n")
 
@@ -150,7 +167,7 @@ def gen():
             gl.append("Группы (`" + cls + ".<группа>.`):")
             for g, ga in sorted(groups.items()):
                 title, _ = group_title(m, ga[0])
-                gl.append(f"  {g} - {title}")
+                gl.append(f"- `{g}` - {title}")
         out.append(docstring(gl, "    "))
         out.append("\n")
         for g, ga in sorted(groups.items()):
@@ -169,9 +186,9 @@ def gen():
         v = m.values[vid]
         ret = RET.get(v.get("type"), "Any")
         sel = "select: _d._Selection | None = None" if v.get("selector") is not None else ""
-        lines = doc_lines(m, f"game_value.{vid}") + [f"id: {vid}"]
+        lines = doc_lines(m, f"game_value.{vid}") + [f"id: `{vid}`"]
         if v.get("worksWith"):
-            lines.append("работает с: " + ", ".join(v["worksWith"]))
+            lines.append("Работает с: " + ", ".join(v["worksWith"]))
         return (f"{indent}@staticmethod\n{indent}def {method_name(vid)}({sel}) -> {ret}:\n"
                 + docstring(lines, indent + "    ") + f"{indent}    ...\n\n")
 
@@ -189,7 +206,7 @@ def gen():
           "Группы (`value.<группа>.`):"]
     for g, ids in sorted(m.value_groups.items()):
         cat = m.values[next(iter(ids.values()))]["category"]
-        gl.append(f"  {g} - {m.ru.get(f'menu.game_values.{cat}.title', cat)}")
+        gl.append(f"- `{g}` - {m.ru.get(f'menu.game_values.{cat}.title', cat)}")
     gl.append("Значение, которого нет в данных: value(\"id\", select=\"default\").")
     out.append(docstring(gl, "    "))
     out.append("    def __new__(cls, game_value_id: str, select: _d._Selection | None = \"default\") -> Any: ...\n\n")
@@ -203,9 +220,9 @@ def gen():
     # ---- события ----
     def event_attr(py, eid, indent):
         e = m.events[eid]
-        lines = doc_lines(m, f"trigger.{eid}") + [f"id: {eid}"]
+        lines = doc_lines(m, f"trigger.{eid}") + [f"id: `{eid}`"]
         if e.get("cancellable"):
-            lines.append("можно отменить (world.cancel_event())")
+            lines.append("Отменяемое: `world.cancel_event()`")
         return f"{indent}{py}: Final = _d._Event({eid!r})\n" + docstring(lines, indent)
 
     for cat, ids in sorted(m.event_groups.items()):
@@ -219,7 +236,7 @@ def gen():
     gl = ["События: @event.player_join или по группам @event.player.join; с настройками @event.player_join(position=3).",
           "Группы:"]
     for cat in sorted(m.event_groups):
-        gl.append(f"  {cat} - {m.ru.get(f'category.{cat}_event.name', cat)}")
+        gl.append(f"- `{cat}` - {m.ru.get(f'category.{cat}_event.name', cat)}")
     out.append(docstring(gl, "    "))
     out.append("\n")
     for cat in sorted(m.event_groups):
@@ -239,9 +256,9 @@ def gen():
             if an:
                 break
         users = [a.id for a in m.actions.values() if any(g.enum and method_name(g.id) == py for g in a.args)]
-        out.append(docstring([x for x in (an,) if x] + [f"{py}=enums.{py}.<ВАРИАНТ> (или строкой)",
-                                                         "аргумент у: " + ", ".join(users[:12])
-                                                         + (" ..." if len(users) > 12 else "")], "    "))
+        out.append(docstring([x for x in (an,) if x] + [f"`{py}=enums.{py}.<ВАРИАНТ>` или строкой",
+                                                         "Используется в: " + ", ".join(f"`{u}`" for u in users[:12])
+                                                         + (" и других" if len(users) > 12 else "")], "    "))
         out.append("\n")
         for e, aid in vals.items():
             act = m.actions[aid]
