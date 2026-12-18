@@ -80,6 +80,92 @@ class _ScopeAttrs(ast.NodeTransformer):
         return n
 
 
+class _Aliases(ast.NodeTransformer):
+    """Объявление с другим именем: `kills: game["%player%_kills"]` - дальше `kills` значит game["%player%_kills"].
+    Вверху файла - для всего файла, в функции - для этой функции; параметр функции закрывает имя файла."""
+
+    def __init__(self, filename):
+        self.filename = filename
+        self.stack: list[dict] = []
+
+    @staticmethod
+    def alias_of(s):
+        """AnnAssign `имя: game["настоящее имя"]` -> выражение game[...] или None."""
+        a = getattr(s, "annotation", None)
+        if isinstance(s, ast.AnnAssign) and isinstance(s.target, ast.Name) and isinstance(a, ast.Subscript) \
+                and isinstance(a.value, ast.Name) and a.value.id in SCOPES \
+                and (isinstance(a.slice, ast.JoinedStr)
+                     or isinstance(a.slice, ast.Constant) and isinstance(a.slice.value, str)):
+            return a
+        return None
+
+    def collect(self, body: list, into: dict, top=False) -> list:
+        """Убрать объявления-псевдонимы из body (и вложенных блоков, кроме def), записать в into."""
+        out = []
+        for st in body:
+            a = self.alias_of(st)
+            if a is not None:
+                into[st.target.id] = a
+                if st.value is not None:  # x: game["имя"] = 5
+                    out.append(ast.copy_location(ast.Assign(targets=[ast.Name(st.target.id, ast.Store())],
+                                                            value=st.value), st))
+                continue
+            if not top and not isinstance(st, (ast.FunctionDef, ast.ClassDef)):
+                for f in ("body", "orelse", "finalbody"):
+                    sub = getattr(st, f, None)
+                    if isinstance(sub, list) and sub:
+                        setattr(st, f, self.collect(sub, into) or [ast.copy_location(ast.Pass(), st)])
+            out.append(st)
+        return out
+
+    def run(self, tree):
+        aliases: dict = {}
+        tree.body = self.collect(tree.body, aliases, top=True)
+        for st in tree.body:  # короткое имя не должно совпадать с функцией, классом или постоянной
+            names = [st.name] if isinstance(st, (ast.FunctionDef, ast.ClassDef)) else \
+                [t.id for t in getattr(st, "targets", []) if isinstance(t, ast.Name)]
+            for nm in names:
+                if nm in aliases:
+                    raise CompileError(f"{nm}: имя уже объявлено как переменная {ast.unparse(aliases[nm])}", st,
+                                       self.filename)
+        self.stack = [aliases]
+        return self.visit(tree)
+
+    def visit_FunctionDef(self, n):
+        if any(isinstance(d, ast.Name) and d.id == "compile_time" for d in n.decorator_list):
+            return n  # обычный Python при сборке: имена в нём - имена Python
+        own: dict = {}
+        n.body = self.collect(n.body, own) or [ast.copy_location(ast.Pass(), n)]
+        params = {a.arg for a in n.args.posonlyargs + n.args.args + n.args.kwonlyargs}
+        clash = params & set(own)
+        if clash:
+            raise CompileError(f"{next(iter(clash))}: имя параметра нельзя объявить другой переменной", n,
+                               self.filename)
+        redecl = {st.target.id for st in ast.walk(n) if isinstance(st, ast.AnnAssign)
+                  and isinstance(st.target, ast.Name) and self.alias_of(st) is None
+                  and (isinstance(st.annotation, ast.Name) and st.annotation.id in SCOPES
+                       or isinstance(st.annotation, ast.Subscript) and isinstance(st.annotation.value, ast.Name)
+                       and st.annotation.value.id in SCOPES)}  # x: local в функции закрывает имя файла
+        active = {k: v for k, v in self.stack[-1].items() if k not in params and k not in redecl}
+        active.update(own)
+        self.stack.append(active)
+        n.args = self.visit(n.args)  # значения по умолчанию - в области файла
+        n.body = [self.visit(x) for x in n.body]
+        self.stack.pop()
+        return n
+
+    def visit_Name(self, n):
+        a = self.stack[-1].get(n.id) if self.stack else None
+        if a is None:
+            return n
+        import copy
+        new = copy.deepcopy(a)
+        new.ctx = n.ctx
+        for x in ast.walk(new):
+            ast.copy_location(x, n)
+        return new
+
+
 _SIGS: dict = {}
 
 
@@ -191,7 +277,7 @@ class Compiler:
         self.src = source
         self.src_lines = source.splitlines(keepends=True)
         self.filename = filename
-        self.tree = _ScopeAttrs().visit(ast.parse(source, filename))
+        self.tree = _Aliases(filename).run(_ScopeAttrs().visit(ast.parse(source, filename)))
         self.parsing = "plain"
         self.decl: dict[str, str] = {}
         self.local_decl: dict[str, str] = {}

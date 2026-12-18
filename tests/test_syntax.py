@@ -632,6 +632,59 @@ def test_scope_attrs_and_return_types():
     assert diff(normalize(compile_source(out)), normalize(d)) is None
 
 
+def test_aliases():
+    # объявление с другим именем: kills: game["%player%_kills"]
+    a = compile_source("""from jmcpy import *
+kills: game["%player%_kills"]
+teamId: local
+score: game[f"team{teamId}$score"]
+@event.player_join
+def j():
+    tmp: local["временное имя"] = 1
+    kills += 1
+    if kills > 3:
+        player.send_message(f"{kills} {score} {tmp}")
+    score = [1]
+def f(kills: number):
+    player.send_message(f"{kills}")
+def g():
+    kills: local
+    kills = 2
+""")
+    b = compile_source("""from jmcpy import *
+teamId: local
+@event.player_join
+def j():
+    local["временное имя"] = 1
+    game["%player%_kills"] += 1
+    if game["%player%_kills"] > 3:
+        player.send_message(f"{game['%player%_kills']} {game[f'team{teamId}$score']} {local['временное имя']}")
+    game[f"team{teamId}$score"] = [1]
+def f(kills: number):
+    player.send_message(f"{kills}")
+def g():
+    local["kills"] = 2
+""")
+    assert diff(normalize(a), normalize(b)) is None
+    try:
+        compile_source("from jmcpy import *\ndef f(x: number):\n    x: game['y']\n    x = 1\n")
+        raise AssertionError("параметр и псевдоним с одним именем должны давать ошибку")
+    except CompileError:
+        pass
+    for bad in ('from jmcpy import *\nk: game["a b"]\ndef k():\n    pass\n',
+                'from jmcpy import *\nk: game["a b"]\nk = 5\n'):
+        try:
+            compile_source(bad)
+            raise AssertionError("короткое имя совпало с функцией или постоянной без ошибки")
+        except CompileError:
+            pass
+    # декомпилятор заводит объявления для повторяющихся имён
+    out = decompile(b)
+    assert "kills_2: game['%player%_kills']" in out and "score: game[f'team{local.teamId}$score']" in out, out
+    assert "kills_2 += 1" in out, out  # имя kills уже занято
+    assert diff(normalize(compile_source(out)), normalize(b)) is None
+
+
 if __name__ == "__main__":
     for name, fn in list(globals().items()):
         if name.startswith("test_") and callable(fn):

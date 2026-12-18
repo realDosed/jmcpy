@@ -1665,11 +1665,7 @@ def decompile(data: dict, trust_source=False) -> str:
     files, data = source_of(data, trust_source)
     if files and len(files) == 1:
         return next(iter(files.values()))
-    d = Decompiler(data)
-    out = d.run()
-    if d.inferred and not _same({"main.py": out}, data):
-        out = Decompiler(data, return_types=False).run()
-    return out
+    return _best(data, lambda d: {"main.py": d.run()})["main.py"]
 
 
 def decompile_split(data: dict, trust_source=False) -> dict[str, str]:
@@ -1680,11 +1676,119 @@ def decompile_split(data: dict, trust_source=False) -> dict[str, str]:
     files, data = source_of(data, trust_source)
     if files:
         return files
+    return _best(data, lambda d: d.run_split())
+
+
+def _best(data, run) -> dict[str, str]:
+    """Перевод с удобствами (тип результата функций, короткие имена переменных), если он собирается в тот же
+    мир; иначе - без них. Удобства проверяются сборкой: оба зависят от разбора всего файла."""
     d = Decompiler(data)
-    out = d.run_split()
-    if d.inferred and not _same(out, data):
-        out = Decompiler(data, return_types=False).run_split()
-    return out
+    plain = run(d)
+    nice = {k: alias_vars(v) for k, v in plain.items()}
+    if nice == plain and not d.inferred:
+        return plain
+    if _same(nice, data):
+        return nice
+    if nice != plain and (not d.inferred or _same(plain, data)):
+        return plain
+    return run(Decompiler(data, return_types=False))
+
+
+_ALIAS_MIN = 2  # имя в скобках, которое встречается в файле столько раз, получает объявление
+
+
+def _alias_base(expr) -> str | None:
+    """Короткое имя по имени переменной: последняя часть ("team{n}$score" -> score)."""
+    if isinstance(expr, ast.JoinedStr):
+        text = " ".join(v.value for v in expr.values if isinstance(v, ast.Constant))
+    else:
+        text = expr.value
+    parts = [x.strip("_") for x in re.split(r"\W+", re.sub(r"%\w+%|%\w+\([^)]*\)", " ", text))]
+    parts = [x for x in parts if x]
+    if not parts:  # имя только из плейсхолдеров и вставок - короткому имени не из чего взяться
+        return None
+    base = parts[-1] if not parts[-1].isdigit() else "_".join(parts)
+    return "v_" + base if base[0].isdigit() else base
+
+
+def alias_vars(src: str) -> str:
+    """game[f"team{n}$score"], встреченное в файле не меньше _ALIAS_MIN раз, -> объявление вверху
+    файла `score: game[f"team{n}$score"]` и короткое имя в коде. Сборка подставляет запись
+    обратно на место имени, поэтому смысл тот же."""
+    import builtins
+    import io
+    import tokenize
+    try:
+        toks = list(tokenize.generate_tokens(io.StringIO(src).readline))
+        tree = ast.parse(src)
+    except (SyntaxError, tokenize.TokenError):
+        return src
+    first = next((n for n in tree.body if isinstance(n, (ast.FunctionDef, ast.ClassDef))), None)
+    if first is None:
+        return src
+    lines = src.splitlines(keepends=True)
+    offs = [0]
+    for ln in lines:
+        offs.append(offs[-1] + len(ln))
+
+    def pos(rc):
+        return offs[rc[0] - 1] + rc[1]
+
+    uses: dict[tuple, list] = defaultdict(list)  # (область, разбор имени) -> [(начало, конец, текст имени, expr)]
+    for k in range(len(toks) - 1):
+        a, b = toks[k], toks[k + 1]
+        if not (a.type == tokenize.NAME and a.string in SCOPES and b.type == tokenize.OP and b.string == "["
+                and not (k and toks[k - 1].string == ".")):
+            continue
+        depth, m = 0, k + 1
+        while m < len(toks):
+            if toks[m].type == tokenize.OP and toks[m].string in "[]":
+                depth += 1 if toks[m].string == "[" else -1
+                if depth == 0:
+                    break
+            m += 1
+        if m >= len(toks):
+            continue
+        inner = src[pos(b.end):pos(toks[m].start)]
+        try:
+            expr = ast.parse(inner.strip(), mode="eval").body
+        except SyntaxError:
+            continue
+        if not (isinstance(expr, ast.JoinedStr) or isinstance(expr, ast.Constant) and isinstance(expr.value, str)):
+            continue
+        uses[(a.string, ast.dump(expr))].append((pos(a.start), pos(toks[m].end), inner.strip(), expr))
+    uses = {k: v for k, v in uses.items() if len(v) >= _ALIAS_MIN}
+    if not uses:
+        return src
+    from . import dsl
+    taken = {t.string for t in toks if t.type == tokenize.NAME} | set(dir(builtins)) | set(dir(dsl)) \
+        | RESERVED | set(SCOPES)
+    decls, spans = [], []
+    for (scope, _), spots in sorted(uses.items(), key=lambda kv: kv[1][0][0]):
+        base = _alias_base(spots[0][3])
+        if base is None:
+            continue
+        alias, n = base, 1
+        while (not py_ident(alias) or alias in taken) and n < 100:
+            n += 1
+            alias = f"{base}_{n}"
+        if not py_ident(alias) or alias in taken:
+            continue
+        taken.add(alias)
+        decls.append(f"{alias}: {scope}[{spots[0][2]}]")
+        spans += [(st, en, alias) for st, en, _, _ in spots]
+    keep, end = [], -1
+    for st, en, alias in sorted(spans, key=lambda x: (x[0], -x[1])):  # вложенное в заменённое - не трогать
+        if st >= end:
+            keep.append((st, en, alias))
+            end = en
+    out = src
+    for st, en, alias in reversed(keep):
+        out = out[:st] + alias + out[en:]
+    at = (first.decorator_list[0].lineno if first.decorator_list else first.lineno) - 1
+    shift = sum(en - st - len(alias) for st, en, alias in keep if st < offs[at])
+    cut = offs[at] - shift
+    return out[:cut].rstrip("\n") + "\n" + "\n".join(decls) + "\n\n\n" + out[cut:]
 
 
 def _same(files: dict[str, str], data: dict) -> bool:

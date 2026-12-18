@@ -40,7 +40,7 @@ jmcpy = ["data/*.json"]
 # Примеры - код jmcpy: обычные проверки Python на нём не годятся (см. jmcpy/editor.py, `jmcpy init`)
 [tool.pyright]
 executionEnvironments = [
-  { root = "examples", extraPaths = ["."], reportInvalidTypeForm = "none", reportUndefinedVariable = "none", reportUnboundVariable = "none", reportPossiblyUnboundVariable = "none", reportAttributeAccessIssue = "none", reportGeneralTypeIssues = "none", reportCallIssue = "none", reportArgumentType = "none", reportAssignmentType = "none", reportOperatorIssue = "none", reportIndexIssue = "none", reportRedeclaration = "none", reportOptionalMemberAccess = "none", reportCallInDefaultInitializer = "none" },
+  { root = "examples", extraPaths = ["."], reportInvalidTypeForm = "none", reportUndefinedVariable = "none", reportUnboundVariable = "none", reportPossiblyUnboundVariable = "none", reportAttributeAccessIssue = "none", reportGeneralTypeIssues = "none", reportCallIssue = "none", reportArgumentType = "none", reportAssignmentType = "none", reportOperatorIssue = "none", reportIndexIssue = "none", reportInvalidTypeArguments = "none", reportRedeclaration = "none", reportOptionalMemberAccess = "none", reportCallInDefaultInitializer = "none" },
   { root = "." },
 ]
 

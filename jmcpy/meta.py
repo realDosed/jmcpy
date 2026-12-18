@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import json
 import keyword
+import unicodedata
 from dataclasses import dataclass, field
 from functools import lru_cache
 from pathlib import Path
@@ -52,7 +53,9 @@ RESERVED_GLOBAL = RESERVED | set(CLASSES) | {"value", "target"} | CONSTRUCTORS |
 
 
 def py_ident(name: str) -> bool:
-    return name.isidentifier() and not keyword.iskeyword(name)
+    """Имя, которое Python прочитает как есть: идентификатор, не слово языка и не меняется при NFKC
+    (Python приводит имена к NFKC: широкая `ｘ` стала бы `x` - другой переменной)."""
+    return name.isidentifier() and not keyword.iskeyword(name) and unicodedata.normalize("NFKC", name) == name
 
 
 def method_name(s: str) -> str:

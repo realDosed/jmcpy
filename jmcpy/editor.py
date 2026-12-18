@@ -21,6 +21,7 @@ PYRIGHT_OFF = [
     "reportAssignmentType",
     "reportOperatorIssue",
     "reportIndexIssue",
+    "reportInvalidTypeArguments",
     "reportRedeclaration",
     "reportOptionalMemberAccess",
     "reportCallInDefaultInitializer",  # param(...) в параметрах

@@ -252,23 +252,33 @@ def param(default: Any = ..., *, required: bool | None = None, slot: int | None 
 
 # ---------- переменные ----------
 
-class _Scope:
-    def __init__(self, scope: str):
-        self.scope = scope
+class _ScopeMeta(type):
+    """Область переменных - и тип (`x: game`), и запись по имени (`game["x"]`, `game.x`)."""
 
-    def __getitem__(self, name: str) -> Any: ...
+    def __getitem__(cls, name: Any) -> Any: ...
 
-    def __setitem__(self, name: str, value: Any) -> None: ...
+    def __setitem__(cls, name: str, value: Any) -> None: ...
+
+    def __getattr__(cls, name: str) -> Any: ...
+
+    def __setattr__(cls, name: str, value: Any) -> None: ...
 
 
-line = _Scope("line")
-"""Строчные переменные: line["имя %player%"]. Имя-идентификатор без объявления уже строчное: x = 1."""
-local = _Scope("local")
-"""Локальные переменные: local["x"] или объявление `x: local` в начале файла."""
-game = _Scope("game")
-"""Игровые переменные: game["x"] или объявление `x: game` в начале файла."""
-save = _Scope("save")
-"""Сохранённые переменные: save["x"] или объявление `x: save` в начале файла."""
+class line(metaclass=_ScopeMeta):
+    """Строчная переменная. Имя-идентификатор без объявления уже строчное: x = 1.
+    Другое имя: line["имя %player%"]; объявление с другим именем: tmp: line["временное имя"]."""
+
+
+class local(metaclass=_ScopeMeta):
+    """Локальная переменная: local.x, local["имя %player%"] или объявление `x: local`."""
+
+
+class game(metaclass=_ScopeMeta):
+    """Игровая переменная: game.x, game["%player%_kills"] или объявление `x: game`."""
+
+
+class save(metaclass=_ScopeMeta):
+    """Сохраняемая переменная: save.x, save["монеты %player%"] или объявление `x: save`."""
 
 
 # ---------- обработчики ----------
