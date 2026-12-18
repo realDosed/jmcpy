@@ -29,10 +29,10 @@
 **Отправить веб-запрос** - Отправляет веб-запрос с выбранным методом и телом на выбранный URL.
 
 ```python
-world.send_web_request("Привет")
+world.web.send_web_request("Привет")
 ```
 
-Другие формы записи: `world.web.send_web_request` · `action("game_send_web_request", ...)`.
+Другие формы записи: `world.send_web_request` (краткая) · `action("game_send_web_request", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -53,10 +53,10 @@ world.send_web_request("Привет")
 - Работает с: Активируемыми блоками
 
 ```python
-world.set_block_powered(location(0, 64, 0))
+world.block.set_block_powered(location(0, 64, 0))
 ```
 
-Другие формы записи: `world.block.set_block_powered` · `action("game_set_block_powered", ...)`.
+Другие формы записи: `world.set_block_powered` (краткая) · `action("game_set_block_powered", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -68,10 +68,10 @@ world.set_block_powered(location(0, 64, 0))
 **Вызвать случайный тик блока** - Вызывает случайный тик на выбранном местоположении.
 
 ```python
-world.random_tick_block(location(0, 64, 0))
+world.block.random_tick_block(location(0, 64, 0))
 ```
 
-Другие формы записи: `world.block.random_tick_block` · `action("game_random_tick_block", ...)`.
+Другие формы записи: `world.random_tick_block` (краткая) · `action("game_random_tick_block", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -83,10 +83,10 @@ world.random_tick_block(location(0, 64, 0))
 **Заменить блоки в регионе** - Заменяет одни блоки на другие в выбранном регионе.
 
 ```python
-world.replace_blocks_in_region(block("minecraft:stone"), block("minecraft:stone"))
+world.block.replace_blocks_in_region(block("minecraft:stone"), block("minecraft:stone"))
 ```
 
-Другие формы записи: `world.block.replace_blocks_in_region` · `action("game_replace_blocks_in_region", ...)`.
+Другие формы записи: `world.replace_blocks_in_region` (краткая) · `action("game_replace_blocks_in_region", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -102,10 +102,10 @@ world.replace_blocks_in_region(block("minecraft:stone"), block("minecraft:stone"
 - Работает с: Любыми контейнерами
 
 ```python
-world.replace_container_items(item("stone"), item("stone"))
+world.block.replace_container_items(item("stone"), item("stone"))
 ```
 
-Другие формы записи: `world.block.replace_container_items` · `action("game_replace_container_items", ...)`.
+Другие формы записи: `world.replace_container_items` (краткая) · `action("game_replace_container_items", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -121,10 +121,10 @@ world.replace_container_items(item("stone"), item("stone"))
 - Работает с: Любыми контейнерами
 
 ```python
-world.fill_container(location(0, 64, 0))
+world.block.fill_container(location(0, 64, 0))
 ```
 
-Другие формы записи: `world.block.fill_container` · `action("game_fill_container", ...)`.
+Другие формы записи: `world.fill_container` (краткая) · `action("game_fill_container", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -136,10 +136,10 @@ world.fill_container(location(0, 64, 0))
 **Клонировать блоки региона** - Клонирует регион на выбранное местоположение.
 
 ```python
-world.clone_region(location(0, 64, 0))
+world.block.clone_region(location(0, 64, 0))
 ```
 
-Другие формы записи: `world.block.clone_region` · `action("game_clone_region", ...)`.
+Другие формы записи: `world.clone_region` (краткая) · `action("game_clone_region", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -155,10 +155,10 @@ world.clone_region(location(0, 64, 0))
 **Обновить смежные блоки** - Обновляет соседние блоки вокруг указанного местоположения, если блок в нём не является воздухом. Сам блок в местоположении не обновляется, но может обновиться от соседних.
 
 ```python
-world.update_block(location(0, 64, 0))
+world.block.update_block(location(0, 64, 0))
 ```
 
-Другие формы записи: `world.block.update_block` · `action("game_update_block", ...)`.
+Другие формы записи: `world.update_block` (краткая) · `action("game_update_block", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -171,10 +171,10 @@ world.update_block(location(0, 64, 0))
 - Работает с: Любыми контейнерами
 
 ```python
-world.clear_container(location(0, 64, 0))
+world.block.clear_container(location(0, 64, 0))
 ```
 
-Другие формы записи: `world.block.clear_container` · `action("game_clear_container", ...)`.
+Другие формы записи: `world.clear_container` (краткая) · `action("game_clear_container", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -187,10 +187,10 @@ world.clear_container(location(0, 64, 0))
 - Работает с: Любыми контейнерами
 
 ```python
-world.clear_container_items(location(0, 64, 0))
+world.block.clear_container_items(location(0, 64, 0))
 ```
 
-Другие формы записи: `world.block.clear_container_items` · `action("game_clear_container_items", ...)`.
+Другие формы записи: `world.clear_container_items` (краткая) · `action("game_clear_container_items", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -202,10 +202,10 @@ world.clear_container_items(location(0, 64, 0))
 **Очистить регион** - Удаляет все блоки в регионе.
 
 ```python
-world.clear_region(location(0, 64, 0))
+world.block.clear_region(location(0, 64, 0))
 ```
 
-Другие формы записи: `world.block.clear_region` · `action("game_clear_region", ...)`.
+Другие формы записи: `world.clear_region` (краткая) · `action("game_clear_region", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -219,10 +219,10 @@ world.clear_region(location(0, 64, 0))
 - Работает с: Блоками-сущностями (сундуки, таблички, бочки и т.д.)
 
 ```python
-x = world.get_tile_block_custom_tags(location(0, 64, 0))
+x = world.block.get_tile_block_custom_tags(location(0, 64, 0))
 ```
 
-Другие формы записи: `world.block.get_tile_block_custom_tags` · `action("game_get_tile_block_custom_tags", ...)`.
+Другие формы записи: `world.get_tile_block_custom_tags` (краткая) · `action("game_get_tile_block_custom_tags", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -234,10 +234,10 @@ x = world.get_tile_block_custom_tags(location(0, 64, 0))
 **Получить кастомные теги чанка** - Получает кастомные теги чанка и присваивает результат к переменной.
 
 ```python
-x = world.chunk_get_custom_tags(location(0, 64, 0))
+x = world.block.chunk_get_custom_tags(location(0, 64, 0))
 ```
 
-Другие формы записи: `world.block.chunk_get_custom_tags` · `action("game_chunk_get_custom_tags", ...)`.
+Другие формы записи: `world.chunk_get_custom_tags` (краткая) · `action("game_chunk_get_custom_tags", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -249,10 +249,10 @@ x = world.chunk_get_custom_tags(location(0, 64, 0))
 **Получить кастомный тег чанка** - Получает кастомный тег чанка и присваивает результат к переменной.
 
 ```python
-x = world.chunk_get_custom_tag(location(0, 64, 0))
+x = world.block.chunk_get_custom_tag(location(0, 64, 0))
 ```
 
-Другие формы записи: `world.block.chunk_get_custom_tag` · `action("game_chunk_get_custom_tag", ...)`.
+Другие формы записи: `world.chunk_get_custom_tag` (краткая) · `action("game_chunk_get_custom_tag", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -268,10 +268,10 @@ x = world.chunk_get_custom_tag(location(0, 64, 0))
 - Работает с: Скалк-катализаторами
 
 ```python
-world.bloom_skulk_catalyst(location(0, 64, 0))
+world.block.bloom_skulk_catalyst(location(0, 64, 0))
 ```
 
-Другие формы записи: `world.block.bloom_skulk_catalyst` · `action("game_bloom_skulk_catalyst", ...)`.
+Другие формы записи: `world.bloom_skulk_catalyst` (краткая) · `action("game_bloom_skulk_catalyst", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -284,10 +284,10 @@ world.bloom_skulk_catalyst(location(0, 64, 0))
 **Сломать блок** - Разрушает блоки на указанных местоположениях, как если бы это сделал игрок в режиме выживания нужным инструментом.
 
 ```python
-world.break_block(location(0, 64, 0), location(0, 64, 0))
+world.block.break_block(location(0, 64, 0), location(0, 64, 0))
 ```
 
-Другие формы записи: `world.block.break_block` · `action("game_break_block", ...)`.
+Другие формы записи: `world.break_block` (краткая) · `action("game_break_block", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -300,10 +300,10 @@ world.break_block(location(0, 64, 0), location(0, 64, 0))
 **Создать дерево** - Создаёт дерево на выбранном местоположении.
 
 ```python
-world.generate_tree(location(0, 64, 0))
+world.block.generate_tree(location(0, 64, 0))
 ```
 
-Другие формы записи: `world.block.generate_tree` · `action("game_generate_tree", ...)`.
+Другие формы записи: `world.generate_tree` (краткая) · `action("game_generate_tree", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -317,10 +317,10 @@ world.generate_tree(location(0, 64, 0))
 - Работает с: Блоками-сущностями (сундуки, таблички, бочки и т.д.)
 
 ```python
-world.remove_tile_block_custom_tags(location(0, 64, 0))
+world.block.remove_tile_block_custom_tags(location(0, 64, 0))
 ```
 
-Другие формы записи: `world.block.remove_tile_block_custom_tags` · `action("game_remove_tile_block_custom_tags", ...)`.
+Другие формы записи: `world.remove_tile_block_custom_tags` (краткая) · `action("game_remove_tile_block_custom_tags", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -331,10 +331,10 @@ world.remove_tile_block_custom_tags(location(0, 64, 0))
 **Удалить кастомные теги чанка** - Удаляет все кастомные теги чанка.
 
 ```python
-world.chunk_remove_custom_tags(location(0, 64, 0))
+world.block.chunk_remove_custom_tags(location(0, 64, 0))
 ```
 
-Другие формы записи: `world.block.chunk_remove_custom_tags` · `action("game_chunk_remove_custom_tags", ...)`.
+Другие формы записи: `world.chunk_remove_custom_tags` (краткая) · `action("game_chunk_remove_custom_tags", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -347,10 +347,10 @@ world.chunk_remove_custom_tags(location(0, 64, 0))
 - Работает с: Блоками-сущностями (сундуки, таблички, бочки и т.д.)
 
 ```python
-world.remove_tile_block_custom_tag(location(0, 64, 0))
+world.block.remove_tile_block_custom_tag(location(0, 64, 0))
 ```
 
-Другие формы записи: `world.block.remove_tile_block_custom_tag` · `action("game_remove_tile_block_custom_tag", ...)`.
+Другие формы записи: `world.remove_tile_block_custom_tag` (краткая) · `action("game_remove_tile_block_custom_tag", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -362,10 +362,10 @@ world.remove_tile_block_custom_tag(location(0, 64, 0))
 **Удалить кастомный тег чанка** - Удаляет указанные кастомные теги чанка.
 
 ```python
-world.chunk_remove_custom_tag(location(0, 64, 0))
+world.block.chunk_remove_custom_tag(location(0, 64, 0))
 ```
 
-Другие формы записи: `world.block.chunk_remove_custom_tag` · `action("game_chunk_remove_custom_tag", ...)`.
+Другие формы записи: `world.chunk_remove_custom_tag` (краткая) · `action("game_chunk_remove_custom_tag", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -379,10 +379,10 @@ world.chunk_remove_custom_tag(location(0, 64, 0))
 - Работает с: Любыми контейнерами
 
 ```python
-world.remove_container_items(location(0, 64, 0))
+world.block.remove_container_items(location(0, 64, 0))
 ```
 
-Другие формы записи: `world.block.remove_container_items` · `action("game_remove_container_items", ...)`.
+Другие формы записи: `world.remove_container_items` (краткая) · `action("game_remove_container_items", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -394,10 +394,10 @@ world.remove_container_items(location(0, 64, 0))
 **Удобрить блок** - Удобряет блок на выбранном местоположении.
 
 ```python
-world.bone_meal_block(location(0, 64, 0))
+world.block.bone_meal_block(location(0, 64, 0))
 ```
 
-Другие формы записи: `world.block.bone_meal_block` · `action("game_bone_meal_block", ...)`.
+Другие формы записи: `world.bone_meal_block` (краткая) · `action("game_bone_meal_block", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -412,10 +412,10 @@ world.bone_meal_block(location(0, 64, 0))
 - Работает с: Блоками-сущностями
 
 ```python
-world.set_block_nbt(location(0, 64, 0))
+world.block.set_block_nbt(location(0, 64, 0))
 ```
 
-Другие формы записи: `world.block.set_block_nbt` · `action("game_set_block_nbt", ...)`.
+Другие формы записи: `world.set_block_nbt` (краткая) · `action("game_set_block_nbt", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -428,10 +428,10 @@ world.set_block_nbt(location(0, 64, 0))
 **Установить блок** - Устанавливает выбранный тип блока на выбранных местоположениях.
 
 ```python
-world.set_block(block("minecraft:stone"))
+world.block.set_block(block("minecraft:stone"))
 ```
 
-Другие формы записи: `world.block.set_block` · `action("game_set_block", ...)`.
+Другие формы записи: `world.set_block` (краткая) · `action("game_set_block", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -444,10 +444,10 @@ world.set_block(block("minecraft:stone"))
 **Установить блоки в регионе** - Устанавливает выбранный тип блока на весь выбранный регион.
 
 ```python
-world.set_region(block("minecraft:stone"))
+world.block.set_region(block("minecraft:stone"))
 ```
 
-Другие формы записи: `world.block.set_region` · `action("game_set_region", ...)`.
+Другие формы записи: `world.set_region` (краткая) · `action("game_set_region", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -462,10 +462,10 @@ world.set_region(block("minecraft:stone"))
 - Работает с: Высушенными гастами
 
 ```python
-world.set_dried_ghast_hydration(location(0, 64, 0))
+world.block.set_dried_ghast_hydration(location(0, 64, 0))
 ```
 
-Другие формы записи: `world.block.set_dried_ghast_hydration` · `action("game_set_dried_ghast_hydration", ...)`.
+Другие формы записи: `world.set_dried_ghast_hydration` (краткая) · `action("game_set_dried_ghast_hydration", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -479,10 +479,10 @@ world.set_dried_ghast_hydration(location(0, 64, 0))
 - Работает с: Любыми блоками, которые могут иметь возраст
 
 ```python
-world.set_age(location(0, 64, 0))
+world.block.set_age(location(0, 64, 0))
 ```
 
-Другие формы записи: `world.block.set_age` · `action("game_set_age", ...)`.
+Другие формы записи: `world.set_age` (краткая) · `action("game_set_age", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -496,10 +496,10 @@ world.set_age(location(0, 64, 0))
 - Работает с: Табличками
 
 ```python
-world.set_sign_waxed(location(0, 64, 0))
+world.block.set_sign_waxed(location(0, 64, 0))
 ```
 
-Другие формы записи: `world.block.set_sign_waxed` · `action("game_set_sign_waxed", ...)`.
+Другие формы записи: `world.set_sign_waxed` (краткая) · `action("game_set_sign_waxed", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -513,10 +513,10 @@ world.set_sign_waxed(location(0, 64, 0))
 - Работает с: Плавильнями, Печами, Коптильнями
 
 ```python
-world.set_furnace_cook_time(location(0, 64, 0))
+world.block.set_furnace_cook_time(location(0, 64, 0))
 ```
 
-Другие формы записи: `world.block.set_furnace_cook_time` · `action("game_set_furnace_cook_time", ...)`.
+Другие формы записи: `world.set_furnace_cook_time` (краткая) · `action("game_set_furnace_cook_time", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -532,10 +532,10 @@ world.set_furnace_cook_time(location(0, 64, 0))
 - Работает с: Сокровищницами
 
 ```python
-world.set_vault_next_state_update_time(location(0, 64, 0))
+world.block.set_vault_next_state_update_time(location(0, 64, 0))
 ```
 
-Другие формы записи: `world.block.set_vault_next_state_update_time` · `action("game_set_vault_next_state_update_time", ...)`.
+Другие формы записи: `world.set_vault_next_state_update_time` (краткая) · `action("game_set_vault_next_state_update_time", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -549,10 +549,10 @@ world.set_vault_next_state_update_time(location(0, 64, 0))
 - Работает с: Головами игроков
 
 ```python
-world.set_player_head(location(0, 64, 0))
+world.block.set_player_head(location(0, 64, 0))
 ```
 
-Другие формы записи: `world.block.set_player_head` · `action("game_set_player_head", ...)`.
+Другие формы записи: `world.set_player_head` (краткая) · `action("game_set_player_head", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -567,10 +567,10 @@ world.set_player_head(location(0, 64, 0))
 - Работает с: Любыми контейнерами
 
 ```python
-world.set_container_name(location(0, 64, 0))
+world.block.set_container_name(location(0, 64, 0))
 ```
 
-Другие формы записи: `world.block.set_container_name` · `action("game_set_container_name", ...)`.
+Другие формы записи: `world.set_container_name` (краткая) · `action("game_set_container_name", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -584,10 +584,10 @@ world.set_container_name(location(0, 64, 0))
 - Работает с: Блоками-сущностями (сундуки, таблички, бочки и т.д.)
 
 ```python
-world.set_tile_block_custom_tag(location(0, 64, 0))
+world.block.set_tile_block_custom_tag(location(0, 64, 0))
 ```
 
-Другие формы записи: `world.block.set_tile_block_custom_tag` · `action("game_set_tile_block_custom_tag", ...)`.
+Другие формы записи: `world.set_tile_block_custom_tag` (краткая) · `action("game_set_tile_block_custom_tag", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -600,10 +600,10 @@ world.set_tile_block_custom_tag(location(0, 64, 0))
 **Установить кастомный тег чанка** - Устанавливает указанные кастомные теги чанка.
 
 ```python
-world.chunk_set_custom_tag(location(0, 64, 0))
+world.block.chunk_set_custom_tag(location(0, 64, 0))
 ```
 
-Другие формы записи: `world.block.chunk_set_custom_tag` · `action("game_chunk_set_custom_tag", ...)`.
+Другие формы записи: `world.chunk_set_custom_tag` (краткая) · `action("game_chunk_set_custom_tag", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -618,10 +618,10 @@ world.chunk_set_custom_tag(location(0, 64, 0))
 - Работает с: Вазами
 
 ```python
-world.wobble_decorated_pot(location(0, 64, 0))
+world.block.wobble_decorated_pot(location(0, 64, 0))
 ```
 
-Другие формы записи: `world.block.wobble_decorated_pot` · `action("game_wobble_decorated_pot", ...)`.
+Другие формы записи: `world.wobble_decorated_pot` (краткая) · `action("game_wobble_decorated_pot", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -635,10 +635,10 @@ world.wobble_decorated_pot(location(0, 64, 0))
 - В качестве ключа контейнера служит любой предмет с определённым именем.
 
 ```python
-world.set_container_lock(location(0, 64, 0))
+world.block.set_container_lock(location(0, 64, 0))
 ```
 
-Другие формы записи: `world.block.set_container_lock` · `action("game_set_container_lock", ...)`.
+Другие формы записи: `world.set_container_lock` (краткая) · `action("game_set_container_lock", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -652,10 +652,10 @@ world.set_container_lock(location(0, 64, 0))
 - Работает с: Кафедрами
 
 ```python
-world.set_lectern_book(location(0, 64, 0))
+world.block.set_lectern_book(location(0, 64, 0))
 ```
 
-Другие формы записи: `world.block.set_lectern_book` · `action("game_set_lectern_book", ...)`.
+Другие формы записи: `world.set_lectern_book` (краткая) · `action("game_set_lectern_book", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -671,10 +671,10 @@ world.set_lectern_book(location(0, 64, 0))
 - Работает с: Скрипцевинами
 
 ```python
-world.set_creaking_heart_natural(location(0, 64, 0))
+world.block.set_creaking_heart_natural(location(0, 64, 0))
 ```
 
-Другие формы записи: `world.block.set_creaking_heart_natural` · `action("game_set_creaking_heart_natural", ...)`.
+Другие формы записи: `world.set_creaking_heart_natural` (краткая) · `action("game_set_creaking_heart_natural", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -689,10 +689,10 @@ world.set_creaking_heart_natural(location(0, 64, 0))
 - Работает с: Сокровищницами
 
 ```python
-world.set_vault_displayed_item(location(0, 64, 0))
+world.block.set_vault_displayed_item(location(0, 64, 0))
 ```
 
-Другие формы записи: `world.block.set_vault_displayed_item` · `action("game_set_vault_displayed_item", ...)`.
+Другие формы записи: `world.set_vault_displayed_item` (краткая) · `action("game_set_vault_displayed_item", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -704,10 +704,10 @@ world.set_vault_displayed_item(location(0, 64, 0))
 **Установить параметр блоку** - Устанавливает указанный параметр блоку на местоположении на заданное значение.
 
 ```python
-world.set_block_single_data(location(0, 64, 0))
+world.block.set_block_single_data(location(0, 64, 0))
 ```
 
-Другие формы записи: `world.block.set_block_single_data` · `action("game_set_block_single_data", ...)`.
+Другие формы записи: `world.set_block_single_data` (краткая) · `action("game_set_block_single_data", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -722,10 +722,10 @@ world.set_block_single_data(location(0, 64, 0))
 - Работает с: Статуями медного голема
 
 ```python
-world.set_copper_golem_statue_pose(location(0, 64, 0))
+world.block.set_copper_golem_statue_pose(location(0, 64, 0))
 ```
 
-Другие формы записи: `world.block.set_copper_golem_statue_pose` · `action("game_set_copper_golem_statue_pose", ...)`.
+Другие формы записи: `world.set_copper_golem_statue_pose` (краткая) · `action("game_set_copper_golem_statue_pose", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -739,10 +739,10 @@ world.set_copper_golem_statue_pose(location(0, 64, 0))
 - Работает с: Кострами
 
 ```python
-world.set_campfire_item(location(0, 64, 0))
+world.block.set_campfire_item(location(0, 64, 0))
 ```
 
-Другие формы записи: `world.block.set_campfire_item` · `action("game_set_campfire_item", ...)`.
+Другие формы записи: `world.set_campfire_item` (краткая) · `action("game_set_campfire_item", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -758,10 +758,10 @@ world.set_campfire_item(location(0, 64, 0))
 - Работает с: Подозрительным гравием, Подозрительным песком
 
 ```python
-world.set_brushable_block_item(location(0, 64, 0))
+world.block.set_brushable_block_item(location(0, 64, 0))
 ```
 
-Другие формы записи: `world.block.set_brushable_block_item` · `action("game_set_brushable_block_item", ...)`.
+Другие формы записи: `world.set_brushable_block_item` (краткая) · `action("game_set_brushable_block_item", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -775,10 +775,10 @@ world.set_brushable_block_item(location(0, 64, 0))
 - Работает с: Любыми контейнерами
 
 ```python
-world.set_item_in_container_slot(location(0, 64, 0))
+world.block.set_item_in_container_slot(location(0, 64, 0))
 ```
 
-Другие формы записи: `world.block.set_item_in_container_slot` · `action("game_set_item_in_container_slot", ...)`.
+Другие формы записи: `world.set_item_in_container_slot` (краткая) · `action("game_set_item_in_container_slot", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -793,10 +793,10 @@ world.set_item_in_container_slot(location(0, 64, 0))
 - Работает с: Любыми контейнерами
 
 ```python
-world.set_container(location(0, 64, 0), location(0, 64, 0))
+world.block.set_container(location(0, 64, 0), location(0, 64, 0))
 ```
 
-Другие формы записи: `world.block.set_container` · `action("game_set_container", ...)`.
+Другие формы записи: `world.set_container` (краткая) · `action("game_set_container", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -810,10 +810,10 @@ world.set_container(location(0, 64, 0), location(0, 64, 0))
 - Работает с: Активируемыми блоками
 
 ```python
-world.set_block_analogue_power(location(0, 64, 0))
+world.block.set_block_analogue_power(location(0, 64, 0))
 ```
 
-Другие формы записи: `world.block.set_block_analogue_power` · `action("game_set_block_analogue_power", ...)`.
+Другие формы записи: `world.set_block_analogue_power` (краткая) · `action("game_set_block_analogue_power", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -827,10 +827,10 @@ world.set_block_analogue_power(location(0, 64, 0))
 - Работает с: Скалк-крикунами
 
 ```python
-world.set_sculk_shrieker_can_summon(location(0, 64, 0))
+world.block.set_sculk_shrieker_can_summon(location(0, 64, 0))
 ```
 
-Другие формы записи: `world.block.set_sculk_shrieker_can_summon` · `action("game_set_sculk_shrieker_can_summon", ...)`.
+Другие формы записи: `world.set_sculk_shrieker_can_summon` (краткая) · `action("game_set_sculk_shrieker_can_summon", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -844,10 +844,10 @@ world.set_sculk_shrieker_can_summon(location(0, 64, 0))
 - Работает с: Скалк-крикунами
 
 ```python
-world.set_sculk_shrieker_warning_level(location(0, 64, 0))
+world.block.set_sculk_shrieker_warning_level(location(0, 64, 0))
 ```
 
-Другие формы записи: `world.block.set_sculk_shrieker_warning_level` · `action("game_set_sculk_shrieker_warning_level", ...)`.
+Другие формы записи: `world.set_sculk_shrieker_warning_level` (краткая) · `action("game_set_sculk_shrieker_warning_level", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -861,10 +861,10 @@ world.set_sculk_shrieker_warning_level(location(0, 64, 0))
 - Работает с: Активной серой
 
 ```python
-world.set_potent_sulfur_state(location(0, 64, 0))
+world.block.set_potent_sulfur_state(location(0, 64, 0))
 ```
 
-Другие формы записи: `world.block.set_potent_sulfur_state` · `action("game_set_potent_sulfur_state", ...)`.
+Другие формы записи: `world.set_potent_sulfur_state` (краткая) · `action("game_set_potent_sulfur_state", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -878,10 +878,10 @@ world.set_potent_sulfur_state(location(0, 64, 0))
 - Работает с: Скалк-крикунами
 
 ```python
-world.set_sculk_shrieker_shrieking(location(0, 64, 0))
+world.block.set_sculk_shrieker_shrieking(location(0, 64, 0))
 ```
 
-Другие формы записи: `world.block.set_sculk_shrieker_shrieking` · `action("game_set_sculk_shrieker_shrieking", ...)`.
+Другие формы записи: `world.set_sculk_shrieker_shrieking` (краткая) · `action("game_set_sculk_shrieker_shrieking", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -895,10 +895,10 @@ world.set_sculk_shrieker_shrieking(location(0, 64, 0))
 - Работает с: Скрипцевинами
 
 ```python
-world.set_creaking_heart_state(location(0, 64, 0))
+world.block.set_creaking_heart_state(location(0, 64, 0))
 ```
 
-Другие формы записи: `world.block.set_creaking_heart_state` · `action("game_set_creaking_heart_state", ...)`.
+Другие формы записи: `world.set_creaking_heart_state` (краткая) · `action("game_set_creaking_heart_state", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -910,10 +910,10 @@ world.set_creaking_heart_state(location(0, 64, 0))
 **Установить стадию роста блока** - Устанавливает стадию роста для блока на выбранном местоположении.
 
 ```python
-world.block_growth(location(0, 64, 0))
+world.block.block_growth(location(0, 64, 0))
 ```
 
-Другие формы записи: `world.block.block_growth` · `action("game_block_growth", ...)`.
+Другие формы записи: `world.block_growth` (краткая) · `action("game_block_growth", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -928,10 +928,10 @@ world.block_growth(location(0, 64, 0))
 - Работает с: Спавнерами
 
 ```python
-world.set_spawner_entity(location(0, 64, 0))
+world.block.set_spawner_entity(location(0, 64, 0))
 ```
 
-Другие формы записи: `world.block.set_spawner_entity` · `action("game_set_spawner_entity", ...)`.
+Другие формы записи: `world.set_spawner_entity` (краткая) · `action("game_set_spawner_entity", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -945,10 +945,10 @@ world.set_spawner_entity(location(0, 64, 0))
 - Работает с: Табличками
 
 ```python
-world.set_sign_text(location(0, 64, 0))
+world.block.set_sign_text(location(0, 64, 0))
 ```
 
-Другие формы записи: `world.block.set_sign_text` · `action("game_set_sign_text", ...)`.
+Другие формы записи: `world.set_sign_text` (краткая) · `action("game_set_sign_text", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -964,10 +964,10 @@ world.set_sign_text(location(0, 64, 0))
 - Работает с: Вазами
 
 ```python
-world.set_decorate_pot_sherd(location(0, 64, 0))
+world.block.set_decorate_pot_sherd(location(0, 64, 0))
 ```
 
-Другие формы записи: `world.block.set_decorate_pot_sherd` · `action("game_set_decorate_pot_sherd", ...)`.
+Другие формы записи: `world.set_decorate_pot_sherd` (краткая) · `action("game_set_decorate_pot_sherd", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -982,10 +982,10 @@ world.set_decorate_pot_sherd(location(0, 64, 0))
 - Работает с: Табличками
 
 ```python
-world.set_sign_text_color(location(0, 64, 0))
+world.block.set_sign_text_color(location(0, 64, 0))
 ```
 
-Другие формы записи: `world.block.set_sign_text_color` · `action("game_set_sign_text_color", ...)`.
+Другие формы записи: `world.set_sign_text_color` (краткая) · `action("game_set_sign_text_color", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -1003,10 +1003,10 @@ world.set_sign_text_color(location(0, 64, 0))
 **Добавить кузнечный рецепт отделки** - Добавляет собственный рецепт отделки брони для кузнечного стола.
 
 ```python
-world.add_custom_smithing_trim_recipe("Привет")
+world.recipe.add_custom_smithing_trim_recipe("Привет")
 ```
 
-Другие формы записи: `world.recipe.add_custom_smithing_trim_recipe` · `action("game_add_custom_smithing_trim_recipe", ...)`.
+Другие формы записи: `world.add_custom_smithing_trim_recipe` (краткая) · `action("game_add_custom_smithing_trim_recipe", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -1026,10 +1026,10 @@ world.add_custom_smithing_trim_recipe("Привет")
 **Добавить кузнечный рецепт улучшения** - Добавляет в мир кастомный рецепт улучшения снаряжения в кузнечном столе.
 
 ```python
-world.add_custom_smithing_transform_recipe("Привет")
+world.recipe.add_custom_smithing_transform_recipe("Привет")
 ```
 
-Другие формы записи: `world.recipe.add_custom_smithing_transform_recipe` · `action("game_add_custom_smithing_transform_recipe", ...)`.
+Другие формы записи: `world.add_custom_smithing_transform_recipe` (краткая) · `action("game_add_custom_smithing_transform_recipe", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -1049,10 +1049,10 @@ world.add_custom_smithing_transform_recipe("Привет")
 **Добавить рецепт выплавки** - Добавляет собственный рецепт для печи, плавильной печи, коптильни или костра в игру.
 
 ```python
-world.add_custom_cooking_recipe("Привет")
+world.recipe.add_custom_cooking_recipe("Привет")
 ```
 
-Другие формы записи: `world.recipe.add_custom_cooking_recipe` · `action("game_add_custom_cooking_recipe", ...)`.
+Другие формы записи: `world.add_custom_cooking_recipe` (краткая) · `action("game_add_custom_cooking_recipe", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -1071,10 +1071,10 @@ world.add_custom_cooking_recipe("Привет")
 **Добавить рецепт камнереза** - Добавляет собственный рецепт распила для камнереза.
 
 ```python
-world.add_custom_stonecutting_recipe("Привет")
+world.recipe.add_custom_stonecutting_recipe("Привет")
 ```
 
-Другие формы записи: `world.recipe.add_custom_stonecutting_recipe` · `action("game_add_custom_stonecutting_recipe", ...)`.
+Другие формы записи: `world.add_custom_stonecutting_recipe` (краткая) · `action("game_add_custom_stonecutting_recipe", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -1089,10 +1089,10 @@ world.add_custom_stonecutting_recipe("Привет")
 **Добавить рецепт крафта** - Добавляет собственный рецепт крафта в мир.
 
 ```python
-world.add_custom_crafting_recipe("Привет")
+world.recipe.add_custom_crafting_recipe("Привет")
 ```
 
-Другие формы записи: `world.recipe.add_custom_crafting_recipe` · `action("game_add_custom_crafting_recipe", ...)`.
+Другие формы записи: `world.add_custom_crafting_recipe` (краткая) · `action("game_add_custom_crafting_recipe", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -1117,10 +1117,10 @@ world.add_custom_crafting_recipe("Привет")
 **Добавить рецепт трансмутации** - Добавляет собственный рецепт трансмутации предмета в мир.
 
 ```python
-world.add_custom_transmute_recipe("Привет")
+world.recipe.add_custom_transmute_recipe("Привет")
 ```
 
-Другие формы записи: `world.recipe.add_custom_transmute_recipe` · `action("game_add_custom_transmute_recipe", ...)`.
+Другие формы записи: `world.add_custom_transmute_recipe` (краткая) · `action("game_add_custom_transmute_recipe", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -1138,20 +1138,20 @@ world.add_custom_transmute_recipe("Привет")
 **Очистить кастомные рецепты** - Удаляет все кастомные рецепты мира.
 
 ```python
-world.clear_custom_recipes()
+world.recipe.clear_custom_recipes()
 ```
 
-Другие формы записи: `world.recipe.clear_custom_recipes` · `action("game_clear_custom_recipes", ...)`.
+Другие формы записи: `world.clear_custom_recipes` (краткая) · `action("game_clear_custom_recipes", ...)`.
 
 #### `world.remove_custom_recipe`
 
 **Удалить кастомный рецепт** - Удаляет кастомный рецепт из мира.
 
 ```python
-world.remove_custom_recipe("Привет", "Привет")
+world.recipe.remove_custom_recipe("Привет", "Привет")
 ```
 
-Другие формы записи: `world.recipe.remove_custom_recipe` · `action("game_remove_custom_recipe", ...)`.
+Другие формы записи: `world.remove_custom_recipe` (краткая) · `action("game_remove_custom_recipe", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -1167,20 +1167,20 @@ world.remove_custom_recipe("Привет", "Привет")
 **Возврат события** - Снимает отмену с события, которое запустило этот код.
 
 ```python
-world.uncancel_event()
+world.event.uncancel_event()
 ```
 
-Другие формы записи: `world.event.uncancel_event` · `action("game_uncancel_event", ...)`.
+Другие формы записи: `world.uncancel_event` (краткая) · `action("game_uncancel_event", ...)`.
 
 #### `world.cancel_event`
 
 **Отменить событие** - Отменяет событие, которое запустило этот код.
 
 ```python
-world.cancel_event()
+world.event.cancel_event()
 ```
 
-Другие формы записи: `world.event.cancel_event` · `action("game_cancel_event", ...)`.
+Другие формы записи: `world.cancel_event` (краткая) · `action("game_cancel_event", ...)`.
 
 #### `world.clear_exploded_blocks`
 
@@ -1189,10 +1189,10 @@ world.cancel_event()
 - Работает с: Событием "Блок взрывается", Событием "Сущность взрывается"
 
 ```python
-world.clear_exploded_blocks(location(0, 64, 0), location(0, 64, 0))
+world.event.clear_exploded_blocks(location(0, 64, 0), location(0, 64, 0))
 ```
 
-Другие формы записи: `world.event.clear_exploded_blocks` · `action("game_clear_exploded_blocks", ...)`.
+Другие формы записи: `world.clear_exploded_blocks` (краткая) · `action("game_clear_exploded_blocks", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -1205,10 +1205,10 @@ world.clear_exploded_blocks(location(0, 64, 0), location(0, 64, 0))
 - Работает с: Событием "Игроку не удалось передвинуться"
 
 ```python
-world.set_event_move_allowed(enums.allowed.TRUE)
+world.event.set_event_move_allowed(enums.allowed.TRUE)
 ```
 
-Другие формы записи: `world.event.set_event_move_allowed` · `action("game_set_event_move_allowed", ...)`.
+Другие формы записи: `world.set_event_move_allowed` (краткая) · `action("game_set_event_move_allowed", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -1221,10 +1221,10 @@ world.set_event_move_allowed(enums.allowed.TRUE)
 - Работает с: Событием "Игрок умирает", Событием "Игрок зашёл в мир", Событием "Игрок вышел из мира"
 
 ```python
-world.hide_event_message(enums.hide.TRUE)
+world.event.hide_event_message(enums.hide.TRUE)
 ```
 
-Другие формы записи: `world.event.hide_event_message` · `action("game_hide_event_message", ...)`.
+Другие формы записи: `world.hide_event_message` (краткая) · `action("game_hide_event_message", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -1237,10 +1237,10 @@ world.hide_event_message(enums.hide.TRUE)
 - Работает с: Событием "Сущность отталкивается", Событием "Игрок отталкивается"
 
 ```python
-world.set_event_knockback_vector(vector(0, 1, 0))
+world.event.set_event_knockback_vector(vector(0, 1, 0))
 ```
 
-Другие формы записи: `world.event.set_event_knockback_vector` · `action("game_set_event_knockback_vector", ...)`.
+Другие формы записи: `world.set_event_knockback_vector` (краткая) · `action("game_set_event_knockback_vector", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -1253,10 +1253,10 @@ world.set_event_knockback_vector(vector(0, 1, 0))
 - Работает с: Событием "Игрок изменил вектор скорости"
 
 ```python
-world.set_event_velocity(vector(0, 1, 0))
+world.event.set_event_velocity(vector(0, 1, 0))
 ```
 
-Другие формы записи: `world.event.set_event_velocity` · `action("game_set_event_velocity", ...)`.
+Другие формы записи: `world.set_event_velocity` (краткая) · `action("game_set_event_velocity", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -1269,10 +1269,10 @@ world.set_event_velocity(vector(0, 1, 0))
 - Работает с: Событием "Сущность загорелась", Событием "Игрок загорелся"
 
 ```python
-world.set_event_combust_duration(1)
+world.event.set_event_combust_duration(1)
 ```
 
-Другие формы записи: `world.event.set_event_combust_duration` · `action("game_set_event_combust_duration", ...)`.
+Другие формы записи: `world.set_event_combust_duration` (краткая) · `action("game_set_event_combust_duration", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -1285,10 +1285,10 @@ world.set_event_combust_duration(1)
 - Работает с: Событиями отвязывания
 
 ```python
-world.set_event_should_drop_leash(enums.should_drop_leash.TRUE)
+world.event.set_event_should_drop_leash(enums.should_drop_leash.TRUE)
 ```
 
-Другие формы записи: `world.event.set_event_should_drop_leash` · `action("game_set_event_should_drop_leash", ...)`.
+Другие формы записи: `world.set_event_should_drop_leash` (краткая) · `action("game_set_event_should_drop_leash", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -1301,10 +1301,10 @@ world.set_event_should_drop_leash(enums.should_drop_leash.TRUE)
 - Работает с: Событием "Игрок использует предмет с задержкой", Событием "Игрок получает задержку для группы предметов"
 
 ```python
-world.set_event_item_cooldown(1)
+world.event.set_event_item_cooldown(1)
 ```
 
-Другие формы записи: `world.event.set_event_item_cooldown` · `action("game_set_event_item_cooldown", ...)`.
+Другие формы записи: `world.set_event_item_cooldown` (краткая) · `action("game_set_event_item_cooldown", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -1315,10 +1315,10 @@ world.set_event_item_cooldown(1)
 **Установить звук события** - Устанавливает звук, связанный с этим событием, заменяя исходный.
 
 ```python
-world.set_event_sound(sound("minecraft:entity.experience_orb.pickup"))
+world.event.set_event_sound(sound("minecraft:entity.experience_orb.pickup"))
 ```
 
-Другие формы записи: `world.event.set_event_sound` · `action("game_set_event_sound", ...)`.
+Другие формы записи: `world.set_event_sound` (краткая) · `action("game_set_event_sound", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -1331,10 +1331,10 @@ world.set_event_sound(sound("minecraft:entity.experience_orb.pickup"))
 - Работает с: Событием "Игрок истощается"
 
 ```python
-world.set_event_exhaustion(1)
+world.event.set_event_exhaustion(1)
 ```
 
-Другие формы записи: `world.event.set_event_exhaustion` · `action("game_set_event_exhaustion", ...)`.
+Другие формы записи: `world.set_event_exhaustion` (краткая) · `action("game_set_event_exhaustion", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -1347,10 +1347,10 @@ world.set_event_exhaustion(1)
 - Работает с: Событием "Игрок находит предмет в инвентаре"
 
 ```python
-world.set_event_target_slot(1)
+world.event.set_event_target_slot(1)
 ```
 
-Другие формы записи: `world.event.set_event_target_slot` · `action("game_set_event_target_slot", ...)`.
+Другие формы записи: `world.set_event_target_slot` (краткая) · `action("game_set_event_target_slot", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -1363,10 +1363,10 @@ world.set_event_target_slot(1)
 - Работает с: Событием "Сущность исцеляется", Событием "Игрок восстанавливает здоровье"
 
 ```python
-world.set_event_heal(1)
+world.event.set_event_heal(1)
 ```
 
-Другие формы записи: `world.event.set_event_heal` · `action("game_set_event_heal", ...)`.
+Другие формы записи: `world.set_event_heal` (краткая) · `action("game_set_event_heal", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -1379,10 +1379,10 @@ world.set_event_heal(1)
 - Работает с: Событием "Игрок находит предмет в инвентаре"
 
 ```python
-world.set_event_source_slot(1)
+world.event.set_event_source_slot(1)
 ```
 
-Другие формы записи: `world.event.set_event_source_slot` · `action("game_set_event_source_slot", ...)`.
+Другие формы записи: `world.set_event_source_slot` (краткая) · `action("game_set_event_source_slot", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -1395,10 +1395,10 @@ world.set_event_source_slot(1)
 - Работает с: Событиями убийства, Событием "Игрок рыбачит", Событием "Игрок поднял сферу опыта"
 
 ```python
-world.set_event_experience(1)
+world.event.set_event_experience(1)
 ```
 
-Другие формы записи: `world.event.set_event_experience` · `action("game_set_event_experience", ...)`.
+Другие формы записи: `world.set_event_experience` (краткая) · `action("game_set_event_experience", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -1411,10 +1411,10 @@ world.set_event_experience(1)
 - Работает с: Событием "Игрок выбирает зачарование"
 
 ```python
-world.set_event_enchantment_offers("Привет", "Привет")
+world.event.set_event_enchantment_offers("Привет", "Привет")
 ```
 
-Другие формы записи: `world.event.set_event_enchantment_offers` · `action("game_set_event_enchantment_offers", ...)`.
+Другие формы записи: `world.set_event_enchantment_offers` (краткая) · `action("game_set_event_enchantment_offers", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -1429,10 +1429,10 @@ world.set_event_enchantment_offers("Привет", "Привет")
 - Работает с: Событием "Блок выбрасывает предмет", Событием "Раздатчик надевает броню", Событием "Сущность выбрасывает предмет", Событием "Сущность подбирает предмет", Событием "Игрок кликает в инвентаре", Событием "Игрок кликает в своём инвентаре", Событием "Игрок употребляет предмет", Событием "Игрок крафтит предмет", Событием "Игрок выбрасывает предмет", Событием "Игрок изменяет книгу", Событием "Игрок поднял снаряд", Событием "Игрок получает результат", Событием "Ведьма кидает зелье"
 
 ```python
-world.set_event_item(item("stone"))
+world.event.set_event_item(item("stone"))
 ```
 
-Другие формы записи: `world.event.set_event_item` · `action("game_set_event_item", ...)`.
+Другие формы записи: `world.set_event_item` (краткая) · `action("game_set_event_item", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -1445,10 +1445,10 @@ world.set_event_item(item("stone"))
 - Работает с: Событием "Блок ломает блок", Событием "Блок выбрасывает лут", Событием "Печь закончила плавку", Событием "Пиглин торгуется", Событием "Игрок собирает урожай", Событием "Игрок находит предмет в инвентаре", Событием "Игрок выложил крафт", Событием "Игрок вырезает блок"
 
 ```python
-world.set_event_items(item("stone"), item("stone"))
+world.event.set_event_items(item("stone"), item("stone"))
 ```
 
-Другие формы записи: `world.event.set_event_items` · `action("game_set_event_items", ...)`.
+Другие формы записи: `world.set_event_items` (краткая) · `action("game_set_event_items", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -1461,10 +1461,10 @@ world.set_event_items(item("stone"), item("stone"))
 - Работает с: Событием "Игрок запросил меню смены режима игры"
 
 ```python
-world.set_event_gamemode(enums.gamemode.SURVIVAL)
+world.event.set_event_gamemode(enums.gamemode.SURVIVAL)
 ```
 
-Другие формы записи: `world.event.set_event_gamemode` · `action("game_set_event_gamemode", ...)`.
+Другие формы записи: `world.set_event_gamemode` (краткая) · `action("game_set_event_gamemode", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -1475,10 +1475,10 @@ world.set_event_gamemode(enums.gamemode.SURVIVAL)
 **Установить снаряд события** - Заменяет снаряд, связанный с этим событием.
 
 ```python
-world.set_event_projectile(item("stone"))
+world.event.set_event_projectile(item("stone"))
 ```
 
-Другие формы записи: `world.event.set_event_projectile` · `action("game_set_event_projectile", ...)`.
+Другие формы записи: `world.set_event_projectile` (краткая) · `action("game_set_event_projectile", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -1492,10 +1492,10 @@ world.set_event_projectile(item("stone"))
 - Работает с: Событием "Блок не смог выбросить предмет"
 
 ```python
-world.set_event_should_play_effect(enums.should_play_effect.TRUE)
+world.event.set_event_should_play_effect(enums.should_play_effect.TRUE)
 ```
 
-Другие формы записи: `world.event.set_event_should_play_effect` · `action("game_set_event_should_play_effect", ...)`.
+Другие формы записи: `world.set_event_should_play_effect` (краткая) · `action("game_set_event_should_play_effect", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -1510,10 +1510,10 @@ world.set_event_should_play_effect(enums.should_play_effect.TRUE)
 - Работает с: Событием "Игрок умирает"
 
 ```python
-world.set_event_death_screen_message("Привет")
+world.event.set_event_death_screen_message("Привет")
 ```
 
-Другие формы записи: `world.event.set_event_death_screen_message` · `action("game_set_event_death_screen_message", ...)`.
+Другие формы записи: `world.set_event_death_screen_message` (краткая) · `action("game_set_event_death_screen_message", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -1526,10 +1526,10 @@ world.set_event_death_screen_message("Привет")
 - Работает с: Событием "Игрок повреждает наковальню"
 
 ```python
-world.set_event_anvil_damage_state(enums.damage_state.FULL)
+world.event.set_event_anvil_damage_state(enums.damage_state.FULL)
 ```
 
-Другие формы записи: `world.event.set_event_anvil_damage_state` · `action("game_set_event_anvil_damage_state", ...)`.
+Другие формы записи: `world.set_event_anvil_damage_state` (краткая) · `action("game_set_event_anvil_damage_state", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -1542,10 +1542,10 @@ world.set_event_anvil_damage_state(enums.damage_state.FULL)
 - Работает с: Событием "Игрок получает результат"
 
 ```python
-world.set_event_anvil_repair_cost(1)
+world.event.set_event_anvil_repair_cost(1)
 ```
 
-Другие формы записи: `world.event.set_event_anvil_repair_cost` · `action("game_set_event_anvil_repair_cost", ...)`.
+Другие формы записи: `world.set_event_anvil_repair_cost` (краткая) · `action("game_set_event_anvil_repair_cost", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -1561,10 +1561,10 @@ world.set_event_anvil_repair_cost(1)
 - Работает с: Событием "Игрок получает информацию о блоке", Событием "Игрок получает информацию о сущности"
 
 ```python
-world.set_event_uery_info("Привет")
+world.event.set_event_uery_info("Привет")
 ```
 
-Другие формы записи: `world.event.set_event_uery_info` · `action("game_set_event_uery_info", ...)`.
+Другие формы записи: `world.set_event_uery_info` (краткая) · `action("game_set_event_uery_info", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -1577,10 +1577,10 @@ world.set_event_uery_info("Привет")
 - Работает с: Событиями урона, Событием "Игрок повреждает предмет"
 
 ```python
-world.set_event_damage(1)
+world.event.set_event_damage(1)
 ```
 
-Другие формы записи: `world.event.set_event_damage` · `action("game_set_event_damage", ...)`.
+Другие формы записи: `world.set_event_damage` (краткая) · `action("game_set_event_damage", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -1595,10 +1595,10 @@ world.set_event_damage(1)
 **Изменить заголовок скорборда** - Изменяет заголовок указанного скорборда.
 
 ```python
-world.set_scoreboard_title("Привет")
+world.scoreboard.set_scoreboard_title("Привет")
 ```
 
-Другие формы записи: `world.scoreboard.set_scoreboard_title` · `action("game_set_scoreboard_title", ...)`.
+Другие формы записи: `world.set_scoreboard_title` (краткая) · `action("game_set_scoreboard_title", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -1610,10 +1610,10 @@ world.set_scoreboard_title("Привет")
 **Очистить значения скорборда** - Очищает все значения указанного скорборда.
 
 ```python
-world.clear_scoreboard_scores("Привет")
+world.scoreboard.clear_scoreboard_scores("Привет")
 ```
 
-Другие формы записи: `world.scoreboard.clear_scoreboard_scores` · `action("game_clear_scoreboard_scores", ...)`.
+Другие формы записи: `world.clear_scoreboard_scores` (краткая) · `action("game_clear_scoreboard_scores", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -1624,10 +1624,10 @@ world.clear_scoreboard_scores("Привет")
 **Создать скорборд** - Создаёт скорборд с определённым ID. Чтобы отобразить скорборд игроку, используйте действие "Показать скорборд".
 
 ```python
-world.create_scoreboard("Привет")
+world.scoreboard.create_scoreboard("Привет")
 ```
 
-Другие формы записи: `world.scoreboard.create_scoreboard` · `action("game_create_scoreboard", ...)`.
+Другие формы записи: `world.create_scoreboard` (краткая) · `action("game_create_scoreboard", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -1639,10 +1639,10 @@ world.create_scoreboard("Привет")
 **Удалить значение скорборда по счёту** - Удаляет значение указанного скорборда по счёту.
 
 ```python
-world.remove_scoreboard_score_by_score("Привет")
+world.scoreboard.remove_scoreboard_score_by_score("Привет")
 ```
 
-Другие формы записи: `world.scoreboard.remove_scoreboard_score_by_score` · `action("game_remove_scoreboard_score_by_score", ...)`.
+Другие формы записи: `world.remove_scoreboard_score_by_score` (краткая) · `action("game_remove_scoreboard_score_by_score", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -1654,10 +1654,10 @@ world.remove_scoreboard_score_by_score("Привет")
 **Удалить значение скорборда по тексту** - Удаляет значение указанной строки в скорборде.
 
 ```python
-world.remove_scoreboard_score_by_name("Привет")
+world.scoreboard.remove_scoreboard_score_by_name("Привет")
 ```
 
-Другие формы записи: `world.scoreboard.remove_scoreboard_score_by_name` · `action("game_remove_scoreboard_score_by_name", ...)`.
+Другие формы записи: `world.remove_scoreboard_score_by_name` (краткая) · `action("game_remove_scoreboard_score_by_name", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -1669,10 +1669,10 @@ world.remove_scoreboard_score_by_name("Привет")
 **Удалить скорборд** - Удаляет указанный скорборд.
 
 ```python
-world.remove_scoreboard("Привет")
+world.scoreboard.remove_scoreboard("Привет")
 ```
 
-Другие формы записи: `world.scoreboard.remove_scoreboard` · `action("game_remove_scoreboard", ...)`.
+Другие формы записи: `world.remove_scoreboard` (краткая) · `action("game_remove_scoreboard", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -1683,10 +1683,10 @@ world.remove_scoreboard("Привет")
 **Установить значение скорборда** - Устанавливает значение указанной строке в скорборде.
 
 ```python
-world.set_scoreboard_score("Привет")
+world.scoreboard.set_scoreboard_score("Привет")
 ```
 
-Другие формы записи: `world.scoreboard.set_scoreboard_score` · `action("game_set_scoreboard_score", ...)`.
+Другие формы записи: `world.set_scoreboard_score` (краткая) · `action("game_set_scoreboard_score", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -1699,10 +1699,10 @@ world.set_scoreboard_score("Привет")
 **Установить линию в скорборде** - Устанавливает линию в скорборде.
 
 ```python
-world.set_scoreboard_line("Привет")
+world.scoreboard.set_scoreboard_line("Привет")
 ```
 
-Другие формы записи: `world.scoreboard.set_scoreboard_line` · `action("game_set_scoreboard_line", ...)`.
+Другие формы записи: `world.set_scoreboard_line` (краткая) · `action("game_set_scoreboard_line", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -1718,10 +1718,10 @@ world.set_scoreboard_line("Привет")
 **Установить отображаемый текст линии скорборда** - Устанавливает указанной линии скорборда отображаемый текст.
 
 ```python
-world.set_scoreboard_line_display("Привет")
+world.scoreboard.set_scoreboard_line_display("Привет")
 ```
 
-Другие формы записи: `world.scoreboard.set_scoreboard_line_display` · `action("game_set_scoreboard_line_display", ...)`.
+Другие формы записи: `world.set_scoreboard_line_display` (краткая) · `action("game_set_scoreboard_line_display", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -1734,10 +1734,10 @@ world.set_scoreboard_line_display("Привет")
 **Установить формат числа линии скорборда** - Устанавливает формат отображения числа (счёта) указанной линии скорборда.
 
 ```python
-world.set_scoreboard_line_format("Привет")
+world.scoreboard.set_scoreboard_line_format("Привет")
 ```
 
-Другие формы записи: `world.scoreboard.set_scoreboard_line_format` · `action("game_set_scoreboard_line_format", ...)`.
+Другие формы записи: `world.set_scoreboard_line_format` (краткая) · `action("game_set_scoreboard_line_format", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -1751,10 +1751,10 @@ world.set_scoreboard_line_format("Привет")
 **Установить форматирование значений скорборда** - Устанавливает форматирование значений для скорборда.
 
 ```python
-world.set_scoreboard_number_format("Привет")
+world.scoreboard.set_scoreboard_number_format("Привет")
 ```
 
-Другие формы записи: `world.scoreboard.set_scoreboard_number_format` · `action("game_set_scoreboard_number_format", ...)`.
+Другие формы записи: `world.set_scoreboard_number_format` (краткая) · `action("game_set_scoreboard_number_format", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -1771,10 +1771,10 @@ world.set_scoreboard_number_format("Привет")
 **Добавить выбор варианта** - Добавляет в диалоговое окно кнопку, которая переключает варианты из списка.
 
 ```python
-world.add_single_option_dialog_input("Привет")
+world.dialog.add_single_option_dialog_input("Привет")
 ```
 
-Другие формы записи: `world.dialog.add_single_option_dialog_input` · `action("game_add_single_option_dialog_input", ...)`.
+Другие формы записи: `world.add_single_option_dialog_input` (краткая) · `action("game_add_single_option_dialog_input", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -1792,10 +1792,10 @@ world.add_single_option_dialog_input("Привет")
 **Добавить кнопку в диалоговое окно** - Добавляет кнопку в диалоговое окно. В окне с кнопкой выхода первая добавленная кнопка становится кнопкой выхода. В окне подтверждения заменяет кнопки "Да" и "Нет", в уведомлении - единственную кнопку.
 
 ```python
-world.add_dialog_button("Привет")
+world.dialog.add_dialog_button("Привет")
 ```
 
-Другие формы записи: `world.dialog.add_dialog_button` · `action("game_add_dialog_button", ...)`.
+Другие формы записи: `world.add_dialog_button` (краткая) · `action("game_add_dialog_button", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -1811,10 +1811,10 @@ world.add_dialog_button("Привет")
 **Добавить переключатель** - Добавляет в диалоговое окно галочку, которую игрок может включить или выключить.
 
 ```python
-world.add_boolean_option_dialog_input("Привет")
+world.dialog.add_boolean_option_dialog_input("Привет")
 ```
 
-Другие формы записи: `world.dialog.add_boolean_option_dialog_input` · `action("game_add_boolean_option_dialog_input", ...)`.
+Другие формы записи: `world.add_boolean_option_dialog_input` (краткая) · `action("game_add_boolean_option_dialog_input", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -1828,10 +1828,10 @@ world.add_boolean_option_dialog_input("Привет")
 **Добавить поле ввода текста** - Добавляет в диалоговое окно поле, в которое игрок может ввести текст.
 
 ```python
-world.add_text_box_dialog_input("Привет")
+world.dialog.add_text_box_dialog_input("Привет")
 ```
 
-Другие формы записи: `world.dialog.add_text_box_dialog_input` · `action("game_add_text_box_dialog_input", ...)`.
+Другие формы записи: `world.add_text_box_dialog_input` (краткая) · `action("game_add_text_box_dialog_input", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -1850,10 +1850,10 @@ world.add_text_box_dialog_input("Привет")
 **Добавить ползунок числа** - Добавляет в диалоговое окно ползунок для выбора числа из диапазона.
 
 ```python
-world.add_number_range_dialog_input("Привет")
+world.dialog.add_number_range_dialog_input("Привет")
 ```
 
-Другие формы записи: `world.dialog.add_number_range_dialog_input` · `action("game_add_number_range_dialog_input", ...)`.
+Другие формы записи: `world.add_number_range_dialog_input` (краткая) · `action("game_add_number_range_dialog_input", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -1872,10 +1872,10 @@ world.add_number_range_dialog_input("Привет")
 **Добавить предмет** - Добавляет предмет с подписью в тело диалогового окна.
 
 ```python
-world.add_item_dialog_body("Привет")
+world.dialog.add_item_dialog_body("Привет")
 ```
 
-Другие формы записи: `world.dialog.add_item_dialog_body` · `action("game_add_item_dialog_body", ...)`.
+Другие формы записи: `world.add_item_dialog_body` (краткая) · `action("game_add_item_dialog_body", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -1893,10 +1893,10 @@ world.add_item_dialog_body("Привет")
 **Добавить текст** - Добавляет блок текста в тело диалогового окна.
 
 ```python
-world.add_text_dialog_body("Привет")
+world.dialog.add_text_dialog_body("Привет")
 ```
 
-Другие формы записи: `world.dialog.add_text_dialog_body` · `action("game_add_text_dialog_body", ...)`.
+Другие формы записи: `world.add_text_dialog_body` (краткая) · `action("game_add_text_dialog_body", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -1909,10 +1909,10 @@ world.add_text_dialog_body("Привет")
 **Создать диалоговое окно** - Создаёт диалоговое окно с указанным ID. Если окно с таким ID уже есть, оно создаётся заново.
 
 ```python
-world.create_dialog("Привет")
+world.dialog.create_dialog("Привет")
 ```
 
-Другие формы записи: `world.dialog.create_dialog` · `action("game_create_dialog", ...)`.
+Другие формы записи: `world.create_dialog` (краткая) · `action("game_create_dialog", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -1927,10 +1927,10 @@ world.create_dialog("Привет")
 **Удалить поле диалогового окна** - Удаляет из диалогового окна поле ввода с указанным ID.
 
 ```python
-world.remove_dialog_input_by_id("Привет")
+world.dialog.remove_dialog_input_by_id("Привет")
 ```
 
-Другие формы записи: `world.dialog.remove_dialog_input_by_id` · `action("game_remove_dialog_input_by_id", ...)`.
+Другие формы записи: `world.remove_dialog_input_by_id` (краткая) · `action("game_remove_dialog_input_by_id", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -1942,10 +1942,10 @@ world.remove_dialog_input_by_id("Привет")
 **Установить заголовок** - Изменяет заголовок диалогового окна.
 
 ```python
-world.set_dialog_title("Привет")
+world.dialog.set_dialog_title("Привет")
 ```
 
-Другие формы записи: `world.dialog.set_dialog_title` · `action("game_set_dialog_title", ...)`.
+Другие формы записи: `world.set_dialog_title` (краткая) · `action("game_set_dialog_title", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -1957,10 +1957,10 @@ world.set_dialog_title("Привет")
 **Установить количество столбцов кнопок** - Устанавливает, в скольких столбцах расположены кнопки. Работает только с окнами с несколькими кнопками.
 
 ```python
-world.set_dialog_button_columns("Привет")
+world.dialog.set_dialog_button_columns("Привет")
 ```
 
-Другие формы записи: `world.dialog.set_dialog_button_columns` · `action("game_set_dialog_button_columns", ...)`.
+Другие формы записи: `world.set_dialog_button_columns` (краткая) · `action("game_set_dialog_button_columns", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -1972,10 +1972,10 @@ world.set_dialog_button_columns("Привет")
 **Установить тип диалогового окна** - Изменяет тип диалогового окна. Уже добавленные кнопки по возможности сохраняются.
 
 ```python
-world.set_dialog_type("Привет")
+world.dialog.set_dialog_type("Привет")
 ```
 
-Другие формы записи: `world.dialog.set_dialog_type` · `action("game_set_dialog_type", ...)`.
+Другие формы записи: `world.set_dialog_type` (краткая) · `action("game_set_dialog_type", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -1991,10 +1991,10 @@ world.set_dialog_type("Привет")
 **Установить время мира** - Устанавливает время мира в тиках.
 
 ```python
-world.set_world_time(1)
+world.settings.set_world_time(1)
 ```
 
-Другие формы записи: `world.settings.set_world_time` · `action("game_set_world_time", ...)`.
+Другие формы записи: `world.set_world_time` (краткая) · `action("game_set_world_time", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -2005,10 +2005,10 @@ world.set_world_time(1)
 **Установить выпадение блоков** - Устанавливает правило в мире на выпадение блоков при их разрушении.
 
 ```python
-world.set_block_drops_enabled(enums.enable.TRUE)
+world.settings.set_block_drops_enabled(enums.enable.TRUE)
 ```
 
-Другие формы записи: `world.settings.set_block_drops_enabled` · `action("game_set_block_drops_enabled", ...)`.
+Другие формы записи: `world.set_block_drops_enabled` (краткая) · `action("game_set_block_drops_enabled", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -2019,10 +2019,10 @@ world.set_block_drops_enabled(enums.enable.TRUE)
 **Установить дистанцию симуляции мира** - Устанавливает дистанцию симуляции чанков для мира.
 
 ```python
-world.set_world_simulation_distance(1)
+world.settings.set_world_simulation_distance(1)
 ```
 
-Другие формы записи: `world.settings.set_world_simulation_distance` · `action("game_set_world_simulation_distance", ...)`.
+Другие формы записи: `world.set_world_simulation_distance` (краткая) · `action("game_set_world_simulation_distance", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -2035,10 +2035,10 @@ world.set_world_simulation_distance(1)
 - Оставьте аргумент "Значение" пустым, чтобы сбросить правило к значению по умолчанию.
 
 ```python
-world.set_world_gamerule(enums.gamerule.DISABLE_RAIDS)
+world.settings.set_world_gamerule(enums.gamerule.DISABLE_RAIDS)
 ```
 
-Другие формы записи: `world.settings.set_world_gamerule` · `action("game_set_world_gamerule", ...)`.
+Другие формы записи: `world.set_world_gamerule` (краткая) · `action("game_set_world_gamerule", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -2052,10 +2052,10 @@ world.set_world_gamerule(enums.gamerule.DISABLE_RAIDS)
 - Если не указать длительность, погода не будет меняться.
 
 ```python
-world.set_world_weather(enums.weather_type.CLEAR)
+world.settings.set_world_weather(enums.weather_type.CLEAR)
 ```
 
-Другие формы записи: `world.settings.set_world_weather` · `action("game_set_world_weather", ...)`.
+Другие формы записи: `world.set_world_weather` (краткая) · `action("game_set_world_weather", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -2067,10 +2067,10 @@ world.set_world_weather(enums.weather_type.CLEAR)
 **Установить сложность мира** - Устанавливает определённую сложность в мире.
 
 ```python
-world.set_world_difficulty(enums.difficulty.PEACEFUL)
+world.settings.set_world_difficulty(enums.difficulty.PEACEFUL)
 ```
 
-Другие формы записи: `world.settings.set_world_difficulty` · `action("game_set_world_difficulty", ...)`.
+Другие формы записи: `world.set_world_difficulty` (краткая) · `action("game_set_world_difficulty", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -2085,10 +2085,10 @@ world.set_world_difficulty(enums.difficulty.PEACEFUL)
 **Запустить снаряд** - Запускает снаряд в указанном местоположении.
 
 ```python
-world.launch_projectile(item("stone"))
+world.entity.launch_projectile(item("stone"))
 ```
 
-Другие формы записи: `world.entity.launch_projectile` · `action("game_launch_projectile", ...)`.
+Другие формы записи: `world.launch_projectile` (краткая) · `action("game_launch_projectile", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -2104,10 +2104,10 @@ world.launch_projectile(item("stone"))
 **Создать взрыв** - Создаёт взрыв в указанном местоположении.
 
 ```python
-world.create_explosion(location(0, 64, 0))
+world.entity.create_explosion(location(0, 64, 0))
 ```
 
-Другие формы записи: `world.entity.create_explosion` · `action("game_create_explosion", ...)`.
+Другие формы записи: `world.create_explosion` (краткая) · `action("game_create_explosion", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -2122,10 +2122,10 @@ world.create_explosion(location(0, 64, 0))
 **Создать визуализатор блока** - Создаёт визуализатор блока в указанном местоположении.
 
 ```python
-world.spawn_block_display(location(0, 64, 0))
+world.entity.spawn_block_display(location(0, 64, 0))
 ```
 
-Другие формы записи: `world.entity.spawn_block_display` · `action("game_spawn_block_display", ...)`.
+Другие формы записи: `world.spawn_block_display` (краткая) · `action("game_spawn_block_display", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -2138,10 +2138,10 @@ world.spawn_block_display(location(0, 64, 0))
 **Создать визуализатор предмета** - Создаёт визуализатор предмета в указанном местоположении.
 
 ```python
-world.spawn_item_display(location(0, 64, 0))
+world.entity.spawn_item_display(location(0, 64, 0))
 ```
 
-Другие формы записи: `world.entity.spawn_item_display` · `action("game_spawn_item_display", ...)`.
+Другие формы записи: `world.spawn_item_display` (краткая) · `action("game_spawn_item_display", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -2154,10 +2154,10 @@ world.spawn_item_display(location(0, 64, 0))
 **Создать визуализатор текста** - Создаёт визуализатор текста в указанном местоположении.
 
 ```python
-world.spawn_text_display(location(0, 64, 0))
+world.entity.spawn_text_display(location(0, 64, 0))
 ```
 
-Другие формы записи: `world.entity.spawn_text_display` · `action("game_spawn_text_display", ...)`.
+Другие формы записи: `world.spawn_text_display` (краткая) · `action("game_spawn_text_display", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -2171,10 +2171,10 @@ world.spawn_text_display(location(0, 64, 0))
 **Создать картину** - Создаёт картину в указанном местоположении.
 
 ```python
-world.spawn_painting(location(0, 64, 0))
+world.entity.spawn_painting(location(0, 64, 0))
 ```
 
-Другие формы записи: `world.entity.spawn_painting` · `action("game_spawn_painting", ...)`.
+Другие формы записи: `world.spawn_painting` (краткая) · `action("game_spawn_painting", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -2187,10 +2187,10 @@ world.spawn_painting(location(0, 64, 0))
 **Создать кристалл Энда** - Создаёт кристалл Энда в указанном местоположении.
 
 ```python
-world.spawn_end_crystal(location(0, 64, 0))
+world.entity.spawn_end_crystal(location(0, 64, 0))
 ```
 
-Другие формы записи: `world.entity.spawn_end_crystal` · `action("game_spawn_end_crystal", ...)`.
+Другие формы записи: `world.spawn_end_crystal` (краткая) · `action("game_spawn_end_crystal", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -2203,10 +2203,10 @@ world.spawn_end_crystal(location(0, 64, 0))
 **Создать моба** - Создаёт моба в указанном местоположении с выбранными параметрами.
 
 ```python
-world.spawn_mob(item("stone"))
+world.entity.spawn_mob(item("stone"))
 ```
 
-Другие формы записи: `world.entity.spawn_mob` · `action("game_spawn_mob", ...)`.
+Другие формы записи: `world.spawn_mob` (краткая) · `action("game_spawn_mob", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -2228,10 +2228,10 @@ world.spawn_mob(item("stone"))
 **Создать молнию** - Создаёт молнию в указанном местоположении.
 
 ```python
-world.spawn_lightning_bolt(location(0, 64, 0))
+world.entity.spawn_lightning_bolt(location(0, 64, 0))
 ```
 
-Другие формы записи: `world.entity.spawn_lightning_bolt` · `action("game_spawn_lightning_bolt", ...)`.
+Другие формы записи: `world.spawn_lightning_bolt` (краткая) · `action("game_spawn_lightning_bolt", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -2242,10 +2242,10 @@ world.spawn_lightning_bolt(location(0, 64, 0))
 **Создать облако туманного зелья** - Создаёт облако туманного зелья, которое накладывает эффекты на сущности внутри него.
 
 ```python
-world.spawn_effect_cloud(location(0, 64, 0))
+world.entity.spawn_effect_cloud(location(0, 64, 0))
 ```
 
-Другие формы записи: `world.entity.spawn_effect_cloud` · `action("game_spawn_effect_cloud", ...)`.
+Другие формы записи: `world.spawn_effect_cloud` (краткая) · `action("game_spawn_effect_cloud", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -2261,10 +2261,10 @@ world.spawn_effect_cloud(location(0, 64, 0))
 **Создать око Края** - Создаёт в указанном местоположении око Энда, которое будет двигаться в сторону цели.
 
 ```python
-world.spawn_eye_of_ender(location(0, 64, 0))
+world.entity.spawn_eye_of_ender(location(0, 64, 0))
 ```
 
-Другие формы записи: `world.entity.spawn_eye_of_ender` · `action("game_spawn_eye_of_ender", ...)`.
+Другие формы записи: `world.spawn_eye_of_ender` (краткая) · `action("game_spawn_eye_of_ender", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -2279,10 +2279,10 @@ world.spawn_eye_of_ender(location(0, 64, 0))
 **Создать падающий блок** - Создаёт падающий блок в указанном местоположении.
 
 ```python
-world.spawn_falling_block(block("minecraft:stone"))
+world.entity.spawn_falling_block(block("minecraft:stone"))
 ```
 
-Другие формы записи: `world.entity.spawn_falling_block` · `action("game_spawn_falling_block", ...)`.
+Другие формы записи: `world.spawn_falling_block` (краткая) · `action("game_spawn_falling_block", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -2296,10 +2296,10 @@ world.spawn_falling_block(block("minecraft:stone"))
 **Создать подожжённый динамит** - Создаёт подожжённый динамит в указанном местоположении.
 
 ```python
-world.spawn_primed_tnt(location(0, 64, 0))
+world.entity.spawn_primed_tnt(location(0, 64, 0))
 ```
 
-Другие формы записи: `world.entity.spawn_primed_tnt` · `action("game_spawn_primed_tnt", ...)`.
+Другие формы записи: `world.spawn_primed_tnt` (краткая) · `action("game_spawn_primed_tnt", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -2314,10 +2314,10 @@ world.spawn_primed_tnt(location(0, 64, 0))
 **Создать предмет** - Создаёт предмет в указанном местоположении с выбранными параметрами.
 
 ```python
-world.spawn_item(item("stone"))
+world.entity.spawn_item(item("stone"))
 ```
 
-Другие формы записи: `world.entity.spawn_item` · `action("game_spawn_item", ...)`.
+Другие формы записи: `world.spawn_item` (краткая) · `action("game_spawn_item", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -2333,10 +2333,10 @@ world.spawn_item(item("stone"))
 **Создать рамку** - Создаёт рамку в указанном местоположении.
 
 ```python
-world.spawn_item_frame(location(0, 64, 0))
+world.entity.spawn_item_frame(location(0, 64, 0))
 ```
 
-Другие формы записи: `world.entity.spawn_item_frame` · `action("game_spawn_item_frame", ...)`.
+Другие формы записи: `world.spawn_item_frame` (краткая) · `action("game_spawn_item_frame", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -2353,10 +2353,10 @@ world.spawn_item_frame(location(0, 64, 0))
 **Создать снаряд шалкера** - Создаёт снаряд шалкера в указанном местоположении.
 
 ```python
-world.spawn_shulker_bullet(location(0, 64, 0))
+world.entity.spawn_shulker_bullet(location(0, 64, 0))
 ```
 
-Другие формы записи: `world.entity.spawn_shulker_bullet` · `action("game_spawn_shulker_bullet", ...)`.
+Другие формы записи: `world.spawn_shulker_bullet` (краткая) · `action("game_spawn_shulker_bullet", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -2368,10 +2368,10 @@ world.spawn_shulker_bullet(location(0, 64, 0))
 **Создать стойку для брони** - Создаёт стойку для брони в указанном местоположении.
 
 ```python
-world.spawn_armor_stand(item("stone"))
+world.entity.spawn_armor_stand(item("stone"))
 ```
 
-Другие формы записи: `world.entity.spawn_armor_stand` · `action("game_spawn_armor_stand", ...)`.
+Другие формы записи: `world.spawn_armor_stand` (краткая) · `action("game_spawn_armor_stand", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -2397,10 +2397,10 @@ world.spawn_armor_stand(item("stone"))
 - Определяйте взаимодействие с помощью событий атаки и клика по сущности.
 
 ```python
-world.spawn_interaction_entity(location(0, 64, 0))
+world.entity.spawn_interaction_entity(location(0, 64, 0))
 ```
 
-Другие формы записи: `world.entity.spawn_interaction_entity` · `action("game_spawn_interaction_entity", ...)`.
+Другие формы записи: `world.spawn_interaction_entity` (краткая) · `action("game_spawn_interaction_entity", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -2415,10 +2415,10 @@ world.spawn_interaction_entity(location(0, 64, 0))
 **Создать сферу опыта** - Создаёт сферу опыта в указанном местоположении с выбранными параметрами.
 
 ```python
-world.spawn_experience_orb(location(0, 64, 0))
+world.entity.spawn_experience_orb(location(0, 64, 0))
 ```
 
-Другие формы записи: `world.entity.spawn_experience_orb` · `action("game_spawn_experience_orb", ...)`.
+Другие формы записи: `world.spawn_experience_orb` (краткая) · `action("game_spawn_experience_orb", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -2431,10 +2431,10 @@ world.spawn_experience_orb(location(0, 64, 0))
 **Создать транспорт** - Создаёт транспорт в указанном местоположении с выбранными параметрами.
 
 ```python
-world.spawn_vehicle(item("stone"))
+world.entity.spawn_vehicle(item("stone"))
 ```
 
-Другие формы записи: `world.entity.spawn_vehicle` · `action("game_spawn_vehicle", ...)`.
+Другие формы записи: `world.spawn_vehicle` (краткая) · `action("game_spawn_vehicle", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -2447,10 +2447,10 @@ world.spawn_vehicle(item("stone"))
 **Создать фейерверк** - Запускает фейерверк в указанном местоположении.
 
 ```python
-world.launch_firework(item("stone"))
+world.entity.launch_firework(item("stone"))
 ```
 
-Другие формы записи: `world.entity.launch_firework` · `action("game_launch_firework", ...)`.
+Другие формы записи: `world.launch_firework` (краткая) · `action("game_launch_firework", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -2464,10 +2464,10 @@ world.launch_firework(item("stone"))
 **Создать челюсти заклинателя** - Создаёт клыки вызывателя в указанном местоположении.
 
 ```python
-world.spawn_evoker_fangs(location(0, 64, 0))
+world.entity.spawn_evoker_fangs(location(0, 64, 0))
 ```
 
-Другие формы записи: `world.entity.spawn_evoker_fangs` · `action("game_spawn_evoker_fangs", ...)`.
+Другие формы записи: `world.spawn_evoker_fangs` (краткая) · `action("game_spawn_evoker_fangs", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -2481,10 +2481,10 @@ world.spawn_evoker_fangs(location(0, 64, 0))
 **game_set_hardcore**
 
 ```python
-world.set_hardcore(enums.hardcore.TRUE)
+world.other.set_hardcore(enums.hardcore.TRUE)
 ```
 
-Другие формы записи: `world.other.set_hardcore` · `action("game_set_hardcore", ...)`.
+Другие формы записи: `world.set_hardcore` (краткая) · `action("game_set_hardcore", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -2495,10 +2495,10 @@ world.set_hardcore(enums.hardcore.TRUE)
 **Установить параметры блока** - Устанавливает параметры блока в указанном местоположении.
 
 ```python
-world.set_block_data(location(0, 64, 0))
+world.other.set_block_data(location(0, 64, 0))
 ```
 
-Другие формы записи: `world.other.set_block_data` · `action("game_set_block_data", ...)`.
+Другие формы записи: `world.set_block_data` (краткая) · `action("game_set_block_data", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -2512,22 +2512,22 @@ world.set_block_data(location(0, 64, 0))
 **Атака была критической** - Проверяет, была ли атака в событии критической.
 
 ```python
-if world.event_attack_is_critical():
+if world.conditions.event_attack_is_critical():
     player.send_message("Да")
 ```
 
-Другие формы записи: `world.conditions.event_attack_is_critical` · `action("if_game_event_attack_is_critical", ...)`.
+Другие формы записи: `world.event_attack_is_critical` (краткая) · `action("if_game_event_attack_is_critical", ...)`.
 
 #### `world.block_powered`
 
 **Блок запитан редстоуном** - Проверяет, запитан ли блок в определённом местоположении редстоуном.
 
 ```python
-if world.block_powered(location(0, 64, 0), location(0, 64, 0)):
+if world.conditions.block_powered(location(0, 64, 0), location(0, 64, 0)):
     player.send_message("Да")
 ```
 
-Другие формы записи: `world.conditions.block_powered` · `action("if_game_block_powered", ...)`.
+Другие формы записи: `world.block_powered` (краткая) · `action("if_game_block_powered", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -2539,11 +2539,11 @@ if world.block_powered(location(0, 64, 0), location(0, 64, 0)):
 **Блок равен** - Проверяет, является ли блок в определённом местоположении определённым типом блока.
 
 ```python
-if world.block_equals(location(0, 64, 0)):
+if world.conditions.block_equals(location(0, 64, 0)):
     player.send_message("Да")
 ```
 
-Другие формы записи: `world.conditions.block_equals` · `action("if_game_block_equals", ...)`.
+Другие формы записи: `world.block_equals` (краткая) · `action("if_game_block_equals", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -2555,11 +2555,11 @@ if world.block_equals(location(0, 64, 0)):
 **Блок события равен** - Проверяет, равен ли блок текущего события определённому блоку.
 
 ```python
-if world.event_block_equals(block("minecraft:stone"), block("minecraft:stone")):
+if world.conditions.event_block_equals(block("minecraft:stone"), block("minecraft:stone")):
     player.send_message("Да")
 ```
 
-Другие формы записи: `world.conditions.event_block_equals` · `action("if_game_event_block_equals", ...)`.
+Другие формы записи: `world.event_block_equals` (краткая) · `action("if_game_event_block_equals", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -2571,11 +2571,11 @@ if world.event_block_equals(block("minecraft:stone"), block("minecraft:stone")):
 **Блок-сущность имеет кастомный тег** - Проверяет, имеет ли блок-сущность указанный кастомный тег.
 
 ```python
-if world.tile_block_has_custom_tag(location(0, 64, 0)):
+if world.conditions.tile_block_has_custom_tag(location(0, 64, 0)):
     player.send_message("Да")
 ```
 
-Другие формы записи: `world.conditions.tile_block_has_custom_tag` · `action("if_game_tile_block_has_custom_tag", ...)`.
+Другие формы записи: `world.tile_block_has_custom_tag` (краткая) · `action("if_game_tile_block_has_custom_tag", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -2589,11 +2589,11 @@ if world.tile_block_has_custom_tag(location(0, 64, 0)):
 **Игрок в игре** - Проверяет, находится ли определённый игрок в игре.
 
 ```python
-if world.has_player("Привет", "Привет"):
+if world.conditions.has_player("Привет", "Привет"):
     player.send_message("Да")
 ```
 
-Другие формы записи: `world.conditions.has_player` · `action("if_game_has_player", ...)`.
+Другие формы записи: `world.has_player` (краткая) · `action("if_game_has_player", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -2605,11 +2605,11 @@ if world.has_player("Привет", "Привет"):
 **Инструмент равен** - Проверяет, равен ли инструмент нотного блока в событии выбранному.
 
 ```python
-if world.instrument_equals(enums.instrument.PIANO):
+if world.conditions.instrument_equals(enums.instrument.PIANO):
     player.send_message("Да")
 ```
 
-Другие формы записи: `world.conditions.instrument_equals` · `action("if_game_instrument_equals", ...)`.
+Другие формы записи: `world.instrument_equals` (краткая) · `action("if_game_instrument_equals", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -2620,11 +2620,11 @@ if world.instrument_equals(enums.instrument.PIANO):
 **Источник исцеления равен** - Проверяет, равен ли источник исцеления в событии выбранному.
 
 ```python
-if world.heal_cause_equals(enums.heal_cause.REGEN):
+if world.conditions.heal_cause_equals(enums.heal_cause.REGEN):
     player.send_message("Да")
 ```
 
-Другие формы записи: `world.conditions.heal_cause_equals` · `action("if_game_heal_cause_equals", ...)`.
+Другие формы записи: `world.heal_cause_equals` (краткая) · `action("if_game_heal_cause_equals", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -2635,11 +2635,11 @@ if world.heal_cause_equals(enums.heal_cause.REGEN):
 **Источник огня равен** - Проверяет, равен ли источник огня в событии выбранному.
 
 ```python
-if world.ignite_cause_equals(enums.cause.LAVA):
+if world.conditions.ignite_cause_equals(enums.cause.LAVA):
     player.send_message("Да")
 ```
 
-Другие формы записи: `world.conditions.ignite_cause_equals` · `action("if_game_ignite_cause_equals", ...)`.
+Другие формы записи: `world.ignite_cause_equals` (краткая) · `action("if_game_ignite_cause_equals", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -2650,11 +2650,11 @@ if world.ignite_cause_equals(enums.cause.LAVA):
 **Источник урона события равен** - Проверяет, равна ли причина урона в событии выбранной.
 
 ```python
-if world.damage_cause_equals(enums.cause.KILL):
+if world.conditions.damage_cause_equals(enums.cause.KILL):
     player.send_message("Да")
 ```
 
-Другие формы записи: `world.conditions.damage_cause_equals` · `action("if_game_damage_cause_equals", ...)`.
+Другие формы записи: `world.damage_cause_equals` (краткая) · `action("if_game_damage_cause_equals", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -2667,11 +2667,11 @@ if world.damage_cause_equals(enums.cause.KILL):
 - Работает с: Событием "Игрок меняет нажатые клавиши передвижения"
 
 ```python
-if world.event_has_input(enums.input_type.FORWARD):
+if world.conditions.event_has_input(enums.input_type.FORWARD):
     player.send_message("Да")
 ```
 
-Другие формы записи: `world.conditions.event_has_input` · `action("if_game_event_has_input", ...)`.
+Другие формы записи: `world.event_has_input` (краткая) · `action("if_game_event_has_input", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -2682,11 +2682,11 @@ if world.event_has_input(enums.input_type.FORWARD):
 **Контейнер имеет место для предметов** - Проверяет, имеет ли контейнер в определённом местоположении место для предметов в его инвентаре.
 
 ```python
-if world.container_has_room_for_item(location(0, 64, 0)):
+if world.conditions.container_has_room_for_item(location(0, 64, 0)):
     player.send_message("Да")
 ```
 
-Другие формы записи: `world.conditions.container_has_room_for_item` · `action("if_game_container_has_room_for_item", ...)`.
+Другие формы записи: `world.container_has_room_for_item` (краткая) · `action("if_game_container_has_room_for_item", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -2699,11 +2699,11 @@ if world.container_has_room_for_item(location(0, 64, 0)):
 **Контейнер имеет предмет** - Проверяет, имеет ли контейнер в определённом местоположении определённые предметы в его инвентаре.
 
 ```python
-if world.container_has(location(0, 64, 0)):
+if world.conditions.container_has(location(0, 64, 0)):
     player.send_message("Да")
 ```
 
-Другие формы записи: `world.conditions.container_has` · `action("if_game_container_has", ...)`.
+Другие формы записи: `world.container_has` (краткая) · `action("if_game_container_has", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -2717,11 +2717,11 @@ if world.container_has(location(0, 64, 0)):
 **Местоположение внутри блока** - Проверяет, находится ли указанное местоположение внутри блока (с учётом его формы).
 
 ```python
-if world.location_in_block(location(0, 64, 0)):
+if world.conditions.location_in_block(location(0, 64, 0)):
     player.send_message("Да")
 ```
 
-Другие формы записи: `world.conditions.location_in_block` · `action("if_game_location_in_block", ...)`.
+Другие формы записи: `world.location_in_block` (краткая) · `action("if_game_location_in_block", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -2732,11 +2732,11 @@ if world.location_in_block(location(0, 64, 0)):
 **Переключатель диалога включён** - Проверяет, включил ли игрок переключатель с указанным ID. Работает в событии "Игрок вызывает кастомный клик".
 
 ```python
-if world.dialog_input_is_true("Привет"):
+if world.conditions.dialog_input_is_true("Привет"):
     player.send_message("Да")
 ```
 
-Другие формы записи: `world.conditions.dialog_input_is_true` · `action("if_game_dialog_input_is_true", ...)`.
+Другие формы записи: `world.dialog_input_is_true` (краткая) · `action("if_game_dialog_input_is_true", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -2747,11 +2747,11 @@ if world.dialog_input_is_true("Привет"):
 **Предмет события равен** - Проверяет, равен ли предмет текущего события определённому предмету.
 
 ```python
-if world.event_item_equals(item("stone"), item("stone")):
+if world.conditions.event_item_equals(item("stone"), item("stone")):
     player.send_message("Да")
 ```
 
-Другие формы записи: `world.conditions.event_item_equals` · `action("if_game_event_item_equals", ...)`.
+Другие формы записи: `world.event_item_equals` (краткая) · `action("if_game_event_item_equals", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -2763,11 +2763,11 @@ if world.event_item_equals(item("stone"), item("stone")):
 **Рецепт существует** - Проверяет, существует ли кастомный рецепт в мире.
 
 ```python
-if world.has_custom_recipe("Привет", "Привет"):
+if world.conditions.has_custom_recipe("Привет", "Привет"):
     player.send_message("Да")
 ```
 
-Другие формы записи: `world.conditions.has_custom_recipe` · `action("if_game_has_custom_recipe", ...)`.
+Другие формы записи: `world.has_custom_recipe` (краткая) · `action("if_game_has_custom_recipe", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -2782,33 +2782,33 @@ if world.has_custom_recipe("Привет", "Привет"):
 - Работает с: Остановкой роста золотым одуванчиком
 
 ```python
-if world.event_is_age_locked():
+if world.conditions.event_is_age_locked():
     player.send_message("Да")
 ```
 
-Другие формы записи: `world.conditions.event_is_age_locked` · `action("if_game_event_is_age_locked", ...)`.
+Другие формы записи: `world.event_is_age_locked` (краткая) · `action("if_game_event_is_age_locked", ...)`.
 
 #### `world.event_is_canceled`
 
 **Событие отменено** - Проверяет, отменено ли событие.
 
 ```python
-if world.event_is_canceled():
+if world.conditions.event_is_canceled():
     player.send_message("Да")
 ```
 
-Другие формы записи: `world.conditions.event_is_canceled` · `action("if_game_event_is_canceled", ...)`.
+Другие формы записи: `world.event_is_canceled` (краткая) · `action("if_game_event_is_canceled", ...)`.
 
 #### `world.has_entity`
 
 **Сущность в мире** - Проверяет, существует ли определённая сущность в мире.
 
 ```python
-if world.has_entity("Привет", "Привет"):
+if world.conditions.has_entity("Привет", "Привет"):
     player.send_message("Да")
 ```
 
-Другие формы записи: `world.conditions.has_entity` · `action("if_game_has_entity", ...)`.
+Другие формы записи: `world.has_entity` (краткая) · `action("if_game_has_entity", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -2820,11 +2820,11 @@ if world.has_entity("Привет", "Привет"):
 **Табличка содержит текст** - Проверяет, содержит ли табличка в указанном местоположении определённый текст.
 
 ```python
-if world.sign_contains(location(0, 64, 0)):
+if world.conditions.sign_contains(location(0, 64, 0)):
     player.send_message("Да")
 ```
 
-Другие формы записи: `world.conditions.sign_contains` · `action("if_game_sign_contains", ...)`.
+Другие формы записи: `world.sign_contains` (краткая) · `action("if_game_sign_contains", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -2839,11 +2839,11 @@ if world.sign_contains(location(0, 64, 0)):
 **Чанк загружен** - Проверяет, загружен ли чанк в указанном местоположении.
 
 ```python
-if world.chunk_is_loaded(location(0, 64, 0)):
+if world.conditions.chunk_is_loaded(location(0, 64, 0)):
     player.send_message("Да")
 ```
 
-Другие формы записи: `world.conditions.chunk_is_loaded` · `action("if_game_chunk_is_loaded", ...)`.
+Другие формы записи: `world.chunk_is_loaded` (краткая) · `action("if_game_chunk_is_loaded", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -2854,11 +2854,11 @@ if world.chunk_is_loaded(location(0, 64, 0)):
 **Чанк имеет кастомный тег** - Проверяет, имеет ли чанк указанный кастомный тег.
 
 ```python
-if world.chunk_has_custom_tag(location(0, 64, 0)):
+if world.conditions.chunk_has_custom_tag(location(0, 64, 0)):
     player.send_message("Да")
 ```
 
-Другие формы записи: `world.conditions.chunk_has_custom_tag` · `action("if_game_chunk_has_custom_tag", ...)`.
+Другие формы записи: `world.chunk_has_custom_tag` (краткая) · `action("if_game_chunk_has_custom_tag", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|

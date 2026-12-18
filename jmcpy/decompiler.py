@@ -131,6 +131,8 @@ class Decompiler:
         self.split = split  # handler: каждая строка кода - свой файл; group: по префиксу имени
         self.return_types = return_types  # -> number у функций, где тип результата ясен из мира
         self.event_path = {eid: f"{cat}.{py}" for cat, g in meta().event_groups.items() for py, eid in g.items()}
+        # по категориям, как в меню: player.communication.send_message, value.statistic.current_health
+        self.value_path = {vid: f"{g}.{py}" for g, vs in meta().value_groups.items() for py, vid in vs.items()}
         self.inferred = False
         self.m = meta()
         self.data = data
@@ -368,7 +370,7 @@ class Decompiler:
     def _ph_value(self, gid, sel) -> str:
         sa = "" if sel is None else f"select={self.sel_text(sel)}"
         if gid in self.m.values:
-            return f"value.{method_name(gid)}({sa})"
+            return f"value.{self.value_path.get(gid, method_name(gid))}({sa})"
         return f"value({gid!r}{', ' + sa if sa else ''})"
 
     def text(self, v, enum_slot=False) -> str:
@@ -476,7 +478,7 @@ class Decompiler:
                 if json.dumps(so, separators=(",", ":")) != sel:
                     raise Unrepresentable("game value selection format")
                 sa = f"select={self.sel_text(so['type'])}"
-            return f"value.{method_name(gv)}({sa})"
+            return f"value.{self.value_path.get(gv, method_name(gv))}({sa})"
         if t == "location":
             xs = [v.get(k) for k in ("x", "y", "z")]
             if any(as_num(x) is None for x in xs):
@@ -691,7 +693,12 @@ class Decompiler:
         return parts
 
     def call_text(self, act: Action, values, select=None, skip=()):
-        return f"{act.cls}.{act.method}({', '.join(self.args(act, values, select, skip))})"
+        return f"{self.act_path(act)}({', '.join(self.args(act, values, select, skip))})"
+
+    @staticmethod
+    def act_path(act: Action) -> str:
+        """player.communication.send_message - действие с группой, как в меню."""
+        return f"{act.cls}.{act.group}.{act.method}" if getattr(act, "group", None) else f"{act.cls}.{act.method}"
 
     # ---------- условия ----------
 
@@ -889,7 +896,7 @@ class Decompiler:
             self._check_keys(op, base | {"conditional"})
             c = self.cond(cond["action"], values, None, cond["is_inverted"])
             sel = f", select={self.sel_text(select)}" if select is not None else ""
-            return [f"{pad}{act.cls}.{act.method}({c}{sel})"], 1
+            return [f"{pad}{self.act_path(act)}({c}{sel})"], 1
 
         if act.is_container:
             self._check_keys(op, base | {"operations"})

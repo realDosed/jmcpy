@@ -37,10 +37,10 @@
 **Замаскировать игрока под блок** - Маскирует игрока под указанный блок.
 
 ```python
-player.disguise_as_block(block("minecraft:stone"))
+player.appearance.disguise_as_block(block("minecraft:stone"))
 ```
 
-Другие формы записи: `player.appearance.disguise_as_block` · `action("player_disguise_as_block", ...)`.
+Другие формы записи: `player.disguise_as_block` (краткая) · `action("player_disguise_as_block", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -52,10 +52,10 @@ player.disguise_as_block(block("minecraft:stone"))
 **Замаскировать игрока под предмет** - Маскирует игрока под указанный предмет.
 
 ```python
-player.disguise_as_item(item("stone"))
+player.appearance.disguise_as_item(item("stone"))
 ```
 
-Другие формы записи: `player.appearance.disguise_as_item` · `action("player_disguise_as_item", ...)`.
+Другие формы записи: `player.disguise_as_item` (краткая) · `action("player_disguise_as_item", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -67,10 +67,10 @@ player.disguise_as_item(item("stone"))
 **Замаскировать игрока под сущность** - Маскирует игрока под указанную сущность.
 
 ```python
-player.disguise_as_entity(item("stone"))
+player.appearance.disguise_as_entity(item("stone"))
 ```
 
-Другие формы записи: `player.appearance.disguise_as_entity` · `action("player_disguise_as_entity", ...)`.
+Другие формы записи: `player.disguise_as_entity` (краткая) · `action("player_disguise_as_entity", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -82,10 +82,10 @@ player.disguise_as_entity(item("stone"))
 **Замаскировать игрока под сущность из мира** - Маскирует игрока под указанную сущность из мира.
 
 ```python
-player.mimic_disguise_from_entity("Привет")
+player.appearance.mimic_disguise_from_entity("Привет")
 ```
 
-Другие формы записи: `player.appearance.mimic_disguise_from_entity` · `action("player_mimic_disguise_from_entity", ...)`.
+Другие формы записи: `player.mimic_disguise_from_entity` (краткая) · `action("player_mimic_disguise_from_entity", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -99,10 +99,10 @@ player.mimic_disguise_from_entity("Привет")
 **Замаскировать себя под блок** - Маскирует игрока под блок, но эту маскировку видит только сам игрок.
 
 ```python
-player.self_disguise_as_block(block("minecraft:stone"))
+player.appearance.self_disguise_as_block(block("minecraft:stone"))
 ```
 
-Другие формы записи: `player.appearance.self_disguise_as_block` · `action("player_self_disguise_as_block", ...)`.
+Другие формы записи: `player.self_disguise_as_block` (краткая) · `action("player_self_disguise_as_block", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -113,10 +113,10 @@ player.self_disguise_as_block(block("minecraft:stone"))
 **Замаскировать себя под предмет** - Маскирует игрока под предмет, но эту маскировку видит только сам игрок.
 
 ```python
-player.self_disguise_as_item(item("stone"))
+player.appearance.self_disguise_as_item(item("stone"))
 ```
 
-Другие формы записи: `player.appearance.self_disguise_as_item` · `action("player_self_disguise_as_item", ...)`.
+Другие формы записи: `player.self_disguise_as_item` (краткая) · `action("player_self_disguise_as_item", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -127,10 +127,10 @@ player.self_disguise_as_item(item("stone"))
 **Замаскировать себя под сущность** - Маскирует игрока под сущность, но эту маскировку видит только сам игрок.
 
 ```python
-player.self_disguise_as_entity(item("stone"))
+player.appearance.self_disguise_as_entity(item("stone"))
 ```
 
-Другие формы записи: `player.appearance.self_disguise_as_entity` · `action("player_self_disguise_as_entity", ...)`.
+Другие формы записи: `player.self_disguise_as_entity` (краткая) · `action("player_self_disguise_as_entity", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -141,10 +141,10 @@ player.self_disguise_as_entity(item("stone"))
 **Проиграть анимацию взмаха руки** - Проигрывает для игрока анимацию взмаха руки.
 
 ```python
-player.swing_hand(enums.hand_type.MAIN)
+player.appearance.swing_hand(enums.hand_type.MAIN)
 ```
 
-Другие формы записи: `player.appearance.swing_hand` · `action("player_swing_hand", ...)`.
+Другие формы записи: `player.swing_hand` (краткая) · `action("player_swing_hand", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -155,10 +155,10 @@ player.swing_hand(enums.hand_type.MAIN)
 **Проиграть анимацию игроку** - Проигрывает для игрока определённую анимацию.
 
 ```python
-player.play_animation_action(enums.animation.DAMAGE)
+player.appearance.play_animation_action(enums.animation.DAMAGE)
 ```
 
-Другие формы записи: `player.appearance.play_animation_action` · `action("player_play_animation_action", ...)`.
+Другие формы записи: `player.play_animation_action` (краткая) · `action("player_play_animation_action", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -169,10 +169,10 @@ player.play_animation_action(enums.animation.DAMAGE)
 **Проиграть анимацию получения урона** - Проигрывает для игрока анимацию получения урона с определённым наклоном.
 
 ```python
-player.play_hurt_animation(1)
+player.appearance.play_hurt_animation(1)
 ```
 
-Другие формы записи: `player.appearance.play_hurt_animation` · `action("player_play_hurt_animation", ...)`.
+Другие формы записи: `player.play_hurt_animation` (краткая) · `action("player_play_hurt_animation", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -183,50 +183,50 @@ player.play_hurt_animation(1)
 **Сбросить позу игроку** - Сбрасывает позу игроку.
 
 ```python
-player.remove_pose()
+player.appearance.remove_pose()
 ```
 
-Другие формы записи: `player.appearance.remove_pose` · `action("player_remove_pose", ...)`.
+Другие формы записи: `player.remove_pose` (краткая) · `action("player_remove_pose", ...)`.
 
 #### `player.remove_disguise`
 
 **Убрать маскировку** - Убирает маскировку игроку.
 
 ```python
-player.remove_disguise()
+player.appearance.remove_disguise()
 ```
 
-Другие формы записи: `player.appearance.remove_disguise` · `action("player_remove_disguise", ...)`.
+Другие формы записи: `player.remove_disguise` (краткая) · `action("player_remove_disguise", ...)`.
 
 #### `player.remove_self_disguise`
 
 **Убрать свою маскировку** - Убирает маскировку игрока, которую видно только ему.
 
 ```python
-player.remove_self_disguise()
+player.appearance.remove_self_disguise()
 ```
 
-Другие формы записи: `player.appearance.remove_self_disguise` · `action("player_remove_self_disguise", ...)`.
+Другие формы записи: `player.remove_self_disguise` (краткая) · `action("player_remove_self_disguise", ...)`.
 
 #### `player.remove_skin`
 
 **Убрать скин** - Возвращает обычный скин цели события.
 
 ```python
-player.remove_skin()
+player.appearance.remove_skin()
 ```
 
-Другие формы записи: `player.appearance.remove_skin` · `action("player_remove_skin", ...)`.
+Другие формы записи: `player.remove_skin` (краткая) · `action("player_remove_skin", ...)`.
 
 #### `player.set_visual_fire`
 
 **Установить визуальный огонь** - Устанавливает игроку эффект горения.
 
 ```python
-player.set_visual_fire(enums.visual_fire.NOT_SET)
+player.appearance.set_visual_fire(enums.visual_fire.NOT_SET)
 ```
 
-Другие формы записи: `player.appearance.set_visual_fire` · `action("player_set_visual_fire", ...)`.
+Другие формы записи: `player.set_visual_fire` (краткая) · `action("player_set_visual_fire", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -237,10 +237,10 @@ player.set_visual_fire(enums.visual_fire.NOT_SET)
 **Установить жала пчёл на игроке** - Отображает определённое количество жал пчёл на игроке.
 
 ```python
-player.set_bee_stingers_in_body(1)
+player.appearance.set_bee_stingers_in_body(1)
 ```
 
-Другие формы записи: `player.appearance.set_bee_stingers_in_body` · `action("player_set_bee_stingers_in_body", ...)`.
+Другие формы записи: `player.set_bee_stingers_in_body` (краткая) · `action("player_set_bee_stingers_in_body", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -251,10 +251,10 @@ player.set_bee_stingers_in_body(1)
 **Установить позу игроку** - Устанавливает игроку определённую позу.
 
 ```python
-player.set_pose(enums.pose.STANDING)
+player.appearance.set_pose(enums.pose.STANDING)
 ```
 
-Другие формы записи: `player.appearance.set_pose` · `action("player_set_pose", ...)`.
+Другие формы записи: `player.set_pose` (краткая) · `action("player_set_pose", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -266,10 +266,10 @@ player.set_pose(enums.pose.STANDING)
 **Установить скин** - Устанавливает скин указанного игрока для цели события.
 
 ```python
-player.set_skin("Привет")
+player.appearance.set_skin("Привет")
 ```
 
-Другие формы записи: `player.appearance.set_skin` · `action("player_set_skin", ...)`.
+Другие формы записи: `player.set_skin` (краткая) · `action("player_set_skin", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -281,10 +281,10 @@ player.set_skin("Привет")
 **Установить стрелы на игроке** - Отображает определённое количество стрел на игроке.
 
 ```python
-player.set_arrows_in_body(1)
+player.appearance.set_arrows_in_body(1)
 ```
 
-Другие формы записи: `player.appearance.set_arrows_in_body` · `action("player_set_arrows_in_body", ...)`.
+Другие формы записи: `player.set_arrows_in_body` (краткая) · `action("player_set_arrows_in_body", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -299,10 +299,10 @@ player.set_arrows_in_body(1)
 **Добавить строку меню** - Добавляет строку с указанными предметами в инвентаре типа "Сундук".
 
 ```python
-player.add_inventory_menu_row(item("stone"), item("stone"))
+player.inventory_menus.add_inventory_menu_row(item("stone"), item("stone"))
 ```
 
-Другие формы записи: `player.inventory_menus.add_inventory_menu_row` · `action("player_add_inventory_menu_row", ...)`.
+Другие формы записи: `player.add_inventory_menu_row` (краткая) · `action("player_add_inventory_menu_row", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -314,20 +314,20 @@ player.add_inventory_menu_row(item("stone"), item("stone"))
 **Закрыть меню** - Закрывает открытое инвентарное меню игрока.
 
 ```python
-player.close_inventory()
+player.inventory_menus.close_inventory()
 ```
 
-Другие формы записи: `player.inventory_menus.close_inventory` · `action("player_close_inventory", ...)`.
+Другие формы записи: `player.close_inventory` (краткая) · `action("player_close_inventory", ...)`.
 
 #### `player.open_container_inventory`
 
 **Открыть меню блока** - Открывает игроку инвентарь блока-контейнера в указанном местоположении.
 
 ```python
-player.open_container_inventory(location(0, 64, 0))
+player.inventory_menus.open_container_inventory(location(0, 64, 0))
 ```
 
-Другие формы записи: `player.inventory_menus.open_container_inventory` · `action("player_open_container_inventory", ...)`.
+Другие формы записи: `player.open_container_inventory` (краткая) · `action("player_open_container_inventory", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -338,10 +338,10 @@ player.open_container_inventory(location(0, 64, 0))
 **Открыть функциональное меню** - Открывает для игрока меню, имеющее функционал.
 
 ```python
-player.open_working_menu("Привет")
+player.inventory_menus.open_working_menu("Привет")
 ```
 
-Другие формы записи: `player.inventory_menus.open_working_menu` · `action("player_open_working_menu", ...)`.
+Другие формы записи: `player.open_working_menu` (краткая) · `action("player_open_working_menu", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -353,20 +353,20 @@ player.open_working_menu("Привет")
 **Открыть эндер-сундук** - Открывает игроку его эндер-сундук.
 
 ```python
-player.open_ender_chest()
+player.inventory_menus.open_ender_chest()
 ```
 
-Другие формы записи: `player.inventory_menus.open_ender_chest` · `action("player_open_ender_chest", ...)`.
+Другие формы записи: `player.open_ender_chest` (краткая) · `action("player_open_ender_chest", ...)`.
 
 #### `player.show_inventory_menu`
 
 **Показать меню** - Показывает игроку инвентарное меню с указанными предметами и названием.
 
 ```python
-player.show_inventory_menu(item("stone"), item("stone"))
+player.inventory_menus.show_inventory_menu(item("stone"), item("stone"))
 ```
 
-Другие формы записи: `player.inventory_menus.show_inventory_menu` · `action("player_show_inventory_menu", ...)`.
+Другие формы записи: `player.show_inventory_menu` (краткая) · `action("player_show_inventory_menu", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -380,10 +380,10 @@ player.show_inventory_menu(item("stone"), item("stone"))
 **Расширить меню** - Расширяет открытое инвентарное меню игрока на указанное количество строк и заполняет их указанными предметами.
 
 ```python
-player.expand_inventory_menu(item("stone"), item("stone"))
+player.inventory_menus.expand_inventory_menu(item("stone"), item("stone"))
 ```
 
-Другие формы записи: `player.inventory_menus.expand_inventory_menu` · `action("player_expand_inventory_menu", ...)`.
+Другие формы записи: `player.expand_inventory_menu` (краткая) · `action("player_expand_inventory_menu", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -395,10 +395,10 @@ player.expand_inventory_menu(item("stone"), item("stone"))
 **Убрать строки меню** - Убирает одну или несколько строк в инвентаре типа "Сундук".
 
 ```python
-player.remove_inventory_menu_row(1)
+player.inventory_menus.remove_inventory_menu_row(1)
 ```
 
-Другие формы записи: `player.inventory_menus.remove_inventory_menu_row` · `action("player_remove_inventory_menu_row", ...)`.
+Другие формы записи: `player.remove_inventory_menu_row` (краткая) · `action("player_remove_inventory_menu_row", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -410,10 +410,10 @@ player.remove_inventory_menu_row(1)
 **Установить кастомный ID открытого инвентаря** - Устанавливает кастомный ID для открытого меню игрока.
 
 ```python
-player.set_inventory_menu_custom_id("Привет")
+player.inventory_menus.set_inventory_menu_custom_id("Привет")
 ```
 
-Другие формы записи: `player.inventory_menus.set_inventory_menu_custom_id` · `action("player_set_inventory_menu_custom_id", ...)`.
+Другие формы записи: `player.set_inventory_menu_custom_id` (краткая) · `action("player_set_inventory_menu_custom_id", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -424,10 +424,10 @@ player.set_inventory_menu_custom_id("Привет")
 **Установить название меню** - Устанавливает новое название открытого инвентарного меню игрока.
 
 ```python
-player.set_inventory_menu_name("Привет")
+player.inventory_menus.set_inventory_menu_name("Привет")
 ```
 
-Другие формы записи: `player.inventory_menus.set_inventory_menu_name` · `action("player_set_inventory_menu_name", ...)`.
+Другие формы записи: `player.set_inventory_menu_name` (краткая) · `action("player_set_inventory_menu_name", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -438,10 +438,10 @@ player.set_inventory_menu_name("Привет")
 **Установить предмет в слот** - Устанавливает предмет в указанный слот открытого инвентарного меню игрока.
 
 ```python
-player.set_inventory_menu_item(item("stone"))
+player.inventory_menus.set_inventory_menu_item(item("stone"))
 ```
 
-Другие формы записи: `player.inventory_menus.set_inventory_menu_item` · `action("player_set_inventory_menu_item", ...)`.
+Другие формы записи: `player.set_inventory_menu_item` (краткая) · `action("player_set_inventory_menu_item", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -457,10 +457,10 @@ player.set_inventory_menu_item(item("stone"))
 **Выбрать вкладку достижений** - Открывает у игрока указанную вкладку пользовательских достижений. Если ID не указан, выбор вкладки сбрасывается.
 
 ```python
-player.select_advancement_tab("Привет")
+player.communication.select_advancement_tab("Привет")
 ```
 
-Другие формы записи: `player.communication.select_advancement_tab` · `action("player_select_advancement_tab", ...)`.
+Другие формы записи: `player.select_advancement_tab` (краткая) · `action("player_select_advancement_tab", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -471,10 +471,10 @@ player.select_advancement_tab("Привет")
 **Диалог** - Отправляет игроку несколько сообщений в чат с задержкой после каждого сообщения.
 
 ```python
-player.send_dialogue("Привет", "Привет")
+player.communication.send_dialogue("Привет", "Привет")
 ```
 
-Другие формы записи: `player.communication.send_dialogue` · `action("player_send_dialogue", ...)`.
+Другие формы записи: `player.send_dialogue` (краткая) · `action("player_send_dialogue", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -486,10 +486,10 @@ player.send_dialogue("Привет", "Привет")
 **Добавить достижение** - Добавляет игроку пользовательское достижение в меню достижений. Достижение без родителя создаёт новую вкладку, фон указывается только для неё.
 
 ```python
-player.add_advancement("Привет")
+player.communication.add_advancement("Привет")
 ```
 
-Другие формы записи: `player.communication.add_advancement` · `action("player_add_advancement", ...)`.
+Другие формы записи: `player.add_advancement` (краткая) · `action("player_add_advancement", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -510,20 +510,20 @@ player.add_advancement("Привет")
 **Закрыть диалоговое окно** - Закрывает текущее диалоговое окно игроку.
 
 ```python
-player.close_dialog_menu()
+player.communication.close_dialog_menu()
 ```
 
-Другие формы записи: `player.communication.close_dialog_menu` · `action("player_close_dialog_menu", ...)`.
+Другие формы записи: `player.close_dialog_menu` (краткая) · `action("player_close_dialog_menu", ...)`.
 
 #### `player.set_chat_completions`
 
 **Обновление подсказок в чате** - Обновляет игроку подсказки, показываемые при вводе текста в чате.
 
 ```python
-player.set_chat_completions("Привет", "Привет")
+player.communication.set_chat_completions("Привет", "Привет")
 ```
 
-Другие формы записи: `player.communication.set_chat_completions` · `action("player_set_chat_completions", ...)`.
+Другие формы записи: `player.set_chat_completions` (краткая) · `action("player_set_chat_completions", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -535,10 +535,10 @@ player.set_chat_completions("Привет", "Привет")
 **Остановить звук** - Останавливает все или определённые звуки для игрока.
 
 ```python
-player.stop_sound(sound("minecraft:entity.experience_orb.pickup"), sound("minecraft:entity.experience_orb.pickup"))
+player.communication.stop_sound(sound("minecraft:entity.experience_orb.pickup"), sound("minecraft:entity.experience_orb.pickup"))
 ```
 
-Другие формы записи: `player.communication.stop_sound` · `action("player_stop_sound", ...)`.
+Другие формы записи: `player.stop_sound` (краткая) · `action("player_stop_sound", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -549,10 +549,10 @@ player.stop_sound(sound("minecraft:entity.experience_orb.pickup"), sound("minecr
 **Остановить звуки по источнику** - Останавливает все звуки по определённому источнику.
 
 ```python
-player.stop_sounds_by_source(enums.source.MASTER)
+player.communication.stop_sounds_by_source(enums.source.MASTER)
 ```
 
-Другие формы записи: `player.communication.stop_sounds_by_source` · `action("player_stop_sounds_by_source", ...)`.
+Другие формы записи: `player.stop_sounds_by_source` (краткая) · `action("player_stop_sounds_by_source", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -563,10 +563,10 @@ player.stop_sounds_by_source(enums.source.MASTER)
 **Открыть книгу** - Открывает книгу определённому игроку.
 
 ```python
-player.open_book(item("stone"))
+player.communication.open_book(item("stone"))
 ```
 
-Другие формы записи: `player.communication.open_book` · `action("player_open_book", ...)`.
+Другие формы записи: `player.open_book` (краткая) · `action("player_open_book", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -577,10 +577,10 @@ player.open_book(item("stone"))
 **Отправить достижение игроку** - Высвечивает игроку пользовательское всплывающее достижение.
 
 ```python
-player.send_advancement(enums.frame.TASK)
+player.communication.send_advancement(enums.frame.TASK)
 ```
 
-Другие формы записи: `player.communication.send_advancement` · `action("player_send_advancement", ...)`.
+Другие формы записи: `player.send_advancement` (краткая) · `action("player_send_advancement", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -593,10 +593,10 @@ player.send_advancement(enums.frame.TASK)
 **Отправить сообщение** - Отправляет сообщение в чат указанным игрокам.
 
 ```python
-player.send_message("Привет", "Привет")
+player.communication.send_message("Привет", "Привет")
 ```
 
-Другие формы записи: `player.communication.send_message` · `action("player_send_message", ...)`.
+Другие формы записи: `player.send_message` (краткая) · `action("player_send_message", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -608,10 +608,10 @@ player.send_message("Привет", "Привет")
 **Отправить титул** - Высвечивает выбранному игроку две надписи на экран - титул и подтитул.
 
 ```python
-player.send_title("Привет")
+player.communication.send_title("Привет")
 ```
 
-Другие формы записи: `player.communication.send_title` · `action("player_send_title", ...)`.
+Другие формы записи: `player.send_title` (краткая) · `action("player_send_title", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -626,10 +626,10 @@ player.send_title("Привет")
 **Отправить экшн-бар** - Высвечивает выбранному игроку экшн-бар.
 
 ```python
-player.send_action_bar("Привет", "Привет")
+player.communication.send_action_bar("Привет", "Привет")
 ```
 
-Другие формы записи: `player.communication.send_action_bar` · `action("player_send_action_bar", ...)`.
+Другие формы записи: `player.send_action_bar` (краткая) · `action("player_send_action_bar", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -641,20 +641,20 @@ player.send_action_bar("Привет", "Привет")
 **Очистить чат** - Удаляет все сообщения из окна чата выбранных игроков.
 
 ```python
-player.clear_chat()
+player.communication.clear_chat()
 ```
 
-Другие формы записи: `player.communication.clear_chat` · `action("player_clear_chat", ...)`.
+Другие формы записи: `player.clear_chat` (краткая) · `action("player_clear_chat", ...)`.
 
 #### `player.show_dialog_menu_from_nbt`
 
 **Показать диалоговое окно из NBT** - Показывает игроку диалоговое окно из NBT-тегов.
 
 ```python
-player.show_dialog_menu_from_nbt("Привет")
+player.communication.show_dialog_menu_from_nbt("Привет")
 ```
 
-Другие формы записи: `player.communication.show_dialog_menu_from_nbt` · `action("player_show_dialog_menu_from_nbt", ...)`.
+Другие формы записи: `player.show_dialog_menu_from_nbt` (краткая) · `action("player_show_dialog_menu_from_nbt", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -665,10 +665,10 @@ player.show_dialog_menu_from_nbt("Привет")
 **Показать созданное диалоговое окно** - Показывает игроку диалоговое окно, созданное действиями из категории "Диалоговые окна".
 
 ```python
-player.show_dialog_menu("Привет")
+player.communication.show_dialog_menu("Привет")
 ```
 
-Другие формы записи: `player.communication.show_dialog_menu` · `action("player_show_dialog_menu", ...)`.
+Другие формы записи: `player.show_dialog_menu` (краткая) · `action("player_show_dialog_menu", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -679,10 +679,10 @@ player.show_dialog_menu("Привет")
 **Показать экран демо-режима** - Показывает игроку экран демо-режима.
 
 ```python
-player.show_demo_screen()
+player.communication.show_demo_screen()
 ```
 
-Другие формы записи: `player.communication.show_demo_screen` · `action("player_show_demo_screen", ...)`.
+Другие формы записи: `player.show_demo_screen` (краткая) · `action("player_show_demo_screen", ...)`.
 
 #### `player.show_win_screen`
 
@@ -691,20 +691,20 @@ player.show_demo_screen()
 - Действие "Закрыть меню" закрывает титры.
 
 ```python
-player.show_win_screen()
+player.communication.show_win_screen()
 ```
 
-Другие формы записи: `player.communication.show_win_screen` · `action("player_show_win_screen", ...)`.
+Другие формы записи: `player.show_win_screen` (краткая) · `action("player_show_win_screen", ...)`.
 
 #### `player.play_sound`
 
 **Проиграть звук** - Проигрывает звук игроку.
 
 ```python
-player.play_sound(sound("minecraft:entity.experience_orb.pickup"))
+player.communication.play_sound(sound("minecraft:entity.experience_orb.pickup"))
 ```
 
-Другие формы записи: `player.communication.play_sound` · `action("player_play_sound", ...)`.
+Другие формы записи: `player.play_sound` (краткая) · `action("player_play_sound", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -718,10 +718,10 @@ player.play_sound(sound("minecraft:entity.experience_orb.pickup"))
 - Стереозвуки не будут проигрываться.
 
 ```python
-player.play_sound_from_entity(sound("minecraft:entity.experience_orb.pickup"), sound("minecraft:entity.experience_orb.pickup"))
+player.communication.play_sound_from_entity(sound("minecraft:entity.experience_orb.pickup"), sound("minecraft:entity.experience_orb.pickup"))
 ```
 
-Другие формы записи: `player.communication.play_sound_from_entity` · `action("player_play_sound_from_entity", ...)`.
+Другие формы записи: `player.play_sound_from_entity` (краткая) · `action("player_play_sound_from_entity", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -733,10 +733,10 @@ player.play_sound_from_entity(sound("minecraft:entity.experience_orb.pickup"), s
 **Проиграть последовательность звуков** - Проигрывает игроку последовательность звуков с задержкой между каждым звуком.
 
 ```python
-player.play_sound_sequence(sound("minecraft:entity.experience_orb.pickup"), sound("minecraft:entity.experience_orb.pickup"))
+player.communication.play_sound_sequence(sound("minecraft:entity.experience_orb.pickup"), sound("minecraft:entity.experience_orb.pickup"))
 ```
 
-Другие формы записи: `player.communication.play_sound_sequence` · `action("player_play_sound_sequence", ...)`.
+Другие формы записи: `player.play_sound_sequence` (краткая) · `action("player_play_sound_sequence", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -749,10 +749,10 @@ player.play_sound_sequence(sound("minecraft:entity.experience_orb.pickup"), soun
 **Удалить босс-бар** - Удаляет имеющийся босс-бар у определённого игрока.
 
 ```python
-player.remove_boss_bar("Привет")
+player.communication.remove_boss_bar("Привет")
 ```
 
-Другие формы записи: `player.communication.remove_boss_bar` · `action("player_remove_boss_bar", ...)`.
+Другие формы записи: `player.remove_boss_bar` (краткая) · `action("player_remove_boss_bar", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -763,10 +763,10 @@ player.remove_boss_bar("Привет")
 **Удалить достижения** - Удаляет у игрока пользовательские достижения с указанными ID.
 
 ```python
-player.remove_advancements("Привет", "Привет")
+player.communication.remove_advancements("Привет", "Привет")
 ```
 
-Другие формы записи: `player.communication.remove_advancements` · `action("player_remove_advancements", ...)`.
+Другие формы записи: `player.remove_advancements` (краткая) · `action("player_remove_advancements", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -777,10 +777,10 @@ player.remove_advancements("Привет", "Привет")
 **Установить босс-бар** - Устанавливает у определённого игрока пользовательский босс-бар.
 
 ```python
-player.set_boss_bar("Привет")
+player.communication.set_boss_bar("Привет")
 ```
 
-Другие формы записи: `player.communication.set_boss_bar` · `action("player_set_boss_bar", ...)`.
+Другие формы записи: `player.set_boss_bar` (краткая) · `action("player_set_boss_bar", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -796,10 +796,10 @@ player.set_boss_bar("Привет")
 **Установить получение достижения** - Отмечает пользовательское достижение игрока как полученное или не полученное.
 
 ```python
-player.set_advancement_granted("Привет")
+player.communication.set_advancement_granted("Привет")
 ```
 
-Другие формы записи: `player.communication.set_advancement_granted` · `action("player_set_advancement_granted", ...)`.
+Другие формы записи: `player.set_advancement_granted` (краткая) · `action("player_set_advancement_granted", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -811,10 +811,10 @@ player.set_advancement_granted("Привет")
 **Установить текст в списке игроков** - Устанавливает игроку текст над или под списком игроков.
 
 ```python
-player.set_player_list_info("Привет", "Привет")
+player.communication.set_player_list_info("Привет", "Привет")
 ```
 
-Другие формы записи: `player.communication.set_player_list_info` · `action("player_set_player_list_info", ...)`.
+Другие формы записи: `player.set_player_list_info` (краткая) · `action("player_set_player_list_info", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -831,10 +831,10 @@ player.set_player_list_info("Привет", "Привет")
 **Запустить снаряд** - Запустить снаряд из указанного местоположения от имени игрока.
 
 ```python
-player.launch_projectile(item("stone"))
+player.world.launch_projectile(item("stone"))
 ```
 
-Другие формы записи: `player.world.launch_projectile` · `action("player_launch_projectile", ...)`.
+Другие формы записи: `player.launch_projectile` (краткая) · `action("player_launch_projectile", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -852,10 +852,10 @@ player.launch_projectile(item("stone"))
 - Работает с: Бочками, Сундуками, Эндер-сундуками, Шалкеровыми ящиками, Сундуками-ловушками
 
 ```python
-player.set_block_opened_state(location(0, 64, 0))
+player.world.set_block_opened_state(location(0, 64, 0))
 ```
 
-Другие формы записи: `player.world.set_block_opened_state` · `action("player_set_block_opened_state", ...)`.
+Другие формы записи: `player.set_block_opened_state` (краткая) · `action("player_set_block_opened_state", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -867,10 +867,10 @@ player.set_block_opened_state(location(0, 64, 0))
 **Передвинуть границу мира** - Передвинуть границу мира для игрока, не меняя её для других игроков.
 
 ```python
-player.shift_world_border(1)
+player.world.shift_world_border(1)
 ```
 
-Другие формы записи: `player.world.shift_world_border` · `action("player_shift_world_border", ...)`.
+Другие формы записи: `player.shift_world_border` (краткая) · `action("player_shift_world_border", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -883,10 +883,10 @@ player.shift_world_border(1)
 **Показать анимацию ломания блока** - Показывает анимацию ломания блока (трещины) для игрока, не влияя на других игроков.
 
 ```python
-player.send_break_animation(location(0, 64, 0), location(0, 64, 0))
+player.world.send_break_animation(location(0, 64, 0), location(0, 64, 0))
 ```
 
-Другие формы записи: `player.world.send_break_animation` · `action("player_send_break_animation", ...)`.
+Другие формы записи: `player.send_break_animation` (краткая) · `action("player_send_break_animation", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -898,10 +898,10 @@ player.send_break_animation(location(0, 64, 0), location(0, 64, 0))
 **Показать анимацию луча Врат Энда** - Показывает игроку анимацию луча Врат Энда в указанном местоположении.
 
 ```python
-player.display_end_gateway_beam(location(0, 64, 0))
+player.world.display_end_gateway_beam(location(0, 64, 0))
 ```
 
-Другие формы записи: `player.world.display_end_gateway_beam` · `action("player_display_end_gateway_beam", ...)`.
+Другие формы записи: `player.display_end_gateway_beam` (краткая) · `action("player_display_end_gateway_beam", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -915,10 +915,10 @@ player.display_end_gateway_beam(location(0, 64, 0))
 - Действие работает с любой сущностью, в том числе игроком.
 
 ```python
-player.display_pick_up_animation("Привет")
+player.world.display_pick_up_animation("Привет")
 ```
 
-Другие формы записи: `player.world.display_pick_up_animation` · `action("player_display_pick_up_animation", ...)`.
+Другие формы записи: `player.display_pick_up_animation` (краткая) · `action("player_display_pick_up_animation", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -931,10 +931,10 @@ player.display_pick_up_animation("Привет")
 **Показать блок** - Показать игроку блок, не влияя на других игроков.
 
 ```python
-player.display_block(location(0, 64, 0), location(0, 64, 0))
+player.world.display_block(location(0, 64, 0), location(0, 64, 0))
 ```
 
-Другие формы записи: `player.world.display_block` · `action("player_display_block", ...)`.
+Другие формы записи: `player.display_block` (краткая) · `action("player_display_block", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -950,10 +950,10 @@ player.display_block(location(0, 64, 0), location(0, 64, 0))
 Строка2".
 
 ```python
-player.display_hologram(location(0, 64, 0))
+player.world.display_hologram(location(0, 64, 0))
 ```
 
-Другие формы записи: `player.world.display_hologram` · `action("player_display_hologram", ...)`.
+Другие формы записи: `player.display_hologram` (краткая) · `action("player_display_hologram", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -967,10 +967,10 @@ player.display_hologram(location(0, 64, 0))
 - Оставьте аргумент "Отображаемое имя" пустым, чтобы полностью скрыть имя.
 
 ```python
-player.show_debug_marker(location(0, 64, 0))
+player.world.show_debug_marker(location(0, 64, 0))
 ```
 
-Другие формы записи: `player.world.show_debug_marker` · `action("player_show_debug_marker", ...)`.
+Другие формы записи: `player.show_debug_marker` (краткая) · `action("player_show_debug_marker", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -987,10 +987,10 @@ player.show_debug_marker(location(0, 64, 0))
 **Показать текст таблички** - Показывает игроку изменённый текст таблички, не изменяя её текст для других игроков.
 
 ```python
-player.display_sign_text(location(0, 64, 0))
+player.world.display_sign_text(location(0, 64, 0))
 ```
 
-Другие формы записи: `player.world.display_sign_text` · `action("player_display_sign_text", ...)`.
+Другие формы записи: `player.display_sign_text` (краткая) · `action("player_display_sign_text", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -1009,10 +1009,10 @@ player.display_sign_text(location(0, 64, 0))
 - Работает с: Колоколами
 
 ```python
-player.display_bell_ring(location(0, 64, 0))
+player.world.display_bell_ring(location(0, 64, 0))
 ```
 
-Другие формы записи: `player.world.display_bell_ring` · `action("player_display_bell_ring", ...)`.
+Другие формы записи: `player.display_bell_ring` (краткая) · `action("player_display_bell_ring", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -1024,30 +1024,30 @@ player.display_bell_ring(location(0, 64, 0))
 **Сбросить границу мира** - Установить границу мира для игрока на значение по умолчанию.
 
 ```python
-player.remove_world_border()
+player.world.remove_world_border()
 ```
 
-Другие формы записи: `player.world.remove_world_border` · `action("player_remove_world_border", ...)`.
+Другие формы записи: `player.remove_world_border` (краткая) · `action("player_remove_world_border", ...)`.
 
 #### `player.reset_weather`
 
 **Сбросить погоду** - Сбрасывает погоду игроку.
 
 ```python
-player.reset_weather()
+player.world.reset_weather()
 ```
 
-Другие формы записи: `player.world.reset_weather` · `action("player_reset_weather", ...)`.
+Другие формы записи: `player.reset_weather` (краткая) · `action("player_reset_weather", ...)`.
 
 #### `player.remove_display_blocks`
 
 **Скрыть отображаемые блоки** - Скрывает от игрока все отображаемые блоки в выбранной области, возвращая настоящие блоки, не влияя на других игроков (максимальный объём области - 500 блоков).
 
 ```python
-player.remove_display_blocks(location(0, 64, 0))
+player.world.remove_display_blocks(location(0, 64, 0))
 ```
 
-Другие формы записи: `player.world.remove_display_blocks` · `action("player_remove_display_blocks", ...)`.
+Другие формы записи: `player.remove_display_blocks` (краткая) · `action("player_remove_display_blocks", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -1059,10 +1059,10 @@ player.remove_display_blocks(location(0, 64, 0))
 **Скрыть сущность от игрока** - Скрывает указанную сущность для игрока.
 
 ```python
-player.hide_entity("Привет", "Привет")
+player.world.hide_entity("Привет", "Привет")
 ```
 
-Другие формы записи: `player.world.hide_entity` · `action("player_hide_entity", ...)`.
+Другие формы записи: `player.hide_entity` (краткая) · `action("player_hide_entity", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -1074,20 +1074,20 @@ player.hide_entity("Привет", "Привет")
 **Удалить отладочные маркеры** - Удаляет все отладочные маркеры для игрока.
 
 ```python
-player.clear_debug_markers()
+player.world.clear_debug_markers()
 ```
 
-Другие формы записи: `player.world.clear_debug_markers` · `action("player_clear_debug_markers", ...)`.
+Другие формы записи: `player.clear_debug_markers` (краткая) · `action("player_clear_debug_markers", ...)`.
 
 #### `player.set_time`
 
 **Установить время игрока** - Установить время игроку, не меняя его для остальных игроков.
 
 ```python
-player.set_time(1)
+player.world.set_time(1)
 ```
 
-Другие формы записи: `player.world.set_time` · `action("player_set_time", ...)`.
+Другие формы записи: `player.set_time` (краткая) · `action("player_set_time", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -1098,10 +1098,10 @@ player.set_time(1)
 **Установить границу мира игроку** - Установить границу мира для игрока, не меняя её для других игроков.
 
 ```python
-player.set_world_border(location(0, 64, 0))
+player.world.set_world_border(location(0, 64, 0))
 ```
 
-Другие формы записи: `player.world.set_world_border` · `action("player_set_world_border", ...)`.
+Другие формы записи: `player.set_world_border` (краткая) · `action("player_set_world_border", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -1114,10 +1114,10 @@ player.set_world_border(location(0, 64, 0))
 **Установить дистанцию прорисовки** - Устанавливает дистанцию прорисовки чанков для игрока. Значение "-1" сбрасывает до стандартной.
 
 ```python
-player.set_fog_distance(1)
+player.world.set_fog_distance(1)
 ```
 
-Другие формы записи: `player.world.set_fog_distance` · `action("player_set_fog_distance", ...)`.
+Другие формы записи: `player.set_fog_distance` (краткая) · `action("player_set_fog_distance", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -1128,10 +1128,10 @@ player.set_fog_distance(1)
 **Установить дистанцию симуляции** - Устанавливает дистанцию симуляции чанков для игрока.
 
 ```python
-player.set_simulation_distance(1)
+player.world.set_simulation_distance(1)
 ```
 
-Другие формы записи: `player.world.set_simulation_distance` · `action("player_set_simulation_distance", ...)`.
+Другие формы записи: `player.set_simulation_distance` (краткая) · `action("player_set_simulation_distance", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -1142,10 +1142,10 @@ player.set_simulation_distance(1)
 **Установить погоду** - Устанавливает погоду для игрока, не влияя на других игроков.
 
 ```python
-player.set_weather(enums.weather_type.DOWNFALL)
+player.world.set_weather(enums.weather_type.DOWNFALL)
 ```
 
-Другие формы записи: `player.world.set_weather` · `action("player_set_weather", ...)`.
+Другие формы записи: `player.set_weather` (краткая) · `action("player_set_weather", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -1156,10 +1156,10 @@ player.set_weather(enums.weather_type.DOWNFALL)
 **Установить свечение сущности** - Включает или выключает свечение сущности для данного игрока.
 
 ```python
-player.set_entity_glowing("Привет", "Привет")
+player.world.set_entity_glowing("Привет", "Привет")
 ```
 
-Другие формы записи: `player.world.set_entity_glowing` · `action("player_set_entity_glowing", ...)`.
+Другие формы записи: `player.set_entity_glowing` (краткая) · `action("player_set_entity_glowing", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -1172,10 +1172,10 @@ player.set_entity_glowing("Привет", "Привет")
 **Установить тик-рейт** - Устанавливает игроку тик-рейт (от 1 до 20), не влияя на других игроков.
 
 ```python
-player.set_tick_rate(1)
+player.world.set_tick_rate(1)
 ```
 
-Другие формы записи: `player.world.set_tick_rate` · `action("player_set_tick_rate", ...)`.
+Другие формы записи: `player.set_tick_rate` (краткая) · `action("player_set_tick_rate", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -1188,10 +1188,10 @@ player.set_tick_rate(1)
 - Для установки уровня грозы необходима дождливая погода.
 
 ```python
-player.set_thunder_level(1)
+player.world.set_thunder_level(1)
 ```
 
-Другие формы записи: `player.world.set_thunder_level` · `action("player_set_thunder_level", ...)`.
+Другие формы записи: `player.set_thunder_level` (краткая) · `action("player_set_thunder_level", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -1202,10 +1202,10 @@ player.set_thunder_level(1)
 **Установить уровень дождя** - Устанавливает игроку уровень дождя.
 
 ```python
-player.set_rain_level(1)
+player.world.set_rain_level(1)
 ```
 
-Другие формы записи: `player.world.set_rain_level` · `action("player_set_rain_level", ...)`.
+Другие формы записи: `player.set_rain_level` (краткая) · `action("player_set_rain_level", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -1216,10 +1216,10 @@ player.set_rain_level(1)
 **Установить цель компаса** - Установить цель компаса для игрока, в сторону которой будет крутиться стрелка компаса.
 
 ```python
-player.set_compass_target(location(0, 64, 0))
+player.world.set_compass_target(location(0, 64, 0))
 ```
 
-Другие формы записи: `player.world.set_compass_target` · `action("player_set_compass_target", ...)`.
+Другие формы записи: `player.set_compass_target` (краткая) · `action("player_set_compass_target", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -1234,10 +1234,10 @@ player.set_compass_target(location(0, 64, 0))
 **Отображение ника игрока** - Отобразит или скроет ник над головой.
 
 ```python
-player.set_nametag_visible(enums.visible.TRUE)
+player.settings.set_nametag_visible(enums.visible.TRUE)
 ```
 
-Другие формы записи: `player.settings.set_nametag_visible` · `action("player_set_nametag_visible", ...)`.
+Другие формы записи: `player.set_nametag_visible` (краткая) · `action("player_set_nametag_visible", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -1248,10 +1248,10 @@ player.set_nametag_visible(enums.visible.TRUE)
 **Разрешить ставить и ломать блоки** - Разрешает или запрещает игроку ставить и ломать указанные блоки. Если блоки не указаны, действие применяется ко всем блокам.
 
 ```python
-player.allow_placing_breaking_blocks(enums.allow.TRUE)
+player.settings.allow_placing_breaking_blocks(enums.allow.TRUE)
 ```
 
-Другие формы записи: `player.settings.allow_placing_breaking_blocks` · `action("player_allow_placing_breaking_blocks", ...)`.
+Другие формы записи: `player.allow_placing_breaking_blocks` (краткая) · `action("player_allow_placing_breaking_blocks", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -1265,10 +1265,10 @@ player.allow_placing_breaking_blocks(enums.allow.TRUE)
 - Для работы действия игровое правило "Видимость локатора" должно быть включено.
 
 ```python
-player.reset_waypoint_color()
+player.settings.reset_waypoint_color()
 ```
 
-Другие формы записи: `player.settings.reset_waypoint_color` · `action("player_reset_waypoint_color", ...)`.
+Другие формы записи: `player.reset_waypoint_color` (краткая) · `action("player_reset_waypoint_color", ...)`.
 
 #### `player.set_default_visible`
 
@@ -1277,10 +1277,10 @@ player.reset_waypoint_color()
 - Видимость игрока для отдельных игроков может быть изменена действием "Скрыть сущность от игрока".
 
 ```python
-player.set_default_visible(enums.default_visible.TRUE)
+player.settings.set_default_visible(enums.default_visible.TRUE)
 ```
 
-Другие формы записи: `player.settings.set_default_visible` · `action("player_set_default_visible", ...)`.
+Другие формы записи: `player.set_default_visible` (краткая) · `action("player_set_default_visible", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -1291,10 +1291,10 @@ player.set_default_visible(enums.default_visible.TRUE)
 **Установить выпадение предметов** - Устанавливает, будут ли выпадать предметы игрока при смерти.
 
 ```python
-player.set_death_drops(enums.death_drops.TRUE)
+player.settings.set_death_drops(enums.death_drops.TRUE)
 ```
 
-Другие формы записи: `player.settings.set_death_drops` · `action("player_set_death_drops", ...)`.
+Другие формы записи: `player.set_death_drops` (краткая) · `action("player_set_death_drops", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -1305,10 +1305,10 @@ player.set_death_drops(enums.death_drops.TRUE)
 **Установить мгновенное возрождение** - Устанавливает мгновенное возрождение игроку.
 
 ```python
-player.set_instant_respawn(enums.instant_respawn.TRUE)
+player.settings.set_instant_respawn(enums.instant_respawn.TRUE)
 ```
 
-Другие формы записи: `player.settings.set_instant_respawn` · `action("player_set_instant_respawn", ...)`.
+Другие формы записи: `player.set_instant_respawn` (краткая) · `action("player_set_instant_respawn", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -1319,10 +1319,10 @@ player.set_instant_respawn(enums.instant_respawn.TRUE)
 **Установить местоположение возрождения** - Устанавливает игроку новое местоположение возрождения.
 
 ```python
-player.set_spawn_point(location(0, 64, 0))
+player.settings.set_spawn_point(location(0, 64, 0))
 ```
 
-Другие формы записи: `player.settings.set_spawn_point` · `action("player_set_spawn_point", ...)`.
+Другие формы записи: `player.set_spawn_point` (краткая) · `action("player_set_spawn_point", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -1333,10 +1333,10 @@ player.set_spawn_point(location(0, 64, 0))
 **Установить разрешение атаковать игроков** - Устанавливает, может ли игрок атаковать других игроков и наносить им урон.
 
 ```python
-player.set_pvp(enums.pvp.TRUE)
+player.settings.set_pvp(enums.pvp.TRUE)
 ```
 
-Другие формы записи: `player.settings.set_pvp` · `action("player_set_pvp", ...)`.
+Другие формы записи: `player.set_pvp` (краткая) · `action("player_set_pvp", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -1347,10 +1347,10 @@ player.set_pvp(enums.pvp.TRUE)
 **Установить разрешение полёта** - Устанавливает разрешение полёта для игрока.
 
 ```python
-player.set_allow_flying(enums.allow_flying.TRUE)
+player.settings.set_allow_flying(enums.allow_flying.TRUE)
 ```
 
-Другие формы записи: `player.settings.set_allow_flying` · `action("player_set_allow_flying", ...)`.
+Другие формы записи: `player.set_allow_flying` (краткая) · `action("player_set_allow_flying", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -1361,10 +1361,10 @@ player.set_allow_flying(enums.allow_flying.TRUE)
 **Установить режим игры** - Устанавливает режим игры для игрока.
 
 ```python
-player.set_gamemode(enums.gamemode.SURVIVAL)
+player.settings.set_gamemode(enums.gamemode.SURVIVAL)
 ```
 
-Другие формы записи: `player.settings.set_gamemode` · `action("player_set_gamemode", ...)`.
+Другие формы записи: `player.set_gamemode` (краткая) · `action("player_set_gamemode", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -1376,10 +1376,10 @@ player.set_gamemode(enums.gamemode.SURVIVAL)
 **Установить режим столкновения** - Устанавливает игроку режим столкновения с существами.
 
 ```python
-player.set_collidable(enums.collidable.TRUE)
+player.settings.set_collidable(enums.collidable.TRUE)
 ```
 
-Другие формы записи: `player.settings.set_collidable` · `action("player_set_collidable", ...)`.
+Другие формы записи: `player.set_collidable` (краткая) · `action("player_set_collidable", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -1390,10 +1390,10 @@ player.set_collidable(enums.collidable.TRUE)
 **Установить сохранение инвентаря** - Устанавливает игроку сохранение инвентаря при смерти.
 
 ```python
-player.set_inventory_kept(enums.kept.TRUE)
+player.settings.set_inventory_kept(enums.kept.TRUE)
 ```
 
-Другие формы записи: `player.settings.set_inventory_kept` · `action("player_set_inventory_kept", ...)`.
+Другие формы записи: `player.set_inventory_kept` (краткая) · `action("player_set_inventory_kept", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -1408,10 +1408,10 @@ player.set_inventory_kept(enums.kept.TRUE)
 - Для работы действия игровое правило "Видимость локатора" должно быть включено.
 
 ```python
-player.set_waypoint_style("Привет")
+player.settings.set_waypoint_style("Привет")
 ```
 
-Другие формы записи: `player.settings.set_waypoint_style` · `action("player_set_waypoint_style", ...)`.
+Другие формы записи: `player.set_waypoint_style` (краткая) · `action("player_set_waypoint_style", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -1424,10 +1424,10 @@ player.set_waypoint_style("Привет")
 - Для работы действия игровое правило "Видимость локатора" должно быть включено.
 
 ```python
-player.set_waypoint_color(1)
+player.settings.set_waypoint_color(1)
 ```
 
-Другие формы записи: `player.settings.set_waypoint_color` · `action("player_set_waypoint_color", ...)`.
+Другие формы записи: `player.set_waypoint_color` (краткая) · `action("player_set_waypoint_color", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -1444,10 +1444,10 @@ player.set_waypoint_color(1)
 **Выдать эффект** - Выдаёт выбранные эффекты игроку.
 
 ```python
-player.give_potion_effect(potion("minecraft:speed", duration=100), potion("minecraft:speed", duration=100))
+player.parameters.give_potion_effect(potion("minecraft:speed", duration=100), potion("minecraft:speed", duration=100))
 ```
 
-Другие формы записи: `player.parameters.give_potion_effect` · `action("player_give_potion_effect", ...)`.
+Другие формы записи: `player.give_potion_effect` (краткая) · `action("player_give_potion_effect", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -1461,10 +1461,10 @@ player.give_potion_effect(potion("minecraft:speed", duration=100), potion("minec
 **Исцелить игрока** - Исцеляет игрока.
 
 ```python
-player.heal(1)
+player.parameters.heal(1)
 ```
 
-Другие формы записи: `player.parameters.heal` · `action("player_heal", ...)`.
+Другие формы записи: `player.heal` (краткая) · `action("player_heal", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -1475,10 +1475,10 @@ player.heal(1)
 **Нанести урон** - Наносит урон игроку.
 
 ```python
-player.damage(1)
+player.parameters.damage(1)
 ```
 
-Другие формы записи: `player.parameters.damage` · `action("player_damage", ...)`.
+Другие формы записи: `player.damage` (краткая) · `action("player_damage", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -1490,20 +1490,20 @@ player.damage(1)
 **Очистить эффекты** - Очищает все эффекты у игрока.
 
 ```python
-player.clear_potion_effects()
+player.parameters.clear_potion_effects()
 ```
 
-Другие формы записи: `player.parameters.clear_potion_effects` · `action("player_clear_potion_effects", ...)`.
+Другие формы записи: `player.clear_potion_effects` (краткая) · `action("player_clear_potion_effects", ...)`.
 
 #### `player.set_fire_ticks`
 
 **Поджечь игрока** - Поджигает игрока на выбранное время.
 
 ```python
-player.set_fire_ticks(1)
+player.parameters.set_fire_ticks(1)
 ```
 
-Другие формы записи: `player.parameters.set_fire_ticks` · `action("player_set_fire_ticks", ...)`.
+Другие формы записи: `player.set_fire_ticks` (краткая) · `action("player_set_fire_ticks", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -1514,10 +1514,10 @@ player.set_fire_ticks(1)
 **Получить значение атрибута игрока** - Получает значение указанного атрибута игрока и присваивает результат к переменной.
 
 ```python
-x = player.get_attribute(enums.attribute_type.GENERIC_MAX_HEALTH)
+x = player.parameters.get_attribute(enums.attribute_type.GENERIC_MAX_HEALTH)
 ```
 
-Другие формы записи: `player.parameters.get_attribute` · `action("player_get_attribute", ...)`.
+Другие формы записи: `player.get_attribute` (краткая) · `action("player_get_attribute", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -1530,10 +1530,10 @@ x = player.get_attribute(enums.attribute_type.GENERIC_MAX_HEALTH)
 **Прибавить опыт** - Прибавляет опыт игроку.
 
 ```python
-player.give_experience(1)
+player.parameters.give_experience(1)
 ```
 
-Другие формы записи: `player.parameters.give_experience` · `action("player_give_experience", ...)`.
+Другие формы записи: `player.give_experience` (краткая) · `action("player_give_experience", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -1545,10 +1545,10 @@ player.give_experience(1)
 **Удалить эффект** - Удаляет выбранные эффекты у игрока.
 
 ```python
-player.remove_potion_effect(potion("minecraft:speed", duration=100), potion("minecraft:speed", duration=100))
+player.parameters.remove_potion_effect(potion("minecraft:speed", duration=100), potion("minecraft:speed", duration=100))
 ```
 
-Другие формы записи: `player.parameters.remove_potion_effect` · `action("player_remove_potion_effect", ...)`.
+Другие формы записи: `player.remove_potion_effect` (краткая) · `action("player_remove_potion_effect", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -1559,10 +1559,10 @@ player.remove_potion_effect(potion("minecraft:speed", duration=100), potion("min
 **Установить атрибут** - Устанавливает игроку указанное значение атрибута.
 
 ```python
-player.set_attribute(1)
+player.parameters.set_attribute(1)
 ```
 
-Другие формы записи: `player.parameters.set_attribute` · `action("player_set_attribute", ...)`.
+Другие формы записи: `player.set_attribute` (краткая) · `action("player_set_attribute", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -1574,10 +1574,10 @@ player.set_attribute(1)
 **Установить время заморозки** - Устанавливает игроку время заморозки (количество тиков, которое игрок провёл в рыхлом снегу).
 
 ```python
-player.set_freeze_ticks(1)
+player.parameters.set_freeze_ticks(1)
 ```
 
-Другие формы записи: `player.parameters.set_freeze_ticks` · `action("player_set_freeze_ticks", ...)`.
+Другие формы записи: `player.set_freeze_ticks` (краткая) · `action("player_set_freeze_ticks", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -1589,10 +1589,10 @@ player.set_freeze_ticks(1)
 **Установить голод** - Устанавливает уровень голода игроку.
 
 ```python
-player.set_food(1)
+player.parameters.set_food(1)
 ```
 
-Другие формы записи: `player.parameters.set_food` · `action("player_set_food", ...)`.
+Другие формы записи: `player.set_food` (краткая) · `action("player_set_food", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -1604,10 +1604,10 @@ player.set_food(1)
 **Установить дистанцию падения** - Устанавливает дистанцию, с которой падает игрок.
 
 ```python
-player.set_fall_distance(1)
+player.parameters.set_fall_distance(1)
 ```
 
-Другие формы записи: `player.parameters.set_fall_distance` · `action("player_set_fall_distance", ...)`.
+Другие формы записи: `player.set_fall_distance` (краткая) · `action("player_set_fall_distance", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -1618,10 +1618,10 @@ player.set_fall_distance(1)
 **Установить длительность неуязвимости** - Устанавливает длительность неуязвимости для игрока.
 
 ```python
-player.set_invulnerability_ticks(1)
+player.parameters.set_invulnerability_ticks(1)
 ```
 
-Другие формы записи: `player.parameters.set_invulnerability_ticks` · `action("player_set_invulnerability_ticks", ...)`.
+Другие формы записи: `player.set_invulnerability_ticks` (краткая) · `action("player_set_invulnerability_ticks", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -1632,10 +1632,10 @@ player.set_invulnerability_ticks(1)
 **Установить дополнительное здоровье** - Устанавливает дополнительное здоровье игрока.
 
 ```python
-player.set_absorption_health(1)
+player.parameters.set_absorption_health(1)
 ```
 
-Другие формы записи: `player.parameters.set_absorption_health` · `action("player_set_absorption_health", ...)`.
+Другие формы записи: `player.set_absorption_health` (краткая) · `action("player_set_absorption_health", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -1646,10 +1646,10 @@ player.set_absorption_health(1)
 **Установить здоровье игрока** - Устанавливает здоровье игрока на выбранное количество.
 
 ```python
-player.set_health(1)
+player.parameters.set_health(1)
 ```
 
-Другие формы записи: `player.parameters.set_health` · `action("player_set_health", ...)`.
+Другие формы записи: `player.set_health` (краткая) · `action("player_set_health", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -1662,10 +1662,10 @@ player.set_health(1)
 - После установки значения число очков по-прежнему изменяется при получении опыта игроком.
 
 ```python
-player.set_death_screen_score(1)
+player.parameters.set_death_screen_score(1)
 ```
 
-Другие формы записи: `player.parameters.set_death_screen_score` · `action("player_set_death_screen_score", ...)`.
+Другие формы записи: `player.set_death_screen_score` (краткая) · `action("player_set_death_screen_score", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -1676,10 +1676,10 @@ player.set_death_screen_score(1)
 **Установить максимальное здоровье** - Устанавливает максимальное количество здоровья для игрока.
 
 ```python
-player.set_max_health(1)
+player.parameters.set_max_health(1)
 ```
 
-Другие формы записи: `player.parameters.set_max_health` · `action("player_set_max_health", ...)`.
+Другие формы записи: `player.set_max_health` (краткая) · `action("player_set_max_health", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -1691,10 +1691,10 @@ player.set_max_health(1)
 **Установить максимальную длительность неуязвимости** - Устанавливает максимальную длительность неуязвимости для игрока.
 
 ```python
-player.set_max_invulnerability_ticks(1)
+player.parameters.set_max_invulnerability_ticks(1)
 ```
 
-Другие формы записи: `player.parameters.set_max_invulnerability_ticks` · `action("player_set_max_invulnerability_ticks", ...)`.
+Другие формы записи: `player.set_max_invulnerability_ticks` (краткая) · `action("player_set_max_invulnerability_ticks", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -1705,10 +1705,10 @@ player.set_max_invulnerability_ticks(1)
 **Установить насыщение** - Устанавливает второстепенный уровень голода (насыщенность) игроку.
 
 ```python
-player.set_saturation(1)
+player.parameters.set_saturation(1)
 ```
 
-Другие формы записи: `player.parameters.set_saturation` · `action("player_set_saturation", ...)`.
+Другие формы записи: `player.set_saturation` (краткая) · `action("player_set_saturation", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -1720,10 +1720,10 @@ player.set_saturation(1)
 **Установить опыт** - Устанавливает опыт игроку.
 
 ```python
-player.set_experience(1)
+player.parameters.set_experience(1)
 ```
 
-Другие формы записи: `player.parameters.set_experience` · `action("player_set_experience", ...)`.
+Другие формы записи: `player.set_experience` (краткая) · `action("player_set_experience", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -1735,10 +1735,10 @@ player.set_experience(1)
 **Установить оставшийся воздух** - Устанавливает оставшийся воздух игроку.
 
 ```python
-player.set_air_ticks(1)
+player.parameters.set_air_ticks(1)
 ```
 
-Другие формы записи: `player.parameters.set_air_ticks` · `action("player_set_air_ticks", ...)`.
+Другие формы записи: `player.set_air_ticks` (краткая) · `action("player_set_air_ticks", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -1749,10 +1749,10 @@ player.set_air_ticks(1)
 **Установить сид зачарований** - Устанавливает игроку сид зачарований, определяющий набор зачарований в чародейском столе.
 
 ```python
-player.set_enchantment_seed(1)
+player.parameters.set_enchantment_seed(1)
 ```
 
-Другие формы записи: `player.parameters.set_enchantment_seed` · `action("player_set_enchantment_seed", ...)`.
+Другие формы записи: `player.set_enchantment_seed` (краткая) · `action("player_set_enchantment_seed", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -1763,10 +1763,10 @@ player.set_enchantment_seed(1)
 **Установить скорость атаки** - Устанавливает скорость атаки игроку.
 
 ```python
-player.set_attack_speed(1)
+player.parameters.set_attack_speed(1)
 ```
 
-Другие формы записи: `player.parameters.set_attack_speed` · `action("player_set_attack_speed", ...)`.
+Другие формы записи: `player.set_attack_speed` (краткая) · `action("player_set_attack_speed", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -1779,10 +1779,10 @@ player.set_attack_speed(1)
 - Значение по умолчанию равно 80.
 
 ```python
-player.set_starvation_rate(1)
+player.parameters.set_starvation_rate(1)
 ```
 
-Другие формы записи: `player.parameters.set_starvation_rate` · `action("player_set_starvation_rate", ...)`.
+Другие формы записи: `player.set_starvation_rate` (краткая) · `action("player_set_starvation_rate", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -1793,10 +1793,10 @@ player.set_starvation_rate(1)
 **Установить скорость передвижения** - Устанавливает скорость движения игрока.
 
 ```python
-player.set_movement_speed(1)
+player.parameters.set_movement_speed(1)
 ```
 
-Другие формы записи: `player.parameters.set_movement_speed` · `action("player_set_movement_speed", ...)`.
+Другие формы записи: `player.set_movement_speed` (краткая) · `action("player_set_movement_speed", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -1810,10 +1810,10 @@ player.set_movement_speed(1)
 - Значение по умолчанию равно 80.
 
 ```python
-player.set_unsaturated_regen_rate(1)
+player.parameters.set_unsaturated_regen_rate(1)
 ```
 
-Другие формы записи: `player.parameters.set_unsaturated_regen_rate` · `action("player_set_unsaturated_regen_rate", ...)`.
+Другие формы записи: `player.set_unsaturated_regen_rate` (краткая) · `action("player_set_unsaturated_regen_rate", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -1826,10 +1826,10 @@ player.set_unsaturated_regen_rate(1)
 - Значение по умолчанию равно 10.
 
 ```python
-player.set_saturated_regen_rate(1)
+player.parameters.set_saturated_regen_rate(1)
 ```
 
-Другие формы записи: `player.parameters.set_saturated_regen_rate` · `action("player_set_saturated_regen_rate", ...)`.
+Другие формы записи: `player.set_saturated_regen_rate` (краткая) · `action("player_set_saturated_regen_rate", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -1840,10 +1840,10 @@ player.set_saturated_regen_rate(1)
 **Установить слот** - Устанавливает выбранный слот игроку.
 
 ```python
-player.set_hotbar_slot(1)
+player.parameters.set_hotbar_slot(1)
 ```
 
-Другие формы записи: `player.parameters.set_hotbar_slot` · `action("player_set_hotbar_slot", ...)`.
+Другие формы записи: `player.set_hotbar_slot` (краткая) · `action("player_set_hotbar_slot", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -1854,10 +1854,10 @@ player.set_hotbar_slot(1)
 **Установить уровень истощения** - Устанавливает уровень истощения игроку.
 
 ```python
-player.set_exhaustion(1)
+player.parameters.set_exhaustion(1)
 ```
 
-Другие формы записи: `player.parameters.set_exhaustion` · `action("player_set_exhaustion", ...)`.
+Другие формы записи: `player.set_exhaustion` (краткая) · `action("player_set_exhaustion", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -1873,20 +1873,20 @@ player.set_exhaustion(1)
 **Высадить из транспорта** - Высаживает игрока из транспорта или с сущности.
 
 ```python
-player.leave_vehicle()
+player.movement.leave_vehicle()
 ```
 
-Другие формы записи: `player.movement.leave_vehicle` · `action("player_leave_vehicle", ...)`.
+Другие формы записи: `player.leave_vehicle` (краткая) · `action("player_leave_vehicle", ...)`.
 
 #### `player.launch_forward`
 
 **Запустить вперёд** - Запускает игрока вперёд или назад по направлению взгляда в зависимости от силы.
 
 ```python
-player.launch_forward(1)
+player.movement.launch_forward(1)
 ```
 
-Другие формы записи: `player.movement.launch_forward` · `action("player_launch_forward", ...)`.
+Другие формы записи: `player.launch_forward` (краткая) · `action("player_launch_forward", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -1899,10 +1899,10 @@ player.launch_forward(1)
 **Запустить к местоположению** - Запускает игрока к выбранному местоположению.
 
 ```python
-player.launch_to_location(location(0, 64, 0))
+player.movement.launch_to_location(location(0, 64, 0))
 ```
 
-Другие формы записи: `player.movement.launch_to_location` · `action("player_launch_to_location", ...)`.
+Другие формы записи: `player.launch_to_location` (краткая) · `action("player_launch_to_location", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -1915,10 +1915,10 @@ player.launch_to_location(location(0, 64, 0))
 **Запустить по вектору** - Запускает игрока по указанному вектору скорости.
 
 ```python
-player.set_velocity(vector(0, 1, 0))
+player.movement.set_velocity(vector(0, 1, 0))
 ```
 
-Другие формы записи: `player.movement.set_velocity` · `action("player_set_velocity", ...)`.
+Другие формы записи: `player.set_velocity` (краткая) · `action("player_set_velocity", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -1930,10 +1930,10 @@ player.set_velocity(vector(0, 1, 0))
 **Повернуть к местоположению** - Поворачивает взгляд игрока в сторону указанного местоположения.
 
 ```python
-player.face_location(location(0, 64, 0))
+player.movement.face_location(location(0, 64, 0))
 ```
 
-Другие формы записи: `player.movement.face_location` · `action("player_face_location", ...)`.
+Другие формы записи: `player.face_location` (краткая) · `action("player_face_location", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -1944,10 +1944,10 @@ player.face_location(location(0, 64, 0))
 **Подбросить вверх** - Подбрасывает игрока вверх или вниз в зависимости от силы.
 
 ```python
-player.launch_up(1)
+player.movement.launch_up(1)
 ```
 
-Другие формы записи: `player.movement.launch_up` · `action("player_launch_up", ...)`.
+Другие формы записи: `player.launch_up` (краткая) · `action("player_launch_up", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -1959,10 +1959,10 @@ player.launch_up(1)
 **Посадить на сущность** - Сажает игрока на сущность или другого игрока.
 
 ```python
-player.ride_entity("Привет")
+player.movement.ride_entity("Привет")
 ```
 
-Другие формы записи: `player.movement.ride_entity` · `action("player_ride_entity", ...)`.
+Другие формы записи: `player.ride_entity` (краткая) · `action("player_ride_entity", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -1973,10 +1973,10 @@ player.ride_entity("Привет")
 **Последовательность телепортаций** - Телепортирует игрока между местоположениями с заданной задержкой.
 
 ```python
-player.teleport_sequence(1)
+player.movement.teleport_sequence(1)
 ```
 
-Другие формы записи: `player.movement.teleport_sequence` · `action("player_teleport_sequence", ...)`.
+Другие формы записи: `player.teleport_sequence` (краткая) · `action("player_teleport_sequence", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -1988,10 +1988,10 @@ player.teleport_sequence(1)
 **Следить за целью** - Устанавливает цель слежения игрока в режиме наблюдателя.
 
 ```python
-player.spectate_target("Привет")
+player.movement.spectate_target("Привет")
 ```
 
-Другие формы записи: `player.movement.spectate_target` · `action("player_spectate_target", ...)`.
+Другие формы записи: `player.spectate_target` (краткая) · `action("player_spectate_target", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -2002,10 +2002,10 @@ player.spectate_target("Привет")
 **Случайная телепортация** - Телепортирует игрока в случайное местоположение из указанных.
 
 ```python
-player.randomized_teleport(location(0, 64, 0), location(0, 64, 0))
+player.movement.randomized_teleport(location(0, 64, 0), location(0, 64, 0))
 ```
 
-Другие формы записи: `player.movement.randomized_teleport` · `action("player_randomized_teleport", ...)`.
+Другие формы записи: `player.randomized_teleport` (краткая) · `action("player_randomized_teleport", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -2021,10 +2021,10 @@ player.randomized_teleport(location(0, 64, 0), location(0, 64, 0))
 - Закрывает открытое инвентарное меню.
 
 ```python
-player.teleport(location(0, 64, 0))
+player.movement.teleport(location(0, 64, 0))
 ```
 
-Другие формы записи: `player.movement.teleport` · `action("player_teleport", ...)`.
+Другие формы записи: `player.teleport` (краткая) · `action("player_teleport", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -2038,10 +2038,10 @@ player.teleport(location(0, 64, 0))
 **Ускорить полёт на элитрах** - Ускоряет полёт игрока на Элитрах с силой указанного фейерверка.
 
 ```python
-player.boost_elytra(item("stone"))
+player.movement.boost_elytra(item("stone"))
 ```
 
-Другие формы записи: `player.movement.boost_elytra` · `action("player_boost_elytra", ...)`.
+Другие формы записи: `player.boost_elytra` (краткая) · `action("player_boost_elytra", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -2052,10 +2052,10 @@ player.boost_elytra(item("stone"))
 **Установить поворот** - Устанавливает поворот игрока.
 
 ```python
-player.set_rotation(1)
+player.movement.set_rotation(1)
 ```
 
-Другие формы записи: `player.movement.set_rotation` · `action("player_set_rotation", ...)`.
+Другие формы записи: `player.set_rotation` (краткая) · `action("player_set_rotation", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -2067,10 +2067,10 @@ player.set_rotation(1)
 **Установить поворот по вектору** - Устанавливает поворот игрока по вектору.
 
 ```python
-player.set_rotation_by_vector(vector(0, 1, 0))
+player.movement.set_rotation_by_vector(vector(0, 1, 0))
 ```
 
-Другие формы записи: `player.movement.set_rotation_by_vector` · `action("player_set_rotation_by_vector", ...)`.
+Другие формы записи: `player.set_rotation_by_vector` (краткая) · `action("player_set_rotation_by_vector", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -2081,10 +2081,10 @@ player.set_rotation_by_vector(vector(0, 1, 0))
 **Установить полёт** - Устанавливает для игрока состояние полёта.
 
 ```python
-player.set_flying(enums.is_flying.TRUE)
+player.movement.set_flying(enums.is_flying.TRUE)
 ```
 
-Другие формы записи: `player.movement.set_flying` · `action("player_set_flying", ...)`.
+Другие формы записи: `player.set_flying` (краткая) · `action("player_set_flying", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -2095,10 +2095,10 @@ player.set_flying(enums.is_flying.TRUE)
 **Установить полёт на элитрах** - Устанавливает для игрока состояние полёта на элитрах.
 
 ```python
-player.set_gliding(enums.is_gliding.TRUE)
+player.movement.set_gliding(enums.is_gliding.TRUE)
 ```
 
-Другие формы записи: `player.movement.set_gliding` · `action("player_set_gliding", ...)`.
+Другие формы записи: `player.set_gliding` (краткая) · `action("player_set_gliding", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -2113,20 +2113,20 @@ player.set_gliding(enums.is_gliding.TRUE)
 **Выгнать игрока** - Выгоняет игрока из мира.
 
 ```python
-player.kick()
+player.miscellaneous.kick()
 ```
 
-Другие формы записи: `player.miscellaneous.kick` · `action("player_kick", ...)`.
+Другие формы записи: `player.kick` (краткая) · `action("player_kick", ...)`.
 
 #### `player.send_currency_transaction`
 
 **Запросить транзакцию** - Отправляет игроку запрос на совершение транзакции в изумрудах.
 
 ```python
-player.send_currency_transaction(1)
+player.miscellaneous.send_currency_transaction(1)
 ```
 
-Другие формы записи: `player.miscellaneous.send_currency_transaction` · `action("send_currency_transaction", ...)`.
+Другие формы записи: `player.send_currency_transaction` (краткая) · `action("send_currency_transaction", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -2139,10 +2139,10 @@ player.send_currency_transaction(1)
 **Отправить игрока на другой сервер** - Отправляет игрока на сервер с указанным именем (например, "cr-0").
 
 ```python
-player.connect_to_server("Привет")
+player.miscellaneous.connect_to_server("Привет")
 ```
 
-Другие формы записи: `player.miscellaneous.connect_to_server` · `action("player_connect_to_server", ...)`.
+Другие формы записи: `player.connect_to_server` (краткая) · `action("player_connect_to_server", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -2153,10 +2153,10 @@ player.connect_to_server("Привет")
 **Переместить игрока в другой мир** - Перемещает игрока в мир с указанным ID.
 
 ```python
-player.redirect_world("Привет")
+player.miscellaneous.redirect_world("Привет")
 ```
 
-Другие формы записи: `player.miscellaneous.redirect_world` · `action("player_redirect_world", ...)`.
+Другие формы записи: `player.redirect_world` (краткая) · `action("player_redirect_world", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -2169,10 +2169,10 @@ player.redirect_world("Привет")
 - Если оставить аргумент "Порт сервера" пустым, будет применён порт по умолчанию (25565).
 
 ```python
-player.transfer_to_other_server("Привет")
+player.miscellaneous.transfer_to_other_server("Привет")
 ```
 
-Другие формы записи: `player.miscellaneous.transfer_to_other_server` · `action("player_transfer_to_other_server", ...)`.
+Другие формы записи: `player.transfer_to_other_server` (краткая) · `action("player_transfer_to_other_server", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -2184,10 +2184,10 @@ player.transfer_to_other_server("Привет")
 **Показать кастомный рецепт** - Открывает игроку указанные рецепты в книге рецептов.
 
 ```python
-player.show_custom_recipe("Привет", "Привет")
+player.miscellaneous.show_custom_recipe("Привет", "Привет")
 ```
 
-Другие формы записи: `player.miscellaneous.show_custom_recipe` · `action("player_show_custom_recipe", ...)`.
+Другие формы записи: `player.show_custom_recipe` (краткая) · `action("player_show_custom_recipe", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -2199,10 +2199,10 @@ player.show_custom_recipe("Привет", "Привет")
 **Показать скорборд** - Отображает определённый скорборд игроку. Для отображения указанный скорборд должен иметь минимум одно значение.
 
 ```python
-player.show_scoreboard("Привет")
+player.miscellaneous.show_scoreboard("Привет")
 ```
 
-Другие формы записи: `player.miscellaneous.show_scoreboard` · `action("player_show_scoreboard", ...)`.
+Другие формы записи: `player.show_scoreboard` (краткая) · `action("player_show_scoreboard", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -2213,10 +2213,10 @@ player.show_scoreboard("Привет")
 **Получить NBT-теги игрока** - Получает NBT-теги игрока по введённому пути и присваивает результат к переменной.
 
 ```python
-x = player.get_nbt("Привет", "Привет")
+x = player.miscellaneous.get_nbt("Привет", "Привет")
 ```
 
-Другие формы записи: `player.miscellaneous.get_nbt` · `action("player_get_nbt", ...)`.
+Другие формы записи: `player.get_nbt` (краткая) · `action("player_get_nbt", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -2229,10 +2229,10 @@ x = player.get_nbt("Привет", "Привет")
 **Скрыть кастомный рецепт** - Скрывает игроку рецепт.
 
 ```python
-player.hide_custom_recipe("Привет", "Привет")
+player.miscellaneous.hide_custom_recipe("Привет", "Привет")
 ```
 
-Другие формы записи: `player.miscellaneous.hide_custom_recipe` · `action("player_hide_custom_recipe", ...)`.
+Другие формы записи: `player.hide_custom_recipe` (краткая) · `action("player_hide_custom_recipe", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -2244,10 +2244,10 @@ player.hide_custom_recipe("Привет", "Привет")
 **Скрыть скорборд** - Скрывает текущий скорборд игрока.
 
 ```python
-player.hide_scoreboard()
+player.miscellaneous.hide_scoreboard()
 ```
 
-Другие формы записи: `player.miscellaneous.hide_scoreboard` · `action("player_hide_scoreboard", ...)`.
+Другие формы записи: `player.hide_scoreboard` (краткая) · `action("player_hide_scoreboard", ...)`.
 
 ### Управление инвентарём
 
@@ -2258,10 +2258,10 @@ player.hide_scoreboard()
 **Выдать предмет** - Выдаёт игроку предметы из сундука.
 
 ```python
-player.give_items(item("stone"), item("stone"))
+player.item_management.give_items(item("stone"), item("stone"))
 ```
 
-Другие формы записи: `player.item_management.give_items` · `action("player_give_items", ...)`.
+Другие формы записи: `player.give_items` (краткая) · `action("player_give_items", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -2273,10 +2273,10 @@ player.give_items(item("stone"), item("stone"))
 **Выдать случайный предмет** - Выдаёт игроку случайный предмет или стак предметов из сундука.
 
 ```python
-player.give_random_item(item("stone"), item("stone"))
+player.item_management.give_random_item(item("stone"), item("stone"))
 ```
 
-Другие формы записи: `player.item_management.give_random_item` · `action("player_give_random_item", ...)`.
+Другие формы записи: `player.give_random_item` (краткая) · `action("player_give_random_item", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -2287,10 +2287,10 @@ player.give_random_item(item("stone"), item("stone"))
 **Завершить использование предмета** - Завершает использование текущего предмета, применяя его результат.
 
 ```python
-player.complete_using_active_item()
+player.item_management.complete_using_active_item()
 ```
 
-Другие формы записи: `player.item_management.complete_using_active_item` · `action("player_complete_using_active_item", ...)`.
+Другие формы записи: `player.complete_using_active_item` (краткая) · `action("player_complete_using_active_item", ...)`.
 
 #### `player.load_inventory`
 
@@ -2299,20 +2299,20 @@ player.complete_using_active_item()
 - Если нет сохранённого инвентаря, инвентарь игрока будет очищен.
 
 ```python
-player.load_inventory()
+player.item_management.load_inventory()
 ```
 
-Другие формы записи: `player.item_management.load_inventory` · `action("player_load_inventory", ...)`.
+Другие формы записи: `player.load_inventory` (краткая) · `action("player_load_inventory", ...)`.
 
 #### `player.replace_items`
 
 **Заменить предметы** - Заменяет указанные предметы в инвентаре игрока на определённый предмет.
 
 ```python
-player.replace_items(item("stone"), item("stone"))
+player.item_management.replace_items(item("stone"), item("stone"))
 ```
 
-Другие формы записи: `player.item_management.replace_items` · `action("player_replace_items", ...)`.
+Другие формы записи: `player.replace_items` (краткая) · `action("player_replace_items", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -2325,10 +2325,10 @@ player.replace_items(item("stone"), item("stone"))
 **Начать использование предмета** - Начинает использование предмета в указанной руке.
 
 ```python
-player.start_using_item(enums.equipment.MAIN_HAND)
+player.item_management.start_using_item(enums.equipment.MAIN_HAND)
 ```
 
-Другие формы записи: `player.item_management.start_using_item` · `action("player_start_using_item", ...)`.
+Другие формы записи: `player.start_using_item` (краткая) · `action("player_start_using_item", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -2339,10 +2339,10 @@ player.start_using_item(enums.equipment.MAIN_HAND)
 **Очистить инвентарь** - Очищает инвентарь игрока.
 
 ```python
-player.clear_inventory(enums.clear_mode.ENTIRE)
+player.item_management.clear_inventory(enums.clear_mode.ENTIRE)
 ```
 
-Другие формы записи: `player.item_management.clear_inventory` · `action("player_clear_inventory", ...)`.
+Другие формы записи: `player.clear_inventory` (краткая) · `action("player_clear_inventory", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -2353,10 +2353,10 @@ player.clear_inventory(enums.clear_mode.ENTIRE)
 **Очистить предметы** - Удаляет все выбранные предметы из инвентаря игрока.
 
 ```python
-player.clear_items(item("stone"), item("stone"))
+player.item_management.clear_items(item("stone"), item("stone"))
 ```
 
-Другие формы записи: `player.item_management.clear_items` · `action("player_clear_items", ...)`.
+Другие формы записи: `player.clear_items` (краткая) · `action("player_clear_items", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -2367,40 +2367,40 @@ player.clear_items(item("stone"), item("stone"))
 **Очистить содержимое эндер-сундука** - Очищает предметы в инвентаре Эндер-сундука игрока.
 
 ```python
-player.clear_ender_chest_contents()
+player.item_management.clear_ender_chest_contents()
 ```
 
-Другие формы записи: `player.item_management.clear_ender_chest_contents` · `action("player_clear_ender_chest_contents", ...)`.
+Другие формы записи: `player.clear_ender_chest_contents` (краткая) · `action("player_clear_ender_chest_contents", ...)`.
 
 #### `player.clear_active_item`
 
 **Прервать использование предмета** - Прерывает использование текущего предмета.
 
 ```python
-player.clear_active_item()
+player.item_management.clear_active_item()
 ```
 
-Другие формы записи: `player.item_management.clear_active_item` · `action("player_clear_active_item", ...)`.
+Другие формы записи: `player.clear_active_item` (краткая) · `action("player_clear_active_item", ...)`.
 
 #### `player.save_inventory`
 
 **Сохранить текущий инвентарь** - Сохраняет текущий инвентарь игрока. Его можно будет загрузить позже с помощью действия "Загрузить сохранённый инвентарь".
 
 ```python
-player.save_inventory()
+player.item_management.save_inventory()
 ```
 
-Другие формы записи: `player.item_management.save_inventory` · `action("player_save_inventory", ...)`.
+Другие формы записи: `player.save_inventory` (краткая) · `action("player_save_inventory", ...)`.
 
 #### `player.remove_items`
 
 **Удалить предметы** - Удаляет указанные предметы из инвентаря игрока.
 
 ```python
-player.remove_items(item("stone"), item("stone"))
+player.item_management.remove_items(item("stone"), item("stone"))
 ```
 
-Другие формы записи: `player.item_management.remove_items` · `action("player_remove_items", ...)`.
+Другие формы записи: `player.remove_items` (краткая) · `action("player_remove_items", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -2413,10 +2413,10 @@ player.remove_items(item("stone"), item("stone"))
 - Любой предмет или блок будет отображаться на голове, если положить его в слот шлема.
 
 ```python
-player.set_armor(item("stone"))
+player.item_management.set_armor(item("stone"))
 ```
 
-Другие формы записи: `player.item_management.set_armor` · `action("player_set_armor", ...)`.
+Другие формы записи: `player.set_armor` (краткая) · `action("player_set_armor", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -2432,10 +2432,10 @@ player.set_armor(item("stone"))
 - Задержка будет применена ко всем предметам, которые относятся к указанной группе.
 
 ```python
-player.set_item_group_cooldown("Привет")
+player.item_management.set_item_group_cooldown("Привет")
 ```
 
-Другие формы записи: `player.item_management.set_item_group_cooldown` · `action("player_set_item_group_cooldown", ...)`.
+Другие формы записи: `player.set_item_group_cooldown` (краткая) · `action("player_set_item_group_cooldown", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -2449,10 +2449,10 @@ player.set_item_group_cooldown("Привет")
 - Задержка будет применена ко всем предметам выбранного типа.
 
 ```python
-player.set_item_cooldown(item("stone"))
+player.item_management.set_item_cooldown(item("stone"))
 ```
 
-Другие формы записи: `player.item_management.set_item_cooldown` · `action("player_set_item_cooldown", ...)`.
+Другие формы записи: `player.set_item_cooldown` (краткая) · `action("player_set_item_cooldown", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -2465,10 +2465,10 @@ player.set_item_cooldown(item("stone"))
 **Установить предмет в слот** - Устанавливает предмет в указанный слот инвентаря игрока.
 
 ```python
-player.set_slot_item(item("stone"))
+player.item_management.set_slot_item(item("stone"))
 ```
 
-Другие формы записи: `player.item_management.set_slot_item` · `action("player_set_slot_item", ...)`.
+Другие формы записи: `player.set_slot_item` (краткая) · `action("player_set_slot_item", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -2480,10 +2480,10 @@ player.set_slot_item(item("stone"))
 **Установить предмет на курсор** - Устанавливает предмет на курсор игрока.
 
 ```python
-player.set_cursor_item(item("stone"))
+player.item_management.set_cursor_item(item("stone"))
 ```
 
-Другие формы записи: `player.item_management.set_cursor_item` · `action("player_set_cursor_item", ...)`.
+Другие формы записи: `player.set_cursor_item` (краткая) · `action("player_set_cursor_item", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -2494,10 +2494,10 @@ player.set_cursor_item(item("stone"))
 **Установить предметы** - Устанавливает в инвентарь игрока соответственно предметы из сундука.
 
 ```python
-player.set_items(item("stone"), item("stone"))
+player.item_management.set_items(item("stone"), item("stone"))
 ```
 
-Другие формы записи: `player.item_management.set_items` · `action("player_set_items", ...)`.
+Другие формы записи: `player.set_items` (краткая) · `action("player_set_items", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -2508,10 +2508,10 @@ player.set_items(item("stone"), item("stone"))
 **Установить содержимое эндер-сундука** - Устанавливает предметы в эндер-сундук игрока.
 
 ```python
-player.set_ender_chest_contents(item("stone"), item("stone"))
+player.item_management.set_ender_chest_contents(item("stone"), item("stone"))
 ```
 
-Другие формы записи: `player.item_management.set_ender_chest_contents` · `action("player_set_ender_chest_contents", ...)`.
+Другие формы записи: `player.set_ender_chest_contents` (краткая) · `action("player_set_ender_chest_contents", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -2522,10 +2522,10 @@ player.set_ender_chest_contents(item("stone"), item("stone"))
 **Установить экипировку** - Устанавливает предмет в один из слотов экипировки игрока (броня и предметы в руках).
 
 ```python
-player.set_equipment(item("stone"))
+player.item_management.set_equipment(item("stone"))
 ```
 
-Другие формы записи: `player.item_management.set_equipment` · `action("player_set_equipment", ...)`.
+Другие формы записи: `player.set_equipment` (краткая) · `action("player_set_equipment", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -2541,10 +2541,10 @@ player.set_equipment(item("stone"))
 **Отобразить куб частиц** - Отображает игроку куб из эффекта частиц с указанными параметрами.
 
 ```python
-player.display_particle_cube(particle("FLAME"))
+player.particle.display_particle_cube(particle("FLAME"))
 ```
 
-Другие формы записи: `player.particle.display_particle_cube` · `action("player_display_particle_cube", ...)`.
+Другие формы записи: `player.display_particle_cube` (краткая) · `action("player_display_particle_cube", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -2559,10 +2559,10 @@ player.display_particle_cube(particle("FLAME"))
 **Отобразить линию частиц** - Отображает игроку линию из эффекта частиц от начального местоположения до конечного по количеству частиц или по расстоянию между ними.
 
 ```python
-player.display_particle_line(particle("FLAME"))
+player.particle.display_particle_line(particle("FLAME"))
 ```
 
-Другие формы записи: `player.particle.display_particle_line` · `action("player_display_particle_line", ...)`.
+Другие формы записи: `player.display_particle_line` (краткая) · `action("player_display_particle_line", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -2577,10 +2577,10 @@ player.display_particle_line(particle("FLAME"))
 **Отобразить луч частиц** - Отображает игроку луч из эффекта частиц от начального местоположения по указанному вектору, по количеству частиц или по расстоянию между ними.
 
 ```python
-player.display_particle_ray(particle("FLAME"))
+player.particle.display_particle_ray(particle("FLAME"))
 ```
 
-Другие формы записи: `player.particle.display_particle_ray` · `action("player_display_particle_ray", ...)`.
+Другие формы записи: `player.display_particle_ray` (краткая) · `action("player_display_particle_ray", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -2595,10 +2595,10 @@ player.display_particle_ray(particle("FLAME"))
 **Отобразить окружность частиц** - Отображает игроку окружность из эффекта частиц с указанными параметрами.
 
 ```python
-player.display_particle_circle(particle("FLAME"))
+player.particle.display_particle_circle(particle("FLAME"))
 ```
 
-Другие формы записи: `player.particle.display_particle_circle` · `action("player_display_particle_circle", ...)`.
+Другие формы записи: `player.display_particle_circle` (краткая) · `action("player_display_particle_circle", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -2615,10 +2615,10 @@ player.display_particle_circle(particle("FLAME"))
 **Отобразить спираль частиц** - Отображает игроку спираль из эффекта частиц с указанными параметрами.
 
 ```python
-player.display_particle_spiral(particle("FLAME"))
+player.particle.display_particle_spiral(particle("FLAME"))
 ```
 
-Другие формы записи: `player.particle.display_particle_spiral` · `action("player_display_particle_spiral", ...)`.
+Другие формы записи: `player.display_particle_spiral` (краткая) · `action("player_display_particle_spiral", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -2636,10 +2636,10 @@ player.display_particle_spiral(particle("FLAME"))
 **Отобразить сферу частиц** - Отображает игроку сферу из эффекта частиц с указанными параметрами.
 
 ```python
-player.display_particle_sphere(particle("FLAME"))
+player.particle.display_particle_sphere(particle("FLAME"))
 ```
 
-Другие формы записи: `player.particle.display_particle_sphere` · `action("player_display_particle_sphere", ...)`.
+Другие формы записи: `player.display_particle_sphere` (краткая) · `action("player_display_particle_sphere", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -2653,10 +2653,10 @@ player.display_particle_sphere(particle("FLAME"))
 **Отобразить частицу вибрации** - Отображает игроку частицу вибрации, движущуюся из одной точки в другую.
 
 ```python
-player.display_vibration(location(0, 64, 0))
+player.particle.display_vibration(location(0, 64, 0))
 ```
 
-Другие формы записи: `player.particle.display_vibration` · `action("player_display_vibration", ...)`.
+Другие формы записи: `player.display_vibration` (краткая) · `action("player_display_vibration", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -2669,10 +2669,10 @@ player.display_vibration(location(0, 64, 0))
 **Отобразить эффект молнии** - Отобразить молнию игроку, не показывая её для других игроков и не поджигая местность.
 
 ```python
-player.display_lightning(location(0, 64, 0))
+player.particle.display_lightning(location(0, 64, 0))
 ```
 
-Другие формы записи: `player.particle.display_lightning` · `action("player_display_lightning", ...)`.
+Другие формы записи: `player.display_lightning` (краткая) · `action("player_display_lightning", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -2683,10 +2683,10 @@ player.display_lightning(location(0, 64, 0))
 **Отобразить эффект частиц** - Отображает игроку эффекты частиц в указанных местоположениях.
 
 ```python
-player.display_particle(particle("FLAME"), particle("FLAME"))
+player.particle.display_particle(particle("FLAME"), particle("FLAME"))
 ```
 
-Другие формы записи: `player.particle.display_particle` · `action("player_display_particle", ...)`.
+Другие формы записи: `player.display_particle` (краткая) · `action("player_display_particle", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -2700,10 +2700,10 @@ player.display_particle(particle("FLAME"), particle("FLAME"))
 **Отправить сообщение с наведением** - Отправляет игроку сообщение. Когда игрок наводит на него курсор, появляется второе сообщение.
 
 ```python
-player.send_hover("Привет")
+player.other.send_hover("Привет")
 ```
 
-Другие формы записи: `player.other.send_hover` · `action("player_send_hover", ...)`.
+Другие формы записи: `player.send_hover` (краткая) · `action("player_send_hover", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -2715,10 +2715,10 @@ player.send_hover("Привет")
 **Отправить сообщение формата MiniMessage** - Отправляет игроку сообщение в чат в формате MiniMessage.
 
 ```python
-player.send_minimessage("Привет")
+player.other.send_minimessage("Привет")
 ```
 
-Другие формы записи: `player.other.send_minimessage` · `action("player_send_minimessage", ...)`.
+Другие формы записи: `player.send_minimessage` (краткая) · `action("player_send_minimessage", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -2735,165 +2735,165 @@ player.send_minimessage("Привет")
 **Бежит** - Проверяет, бежит ли игрок или использует клавишу бега при плавании.
 
 ```python
-if player.is_sprinting():
+if player.if_toggleable.is_sprinting():
     player.send_message("Да")
 ```
 
-Другие формы записи: `player.if_toggleable.is_sprinting` · `action("if_player_is_sprinting", ...)`.
+Другие формы записи: `player.is_sprinting` (краткая) · `action("if_player_is_sprinting", ...)`.
 
 #### `player.is_disguised`
 
 **Замаскирован для всех** - Проверяет, замаскирован ли игрок для остальных игроков.
 
 ```python
-if player.is_disguised():
+if player.if_toggleable.is_disguised():
     player.send_message("Да")
 ```
 
-Другие формы записи: `player.if_toggleable.is_disguised` · `action("if_player_is_disguised", ...)`.
+Другие формы записи: `player.is_disguised` (краткая) · `action("if_player_is_disguised", ...)`.
 
 #### `player.is_self_disguised`
 
 **Замаскирован для себя** - Проверяет, замаскирован ли игрок для себя.
 
 ```python
-if player.is_self_disguised():
+if player.if_toggleable.is_self_disguised():
     player.send_message("Да")
 ```
 
-Другие формы записи: `player.if_toggleable.is_self_disguised` · `action("if_player_is_self_disguised", ...)`.
+Другие формы записи: `player.is_self_disguised` (краткая) · `action("if_player_is_self_disguised", ...)`.
 
 #### `player.is_transferred`
 
 **Игрок перемещён на сервер** - Проверяет, перемещён ли игрок с другого сервера.
 
 ```python
-if player.is_transferred():
+if player.if_toggleable.is_transferred():
     player.send_message("Да")
 ```
 
-Другие формы записи: `player.if_toggleable.is_transferred` · `action("if_player_is_transferred", ...)`.
+Другие формы записи: `player.is_transferred` (краткая) · `action("if_player_is_transferred", ...)`.
 
 #### `player.is_online_mode`
 
 **Имеет лицензионный аккаунт** - Проверяет, имеет ли игрок лицензионный аккаунт.
 
 ```python
-if player.is_online_mode():
+if player.if_toggleable.is_online_mode():
     player.send_message("Да")
 ```
 
-Другие формы записи: `player.if_toggleable.is_online_mode` · `action("if_player_is_online_mode", ...)`.
+Другие формы записи: `player.is_online_mode` (краткая) · `action("if_player_is_online_mode", ...)`.
 
 #### `player.text_filtering_enabled`
 
 **Имеет фильтр слов** - Проверяет, включён ли у игрока фильтр слов от Mojang.
 
 ```python
-if player.text_filtering_enabled():
+if player.if_toggleable.text_filtering_enabled():
     player.send_message("Да")
 ```
 
-Другие формы записи: `player.if_toggleable.text_filtering_enabled` · `action("if_player_text_filtering_enabled", ...)`.
+Другие формы записи: `player.text_filtering_enabled` (краткая) · `action("if_player_text_filtering_enabled", ...)`.
 
 #### `player.chat_colors_enabled`
 
 **Имеет цвета в чате** - Проверяет, включена ли у игрока настройка "Цвета в чате".
 
 ```python
-if player.chat_colors_enabled():
+if player.if_toggleable.chat_colors_enabled():
     player.send_message("Да")
 ```
 
-Другие формы записи: `player.if_toggleable.chat_colors_enabled` · `action("if_player_chat_colors_enabled", ...)`.
+Другие формы записи: `player.chat_colors_enabled` (краткая) · `action("if_player_chat_colors_enabled", ...)`.
 
 #### `player.is_blocking`
 
 **Использует щит** - Проверяет, использует ли игрок щит.
 
 ```python
-if player.is_blocking():
+if player.if_toggleable.is_blocking():
     player.send_message("Да")
 ```
 
-Другие формы записи: `player.if_toggleable.is_blocking` · `action("if_player_is_blocking", ...)`.
+Другие формы записи: `player.is_blocking` (краткая) · `action("if_player_is_blocking", ...)`.
 
 #### `player.is_sneaking`
 
 **Крадётся** - Проверяет, крадётся ли игрок.
 
 ```python
-if player.is_sneaking():
+if player.if_toggleable.is_sneaking():
     player.send_message("Да")
 ```
 
-Другие формы записи: `player.if_toggleable.is_sneaking` · `action("if_player_is_sneaking", ...)`.
+Другие формы записи: `player.is_sneaking` (краткая) · `action("if_player_is_sneaking", ...)`.
 
 #### `player.is_flying`
 
 **Летит** - Проверяет, летит ли игрок.
 
 ```python
-if player.is_flying():
+if player.if_toggleable.is_flying():
     player.send_message("Да")
 ```
 
-Другие формы записи: `player.if_toggleable.is_flying` · `action("if_player_is_flying", ...)`.
+Другие формы записи: `player.is_flying` (краткая) · `action("if_player_is_flying", ...)`.
 
 #### `player.is_allow_server_listing`
 
 **Отображается в списке игроков сервера** - Проверяет, включена ли у игрока настройка "Показывать в списках".
 
 ```python
-if player.is_allow_server_listing():
+if player.if_toggleable.is_allow_server_listing():
     player.send_message("Да")
 ```
 
-Другие формы записи: `player.if_toggleable.is_allow_server_listing` · `action("if_player_is_allow_server_listing", ...)`.
+Другие формы записи: `player.is_allow_server_listing` (краткая) · `action("if_player_is_allow_server_listing", ...)`.
 
 #### `player.is_gliding`
 
 **Парит** - Проверяет, парит ли игрок на элитрах.
 
 ```python
-if player.is_gliding():
+if player.if_toggleable.is_gliding():
     player.send_message("Да")
 ```
 
-Другие формы записи: `player.if_toggleable.is_gliding` · `action("if_player_is_gliding", ...)`.
+Другие формы записи: `player.is_gliding` (краткая) · `action("if_player_is_gliding", ...)`.
 
 #### `player.is_swimming`
 
 **Плавает** - Проверяет, плавает ли игрок в воде.
 
 ```python
-if player.is_swimming():
+if player.if_toggleable.is_swimming():
     player.send_message("Да")
 ```
 
-Другие формы записи: `player.if_toggleable.is_swimming` · `action("if_player_is_swimming", ...)`.
+Другие формы записи: `player.is_swimming` (краткая) · `action("if_player_is_swimming", ...)`.
 
 #### `player.is_sleeping`
 
 **Спит** - Проверяет, спит ли игрок.
 
 ```python
-if player.is_sleeping():
+if player.if_toggleable.is_sleeping():
     player.send_message("Да")
 ```
 
-Другие формы записи: `player.if_toggleable.is_sleeping` · `action("if_player_is_sleeping", ...)`.
+Другие формы записи: `player.is_sleeping` (краткая) · `action("if_player_is_sleeping", ...)`.
 
 #### `player.is_on_ground`
 
 **Стоит на земле** - Проверяет, не находится ли игрок в воздухе.
 
 ```python
-if player.is_on_ground():
+if player.if_toggleable.is_on_ground():
     player.send_message("Да")
 ```
 
-Другие формы записи: `player.if_toggleable.is_on_ground` · `action("if_player_is_on_ground", ...)`.
+Другие формы записи: `player.is_on_ground` (краткая) · `action("if_player_is_on_ground", ...)`.
 
 ### Предметные условия
 
@@ -2904,11 +2904,11 @@ if player.is_on_ground():
 **Группа предметов не имеет задержку** - Проверяет, не имеет ли группа предметов у игрока задержку, применимую к определённому типу предметов.
 
 ```python
-if player.item_group_is_not_on_cooldown("Привет", "Привет"):
+if player.if_item.item_group_is_not_on_cooldown("Привет", "Привет"):
     player.send_message("Да")
 ```
 
-Другие формы записи: `player.if_item.item_group_is_not_on_cooldown` · `action("if_player_item_group_is_not_on_cooldown", ...)`.
+Другие формы записи: `player.item_group_is_not_on_cooldown` (краткая) · `action("if_player_item_group_is_not_on_cooldown", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -2920,11 +2920,11 @@ if player.item_group_is_not_on_cooldown("Привет", "Привет"):
 **Держит предмет** - Проверяет, держит ли игрок предмет в руке.
 
 ```python
-if player.is_holding(item("stone"), item("stone")):
+if player.if_item.is_holding(item("stone"), item("stone")):
     player.send_message("Да")
 ```
 
-Другие формы записи: `player.if_item.is_holding` · `action("if_player_is_holding", ...)`.
+Другие формы записи: `player.is_holding` (краткая) · `action("if_player_is_holding", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -2937,11 +2937,11 @@ if player.is_holding(item("stone"), item("stone")):
 **Имеет место для предметов** - Проверяет, имеет ли игрок в своём инвентаре место для одного или нескольких предметов.
 
 ```python
-if player.has_room_for_item(item("stone"), item("stone")):
+if player.if_item.has_room_for_item(item("stone"), item("stone")):
     player.send_message("Да")
 ```
 
-Другие формы записи: `player.if_item.has_room_for_item` · `action("if_player_has_room_for_item", ...)`.
+Другие формы записи: `player.has_room_for_item` (краткая) · `action("if_player_has_room_for_item", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -2954,11 +2954,11 @@ if player.has_room_for_item(item("stone"), item("stone")):
 **Имеет предмет** - Проверяет, имеет ли игрок предмет в своём инвентаре.
 
 ```python
-if player.has_item(item("stone"), item("stone")):
+if player.if_item.has_item(item("stone"), item("stone")):
     player.send_message("Да")
 ```
 
-Другие формы записи: `player.if_item.has_item` · `action("if_player_has_item", ...)`.
+Другие формы записи: `player.has_item` (краткая) · `action("if_player_has_item", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -2971,11 +2971,11 @@ if player.has_item(item("stone"), item("stone")):
 **Имеет предмет в количестве** - Проверяет, имеет ли игрок предмет в определённом количестве.
 
 ```python
-if player.has_item_at_least(item("stone")):
+if player.if_item.has_item_at_least(item("stone")):
     player.send_message("Да")
 ```
 
-Другие формы записи: `player.if_item.has_item_at_least` · `action("if_player_has_item_at_least", ...)`.
+Другие формы записи: `player.has_item_at_least` (краткая) · `action("if_player_has_item_at_least", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -2988,11 +2988,11 @@ if player.has_item_at_least(item("stone")):
 **Имеет предмет в слоте** - Проверяет, имеет ли игрок предмет в определённом слоте инвентаря.
 
 ```python
-if player.has_item_in_slot(item("stone"), item("stone")):
+if player.if_item.has_item_in_slot(item("stone"), item("stone")):
     player.send_message("Да")
 ```
 
-Другие формы записи: `player.if_item.has_item_in_slot` · `action("if_player_has_item_in_slot", ...)`.
+Другие формы записи: `player.has_item_in_slot` (краткая) · `action("if_player_has_item_in_slot", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -3005,11 +3005,11 @@ if player.has_item_in_slot(item("stone"), item("stone")):
 **Использует предмет** - Проверяет, использует ли игрок лук, щит или любой другой предмет, который возможно использовать.
 
 ```python
-if player.is_using_item(item("stone"), item("stone")):
+if player.if_item.is_using_item(item("stone"), item("stone")):
     player.send_message("Да")
 ```
 
-Другие формы записи: `player.if_item.is_using_item` · `action("if_player_is_using_item", ...)`.
+Другие формы записи: `player.is_using_item` (краткая) · `action("if_player_is_using_item", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -3021,11 +3021,11 @@ if player.is_using_item(item("stone"), item("stone")):
 **Одет в предмет** - Проверяет, надет ли на игрока предмет.
 
 ```python
-if player.is_wearing_item(item("stone"), item("stone")):
+if player.if_item.is_wearing_item(item("stone"), item("stone")):
     player.send_message("Да")
 ```
 
-Другие формы записи: `player.if_item.is_wearing_item` · `action("if_player_is_wearing_item", ...)`.
+Другие формы записи: `player.is_wearing_item` (краткая) · `action("if_player_is_wearing_item", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -3038,11 +3038,11 @@ if player.is_wearing_item(item("stone"), item("stone")):
 **Предмет на курсоре равен** - Проверяет, равен ли предмет, находящийся на курсоре игрока, выбранному предмету.
 
 ```python
-if player.cursor_item_equals(item("stone"), item("stone")):
+if player.if_item.cursor_item_equals(item("stone"), item("stone")):
     player.send_message("Да")
 ```
 
-Другие формы записи: `player.if_item.cursor_item_equals` · `action("if_player_cursor_item_equals", ...)`.
+Другие формы записи: `player.cursor_item_equals` (краткая) · `action("if_player_cursor_item_equals", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -3054,11 +3054,11 @@ if player.cursor_item_equals(item("stone"), item("stone")):
 **Предмет не имеет задержку** - Проверяет, не имеет ли предмет у игрока задержку, применимую к определённому типу предметов.
 
 ```python
-if player.item_is_not_on_cooldown(item("stone"), item("stone")):
+if player.if_item.item_is_not_on_cooldown(item("stone"), item("stone")):
     player.send_message("Да")
 ```
 
-Другие формы записи: `player.if_item.item_is_not_on_cooldown` · `action("if_player_item_is_not_on_cooldown", ...)`.
+Другие формы записи: `player.item_is_not_on_cooldown` (краткая) · `action("if_player_item_is_not_on_cooldown", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -3070,11 +3070,11 @@ if player.item_is_not_on_cooldown(item("stone"), item("stone")):
 **Слот в инвентаре содержит** - Проверяет, содержит ли сейчас игрок с открытым инвентарём определённый предмет в слоте.
 
 ```python
-if player.inventory_menu_slot_equals(item("stone"), item("stone")):
+if player.if_item.inventory_menu_slot_equals(item("stone"), item("stone")):
     player.send_message("Да")
 ```
 
-Другие формы записи: `player.if_item.inventory_menu_slot_equals` · `action("if_player_inventory_menu_slot_equals", ...)`.
+Другие формы записи: `player.inventory_menu_slot_equals` (краткая) · `action("if_player_inventory_menu_slot_equals", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -3091,11 +3091,11 @@ if player.inventory_menu_slot_equals(item("stone"), item("stone")):
 **Внутри региона** - Проверяет, находится ли игрок в определённом регионе.
 
 ```python
-if player.in_area(location(0, 64, 0)):
+if player.if_location.in_area(location(0, 64, 0)):
     player.send_message("Да")
 ```
 
-Другие формы записи: `player.if_location.in_area` · `action("if_player_in_area", ...)`.
+Другие формы записи: `player.in_area` (краткая) · `action("if_player_in_area", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -3110,11 +3110,11 @@ if player.in_area(location(0, 64, 0)):
 **Рядом с местоположением** - Проверяет, находится ли игрок рядом с указанным местоположением (по умолчанию в радиусе 5 блоков).
 
 ```python
-if player.is_near(enums.ignore_y_axis.TRUE):
+if player.if_location.is_near(enums.ignore_y_axis.TRUE):
     player.send_message("Да")
 ```
 
-Другие формы записи: `player.if_location.is_near` · `action("if_player_is_near", ...)`.
+Другие формы записи: `player.is_near` (краткая) · `action("if_player_is_near", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -3127,11 +3127,11 @@ if player.is_near(enums.ignore_y_axis.TRUE):
 **Смотрит на блок** - Проверяет, смотрит ли игрок на определённый блок или местоположение.
 
 ```python
-if player.is_looking_at_block(block("minecraft:stone"), block("minecraft:stone")):
+if player.if_location.is_looking_at_block(block("minecraft:stone"), block("minecraft:stone")):
     player.send_message("Да")
 ```
 
-Другие формы записи: `player.if_location.is_looking_at_block` · `action("if_player_is_looking_at_block", ...)`.
+Другие формы записи: `player.is_looking_at_block` (краткая) · `action("if_player_is_looking_at_block", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -3145,11 +3145,11 @@ if player.is_looking_at_block(block("minecraft:stone"), block("minecraft:stone")
 **Сталкивается в местоположении** - Проверяет, сталкивается ли игрок с блоками, шалкерами, лодками и границей мира в указанном местоположении.
 
 ```python
-if player.collides_at_location(location(0, 64, 0)):
+if player.if_location.collides_at_location(location(0, 64, 0)):
     player.send_message("Да")
 ```
 
-Другие формы записи: `player.if_location.collides_at_location` · `action("if_player_collides_at_location", ...)`.
+Другие формы записи: `player.collides_at_location` (краткая) · `action("if_player_collides_at_location", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -3160,11 +3160,11 @@ if player.collides_at_location(location(0, 64, 0)):
 **Сталкивается с сущностью** - Проверяет, сталкивается ли хитбокс игрока с хитбоксом указанной сущности.
 
 ```python
-if player.collides_with_entity("Привет"):
+if player.if_location.collides_with_entity("Привет"):
     player.send_message("Да")
 ```
 
-Другие формы записи: `player.if_location.collides_with_entity` · `action("if_player_collides_with_entity", ...)`.
+Другие формы записи: `player.collides_with_entity` (краткая) · `action("if_player_collides_with_entity", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -3176,11 +3176,11 @@ if player.collides_with_entity("Привет"):
 **Сталкивается, используя кастомный хитбокс** - Проверяет, сталкивается ли игрок с блоками, шалкерами, лодками и границей мира, используя кастомный хитбокс.
 
 ```python
-if player.collides_using_hitbox(location(0, 64, 0)):
+if player.if_location.collides_using_hitbox(location(0, 64, 0)):
     player.send_message("Да")
 ```
 
-Другие формы записи: `player.if_location.collides_using_hitbox` · `action("if_player_collides_using_hitbox", ...)`.
+Другие формы записи: `player.collides_using_hitbox` (краткая) · `action("if_player_collides_using_hitbox", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -3192,11 +3192,11 @@ if player.collides_using_hitbox(location(0, 64, 0)):
 **Стоит на блоке** - Проверяет, стоит ли игрок на определённом блоке или в определённом местоположении.
 
 ```python
-if player.is_standing_on_block(block("minecraft:stone"), block("minecraft:stone")):
+if player.if_location.is_standing_on_block(block("minecraft:stone"), block("minecraft:stone")):
     player.send_message("Да")
 ```
 
-Другие формы записи: `player.if_location.is_standing_on_block` · `action("if_player_is_standing_on_block", ...)`.
+Другие формы записи: `player.is_standing_on_block` (краткая) · `action("if_player_is_standing_on_block", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -3213,11 +3213,11 @@ if player.is_standing_on_block(block("minecraft:stone"), block("minecraft:stone"
 **Имеет отображаемый кастомный рецепт** - Проверяет, имеет ли игрок отображаемый кастомный рецепт в книге рецептов.
 
 ```python
-if player.has_custom_recipe_discovered("Привет", "Привет"):
+if player.if_misc.has_custom_recipe_discovered("Привет", "Привет"):
     player.send_message("Да")
 ```
 
-Другие формы записи: `player.if_misc.has_custom_recipe_discovered` · `action("if_player_has_custom_recipe_discovered", ...)`.
+Другие формы записи: `player.has_custom_recipe_discovered` (краткая) · `action("if_player_has_custom_recipe_discovered", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -3232,11 +3232,11 @@ if player.has_custom_recipe_discovered("Привет", "Привет"):
 - При включённом маркере "Точность проверки" проверка на права строительства и разработки будет осуществляться, даже если игрок является оператором мира.
 
 ```python
-if player.has_privilege(enums.privilege.BUILDER):
+if player.if_misc.has_privilege(enums.privilege.BUILDER):
     player.send_message("Да")
 ```
 
-Другие формы записи: `player.if_misc.has_privilege` · `action("if_player_has_privilege", ...)`.
+Другие формы записи: `player.has_privilege` (краткая) · `action("if_player_has_privilege", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -3248,11 +3248,11 @@ if player.has_privilege(enums.privilege.BUILDER):
 **Имеет эффект зелья** - Проверяет, имеет ли игрок эффект зелья.
 
 ```python
-if player.has_potion_effect(potion("minecraft:speed", duration=100), potion("minecraft:speed", duration=100)):
+if player.if_misc.has_potion_effect(potion("minecraft:speed", duration=100), potion("minecraft:speed", duration=100)):
     player.send_message("Да")
 ```
 
-Другие формы записи: `player.if_misc.has_potion_effect` · `action("if_player_has_potion_effect", ...)`.
+Другие формы записи: `player.has_potion_effect` (краткая) · `action("if_player_has_potion_effect", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -3264,11 +3264,11 @@ if player.has_potion_effect(potion("minecraft:speed", duration=100), potion("min
 **Имя равно** - Проверяет, равно ли имя игрока имени в сундуке.
 
 ```python
-if player.name_equals("Привет", "Привет"):
+if player.if_misc.name_equals("Привет", "Привет"):
     player.send_message("Да")
 ```
 
-Другие формы записи: `player.if_misc.name_equals` · `action("if_player_name_equals", ...)`.
+Другие формы записи: `player.name_equals` (краткая) · `action("if_player_name_equals", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -3279,11 +3279,11 @@ if player.name_equals("Привет", "Привет"):
 **Клавиша передвижения нажата** - Проверяет, нажата ли выбранная кнопка передвижения у игрока.
 
 ```python
-if player.has_input(enums.input_type.FORWARD):
+if player.if_misc.has_input(enums.input_type.FORWARD):
     player.send_message("Да")
 ```
 
-Другие формы записи: `player.if_misc.has_input` · `action("if_player_has_input", ...)`.
+Другие формы записи: `player.has_input` (краткая) · `action("if_player_has_input", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -3294,11 +3294,11 @@ if player.has_input(enums.input_type.FORWARD):
 **Оседлал существо** - Проверяет, сидит ли игрок верхом на сущности (включая транспорт).
 
 ```python
-if player.is_riding_entity("Привет", "Привет"):
+if player.if_misc.is_riding_entity("Привет", "Привет"):
     player.send_message("Да")
 ```
 
-Другие формы записи: `player.if_misc.is_riding_entity` · `action("if_player_is_riding_entity", ...)`.
+Другие формы записи: `player.is_riding_entity` (краткая) · `action("if_player_is_riding_entity", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -3310,11 +3310,11 @@ if player.is_riding_entity("Привет", "Привет"):
 **Открыт инвентарь типа** - Проверяет, открыт ли инвентарь определённого типа у игрока.
 
 ```python
-if player.inventory_type_open(enums.inventory_type.CHEST):
+if player.if_misc.inventory_type_open(enums.inventory_type.CHEST):
     player.send_message("Да")
 ```
 
-Другие формы записи: `player.if_misc.inventory_type_open` · `action("if_player_inventory_type_open", ...)`.
+Другие формы записи: `player.inventory_type_open` (краткая) · `action("if_player_inventory_type_open", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -3325,11 +3325,11 @@ if player.inventory_type_open(enums.inventory_type.CHEST):
 **Режим игры равен** - Проверяет, совпадает ли режим игры игрока с выбранным.
 
 ```python
-if player.gamemode_equals(enums.gamemode.SURVIVAL):
+if player.if_misc.gamemode_equals(enums.gamemode.SURVIVAL):
     player.send_message("Да")
 ```
 
-Другие формы записи: `player.if_misc.gamemode_equals` · `action("if_player_gamemode_equals", ...)`.
+Другие формы записи: `player.gamemode_equals` (краткая) · `action("if_player_gamemode_equals", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -3340,11 +3340,11 @@ if player.gamemode_equals(enums.gamemode.SURVIVAL):
 **Слот в хот-баре равен** - Проверяет, совпадает ли текущий слот хот-бара игрока со слотом от 1 до 9 в сундуке.
 
 ```python
-if player.hotbar_slot_equals(1):
+if player.if_misc.hotbar_slot_equals(1):
     player.send_message("Да")
 ```
 
-Другие формы записи: `player.if_misc.hotbar_slot_equals` · `action("if_player_hotbar_slot_equals", ...)`.
+Другие формы записи: `player.hotbar_slot_equals` (краткая) · `action("if_player_hotbar_slot_equals", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -3355,11 +3355,11 @@ if player.hotbar_slot_equals(1):
 **Сообщение в чате равно** - Проверяет, равно ли сообщение игрока выбранному.
 
 ```python
-if player.chat_message_equals("Привет", "Привет"):
+if player.if_misc.chat_message_equals("Привет", "Привет"):
     player.send_message("Да")
 ```
 
-Другие формы записи: `player.if_misc.chat_message_equals` · `action("if_player_chat_message_equals", ...)`.
+Другие формы записи: `player.chat_message_equals` (краткая) · `action("if_player_chat_message_equals", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|

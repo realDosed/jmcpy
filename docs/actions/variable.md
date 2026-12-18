@@ -34,10 +34,10 @@
 **Адамарово произведение векторов** - Присваивает к переменной адамарово произведение двух векторов.
 
 ```python
-x = variable.hadamard_vector_product(vector(0, 1, 0))
+x = variable.vector_group.hadamard_vector_product(vector(0, 1, 0))
 ```
 
-Другие формы записи: `variable.vector_group.hadamard_vector_product` · `action("set_variable_hadamard_vector_product", ...)`.
+Другие формы записи: `variable.hadamard_vector_product` (краткая) · `action("set_variable_hadamard_vector_product", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -50,10 +50,10 @@ x = variable.hadamard_vector_product(vector(0, 1, 0))
 **Векторное произведение двух векторов** - Присваивает к переменной векторное произведение двух векторов.
 
 ```python
-x = variable.vector_cross_product(vector(0, 1, 0))
+x = variable.vector_group.vector_cross_product(vector(0, 1, 0))
 ```
 
-Другие формы записи: `variable.vector_group.vector_cross_product` · `action("set_variable_vector_cross_product", ...)`.
+Другие формы записи: `variable.vector_cross_product` (краткая) · `action("set_variable_vector_cross_product", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -66,10 +66,10 @@ x = variable.vector_cross_product(vector(0, 1, 0))
 **Выровнять вектор** - Выравнивает вектор по ближайшей оси и присваивает результат к переменной.
 
 ```python
-x = variable.align_to_axis_vector(vector(0, 1, 0))
+x = variable.vector_group.align_to_axis_vector(vector(0, 1, 0))
 ```
 
-Другие формы записи: `variable.vector_group.align_to_axis_vector` · `action("set_variable_align_to_axis_vector", ...)`.
+Другие формы записи: `variable.align_to_axis_vector` (краткая) · `action("set_variable_align_to_axis_vector", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -82,10 +82,10 @@ x = variable.align_to_axis_vector(vector(0, 1, 0))
 **Деление векторов** - Присваивает к переменной результат деления двух векторов.
 
 ```python
-x = variable.divide_vector(vector(0, 1, 0))
+x = variable.vector_group.divide_vector(vector(0, 1, 0))
 ```
 
-Другие формы записи: `variable.vector_group.divide_vector` · `action("set_variable_divide_vector", ...)`.
+Другие формы записи: `variable.divide_vector` (краткая) · `action("set_variable_divide_vector", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -98,10 +98,10 @@ x = variable.divide_vector(vector(0, 1, 0))
 **Отразить вектор относительно второго вектора** - Отражает вектор относительно поверхности, заданной вторым вектором, и присваивает результат к переменной.
 
 ```python
-x = variable.reflect_vector_product(vector(0, 1, 0))
+x = variable.vector_group.reflect_vector_product(vector(0, 1, 0))
 ```
 
-Другие формы записи: `variable.vector_group.reflect_vector_product` · `action("set_variable_reflect_vector_product", ...)`.
+Другие формы записи: `variable.reflect_vector_product` (краткая) · `action("set_variable_reflect_vector_product", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -115,10 +115,10 @@ x = variable.reflect_vector_product(vector(0, 1, 0))
 **Повернуть вектор вокруг другого вектора** - Поворачивает вектор вокруг осевого вектора на указанный угол и присваивает результат к переменной.
 
 ```python
-x = variable.rotate_vector_around_vector(vector(0, 1, 0))
+x = variable.vector_group.rotate_vector_around_vector(vector(0, 1, 0))
 ```
 
-Другие формы записи: `variable.vector_group.rotate_vector_around_vector` · `action("set_variable_rotate_vector_around_vector", ...)`.
+Другие формы записи: `variable.rotate_vector_around_vector` (краткая) · `action("set_variable_rotate_vector_around_vector", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -133,10 +133,10 @@ x = variable.rotate_vector_around_vector(vector(0, 1, 0))
 **Повернуть вектор вокруг оси** - Поворачивает вектор вокруг оси на определённое значение и присваивает результат к переменной.
 
 ```python
-x = variable.rotate_vector_around_axis(vector(0, 1, 0))
+x = variable.vector_group.rotate_vector_around_axis(vector(0, 1, 0))
 ```
 
-Другие формы записи: `variable.vector_group.rotate_vector_around_axis` · `action("set_variable_rotate_vector_around_axis", ...)`.
+Другие формы записи: `variable.rotate_vector_around_axis` (краткая) · `action("set_variable_rotate_vector_around_axis", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -151,10 +151,10 @@ x = variable.rotate_vector_around_axis(vector(0, 1, 0))
 **Получить все координаты вектора** - Получает все координаты вектора и присваивает их к переменным.
 
 ```python
-x, y, z = variable.get_vector_all_components(vector(0, 1, 0))
+x, y, z = variable.vector_group.get_vector_all_components(vector(0, 1, 0))
 ```
 
-Другие формы записи: `variable.vector_group.get_vector_all_components` · `action("set_variable_get_vector_all_components", ...)`.
+Другие формы записи: `variable.get_vector_all_components` (краткая) · `action("set_variable_get_vector_all_components", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -168,10 +168,10 @@ x, y, z = variable.get_vector_all_components(vector(0, 1, 0))
 **Получить длину вектора** - Присваивает к переменной значение длины вектора.
 
 ```python
-x = variable.get_vector_length(vector(0, 1, 0))
+x = variable.vector_group.get_vector_length(vector(0, 1, 0))
 ```
 
-Другие формы записи: `variable.vector_group.get_vector_length` · `action("set_variable_get_vector_length", ...)`.
+Другие формы записи: `variable.get_vector_length` (краткая) · `action("set_variable_get_vector_length", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -184,10 +184,10 @@ x = variable.get_vector_length(vector(0, 1, 0))
 **Получить координату вектора** - Получает указанную координату вектора и присваивает результат к переменной.
 
 ```python
-x = variable.get_vector_component(vector(0, 1, 0))
+x = variable.vector_group.get_vector_component(vector(0, 1, 0))
 ```
 
-Другие формы записи: `variable.vector_group.get_vector_component` · `action("set_variable_get_vector_component", ...)`.
+Другие формы записи: `variable.get_vector_component` (краткая) · `action("set_variable_get_vector_component", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -200,10 +200,10 @@ x = variable.get_vector_component(vector(0, 1, 0))
 **Получить сторону света вектора** - Устанавливает в переменную сторону света, в которую направлен вектор.
 
 ```python
-x = variable.vector_to_direction_name(vector(0, 1, 0))
+x = variable.vector_group.vector_to_direction_name(vector(0, 1, 0))
 ```
 
-Другие формы записи: `variable.vector_group.vector_to_direction_name` · `action("set_variable_vector_to_direction_name", ...)`.
+Другие формы записи: `variable.vector_to_direction_name` (краткая) · `action("set_variable_vector_to_direction_name", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -215,10 +215,10 @@ x = variable.vector_to_direction_name(vector(0, 1, 0))
 **Получить угол между двумя векторами** - Присваивает к переменной значение угла между двумя векторами.
 
 ```python
-x = variable.get_angle_between_vectors(vector(0, 1, 0))
+x = variable.vector_group.get_angle_between_vectors(vector(0, 1, 0))
 ```
 
-Другие формы записи: `variable.vector_group.get_angle_between_vectors` · `action("set_variable_get_angle_between_vectors", ...)`.
+Другие формы записи: `variable.get_angle_between_vectors` (краткая) · `action("set_variable_get_angle_between_vectors", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -232,10 +232,10 @@ x = variable.get_angle_between_vectors(vector(0, 1, 0))
 **Получить центральное значение между векторами** - Присваивает к переменной центральное значение между двумя векторами.
 
 ```python
-x = variable.get_midpoint_between_vectors(vector(0, 1, 0))
+x = variable.vector_group.get_midpoint_between_vectors(vector(0, 1, 0))
 ```
 
-Другие формы записи: `variable.vector_group.get_midpoint_between_vectors` · `action("set_variable_get_midpoint_between_vectors", ...)`.
+Другие формы записи: `variable.get_midpoint_between_vectors` (краткая) · `action("set_variable_get_midpoint_between_vectors", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -248,10 +248,10 @@ x = variable.get_midpoint_between_vectors(vector(0, 1, 0))
 **Разница векторов** - Присваивает к переменной значение разницы векторов.
 
 ```python
-x = variable.subtract_vectors(vector(0, 1, 0), vector(0, 1, 0))
+x = variable.vector_group.subtract_vectors(vector(0, 1, 0), vector(0, 1, 0))
 ```
 
-Другие формы записи: `variable.vector_group.subtract_vectors` · `action("set_variable_subtract_vectors", ...)`.
+Другие формы записи: `variable.subtract_vectors` (краткая) · `action("set_variable_subtract_vectors", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -263,10 +263,10 @@ x = variable.subtract_vectors(vector(0, 1, 0), vector(0, 1, 0))
 **Скалярное произведение двух векторов** - Присваивает к переменной скалярное произведение двух векторов (число).
 
 ```python
-x = variable.vector_dot_product(vector(0, 1, 0))
+x = variable.vector_group.vector_dot_product(vector(0, 1, 0))
 ```
 
-Другие формы записи: `variable.vector_group.vector_dot_product` · `action("set_variable_vector_dot_product", ...)`.
+Другие формы записи: `variable.vector_dot_product` (краткая) · `action("set_variable_vector_dot_product", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -279,10 +279,10 @@ x = variable.vector_dot_product(vector(0, 1, 0))
 **Создать вектор** - Создаёт вектор из указанных координат и присваивает результат к переменной.
 
 ```python
-x = variable.vector(1)
+x = variable.vector_group.vector(1)
 ```
 
-Другие формы записи: `variable.vector_group.vector` · `action("set_variable_vector", ...)`.
+Другие формы записи: `variable.vector` (краткая) · `action("set_variable_vector", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -296,10 +296,10 @@ x = variable.vector(1)
 **Создать вектор из направления** - Создаёт нормализованный вектор в зависимости от указанного кардинального направления ("south", "north", "east", "west", "up", "down").
 
 ```python
-x = variable.get_vector_from_block_face("Привет")
+x = variable.vector_group.get_vector_from_block_face("Привет")
 ```
 
-Другие формы записи: `variable.vector_group.get_vector_from_block_face` · `action("set_variable_get_vector_from_block_face", ...)`.
+Другие формы записи: `variable.get_vector_from_block_face` (краткая) · `action("set_variable_get_vector_from_block_face", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -311,10 +311,10 @@ x = variable.get_vector_from_block_face("Привет")
 **Создать вектор между местоположениями** - Создаёт вектор от начального местоположения к конечному и присваивает результат к переменной.
 
 ```python
-x = variable.get_vector_between_locations(location(0, 64, 0))
+x = variable.vector_group.get_vector_between_locations(location(0, 64, 0))
 ```
 
-Другие формы записи: `variable.vector_group.get_vector_between_locations` · `action("set_variable_get_vector_between_locations", ...)`.
+Другие формы записи: `variable.get_vector_between_locations` (краткая) · `action("set_variable_get_vector_between_locations", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -327,10 +327,10 @@ x = variable.get_vector_between_locations(location(0, 64, 0))
 **Создать случайный вектор** - Создаёт случайный вектор и присваивает результат к переменной.
 
 ```python
-x = variable.get_random_vector(enums.normalize.TRUE)
+x = variable.vector_group.get_random_vector(enums.normalize.TRUE)
 ```
 
-Другие формы записи: `variable.vector_group.get_random_vector` · `action("set_variable_get_random_vector", ...)`.
+Другие формы записи: `variable.get_random_vector` (краткая) · `action("set_variable_get_random_vector", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -342,10 +342,10 @@ x = variable.get_random_vector(enums.normalize.TRUE)
 **Сумма векторов** - Присваивает к переменной значение суммы векторов.
 
 ```python
-x = variable.add_vectors(vector(0, 1, 0), vector(0, 1, 0))
+x = variable.vector_group.add_vectors(vector(0, 1, 0), vector(0, 1, 0))
 ```
 
-Другие формы записи: `variable.vector_group.add_vectors` · `action("set_variable_add_vectors", ...)`.
+Другие формы записи: `variable.add_vectors` (краткая) · `action("set_variable_add_vectors", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -357,10 +357,10 @@ x = variable.add_vectors(vector(0, 1, 0), vector(0, 1, 0))
 **Умножить вектор на число** - Присваивает к переменной результат умножения вектора на число.
 
 ```python
-x = variable.multiply_vector(vector(0, 1, 0))
+x = variable.vector_group.multiply_vector(vector(0, 1, 0))
 ```
 
-Другие формы записи: `variable.vector_group.multiply_vector` · `action("set_variable_multiply_vector", ...)`.
+Другие формы записи: `variable.multiply_vector` (краткая) · `action("set_variable_multiply_vector", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -373,10 +373,10 @@ x = variable.multiply_vector(vector(0, 1, 0))
 **Установить длину вектора** - Устанавливает длину вектора и присваивает результат к переменной.
 
 ```python
-x = variable.set_vector_length(vector(0, 1, 0))
+x = variable.vector_group.set_vector_length(vector(0, 1, 0))
 ```
 
-Другие формы записи: `variable.vector_group.set_vector_length` · `action("set_variable_set_vector_length", ...)`.
+Другие формы записи: `variable.set_vector_length` (краткая) · `action("set_variable_set_vector_length", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -389,10 +389,10 @@ x = variable.set_vector_length(vector(0, 1, 0))
 **Установить координату вектора** - Устанавливает указанную координату вектора и присваивает результат к переменной.
 
 ```python
-x = variable.set_vector_component(vector(0, 1, 0))
+x = variable.vector_group.set_vector_component(vector(0, 1, 0))
 ```
 
-Другие формы записи: `variable.vector_group.set_vector_component` · `action("set_variable_set_vector_component", ...)`.
+Другие формы записи: `variable.set_vector_component` (краткая) · `action("set_variable_set_vector_component", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -410,10 +410,10 @@ x = variable.set_vector_component(vector(0, 1, 0))
 **Получить владельца головы в местоположении** - Получает имя, UUID владельца или значение текстуры головы игрока в указанном местоположении и присваивает результат к переменной.
 
 ```python
-x = variable.get_player_head_value(location(0, 64, 0))
+x = variable.world.get_player_head_value(location(0, 64, 0))
 ```
 
-Другие формы записи: `variable.world.get_player_head_value` · `action("set_variable_get_player_head_value", ...)`.
+Другие формы записи: `variable.get_player_head_value` (краткая) · `action("set_variable_get_player_head_value", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -428,10 +428,10 @@ x = variable.get_player_head_value(location(0, 64, 0))
 - Работает с: Сокровищницами
 
 ```python
-x = variable.get_vault_next_state_update_time(location(0, 64, 0))
+x = variable.world.get_vault_next_state_update_time(location(0, 64, 0))
 ```
 
-Другие формы записи: `variable.world.get_vault_next_state_update_time` · `action("set_variable_get_vault_next_state_update_time", ...)`.
+Другие формы записи: `variable.get_vault_next_state_update_time` (краткая) · `action("set_variable_get_vault_next_state_update_time", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -443,10 +443,10 @@ x = variable.get_vault_next_state_update_time(location(0, 64, 0))
 **Получить все данные блока** - Присваивает к переменной все данные блока на выбранном местоположении.
 
 ```python
-x = variable.get_all_block_data(location(0, 64, 0))
+x = variable.world.get_all_block_data(location(0, 64, 0))
 ```
 
-Другие формы записи: `variable.world.get_all_block_data` · `action("set_variable_get_all_block_data", ...)`.
+Другие формы записи: `variable.get_all_block_data` (краткая) · `action("set_variable_get_all_block_data", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -461,10 +461,10 @@ x = variable.get_all_block_data(location(0, 64, 0))
 - Работает с: Блоками-сущностями (сундуки, таблички, бочки и т.д.)
 
 ```python
-x = variable.get_block_data(location(0, 64, 0))
+x = variable.world.get_block_data(location(0, 64, 0))
 ```
 
-Другие формы записи: `variable.world.get_block_data` · `action("set_variable_get_block_data", ...)`.
+Другие формы записи: `variable.get_block_data` (краткая) · `action("set_variable_get_block_data", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -477,10 +477,10 @@ x = variable.get_block_data(location(0, 64, 0))
 **Получить ключ контейнера** - Присваивает к переменной название ключа контейнера на указанном местоположении.
 
 ```python
-x = variable.get_container_lock(location(0, 64, 0))
+x = variable.world.get_container_lock(location(0, 64, 0))
 ```
 
-Другие формы записи: `variable.world.get_container_lock` · `action("set_variable_get_container_lock", ...)`.
+Другие формы записи: `variable.get_container_lock` (краткая) · `action("set_variable_get_container_lock", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -492,10 +492,10 @@ x = variable.get_container_lock(location(0, 64, 0))
 **Получить книгу с кафедры** - Присваивает к переменной книгу с кафедры на указанном местоположении.
 
 ```python
-x = variable.get_lectern_book(location(0, 64, 0))
+x = variable.world.get_lectern_book(location(0, 64, 0))
 ```
 
-Другие формы записи: `variable.world.get_lectern_book` · `action("set_variable_get_lectern_book", ...)`.
+Другие формы записи: `variable.get_lectern_book` (краткая) · `action("set_variable_get_lectern_book", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -507,10 +507,10 @@ x = variable.get_lectern_book(location(0, 64, 0))
 **Получить название контейнера** - Присваивает к переменной имя контейнера на выбранном местоположении.
 
 ```python
-x = variable.get_container_name(location(0, 64, 0))
+x = variable.world.get_container_name(location(0, 64, 0))
 ```
 
-Другие формы записи: `variable.world.get_container_name` · `action("set_variable_get_container_name", ...)`.
+Другие формы записи: `variable.get_container_name` (краткая) · `action("set_variable_get_container_name", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -524,10 +524,10 @@ x = variable.get_container_name(location(0, 64, 0))
 - Работает с: Сокровищницами
 
 ```python
-x = variable.get_vault_displayed_item(location(0, 64, 0))
+x = variable.world.get_vault_displayed_item(location(0, 64, 0))
 ```
 
-Другие формы записи: `variable.world.get_vault_displayed_item` · `action("set_variable_get_vault_displayed_item", ...)`.
+Другие формы записи: `variable.get_vault_displayed_item` (краткая) · `action("set_variable_get_vault_displayed_item", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -539,10 +539,10 @@ x = variable.get_vault_displayed_item(location(0, 64, 0))
 **Получить предмет из подозрительного блока** - Получает предмет из подозрительного блока (песка или гравия) и присваивает результат к переменной.
 
 ```python
-x = variable.get_brushable_block_item(location(0, 64, 0))
+x = variable.world.get_brushable_block_item(location(0, 64, 0))
 ```
 
-Другие формы записи: `variable.world.get_brushable_block_item` · `action("set_variable_get_brushable_block_item", ...)`.
+Другие формы записи: `variable.get_brushable_block_item` (краткая) · `action("set_variable_get_brushable_block_item", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -554,10 +554,10 @@ x = variable.get_brushable_block_item(location(0, 64, 0))
 **Получить результат рейкаста** - Запускает луч с заданными параметрами. При столкновении луча с указанными объектами можно получить местоположение падения луча, местоположение и сторону блока, UUID сущности и сторону хитбокса.
 
 ```python
-hit_location, hit_block_location, hit_block_face, hit_entity_uuid = variable.raycast_result(location(0, 64, 0))
+hit_location, hit_block_location, hit_block_face, hit_entity_uuid = variable.world.raycast_result(location(0, 64, 0))
 ```
 
-Другие формы записи: `variable.world.raycast_result` · `action("set_variable_raycast_result", ...)`.
+Другие формы записи: `variable.raycast_result` (краткая) · `action("set_variable_raycast_result", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -581,10 +581,10 @@ hit_location, hit_block_location, hit_block_face, hit_entity_uuid = variable.ray
 **Получить рецепты мира** - Получает список ID кастомных или ванильных рецептов мира и присваивает результат к переменной.
 
 ```python
-x = variable.get_custom_recipes(enums.is_vanilla_recipes.TRUE)
+x = variable.world.get_custom_recipes(enums.is_vanilla_recipes.TRUE)
 ```
 
-Другие формы записи: `variable.world.get_custom_recipes` · `action("set_variable_get_custom_recipes", ...)`.
+Другие формы записи: `variable.get_custom_recipes` (краткая) · `action("set_variable_get_custom_recipes", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -596,10 +596,10 @@ x = variable.get_custom_recipes(enums.is_vanilla_recipes.TRUE)
 **Получить силу редстоуна** - Присваивает к переменной значение силы сигнала редстоуна на указанном местоположении.
 
 ```python
-x = variable.get_block_power(location(0, 64, 0))
+x = variable.world.get_block_power(location(0, 64, 0))
 ```
 
-Другие формы записи: `variable.world.get_block_power` · `action("set_variable_get_block_power", ...)`.
+Другие формы записи: `variable.get_block_power` (краткая) · `action("set_variable_get_block_power", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -611,10 +611,10 @@ x = variable.get_block_power(location(0, 64, 0))
 **Получить содержимое контейнера** - Присваивает к переменной список содержимого контейнера на выбранном местоположении.
 
 ```python
-x = variable.get_container_contents(location(0, 64, 0))
+x = variable.world.get_container_contents(location(0, 64, 0))
 ```
 
-Другие формы записи: `variable.world.get_container_contents` · `action("set_variable_get_container_contents", ...)`.
+Другие формы записи: `variable.get_container_contents` (краткая) · `action("set_variable_get_container_contents", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -627,10 +627,10 @@ x = variable.get_container_contents(location(0, 64, 0))
 **Получить страницу книги с кафедры** - Присваивает к переменной номер текущей страницы книги с кафедры на указанном местоположении.
 
 ```python
-x = variable.get_lectern_page(location(0, 64, 0))
+x = variable.world.get_lectern_page(location(0, 64, 0))
 ```
 
-Другие формы записи: `variable.world.get_lectern_page` · `action("set_variable_get_lectern_page", ...)`.
+Другие формы записи: `variable.get_lectern_page` (краткая) · `action("set_variable_get_lectern_page", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -642,10 +642,10 @@ x = variable.get_lectern_page(location(0, 64, 0))
 **Получить текст строки таблички** - Присваивает к переменной значение текста строки таблички на выбранном местоположении.
 
 ```python
-x = variable.get_sign_text(location(0, 64, 0))
+x = variable.world.get_sign_text(location(0, 64, 0))
 ```
 
-Другие формы записи: `variable.world.get_sign_text` · `action("set_variable_get_sign_text", ...)`.
+Другие формы записи: `variable.get_sign_text` (краткая) · `action("set_variable_get_sign_text", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -659,10 +659,10 @@ x = variable.get_sign_text(location(0, 64, 0))
 **Получить тип блока** - Присваивает к переменной тип блока на выбранном местоположении.
 
 ```python
-x = variable.get_block_material(location(0, 64, 0))
+x = variable.world.get_block_material(location(0, 64, 0))
 ```
 
-Другие формы записи: `variable.world.get_block_material` · `action("set_variable_get_block_material", ...)`.
+Другие формы записи: `variable.get_block_material` (краткая) · `action("set_variable_get_block_material", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -675,10 +675,10 @@ x = variable.get_block_material(location(0, 64, 0))
 **Получить украшение вазы** - Присваивает к переменной материал черепка выбранной стороны вазы на указанном местоположении.
 
 ```python
-x = variable.get_decorate_pot_sherd(location(0, 64, 0))
+x = variable.world.get_decorate_pot_sherd(location(0, 64, 0))
 ```
 
-Другие формы записи: `variable.world.get_decorate_pot_sherd` · `action("set_variable_get_decorate_pot_sherd", ...)`.
+Другие формы записи: `variable.get_decorate_pot_sherd` (краткая) · `action("set_variable_get_decorate_pot_sherd", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -691,10 +691,10 @@ x = variable.get_decorate_pot_sherd(location(0, 64, 0))
 **Получить уровень опасности скалк-крикуна** - Присваивает к переменной уровень опасности скалк-крикуна на указанном местоположении.
 
 ```python
-x = variable.get_sculk_shrieker_warning_level(location(0, 64, 0))
+x = variable.world.get_sculk_shrieker_warning_level(location(0, 64, 0))
 ```
 
-Другие формы записи: `variable.world.get_sculk_shrieker_warning_level` · `action("set_variable_get_sculk_shrieker_warning_level", ...)`.
+Другие формы записи: `variable.get_sculk_shrieker_warning_level` (краткая) · `action("set_variable_get_sculk_shrieker_warning_level", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -706,10 +706,10 @@ x = variable.get_sculk_shrieker_warning_level(location(0, 64, 0))
 **Получить уровень освещения** - Присваивает к переменной значение уровня освещения на указанном местоположении.
 
 ```python
-x = variable.get_light_level(location(0, 64, 0))
+x = variable.world.get_light_level(location(0, 64, 0))
 ```
 
-Другие формы записи: `variable.world.get_light_level` · `action("set_variable_get_light_level", ...)`.
+Другие формы записи: `variable.get_light_level` (краткая) · `action("set_variable_get_light_level", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -722,10 +722,10 @@ x = variable.get_light_level(location(0, 64, 0))
 **Получить уровень роста блока** - Присваивает к переменной значение уровня роста блока на указанном местоположении.
 
 ```python
-x = variable.get_block_growth(location(0, 64, 0))
+x = variable.world.get_block_growth(location(0, 64, 0))
 ```
 
-Другие формы записи: `variable.world.get_block_growth` · `action("set_variable_get_block_growth", ...)`.
+Другие формы записи: `variable.get_block_growth` (краткая) · `action("set_variable_get_block_growth", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -742,10 +742,10 @@ x = variable.get_block_growth(location(0, 64, 0))
 **Заменить значение в словаре** - Заменяет значение в словаре по ключу и присваивает результат к переменной.
 
 ```python
-replaced_value, x2 = variable.put_map_value({"a": 1})
+replaced_value, x2 = variable.map.put_map_value({"a": 1})
 ```
 
-Другие формы записи: `variable.map.put_map_value` · `action("set_variable_put_map_value", ...)`.
+Другие формы записи: `variable.put_map_value` (краткая) · `action("set_variable_put_map_value", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -760,10 +760,10 @@ replaced_value, x2 = variable.put_map_value({"a": 1})
 **Объединить словари** - Объединяет указанные словари в один и присваивает результат к переменной.
 
 ```python
-x = variable.append_maps({"a": 1})
+x = variable.map.append_maps({"a": 1})
 ```
 
-Другие формы записи: `variable.map.append_maps` · `action("set_variable_append_maps", ...)`.
+Другие формы записи: `variable.append_maps` (краткая) · `action("set_variable_append_maps", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -775,10 +775,10 @@ x = variable.append_maps({"a": 1})
 **Перевернуть словарь** - Переворачивает словарь и присваивает результат к переменной.
 
 ```python
-x = variable.reverse_map({"a": 1})
+x = variable.map.reverse_map({"a": 1})
 ```
 
-Другие формы записи: `variable.map.reverse_map` · `action("set_variable_reverse_map", ...)`.
+Другие формы записи: `variable.reverse_map` (краткая) · `action("set_variable_reverse_map", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -790,10 +790,10 @@ x = variable.reverse_map({"a": 1})
 **Получить запись словаря по индексу** - Получает ключ и значение записи словаря по индексу и присваивает их к переменным.
 
 ```python
-variable_key, variable_value = variable.get_map_entry_by_index({"a": 1})
+variable_key, variable_value = variable.map.get_map_entry_by_index({"a": 1})
 ```
 
-Другие формы записи: `variable.map.get_map_entry_by_index` · `action("set_variable_get_map_entry_by_index", ...)`.
+Другие формы записи: `variable.get_map_entry_by_index` (краткая) · `action("set_variable_get_map_entry_by_index", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -809,10 +809,10 @@ variable_key, variable_value = variable.get_map_entry_by_index({"a": 1})
 **Получить значение словаря** - Получает значение словаря по ключу и присваивает результат к переменной.
 
 ```python
-x = variable.get_map_value_single({"a": 1})
+x = variable.map.get_map_value_single({"a": 1})
 ```
 
-Другие формы записи: `variable.map.get_map_value_single` · `action("set_variable_get_map_value_single", ...)`.
+Другие формы записи: `variable.get_map_value_single` (краткая) · `action("set_variable_get_map_value_single", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -826,10 +826,10 @@ x = variable.get_map_value_single({"a": 1})
 **Получить значения словаря** - Получает значения словаря по ключам и присваивает их к переменным по порядку.
 
 ```python
-x = variable.get_map_value({"a": 1})
+x = variable.map.get_map_value({"a": 1})
 ```
 
-Другие формы записи: `variable.map.get_map_value` · `action("set_variable_get_map_value", ...)`.
+Другие формы записи: `variable.get_map_value` (краткая) · `action("set_variable_get_map_value", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -843,10 +843,10 @@ x = variable.get_map_value({"a": 1})
 **Получить ключи словаря по значению** - Получает ключ или список ключей словаря с указанным значением и присваивает результат к переменной.
 
 ```python
-x = variable.get_map_keys_by_value({"a": 1})
+x = variable.map.get_map_keys_by_value({"a": 1})
 ```
 
-Другие формы записи: `variable.map.get_map_keys_by_value` · `action("set_variable_get_map_keys_by_value", ...)`.
+Другие формы записи: `variable.get_map_keys_by_value` (краткая) · `action("set_variable_get_map_keys_by_value", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -861,10 +861,10 @@ x = variable.get_map_keys_by_value({"a": 1})
 **Получить размер словаря** - Присваивает к переменной значение размера словаря.
 
 ```python
-x = variable.get_map_size({"a": 1})
+x = variable.map.get_map_size({"a": 1})
 ```
 
-Другие формы записи: `variable.map.get_map_size` · `action("set_variable_get_map_size", ...)`.
+Другие формы записи: `variable.get_map_size` (краткая) · `action("set_variable_get_map_size", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -876,10 +876,10 @@ x = variable.get_map_size({"a": 1})
 **Получить случайную запись словаря** - Получает случайный ключ и значение из словаря и присваивает результаты к переменным.
 
 ```python
-variable_key, variable_value = variable.get_map_random_entry({"a": 1})
+variable_key, variable_value = variable.map.get_map_random_entry({"a": 1})
 ```
 
-Другие формы записи: `variable.map.get_map_random_entry` · `action("set_variable_get_map_random_entry", ...)`.
+Другие формы записи: `variable.get_map_random_entry` (краткая) · `action("set_variable_get_map_random_entry", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -892,10 +892,10 @@ variable_key, variable_value = variable.get_map_random_entry({"a": 1})
 **Получить список значений словаря** - Присваивает к переменной список значений словаря.
 
 ```python
-x = variable.get_map_values({"a": 1})
+x = variable.map.get_map_values({"a": 1})
 ```
 
-Другие формы записи: `variable.map.get_map_values` · `action("set_variable_get_map_values", ...)`.
+Другие формы записи: `variable.get_map_values` (краткая) · `action("set_variable_get_map_values", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -907,10 +907,10 @@ x = variable.get_map_values({"a": 1})
 **Получить список ключей словаря** - Присваивает к переменной список ключей словаря.
 
 ```python
-x = variable.get_map_keys({"a": 1})
+x = variable.map.get_map_keys({"a": 1})
 ```
 
-Другие формы записи: `variable.map.get_map_keys` · `action("set_variable_get_map_keys", ...)`.
+Другие формы записи: `variable.get_map_keys` (краткая) · `action("set_variable_get_map_keys", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -922,10 +922,10 @@ x = variable.get_map_keys({"a": 1})
 **Рандомизировать словарь** - Рандомизирует словарь и присваивает результат к переменной.
 
 ```python
-x = variable.randomize_map_order({"a": 1})
+x = variable.map.randomize_map_order({"a": 1})
 ```
 
-Другие формы записи: `variable.map.randomize_map_order` · `action("set_variable_randomize_map_order", ...)`.
+Другие формы записи: `variable.randomize_map_order` (краткая) · `action("set_variable_randomize_map_order", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -939,10 +939,10 @@ x = variable.randomize_map_order({"a": 1})
 - Очищает словарь, если он уже существует.
 
 ```python
-x = variable.create_map([1, 2])
+x = variable.map.create_map([1, 2])
 ```
 
-Другие формы записи: `variable.map.create_map` · `action("set_variable_create_map", ...)`.
+Другие формы записи: `variable.create_map` (краткая) · `action("set_variable_create_map", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -957,10 +957,10 @@ x = variable.create_map([1, 2])
 - Очищает словарь, если он уже существует.
 
 ```python
-x = variable.create_map_from_values("Привет", "Привет")
+x = variable.map.create_map_from_values("Привет", "Привет")
 ```
 
-Другие формы записи: `variable.map.create_map_from_values` · `action("set_variable_create_map_from_values", ...)`.
+Другие формы записи: `variable.create_map_from_values` (краткая) · `action("set_variable_create_map_from_values", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -973,10 +973,10 @@ x = variable.create_map_from_values("Привет", "Привет")
 **Сортировать словарь** - Сортирует словарь по ключам или значениям и присваивает результат к переменной.
 
 ```python
-x = variable.sort_any_map({"a": 1})
+x = variable.map.sort_any_map({"a": 1})
 ```
 
-Другие формы записи: `variable.map.sort_any_map` · `action("set_variable_sort_any_map", ...)`.
+Другие формы записи: `variable.sort_any_map` (краткая) · `action("set_variable_sort_any_map", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -990,10 +990,10 @@ x = variable.sort_any_map({"a": 1})
 **Удалить элемент словаря** - Удаляет элемент словаря и присваивает результат к переменной.
 
 ```python
-removed_value, x2 = variable.remove_map_entry({"a": 1})
+removed_value, x2 = variable.map.remove_map_entry({"a": 1})
 ```
 
-Другие формы записи: `variable.map.remove_map_entry` · `action("set_variable_remove_map_entry", ...)`.
+Другие формы записи: `variable.remove_map_entry` (краткая) · `action("set_variable_remove_map_entry", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -1008,10 +1008,10 @@ removed_value, x2 = variable.remove_map_entry({"a": 1})
 **Установить значения словаря** - Устанавливает определённое значение словаря по ключу и присваивает результат к переменной.
 
 ```python
-x = variable.set_map_value({"a": 1})
+x = variable.map.set_map_value({"a": 1})
 ```
 
-Другие формы записи: `variable.map.set_map_value` · `action("set_variable_set_map_value", ...)`.
+Другие формы записи: `variable.set_map_value` (краткая) · `action("set_variable_set_map_value", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -1029,10 +1029,10 @@ x = variable.set_map_value({"a": 1})
 **Вставить значение в список** - Вставляет значение в список по указанному индексу, сдвигая все значения в нём после него вправо.
 
 ```python
-x = variable.insert_list_value([1, 2])
+x = variable.list.insert_list_value([1, 2])
 ```
 
-Другие формы записи: `variable.list.insert_list_value` · `action("set_variable_insert_list_value", ...)`.
+Другие формы записи: `variable.insert_list_value` (краткая) · `action("set_variable_insert_list_value", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -1046,10 +1046,10 @@ x = variable.insert_list_value([1, 2])
 **Добавить значение** - Добавляет указанные значения в конец списка.
 
 ```python
-variable.append_value(x)
+variable.list.append_value(x)
 ```
 
-Другие формы записи: `variable.list.append_value` · `action("set_variable_append_value", ...)`.
+Другие формы записи: `variable.append_value` (краткая) · `action("set_variable_append_value", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -1061,10 +1061,10 @@ variable.append_value(x)
 **Обрезать список** - Возвращает список, содержащий элементы указанного списка, которые находятся начиная и заканчивая на указанных индексах.
 
 ```python
-x = variable.trim_list([1, 2])
+x = variable.list.trim_list([1, 2])
 ```
 
-Другие формы записи: `variable.list.trim_list` · `action("set_variable_trim_list", ...)`.
+Другие формы записи: `variable.trim_list` (краткая) · `action("set_variable_trim_list", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -1078,10 +1078,10 @@ x = variable.trim_list([1, 2])
 **Объединить списки** - Объединяет указанные списки в один и присваивает результат к переменной.
 
 ```python
-x = variable.append_lists([1, 2])
+x = variable.list.append_lists([1, 2])
 ```
 
-Другие формы записи: `variable.list.append_lists` · `action("set_variable_append_lists", ...)`.
+Другие формы записи: `variable.append_lists` (краткая) · `action("set_variable_append_lists", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -1095,10 +1095,10 @@ x = variable.append_lists([1, 2])
 - Работает с: Списками, Числами, Текстами
 
 ```python
-x = variable.sort_any_list([1, 2])
+x = variable.list.sort_any_list([1, 2])
 ```
 
-Другие формы записи: `variable.list.sort_any_list` · `action("set_variable_sort_any_list", ...)`.
+Другие формы записи: `variable.sort_any_list` (краткая) · `action("set_variable_sort_any_list", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -1111,10 +1111,10 @@ x = variable.sort_any_list([1, 2])
 **Перевернуть список** - Меняет порядок следования элементов на обратный.
 
 ```python
-x = variable.reverse_list([1, 2])
+x = variable.list.reverse_list([1, 2])
 ```
 
-Другие формы записи: `variable.list.reverse_list` · `action("set_variable_reverse_list", ...)`.
+Другие формы записи: `variable.reverse_list` (краткая) · `action("set_variable_reverse_list", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -1126,10 +1126,10 @@ x = variable.reverse_list([1, 2])
 **Получить значение из списка** - Получает значение из списка по указанному индексу.
 
 ```python
-x = variable.get_list_value([1, 2])
+x = variable.list.get_list_value([1, 2])
 ```
 
-Другие формы записи: `variable.list.get_list_value` · `action("set_variable_get_list_value", ...)`.
+Другие формы записи: `variable.get_list_value` (краткая) · `action("set_variable_get_list_value", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -1143,10 +1143,10 @@ x = variable.get_list_value([1, 2])
 **Получить значения из списка** - Получает значения из списка по указанным индексам.
 
 ```python
-x = variable.get_list_value_multiple([1, 2])
+x = variable.list.get_list_value_multiple([1, 2])
 ```
 
-Другие формы записи: `variable.list.get_list_value_multiple` · `action("set_variable_get_list_value_multiple", ...)`.
+Другие формы записи: `variable.get_list_value_multiple` (краткая) · `action("set_variable_get_list_value_multiple", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -1160,10 +1160,10 @@ x = variable.get_list_value_multiple([1, 2])
 **Получить индекс значения в списке** - Выполняет поиск значения в списке и получает его индекс, если он найден. В случае неудачи возвращает -1.
 
 ```python
-x = variable.get_list_index_of_value([1, 2])
+x = variable.list.get_list_index_of_value([1, 2])
 ```
 
-Другие формы записи: `variable.list.get_list_index_of_value` · `action("set_variable_get_list_index_of_value", ...)`.
+Другие формы записи: `variable.get_list_index_of_value` (краткая) · `action("set_variable_get_list_index_of_value", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -1177,10 +1177,10 @@ x = variable.get_list_index_of_value([1, 2])
 **Получить размер списка** - Получает количество элементов, содержащихся в указанном списке.
 
 ```python
-x = variable.get_list_length([1, 2])
+x = variable.list.get_list_length([1, 2])
 ```
 
-Другие формы записи: `variable.list.get_list_length` · `action("set_variable_get_list_length", ...)`.
+Другие формы записи: `variable.get_list_length` (краткая) · `action("set_variable_get_list_length", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -1192,10 +1192,10 @@ x = variable.get_list_length([1, 2])
 **Получить случайное значение списка** - Получает случайное значение из списка.
 
 ```python
-x = variable.get_list_random_value([1, 2])
+x = variable.list.get_list_random_value([1, 2])
 ```
 
-Другие формы записи: `variable.list.get_list_random_value` · `action("set_variable_get_list_random_value", ...)`.
+Другие формы записи: `variable.get_list_random_value` (краткая) · `action("set_variable_get_list_random_value", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -1207,10 +1207,10 @@ x = variable.get_list_random_value([1, 2])
 **Разложить список** - Раскладывает значения списка по отдельным переменным.
 
 ```python
-x = variable.destructure_list([1, 2])
+x = variable.list.destructure_list([1, 2])
 ```
 
-Другие формы записи: `variable.list.destructure_list` · `action("set_variable_destructure_list", ...)`.
+Другие формы записи: `variable.destructure_list` (краткая) · `action("set_variable_destructure_list", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -1222,10 +1222,10 @@ x = variable.destructure_list([1, 2])
 **Рандомизировать список** - Устанавливает порядок элементов случайным образом.
 
 ```python
-x = variable.randomize_list_order([1, 2])
+x = variable.list.randomize_list_order([1, 2])
 ```
 
-Другие формы записи: `variable.list.randomize_list_order` · `action("set_variable_randomize_list_order", ...)`.
+Другие формы записи: `variable.randomize_list_order` (краткая) · `action("set_variable_randomize_list_order", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -1237,10 +1237,10 @@ x = variable.randomize_list_order([1, 2])
 **Сгладить список** - Разделяет подсписки указанного списка на отдельные элементы.
 
 ```python
-x = variable.flatten_list([1, 2])
+x = variable.list.flatten_list([1, 2])
 ```
 
-Другие формы записи: `variable.list.flatten_list` · `action("set_variable_flatten_list", ...)`.
+Другие формы записи: `variable.flatten_list` (краткая) · `action("set_variable_flatten_list", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -1255,10 +1255,10 @@ x = variable.flatten_list([1, 2])
 - Очищает список, если он уже существует.
 
 ```python
-x = variable.create_list("Привет", "Привет")
+x = variable.list.create_list("Привет", "Привет")
 ```
 
-Другие формы записи: `variable.list.create_list` · `action("set_variable_create_list", ...)`.
+Другие формы записи: `variable.create_list` (краткая) · `action("set_variable_create_list", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -1270,10 +1270,10 @@ x = variable.create_list("Привет", "Привет")
 **Удалить значение из списка** - Удаляет указанное значение из списка.
 
 ```python
-x = variable.remove_list_value([1, 2])
+x = variable.list.remove_list_value([1, 2])
 ```
 
-Другие формы записи: `variable.list.remove_list_value` · `action("set_variable_remove_list_value", ...)`.
+Другие формы записи: `variable.remove_list_value` (краткая) · `action("set_variable_remove_list_value", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -1287,10 +1287,10 @@ x = variable.remove_list_value([1, 2])
 **Удалить значение из списка по индексу** - Удаляет значение из списка, которое находится по указанному индексу.
 
 ```python
-removed_value, x2 = variable.remove_list_value_at_index([1, 2])
+removed_value, x2 = variable.list.remove_list_value_at_index([1, 2])
 ```
 
-Другие формы записи: `variable.list.remove_list_value_at_index` · `action("set_variable_remove_list_value_at_index", ...)`.
+Другие формы записи: `variable.remove_list_value_at_index` (краткая) · `action("set_variable_remove_list_value_at_index", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -1304,10 +1304,10 @@ removed_value, x2 = variable.remove_list_value_at_index([1, 2])
 **Удалить повторяющиеся значения** - Удаляет все значения, которые попадаются в списке больше одного раза.
 
 ```python
-x = variable.remove_list_duplicates([1, 2])
+x = variable.list.remove_list_duplicates([1, 2])
 ```
 
-Другие формы записи: `variable.list.remove_list_duplicates` · `action("set_variable_remove_list_duplicates", ...)`.
+Другие формы записи: `variable.remove_list_duplicates` (краткая) · `action("set_variable_remove_list_duplicates", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -1319,10 +1319,10 @@ x = variable.remove_list_duplicates([1, 2])
 **Установить значение списка** - Устанавливает значение списка по указанному индексу.
 
 ```python
-x = variable.set_list_value([1, 2])
+x = variable.list.set_list_value([1, 2])
 ```
 
-Другие формы записи: `variable.list.set_list_value` · `action("set_variable_set_list_value", ...)`.
+Другие формы записи: `variable.set_list_value` (краткая) · `action("set_variable_set_list_value", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -1336,10 +1336,10 @@ x = variable.set_list_value([1, 2])
 **Фрагментировать список** - Разделяет список на подсписки по указанному числу элементов.
 
 ```python
-x = variable.chunk_list([1, 2])
+x = variable.list.chunk_list([1, 2])
 ```
 
-Другие формы записи: `variable.list.chunk_list` · `action("set_variable_chunk_list", ...)`.
+Другие формы записи: `variable.chunk_list` (краткая) · `action("set_variable_chunk_list", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -1356,10 +1356,10 @@ x = variable.chunk_list([1, 2])
 **Получить движение частицы** - Присваивает к переменной значение движения частицы.
 
 ```python
-x = variable.get_particle_offset(particle("FLAME"))
+x = variable.particle.get_particle_offset(particle("FLAME"))
 ```
 
-Другие формы записи: `variable.particle.get_particle_offset` · `action("set_variable_get_particle_offset", ...)`.
+Другие формы записи: `variable.get_particle_offset` (краткая) · `action("set_variable_get_particle_offset", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -1371,10 +1371,10 @@ x = variable.get_particle_offset(particle("FLAME"))
 **Получить количество частиц** - Присваивает к переменной значение количества частиц.
 
 ```python
-x = variable.get_particle_amount(particle("FLAME"))
+x = variable.particle.get_particle_amount(particle("FLAME"))
 ```
 
-Другие формы записи: `variable.particle.get_particle_amount` · `action("set_variable_get_particle_amount", ...)`.
+Другие формы записи: `variable.get_particle_amount` (краткая) · `action("set_variable_get_particle_amount", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -1386,10 +1386,10 @@ x = variable.get_particle_amount(particle("FLAME"))
 **Получить материал частицы** - Присваивает к переменной значение материала частицы.
 
 ```python
-x = variable.get_particle_material(particle("FLAME"))
+x = variable.particle.get_particle_material(particle("FLAME"))
 ```
 
-Другие формы записи: `variable.particle.get_particle_material` · `action("set_variable_get_particle_material", ...)`.
+Другие формы записи: `variable.get_particle_material` (краткая) · `action("set_variable_get_particle_material", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -1401,10 +1401,10 @@ x = variable.get_particle_material(particle("FLAME"))
 **Получить разброс частицы** - Присваивает к переменной значение разброса частицы.
 
 ```python
-x = variable.get_particle_spread(particle("FLAME"))
+x = variable.particle.get_particle_spread(particle("FLAME"))
 ```
 
-Другие формы записи: `variable.particle.get_particle_spread` · `action("set_variable_get_particle_spread", ...)`.
+Другие формы записи: `variable.get_particle_spread` (краткая) · `action("set_variable_get_particle_spread", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -1417,10 +1417,10 @@ x = variable.get_particle_spread(particle("FLAME"))
 **Получить размер частицы** - Присваивает к переменной значение размера частицы.
 
 ```python
-x = variable.get_particle_size(particle("FLAME"))
+x = variable.particle.get_particle_size(particle("FLAME"))
 ```
 
-Другие формы записи: `variable.particle.get_particle_size` · `action("set_variable_get_particle_size", ...)`.
+Другие формы записи: `variable.get_particle_size` (краткая) · `action("set_variable_get_particle_size", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -1432,10 +1432,10 @@ x = variable.get_particle_size(particle("FLAME"))
 **Получить тип частицы** - Присваивает к переменной значение типа частицы.
 
 ```python
-x = variable.get_particle_type(particle("FLAME"))
+x = variable.particle.get_particle_type(particle("FLAME"))
 ```
 
-Другие формы записи: `variable.particle.get_particle_type` · `action("set_variable_get_particle_type", ...)`.
+Другие формы записи: `variable.get_particle_type` (краткая) · `action("set_variable_get_particle_type", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -1447,10 +1447,10 @@ x = variable.get_particle_type(particle("FLAME"))
 **Получить цвет частицы** - Присваивает к переменной значение цвета частицы.
 
 ```python
-x = variable.get_particle_color(particle("FLAME"))
+x = variable.particle.get_particle_color(particle("FLAME"))
 ```
 
-Другие формы записи: `variable.particle.get_particle_color` · `action("set_variable_get_particle_color", ...)`.
+Другие формы записи: `variable.get_particle_color` (краткая) · `action("set_variable_get_particle_color", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -1463,10 +1463,10 @@ x = variable.get_particle_color(particle("FLAME"))
 **Установить движение частицы** - Устанавливает движение частицы и присваивает результат к переменной.
 
 ```python
-x = variable.set_particle_offset(particle("FLAME"))
+x = variable.particle.set_particle_offset(particle("FLAME"))
 ```
 
-Другие формы записи: `variable.particle.set_particle_offset` · `action("set_variable_set_particle_offset", ...)`.
+Другие формы записи: `variable.set_particle_offset` (краткая) · `action("set_variable_set_particle_offset", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -1479,10 +1479,10 @@ x = variable.set_particle_offset(particle("FLAME"))
 **Установить количество частиц** - Устанавливает количество частиц эффекта частиц (от 0 до 1000) и присваивает результат к переменной.
 
 ```python
-x = variable.set_particle_amount(particle("FLAME"))
+x = variable.particle.set_particle_amount(particle("FLAME"))
 ```
 
-Другие формы записи: `variable.particle.set_particle_amount` · `action("set_variable_set_particle_amount", ...)`.
+Другие формы записи: `variable.set_particle_amount` (краткая) · `action("set_variable_set_particle_amount", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -1495,10 +1495,10 @@ x = variable.set_particle_amount(particle("FLAME"))
 **Установить материал частицы** - Устанавливает материал частицы и присваивает результат к переменной.
 
 ```python
-x = variable.set_particle_material(particle("FLAME"))
+x = variable.particle.set_particle_material(particle("FLAME"))
 ```
 
-Другие формы записи: `variable.particle.set_particle_material` · `action("set_variable_set_particle_material", ...)`.
+Другие формы записи: `variable.set_particle_material` (краткая) · `action("set_variable_set_particle_material", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -1511,10 +1511,10 @@ x = variable.set_particle_material(particle("FLAME"))
 **Установить разброс частицы** - Присваивает к переменной значение разброса частицы.
 
 ```python
-x = variable.set_particle_spread(particle("FLAME"))
+x = variable.particle.set_particle_spread(particle("FLAME"))
 ```
 
-Другие формы записи: `variable.particle.set_particle_spread` · `action("set_variable_set_particle_spread", ...)`.
+Другие формы записи: `variable.set_particle_spread` (краткая) · `action("set_variable_set_particle_spread", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -1528,10 +1528,10 @@ x = variable.set_particle_spread(particle("FLAME"))
 **Установить размер частицы** - Устанавливает размер частицы и присваивает результат к переменной.
 
 ```python
-x = variable.set_particle_size(particle("FLAME"))
+x = variable.particle.set_particle_size(particle("FLAME"))
 ```
 
-Другие формы записи: `variable.particle.set_particle_size` · `action("set_variable_set_particle_size", ...)`.
+Другие формы записи: `variable.set_particle_size` (краткая) · `action("set_variable_set_particle_size", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -1544,10 +1544,10 @@ x = variable.set_particle_size(particle("FLAME"))
 **Установить тип частицы** - Устанавливает тип частицы и присваивает результат к переменной.
 
 ```python
-x = variable.set_particle_type(particle("FLAME"))
+x = variable.particle.set_particle_type(particle("FLAME"))
 ```
 
-Другие формы записи: `variable.particle.set_particle_type` · `action("set_variable_set_particle_type", ...)`.
+Другие формы записи: `variable.set_particle_type` (краткая) · `action("set_variable_set_particle_type", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -1560,10 +1560,10 @@ x = variable.set_particle_type(particle("FLAME"))
 **Установить цвет частицы** - Устанавливает цвет частицы и присваивает результат к переменной.
 
 ```python
-x = variable.set_particle_color(particle("FLAME"))
+x = variable.particle.set_particle_color(particle("FLAME"))
 ```
 
-Другие формы записи: `variable.particle.set_particle_color` · `action("set_variable_set_particle_color", ...)`.
+Другие формы записи: `variable.set_particle_color` (краткая) · `action("set_variable_set_particle_color", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -1584,10 +1584,10 @@ x = variable.set_particle_color(particle("FLAME"))
 - Коды статуса: success - успешно; active_lock - ячейка заблокирована другим миром; throttled - слишком частые запросы; internal - внутренняя ошибка.
 
 ```python
-x = variable.cell_unload_all()
+x = variable.cell.cell_unload_all()
 ```
 
-Другие формы записи: `variable.cell.cell_unload_all` · `action("set_variable_cell_unload_all", ...)`.
+Другие формы записи: `variable.cell_unload_all` (краткая) · `action("set_variable_cell_unload_all", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -1602,10 +1602,10 @@ x = variable.cell_unload_all()
 - Коды статуса: success - успешно; active_lock - ячейка заблокирована другим миром; throttled - слишком частые запросы; internal - внутренняя ошибка.
 
 ```python
-x = variable.cell_unload(cell("ячейка"))
+x = variable.cell.cell_unload(cell("ячейка"))
 ```
 
-Другие формы записи: `variable.cell.cell_unload` · `action("set_variable_cell_unload", ...)`.
+Другие формы записи: `variable.cell_unload` (краткая) · `action("set_variable_cell_unload", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -1622,10 +1622,10 @@ x = variable.cell_unload(cell("ячейка"))
 - Коды статуса: success - успешно; active_lock - ячейка заблокирована другим миром; throttled - слишком частые запросы; internal - внутренняя ошибка.
 
 ```python
-x = variable.cell_load_all(cell("ячейка"))
+x = variable.cell.cell_load_all(cell("ячейка"))
 ```
 
-Другие формы записи: `variable.cell.cell_load_all` · `action("set_variable_cell_load_all", ...)`.
+Другие формы записи: `variable.cell_load_all` (краткая) · `action("set_variable_cell_load_all", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -1642,10 +1642,10 @@ x = variable.cell_load_all(cell("ячейка"))
 - Коды статуса: success - успешно; active_lock - ячейка заблокирована другим миром; throttled - слишком частые запросы; internal - внутренняя ошибка.
 
 ```python
-status, variables = variable.cell_load(cell("ячейка"))
+status, variables = variable.cell.cell_load(cell("ячейка"))
 ```
 
-Другие формы записи: `variable.cell.cell_load` · `action("set_variable_cell_load", ...)`.
+Другие формы записи: `variable.cell_load` (краткая) · `action("set_variable_cell_load", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -1662,10 +1662,10 @@ status, variables = variable.cell_load(cell("ячейка"))
 - Коды статуса: success - успешно; throttled - слишком частые запросы; internal - внутренняя ошибка.
 
 ```python
-status, x2 = variable.cell_get_variables(cell("ячейка"))
+status, x2 = variable.cell.cell_get_variables(cell("ячейка"))
 ```
 
-Другие формы записи: `variable.cell.cell_get_variables` · `action("set_variable_cell_get_variables", ...)`.
+Другие формы записи: `variable.cell_get_variables` (краткая) · `action("set_variable_cell_get_variables", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -1683,10 +1683,10 @@ status, x2 = variable.cell_get_variables(cell("ячейка"))
 - Коды статуса: success - успешно; active_lock - ячейка заблокирована другим миром; throttled - слишком частые запросы; internal - внутренняя ошибка.
 
 ```python
-x = variable.cell_save(cell("ячейка"))
+x = variable.cell.cell_save(cell("ячейка"))
 ```
 
-Другие формы записи: `variable.cell.cell_save` · `action("set_variable_cell_save", ...)`.
+Другие формы записи: `variable.cell_save` (краткая) · `action("set_variable_cell_save", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -1703,10 +1703,10 @@ x = variable.cell_save(cell("ячейка"))
 - Коды статуса: success - успешно; active_lock - ячейка заблокирована другим миром; throttled - слишком частые запросы; internal - внутренняя ошибка.
 
 ```python
-x = variable.cell_delete(cell("ячейка"))
+x = variable.cell.cell_delete(cell("ячейка"))
 ```
 
-Другие формы записи: `variable.cell.cell_delete` · `action("set_variable_cell_delete", ...)`.
+Другие формы записи: `variable.cell_delete` (краткая) · `action("set_variable_cell_delete", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -1723,10 +1723,10 @@ x = variable.cell_delete(cell("ячейка"))
 **Направить местоположение** - Поворачивает местоположение в сторону другого местоположения и присваивает результат к переменной.
 
 ```python
-x = variable.face_location(location(0, 64, 0))
+x = variable.location.face_location(location(0, 64, 0))
 ```
 
-Другие формы записи: `variable.location.face_location` · `action("set_variable_face_location", ...)`.
+Другие формы записи: `variable.face_location` (краткая) · `action("set_variable_face_location", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -1739,10 +1739,10 @@ x = variable.face_location(location(0, 64, 0))
 **Ограничить местоположение** - Проверяет, находится ли местоположение внутри региона, и если нет, устанавливает ближайшее к нему местоположение в регионе.
 
 ```python
-x = variable.clamp_location(location(0, 64, 0))
+x = variable.location.clamp_location(location(0, 64, 0))
 ```
 
-Другие формы записи: `variable.location.clamp_location` · `action("set_variable_clamp_location", ...)`.
+Другие формы записи: `variable.clamp_location` (краткая) · `action("set_variable_clamp_location", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -1757,10 +1757,10 @@ x = variable.clamp_location(location(0, 64, 0))
 **Округлить местоположение** - Округляет местоположение к центру или углу блока и присваивает результат к переменной.
 
 ```python
-x = variable.align_location(location(0, 64, 0))
+x = variable.location.align_location(location(0, 64, 0))
 ```
 
-Другие формы записи: `variable.location.align_location` · `action("set_variable_align_location", ...)`.
+Другие формы записи: `variable.align_location` (краткая) · `action("set_variable_align_location", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -1775,10 +1775,10 @@ x = variable.align_location(location(0, 64, 0))
 **Получить ближайшее местоположение** - Ищет среди перечисленных местоположений ближайшее или самое дальнее от указанного и присваивает результат к переменной.
 
 ```python
-x = variable.find_nearest_location(location(0, 64, 0))
+x = variable.location.find_nearest_location(location(0, 64, 0))
 ```
 
-Другие формы записи: `variable.location.find_nearest_location` · `action("set_variable_find_nearest_location", ...)`.
+Другие формы записи: `variable.find_nearest_location` (краткая) · `action("set_variable_find_nearest_location", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -1793,10 +1793,10 @@ x = variable.find_nearest_location(location(0, 64, 0))
 **Получить все координаты местоположения** - Получает значение всех координат с местоположения и присваивает их в переменные.
 
 ```python
-x, y, z, yaw, pitch = variable.get_all_coordinates(location(0, 64, 0))
+x, y, z, yaw, pitch = variable.location.get_all_coordinates(location(0, 64, 0))
 ```
 
-Другие формы записи: `variable.location.get_all_coordinates` · `action("set_variable_get_all_coordinates", ...)`.
+Другие формы записи: `variable.get_all_coordinates` (краткая) · `action("set_variable_get_all_coordinates", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -1812,10 +1812,10 @@ x, y, z, yaw, pitch = variable.get_all_coordinates(location(0, 64, 0))
 **Получить координату местоположения** - Получает значение выбранной координаты или угла поворота местоположения и присваивает результат к переменной.
 
 ```python
-x = variable.get_coordinate(location(0, 64, 0))
+x = variable.location.get_coordinate(location(0, 64, 0))
 ```
 
-Другие формы записи: `variable.location.get_coordinate` · `action("set_variable_get_coordinate", ...)`.
+Другие формы записи: `variable.get_coordinate` (краткая) · `action("set_variable_get_coordinate", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -1828,10 +1828,10 @@ x = variable.get_coordinate(location(0, 64, 0))
 **Получить направление местоположения** - Присваивает к переменной направление местоположения.
 
 ```python
-x = variable.get_location_direction(location(0, 64, 0))
+x = variable.location.get_location_direction(location(0, 64, 0))
 ```
 
-Другие формы записи: `variable.location.get_location_direction` · `action("set_variable_get_location_direction", ...)`.
+Другие формы записи: `variable.get_location_direction` (краткая) · `action("set_variable_get_location_direction", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -1843,10 +1843,10 @@ x = variable.get_location_direction(location(0, 64, 0))
 **Получить относительное местоположение** - Устанавливает местоположение относительно стороны блока на определённом расстоянии и присваивает результат к переменной.
 
 ```python
-x = variable.location_relative(location(0, 64, 0))
+x = variable.location.location_relative(location(0, 64, 0))
 ```
 
-Другие формы записи: `variable.location.location_relative` · `action("set_variable_location_relative", ...)`.
+Другие формы записи: `variable.location_relative` (краткая) · `action("set_variable_location_relative", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -1860,10 +1860,10 @@ x = variable.location_relative(location(0, 64, 0))
 **Получить расстояние между местоположениями** - Получает расстояние между двумя местоположениями в блоках и присваивает результат к переменной.
 
 ```python
-x = variable.locations_distance(location(0, 64, 0))
+x = variable.location.locations_distance(location(0, 64, 0))
 ```
 
-Другие формы записи: `variable.location.locations_distance` · `action("set_variable_locations_distance", ...)`.
+Другие формы записи: `variable.locations_distance` (краткая) · `action("set_variable_locations_distance", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -1877,10 +1877,10 @@ x = variable.locations_distance(location(0, 64, 0))
 **Получить случайное местоположение** - Получает случайное местоположение в регионе между двумя углами и присваивает результат к переменной. Поворот берётся из первого угла.
 
 ```python
-x = variable.random_location(location(0, 64, 0))
+x = variable.location.random_location(location(0, 64, 0))
 ```
 
-Другие формы записи: `variable.location.random_location` · `action("set_variable_random_location", ...)`.
+Другие формы записи: `variable.random_location` (краткая) · `action("set_variable_random_location", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -1894,10 +1894,10 @@ x = variable.random_location(location(0, 64, 0))
 **Получить центр местоположений** - Находит местоположение, равное центру между несколькими местоположениями, и присваивает результат к переменной.
 
 ```python
-x = variable.center_location(location(0, 64, 0), location(0, 64, 0))
+x = variable.location.center_location(location(0, 64, 0), location(0, 64, 0))
 ```
 
-Другие формы записи: `variable.location.center_location` · `action("set_variable_center_location", ...)`.
+Другие формы записи: `variable.center_location` (краткая) · `action("set_variable_center_location", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -1909,10 +1909,10 @@ x = variable.center_location(location(0, 64, 0), location(0, 64, 0))
 **Сдвинуть все координаты местоположения** - Сдвигает все координаты местоположения на определённые значения.
 
 ```python
-x = variable.shift_all_coordinates(location(0, 64, 0))
+x = variable.location.shift_all_coordinates(location(0, 64, 0))
 ```
 
-Другие формы записи: `variable.location.shift_all_coordinates` · `action("set_variable_shift_all_coordinates", ...)`.
+Другие формы записи: `variable.shift_all_coordinates` (краткая) · `action("set_variable_shift_all_coordinates", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -1929,10 +1929,10 @@ x = variable.shift_all_coordinates(location(0, 64, 0))
 **Сдвинуть координату местоположения** - Сдвигает координату местоположения на определённое значение.
 
 ```python
-x = variable.shift_coordinate(location(0, 64, 0))
+x = variable.location.shift_coordinate(location(0, 64, 0))
 ```
 
-Другие формы записи: `variable.location.shift_coordinate` · `action("set_variable_shift_coordinate", ...)`.
+Другие формы записи: `variable.shift_coordinate` (краткая) · `action("set_variable_shift_coordinate", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -1946,10 +1946,10 @@ x = variable.shift_coordinate(location(0, 64, 0))
 **Сдвинуть местоположение в направлении** - Сдвигает местоположение в определённом направлении на определённое значение.
 
 ```python
-x = variable.shift_location_in_direction(location(0, 64, 0))
+x = variable.location.shift_location_in_direction(location(0, 64, 0))
 ```
 
-Другие формы записи: `variable.location.shift_location_in_direction` · `action("set_variable_shift_location_in_direction", ...)`.
+Другие формы записи: `variable.shift_location_in_direction` (краткая) · `action("set_variable_shift_location_in_direction", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -1963,10 +1963,10 @@ x = variable.shift_location_in_direction(location(0, 64, 0))
 **Сдвинуть местоположение по вектору** - Сдвигает указанное местоположение по вектору и присваивает результат к переменной.
 
 ```python
-x = variable.shift_location_on_vector(location(0, 64, 0))
+x = variable.location.shift_location_on_vector(location(0, 64, 0))
 ```
 
-Другие формы записи: `variable.location.shift_location_on_vector` · `action("set_variable_shift_location_on_vector", ...)`.
+Другие формы записи: `variable.shift_location_on_vector` (краткая) · `action("set_variable_shift_location_on_vector", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -1980,10 +1980,10 @@ x = variable.shift_location_on_vector(location(0, 64, 0))
 **Сместить местоположение в сторону местоположения** - Сдвигает местоположение в сторону другого местоположения на указанное расстояние и присваивает результат к переменной.
 
 ```python
-x = variable.shift_location_towards_location(location(0, 64, 0))
+x = variable.location.shift_location_towards_location(location(0, 64, 0))
 ```
 
-Другие формы записи: `variable.location.shift_location_towards_location` · `action("set_variable_shift_location_towards_location", ...)`.
+Другие формы записи: `variable.shift_location_towards_location` (краткая) · `action("set_variable_shift_location_towards_location", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -1997,10 +1997,10 @@ x = variable.shift_location_towards_location(location(0, 64, 0))
 **Создать местоположение** - Создаёт местоположение из указанных координат.
 
 ```python
-x = variable.set_all_coordinates(1)
+x = variable.location.set_all_coordinates(1)
 ```
 
-Другие формы записи: `variable.location.set_all_coordinates` · `action("set_variable_set_all_coordinates", ...)`.
+Другие формы записи: `variable.set_all_coordinates` (краткая) · `action("set_variable_set_all_coordinates", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -2016,10 +2016,10 @@ x = variable.set_all_coordinates(1)
 **Установить координату местоположения** - Устанавливает значение выбранной координаты или угла поворота местоположения и присваивает результат к переменной.
 
 ```python
-x = variable.set_coordinate(location(0, 64, 0))
+x = variable.location.set_coordinate(location(0, 64, 0))
 ```
 
-Другие формы записи: `variable.location.set_coordinate` · `action("set_variable_set_coordinate", ...)`.
+Другие формы записи: `variable.set_coordinate` (краткая) · `action("set_variable_set_coordinate", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -2033,10 +2033,10 @@ x = variable.set_coordinate(location(0, 64, 0))
 **Установить направление местоположения** - Устанавливает направление местоположения и присваивает результат к переменной.
 
 ```python
-x = variable.set_location_direction(location(0, 64, 0))
+x = variable.location.set_location_direction(location(0, 64, 0))
 ```
 
-Другие формы записи: `variable.location.set_location_direction` · `action("set_variable_set_location_direction", ...)`.
+Другие формы записи: `variable.set_location_direction` (краткая) · `action("set_variable_set_location_direction", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -2053,10 +2053,10 @@ x = variable.set_location_direction(location(0, 64, 0))
 **Добавить атрибут предмету** - Добавляет определённый атрибут предмету и присваивает результат к переменной.
 
 ```python
-x = variable.set_item_attribute(item("stone"))
+x = variable.item.set_item_attribute(item("stone"))
 ```
 
-Другие формы записи: `variable.item.set_item_attribute` · `action("set_variable_set_item_attribute", ...)`.
+Другие формы записи: `variable.set_item_attribute` (краткая) · `action("set_variable_set_item_attribute", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -2073,10 +2073,10 @@ x = variable.set_item_attribute(item("stone"))
 **Добавить зачарование предмету** - Добавляет зачарование предмету и присваивает результат к переменной.
 
 ```python
-x = variable.add_item_enchantment(item("stone"))
+x = variable.item.add_item_enchantment(item("stone"))
 ```
 
-Другие формы записи: `variable.item.add_item_enchantment` · `action("set_variable_add_item_enchantment", ...)`.
+Другие формы записи: `variable.add_item_enchantment` (краткая) · `action("set_variable_add_item_enchantment", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -2091,10 +2091,10 @@ x = variable.add_item_enchantment(item("stone"))
 **Добавить эффекты зелий предмету** - Устанавливает эффекты зелий предмету и присваивает результат к переменной.
 
 ```python
-x = variable.add_item_potion_effects(item("stone"))
+x = variable.item.add_item_potion_effects(item("stone"))
 ```
 
-Другие формы записи: `variable.item.add_item_potion_effects` · `action("set_variable_add_item_potion_effects", ...)`.
+Другие формы записи: `variable.add_item_potion_effects` (краткая) · `action("set_variable_add_item_potion_effects", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -2110,10 +2110,10 @@ x = variable.add_item_potion_effects(item("stone"))
 **Изменить данные модели предмета** - Изменяет список данных модели предмета (CustomModelData) выбранного типа и присваивает результат к переменной.
 
 ```python
-x = variable.edit_item_custom_model_data(item("stone"))
+x = variable.item.edit_item_custom_model_data(item("stone"))
 ```
 
-Другие формы записи: `variable.item.edit_item_custom_model_data` · `action("set_variable_edit_item_custom_model_data", ...)`.
+Другие формы записи: `variable.edit_item_custom_model_data` (краткая) · `action("set_variable_edit_item_custom_model_data", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -2128,10 +2128,10 @@ x = variable.edit_item_custom_model_data(item("stone"))
 **Изменить содержимое мешка** - Изменяет содержимое мешка и присваивает результат к переменной.
 
 ```python
-x = variable.set_bundle_items(item("stone"))
+x = variable.item.set_bundle_items(item("stone"))
 ```
 
-Другие формы записи: `variable.item.set_bundle_items` · `action("set_variable_set_bundle_items", ...)`.
+Другие формы записи: `variable.set_bundle_items` (краткая) · `action("set_variable_set_bundle_items", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -2145,10 +2145,10 @@ x = variable.set_bundle_items(item("stone"))
 **Переопределить свечение предмета** - Переопределяет свечение предмета и присваивает результат к переменной.
 
 ```python
-x = variable.set_item_glint_override(item("stone"))
+x = variable.item.set_item_glint_override(item("stone"))
 ```
 
-Другие формы записи: `variable.item.set_item_glint_override` · `action("set_variable_set_item_glint_override", ...)`.
+Другие формы записи: `variable.set_item_glint_override` (краткая) · `action("set_variable_set_item_glint_override", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -2161,10 +2161,10 @@ x = variable.set_item_glint_override(item("stone"))
 **Получить NBT-данные предмета** - Присваивает к переменной данные об указанном предмете.
 
 ```python
-x = variable.get_item_nbt_tags(item("stone"))
+x = variable.item.get_item_nbt_tags(item("stone"))
 ```
 
-Другие формы записи: `variable.item.get_item_nbt_tags` · `action("set_variable_get_item_nbt_tags", ...)`.
+Другие формы записи: `variable.get_item_nbt_tags` (краткая) · `action("set_variable_get_item_nbt_tags", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -2177,10 +2177,10 @@ x = variable.get_item_nbt_tags(item("stone"))
 **Получить атрибут предмета** - Получает модификаторы указанного атрибута предмета в виде словаря "ID модификатора - значение" и присваивает результат к переменной.
 
 ```python
-x = variable.get_item_attribute(item("stone"))
+x = variable.item.get_item_attribute(item("stone"))
 ```
 
-Другие формы записи: `variable.item.get_item_attribute` · `action("set_variable_get_item_attribute", ...)`.
+Другие формы записи: `variable.get_item_attribute` (краткая) · `action("set_variable_get_item_attribute", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -2195,10 +2195,10 @@ x = variable.get_item_attribute(item("stone"))
 **Получить блоки для ломания предметом** - Получает блоки, которые может ломать предмет, и присваивает результат к переменной.
 
 ```python
-x = variable.get_item_destroyable_blocks(item("stone"))
+x = variable.item.get_item_destroyable_blocks(item("stone"))
 ```
 
-Другие формы записи: `variable.item.get_item_destroyable_blocks` · `action("set_variable_get_item_destroyable_blocks", ...)`.
+Другие формы записи: `variable.get_item_destroyable_blocks` (краткая) · `action("set_variable_get_item_destroyable_blocks", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -2210,10 +2210,10 @@ x = variable.get_item_destroyable_blocks(item("stone"))
 **Получить блоки для установки предмета** - Получает блоки, на которые может быть установлен предмет, и присваивает результат к переменной.
 
 ```python
-x = variable.get_item_placeable_blocks(item("stone"))
+x = variable.item.get_item_placeable_blocks(item("stone"))
 ```
 
-Другие формы записи: `variable.item.get_item_placeable_blocks` · `action("set_variable_get_item_placeable_blocks", ...)`.
+Другие формы записи: `variable.get_item_placeable_blocks` (краткая) · `action("set_variable_get_item_placeable_blocks", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -2225,10 +2225,10 @@ x = variable.get_item_placeable_blocks(item("stone"))
 **Получить блоки по Minecraft-тегу** - Получает блоки по Minecraft-тегу (например, "mineable/shovel") и присваивает результат к переменной.
 
 ```python
-x = variable.get_blocks_by_tag("Привет")
+x = variable.item.get_blocks_by_tag("Привет")
 ```
 
-Другие формы записи: `variable.item.get_blocks_by_tag` · `action("set_variable_get_blocks_by_tag", ...)`.
+Другие формы записи: `variable.get_blocks_by_tag` (краткая) · `action("set_variable_get_blocks_by_tag", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -2241,10 +2241,10 @@ x = variable.get_blocks_by_tag("Привет")
 **Получить владельца головы** - Получает имя, UUID или значение текстуры скина владельца головы и присваивает результат к переменной.
 
 ```python
-x = variable.get_player_head_owner(item("stone"))
+x = variable.item.get_player_head_owner(item("stone"))
 ```
 
-Другие формы записи: `variable.item.get_player_head_owner` · `action("set_variable_get_player_head_owner", ...)`.
+Другие формы записи: `variable.get_player_head_owner` (краткая) · `action("set_variable_get_player_head_owner", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -2257,10 +2257,10 @@ x = variable.get_player_head_owner(item("stone"))
 **Получить голову игрока** - Получает голову игрока в виде предмета и присваивает результат к переменной.
 
 ```python
-x = variable.get_player_head("Привет")
+x = variable.item.get_player_head("Привет")
 ```
 
-Другие формы записи: `variable.item.get_player_head` · `action("set_variable_get_player_head", ...)`.
+Другие формы записи: `variable.get_player_head` (краткая) · `action("set_variable_get_player_head", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -2273,10 +2273,10 @@ x = variable.get_player_head("Привет")
 **Получить данные анимации замаха** - Получает данные анимации замаха указанного предмета и присваивает результат к переменной.
 
 ```python
-x = variable.get_item_swing_animation(item("stone"))
+x = variable.item.get_item_swing_animation(item("stone"))
 ```
 
-Другие формы записи: `variable.item.get_item_swing_animation` · `action("set_variable_get_item_swing_animation", ...)`.
+Другие формы записи: `variable.get_item_swing_animation` (краткая) · `action("set_variable_get_item_swing_animation", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -2289,10 +2289,10 @@ x = variable.get_item_swing_animation(item("stone"))
 **Получить данные модели предмета** - Получает список данных модели предмета (CustomModelData) выбранного типа и присваивает результат к переменной.
 
 ```python
-x = variable.obtain_item_custom_model_data(item("stone"))
+x = variable.item.obtain_item_custom_model_data(item("stone"))
 ```
 
-Другие формы записи: `variable.item.obtain_item_custom_model_data` · `action("set_variable_obtain_item_custom_model_data", ...)`.
+Другие формы записи: `variable.obtain_item_custom_model_data` (краткая) · `action("set_variable_obtain_item_custom_model_data", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -2305,10 +2305,10 @@ x = variable.obtain_item_custom_model_data(item("stone"))
 **Получить зачарование предмета** - Получает уровень указанного зачарования предмета и присваивает результат к переменной. Если такого зачарования нет, присваивает 0.
 
 ```python
-x = variable.get_item_enchantment(item("stone"))
+x = variable.item.get_item_enchantment(item("stone"))
 ```
 
-Другие формы записи: `variable.item.get_item_enchantment` · `action("set_variable_get_item_enchantment", ...)`.
+Другие формы записи: `variable.get_item_enchantment` (краткая) · `action("set_variable_get_item_enchantment", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -2322,10 +2322,10 @@ x = variable.get_item_enchantment(item("stone"))
 **Получить зачарования предмета** - Присваивает к переменной словарь зачарований и их уровней предмета.
 
 ```python
-x = variable.get_item_enchantments(item("stone"))
+x = variable.item.get_item_enchantments(item("stone"))
 ```
 
-Другие формы записи: `variable.item.get_item_enchantments` · `action("set_variable_get_item_enchantments", ...)`.
+Другие формы записи: `variable.get_item_enchantments` (краткая) · `action("set_variable_get_item_enchantments", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -2338,10 +2338,10 @@ x = variable.get_item_enchantments(item("stone"))
 **Получить звук ломания предмета** - Получает звук, воспроизводимый при поломке указанного предмета, и присваивает результат к переменной.
 
 ```python
-x = variable.get_item_break_sound(item("stone"))
+x = variable.item.get_item_break_sound(item("stone"))
 ```
 
-Другие формы записи: `variable.item.get_item_break_sound` · `action("set_variable_get_item_break_sound", ...)`.
+Другие формы записи: `variable.get_item_break_sound` (краткая) · `action("set_variable_get_item_break_sound", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -2353,10 +2353,10 @@ x = variable.get_item_break_sound(item("stone"))
 **Получить значение компонента еды предмета** - Получает значение компонента еды предмета и присваивает результат к переменной.
 
 ```python
-x = variable.get_item_food_properties(item("stone"))
+x = variable.item.get_item_food_properties(item("stone"))
 ```
 
-Другие формы записи: `variable.item.get_item_food_properties` · `action("set_variable_get_item_food_properties", ...)`.
+Другие формы записи: `variable.get_item_food_properties` (краткая) · `action("set_variable_get_item_food_properties", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -2369,10 +2369,10 @@ x = variable.get_item_food_properties(item("stone"))
 **Получить значение компонента оружия предмета** - Получает значение компонента оружия предмета и присваивает результат к переменной.
 
 ```python
-x = variable.get_item_weapon(item("stone"))
+x = variable.item.get_item_weapon(item("stone"))
 ```
 
-Другие формы записи: `variable.item.get_item_weapon` · `action("set_variable_get_item_weapon", ...)`.
+Другие формы записи: `variable.get_item_weapon` (краткая) · `action("set_variable_get_item_weapon", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -2385,10 +2385,10 @@ x = variable.get_item_weapon(item("stone"))
 **Получить имя предмета** - Присваивает к переменной отображаемое имя предмета.
 
 ```python
-x = variable.get_item_name(item("stone"))
+x = variable.item.get_item_name(item("stone"))
 ```
 
-Другие формы записи: `variable.item.get_item_name` · `action("set_variable_get_item_name", ...)`.
+Другие формы записи: `variable.get_item_name` (краткая) · `action("set_variable_get_item_name", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -2400,10 +2400,10 @@ x = variable.get_item_name(item("stone"))
 **Получить кастомные теги предмета** - Присваивает к переменной словарь кастомных тегов предмета.
 
 ```python
-x = variable.get_item_custom_tags(item("stone"))
+x = variable.item.get_item_custom_tags(item("stone"))
 ```
 
-Другие формы записи: `variable.item.get_item_custom_tags` · `action("set_variable_get_item_custom_tags", ...)`.
+Другие формы записи: `variable.get_item_custom_tags` (краткая) · `action("set_variable_get_item_custom_tags", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -2415,10 +2415,10 @@ x = variable.get_item_custom_tags(item("stone"))
 **Получить кастомный тег предмета** - Присваивает к переменной значение кастомного тега предмета.
 
 ```python
-x = variable.get_item_custom_tag(item("stone"))
+x = variable.item.get_item_custom_tag(item("stone"))
 ```
 
-Другие формы записи: `variable.item.get_item_custom_tag` · `action("set_variable_get_item_custom_tag", ...)`.
+Другие формы записи: `variable.get_item_custom_tag` (краткая) · `action("set_variable_get_item_custom_tag", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -2432,10 +2432,10 @@ x = variable.get_item_custom_tag(item("stone"))
 **Получить количество предметов** - Присваивает к переменной количество предметов в стаке.
 
 ```python
-x = variable.get_item_amount(item("stone"))
+x = variable.item.get_item_amount(item("stone"))
 ```
 
-Другие формы записи: `variable.item.get_item_amount` · `action("set_variable_get_item_amount", ...)`.
+Другие формы записи: `variable.get_item_amount` (краткая) · `action("set_variable_get_item_amount", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -2447,10 +2447,10 @@ x = variable.get_item_amount(item("stone"))
 **Получить компонент предмета** - Получает значение компонента предмета в виде текста (SNBT) и присваивает результат к переменной.
 
 ```python
-x = variable.get_item_component(item("stone"))
+x = variable.item.get_item_component(item("stone"))
 ```
 
-Другие формы записи: `variable.item.get_item_component` · `action("set_variable_get_item_component", ...)`.
+Другие формы записи: `variable.get_item_component` (краткая) · `action("set_variable_get_item_component", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -2463,10 +2463,10 @@ x = variable.get_item_component(item("stone"))
 **Получить максимальное количество предметов** - Присваивает к переменной максимально возможное количество предметов в стаке.
 
 ```python
-x = variable.get_item_max_stack_size(item("stone"))
+x = variable.item.get_item_max_stack_size(item("stone"))
 ```
 
-Другие формы записи: `variable.item.get_item_max_stack_size` · `action("set_variable_get_item_max_stack_size", ...)`.
+Другие формы записи: `variable.get_item_max_stack_size` (краткая) · `action("set_variable_get_item_max_stack_size", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -2478,10 +2478,10 @@ x = variable.get_item_max_stack_size(item("stone"))
 **Получить местоположение магнетита** - Получает с намагниченного компаса местоположение магнетита и присваивает результат к переменной.
 
 ```python
-x = variable.get_compass_lodestone(item("stone"))
+x = variable.item.get_compass_lodestone(item("stone"))
 ```
 
-Другие формы записи: `variable.item.get_compass_lodestone` · `action("set_variable_get_compass_lodestone", ...)`.
+Другие формы записи: `variable.get_compass_lodestone` (краткая) · `action("set_variable_get_compass_lodestone", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -2493,10 +2493,10 @@ x = variable.get_compass_lodestone(item("stone"))
 **Получить минимальный заряд атаки** - Получает минимальный заряд предмета, необходимый для атаки, и присваивает результат к переменной.
 
 ```python
-x = variable.get_item_minimum_attack_charge(item("stone"))
+x = variable.item.get_item_minimum_attack_charge(item("stone"))
 ```
 
-Другие формы записи: `variable.item.get_item_minimum_attack_charge` · `action("set_variable_get_item_minimum_attack_charge", ...)`.
+Другие формы записи: `variable.get_item_minimum_attack_charge` (краткая) · `action("set_variable_get_item_minimum_attack_charge", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -2508,10 +2508,10 @@ x = variable.get_item_minimum_attack_charge(item("stone"))
 **Получить модель предмета** - Получает модель указанного предмета и присваивает результат к переменной.
 
 ```python
-x = variable.get_item_model_data(item("stone"))
+x = variable.item.get_item_model_data(item("stone"))
 ```
 
-Другие формы записи: `variable.item.get_item_model_data` · `action("set_variable_get_item_model_data", ...)`.
+Другие формы записи: `variable.get_item_model_data` (краткая) · `action("set_variable_get_item_model_data", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -2523,10 +2523,10 @@ x = variable.get_item_model_data(item("stone"))
 **Получить описание предмета** - Присваивает к переменной текст описания предмета.
 
 ```python
-x = variable.get_item_lore(item("stone"))
+x = variable.item.get_item_lore(item("stone"))
 ```
 
-Другие формы записи: `variable.item.get_item_lore` · `action("set_variable_get_item_lore", ...)`.
+Другие формы записи: `variable.get_item_lore` (краткая) · `action("set_variable_get_item_lore", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -2540,10 +2540,10 @@ x = variable.get_item_lore(item("stone"))
 - Возвращаемый текст создаётся из нескольких частей, которые влияют на отображаемое имя, в том числе из редкости и переводимого имени предмета.
 
 ```python
-x = variable.get_item_effective_name(item("stone"))
+x = variable.item.get_item_effective_name(item("stone"))
 ```
 
-Другие формы записи: `variable.item.get_item_effective_name` · `action("set_variable_get_item_effective_name", ...)`.
+Другие формы записи: `variable.get_item_effective_name` (краткая) · `action("set_variable_get_item_effective_name", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -2555,10 +2555,10 @@ x = variable.get_item_effective_name(item("stone"))
 **Получить превращение предмета** - Получает предмет, в который превратится указанный предмет после использования и присваивает результат к переменной.
 
 ```python
-x = variable.get_item_use_remainder(item("stone"))
+x = variable.item.get_item_use_remainder(item("stone"))
 ```
 
-Другие формы записи: `variable.item.get_item_use_remainder` · `action("set_variable_get_item_use_remainder", ...)`.
+Другие формы записи: `variable.get_item_use_remainder` (краткая) · `action("set_variable_get_item_use_remainder", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -2570,10 +2570,10 @@ x = variable.get_item_use_remainder(item("stone"))
 **Получить предметы по Minecraft-тегу** - Получает предметы по Minecraft-тегу (например, "swords") и присваивает результат к переменной.
 
 ```python
-x = variable.get_items_by_tag("Привет")
+x = variable.item.get_items_by_tag("Привет")
 ```
 
-Другие формы записи: `variable.item.get_items_by_tag` · `action("set_variable_get_items_by_tag", ...)`.
+Другие формы записи: `variable.get_items_by_tag` (краткая) · `action("set_variable_get_items_by_tag", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -2586,10 +2586,10 @@ x = variable.get_items_by_tag("Привет")
 **Получить прочность предмета** - Присваивает к переменной прочность указанного предмета.
 
 ```python
-x = variable.get_item_durability(item("stone"))
+x = variable.item.get_item_durability(item("stone"))
 ```
 
-Другие формы записи: `variable.item.get_item_durability` · `action("set_variable_get_item_durability", ...)`.
+Другие формы записи: `variable.get_item_durability` (краткая) · `action("set_variable_get_item_durability", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -2602,10 +2602,10 @@ x = variable.get_item_durability(item("stone"))
 **Получить радиус атаки** - Получает выбранный параметр радиуса атаки предмета и присваивает результат к переменной.
 
 ```python
-x = variable.get_item_attack_range(item("stone"))
+x = variable.item.get_item_attack_range(item("stone"))
 ```
 
-Другие формы записи: `variable.item.get_item_attack_range` · `action("set_variable_get_item_attack_range", ...)`.
+Другие формы записи: `variable.get_item_attack_range` (краткая) · `action("set_variable_get_item_attack_range", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -2618,10 +2618,10 @@ x = variable.get_item_attack_range(item("stone"))
 **Получить редкость предмета** - Получает редкость предмета и присваивает результат к переменной.
 
 ```python
-x = variable.get_item_rarity(item("stone"))
+x = variable.item.get_item_rarity(item("stone"))
 ```
 
-Другие формы записи: `variable.item.get_item_rarity` · `action("set_variable_get_item_rarity", ...)`.
+Другие формы записи: `variable.get_item_rarity` (краткая) · `action("set_variable_get_item_rarity", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -2633,10 +2633,10 @@ x = variable.get_item_rarity(item("stone"))
 **Получить свойство блока** - Получает определённое свойство блока и присваивает результат к переменной.
 
 ```python
-x = variable.get_block_material_property(block("minecraft:stone"))
+x = variable.item.get_block_material_property(block("minecraft:stone"))
 ```
 
-Другие формы записи: `variable.item.get_block_material_property` · `action("set_variable_get_block_material_property", ...)`.
+Другие формы записи: `variable.get_block_material_property` (краткая) · `action("set_variable_get_block_material_property", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -2649,10 +2649,10 @@ x = variable.get_block_material_property(block("minecraft:stone"))
 **Получить содержимое мешка** - Получает список предметов в мешке и присваивает результат к переменной.
 
 ```python
-x = variable.get_bundle_items(item("stone"))
+x = variable.item.get_bundle_items(item("stone"))
 ```
 
-Другие формы записи: `variable.item.get_bundle_items` · `action("set_variable_get_bundle_items", ...)`.
+Другие формы записи: `variable.get_bundle_items` (краткая) · `action("set_variable_get_bundle_items", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -2664,10 +2664,10 @@ x = variable.get_bundle_items(item("stone"))
 **Получить содержимое предмета** - Получает содержимое указанного предмета и присваивает результат к переменной.
 
 ```python
-x = variable.get_item_contents(item("stone"))
+x = variable.item.get_item_contents(item("stone"))
 ```
 
-Другие формы записи: `variable.item.get_item_contents` · `action("set_variable_get_item_contents", ...)`.
+Другие формы записи: `variable.get_item_contents` (краткая) · `action("set_variable_get_item_contents", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -2679,10 +2679,10 @@ x = variable.get_item_contents(item("stone"))
 **Получить спрайт предмета** - Получает спрайт указанного предмета и присваивает результат к переменной.
 
 ```python
-x = variable.get_item_sprite(item("stone"))
+x = variable.item.get_item_sprite(item("stone"))
 ```
 
-Другие формы записи: `variable.item.get_item_sprite` · `action("set_variable_get_item_sprite", ...)`.
+Другие формы записи: `variable.get_item_sprite` (краткая) · `action("set_variable_get_item_sprite", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -2694,10 +2694,10 @@ x = variable.get_item_sprite(item("stone"))
 **Получить стиль всплывающей подсказки предмета** - Получает стиль всплывающей подсказки предмета и присваивает результат к переменной.
 
 ```python
-x = variable.get_item_tooltip_style(item("stone"))
+x = variable.item.get_item_tooltip_style(item("stone"))
 ```
 
-Другие формы записи: `variable.item.get_item_tooltip_style` · `action("set_variable_get_item_tooltip_style", ...)`.
+Другие формы записи: `variable.get_item_tooltip_style` (краткая) · `action("set_variable_get_item_tooltip_style", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -2709,10 +2709,10 @@ x = variable.get_item_tooltip_style(item("stone"))
 **Получить строку описания предмета** - Присваивает к переменной строку описания предмета.
 
 ```python
-x = variable.get_item_lore_line(item("stone"))
+x = variable.item.get_item_lore_line(item("stone"))
 ```
 
-Другие формы записи: `variable.item.get_item_lore_line` · `action("set_variable_get_item_lore_line", ...)`.
+Другие формы записи: `variable.get_item_lore_line` (краткая) · `action("set_variable_get_item_lore_line", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -2725,10 +2725,10 @@ x = variable.get_item_lore_line(item("stone"))
 **Получить текст книги** - Присваивает к переменной значение текста книги на определённой странице.
 
 ```python
-x = variable.get_book_text(item("stone"))
+x = variable.item.get_book_text(item("stone"))
 ```
 
-Другие формы записи: `variable.item.get_book_text` · `action("set_variable_get_book_text", ...)`.
+Другие формы записи: `variable.get_book_text` (краткая) · `action("set_variable_get_book_text", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -2741,10 +2741,10 @@ x = variable.get_book_text(item("stone"))
 **Получить тип предмета** - Присваивает к переменной тип предмета в выбранном виде (ID, название или предмет).
 
 ```python
-x = variable.get_item_type(item("stone"))
+x = variable.item.get_item_type(item("stone"))
 ```
 
-Другие формы записи: `variable.item.get_item_type` · `action("set_variable_get_item_type", ...)`.
+Другие формы записи: `variable.get_item_type` (краткая) · `action("set_variable_get_item_type", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -2759,10 +2759,10 @@ x = variable.get_item_type(item("stone"))
 - Работает с: Заполненными картами, Кожаной бронёй, Зельями, Стрелами с эффектом
 
 ```python
-x = variable.get_item_color(item("stone"))
+x = variable.item.get_item_color(item("stone"))
 ```
 
-Другие формы записи: `variable.item.get_item_color` · `action("set_variable_get_item_color", ...)`.
+Другие формы записи: `variable.get_item_color` (краткая) · `action("set_variable_get_item_color", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -2774,10 +2774,10 @@ x = variable.get_item_color(item("stone"))
 **Получить эффекты зелий из предмета** - Получает эффекты зелий из предмета и присваивает результат к переменной.
 
 ```python
-x = variable.get_item_potion_effects(item("stone"))
+x = variable.item.get_item_potion_effects(item("stone"))
 ```
 
-Другие формы записи: `variable.item.get_item_potion_effects` · `action("set_variable_get_item_potion_effects", ...)`.
+Другие формы записи: `variable.get_item_potion_effects` (краткая) · `action("set_variable_get_item_potion_effects", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -2789,10 +2789,10 @@ x = variable.get_item_potion_effects(item("stone"))
 **Скрыть всплывающую подсказку предмета** - Скрывает или снова показывает всплывающую подсказку предмета и присваивает результат к переменной.
 
 ```python
-x = variable.set_item_hidden_tooltip(item("stone"))
+x = variable.item.set_item_hidden_tooltip(item("stone"))
 ```
 
-Другие формы записи: `variable.item.set_item_hidden_tooltip` · `action("set_variable_set_item_hidden_tooltip", ...)`.
+Другие формы записи: `variable.set_item_hidden_tooltip` (краткая) · `action("set_variable_set_item_hidden_tooltip", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -2805,10 +2805,10 @@ x = variable.set_item_hidden_tooltip(item("stone"))
 **Скрыть компоненты предмета** - Скрывает указанные компоненты из подсказки предмета и присваивает результат к переменной.
 
 ```python
-x = variable.hide_item_components(item("stone"))
+x = variable.item.hide_item_components(item("stone"))
 ```
 
-Другие формы записи: `variable.item.hide_item_components` · `action("set_variable_hide_item_components", ...)`.
+Другие формы записи: `variable.hide_item_components` (краткая) · `action("set_variable_hide_item_components", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -2822,10 +2822,10 @@ x = variable.hide_item_components(item("stone"))
 **Удалить атрибут предмета** - Удаляет атрибут у предмета и присваивает результат к переменной.
 
 ```python
-x = variable.remove_item_attribute(item("stone"))
+x = variable.item.remove_item_attribute(item("stone"))
 ```
 
-Другие формы записи: `variable.item.remove_item_attribute` · `action("set_variable_remove_item_attribute", ...)`.
+Другие формы записи: `variable.remove_item_attribute` (краткая) · `action("set_variable_remove_item_attribute", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -2839,10 +2839,10 @@ x = variable.remove_item_attribute(item("stone"))
 **Удалить зачарование предмета** - Удаляет зачарование с предмета и присваивает результат к переменной.
 
 ```python
-x = variable.remove_enchantment(item("stone"))
+x = variable.item.remove_enchantment(item("stone"))
 ```
 
-Другие формы записи: `variable.item.remove_enchantment` · `action("set_variable_remove_enchantment", ...)`.
+Другие формы записи: `variable.remove_enchantment` (краткая) · `action("set_variable_remove_enchantment", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -2856,10 +2856,10 @@ x = variable.remove_enchantment(item("stone"))
 **Удалить кастомные теги предмета** - Удаляет все кастомные теги предмета и присваивает результат к переменной.
 
 ```python
-x = variable.remove_item_custom_tags(item("stone"))
+x = variable.item.remove_item_custom_tags(item("stone"))
 ```
 
-Другие формы записи: `variable.item.remove_item_custom_tags` · `action("set_variable_remove_item_custom_tags", ...)`.
+Другие формы записи: `variable.remove_item_custom_tags` (краткая) · `action("set_variable_remove_item_custom_tags", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -2871,10 +2871,10 @@ x = variable.remove_item_custom_tags(item("stone"))
 **Удалить кастомный тег предмета** - Удаляет указанные кастомные теги предмета и присваивает результат к переменной.
 
 ```python
-x = variable.remove_item_custom_tag(item("stone"))
+x = variable.item.remove_item_custom_tag(item("stone"))
 ```
 
-Другие формы записи: `variable.item.remove_item_custom_tag` · `action("set_variable_remove_item_custom_tag", ...)`.
+Другие формы записи: `variable.remove_item_custom_tag` (краткая) · `action("set_variable_remove_item_custom_tag", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -2887,10 +2887,10 @@ x = variable.remove_item_custom_tag(item("stone"))
 **Удалить компоненты предмета** - Удаляет указанные компоненты предмета и присваивает результат к переменной.
 
 ```python
-x = variable.unset_item_components(item("stone"))
+x = variable.item.unset_item_components(item("stone"))
 ```
 
-Другие формы записи: `variable.item.unset_item_components` · `action("set_variable_unset_item_components", ...)`.
+Другие формы записи: `variable.unset_item_components` (краткая) · `action("set_variable_unset_item_components", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -2903,10 +2903,10 @@ x = variable.unset_item_components(item("stone"))
 **Удалить местоположение магнетита** - Удаляет с намагниченного компаса местоположение магнетита и присваивает результат к переменной.
 
 ```python
-x = variable.remove_compass_lodestone(item("stone"))
+x = variable.item.remove_compass_lodestone(item("stone"))
 ```
 
-Другие формы записи: `variable.item.remove_compass_lodestone` · `action("set_variable_remove_compass_lodestone", ...)`.
+Другие формы записи: `variable.remove_compass_lodestone` (краткая) · `action("set_variable_remove_compass_lodestone", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -2918,10 +2918,10 @@ x = variable.remove_compass_lodestone(item("stone"))
 **Удалить строку описания предмета** - Удаляет строку описания предмета и присваивает результат к переменной.
 
 ```python
-x = variable.remove_item_lore_line(item("stone"))
+x = variable.item.remove_item_lore_line(item("stone"))
 ```
 
-Другие формы записи: `variable.item.remove_item_lore_line` · `action("set_variable_remove_item_lore_line", ...)`.
+Другие формы записи: `variable.remove_item_lore_line` (краткая) · `action("set_variable_remove_item_lore_line", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -2934,10 +2934,10 @@ x = variable.remove_item_lore_line(item("stone"))
 **Удалить эффекты зелий из предмета** - Удаляет указанные эффекты зелий из предмета и присваивает результат к переменной.
 
 ```python
-x = variable.remove_item_potion_effects(item("stone"))
+x = variable.item.remove_item_potion_effects(item("stone"))
 ```
 
-Другие формы записи: `variable.item.remove_item_potion_effects` · `action("set_variable_remove_item_potion_effects", ...)`.
+Другие формы записи: `variable.remove_item_potion_effects` (краткая) · `action("set_variable_remove_item_potion_effects", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -2950,10 +2950,10 @@ x = variable.remove_item_potion_effects(item("stone"))
 **Установить анимацию замаха** - Устанавливает анимацию замаха указанного предмета и её длительность и присваивает результат к переменной.
 
 ```python
-x = variable.set_item_swing_animation(item("stone"))
+x = variable.item.set_item_swing_animation(item("stone"))
 ```
 
-Другие формы записи: `variable.item.set_item_swing_animation` · `action("set_variable_set_item_swing_animation", ...)`.
+Другие формы записи: `variable.set_item_swing_animation` (краткая) · `action("set_variable_set_item_swing_animation", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -2967,10 +2967,10 @@ x = variable.set_item_swing_animation(item("stone"))
 **Установить броне шаблон** - Устанавливает броне указанный шаблон и присваивает результат к переменной.
 
 ```python
-x = variable.set_armor_trim(item("stone"))
+x = variable.item.set_armor_trim(item("stone"))
 ```
 
-Другие формы записи: `variable.item.set_armor_trim` · `action("set_variable_set_armor_trim", ...)`.
+Другие формы записи: `variable.set_armor_trim` (краткая) · `action("set_variable_set_armor_trim", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -2984,10 +2984,10 @@ x = variable.set_armor_trim(item("stone"))
 **Установить зачарования предмету** - Устанавливает зачарования предмету и присваивает результат к переменной.
 
 ```python
-x = variable.set_item_enchantments(item("stone"))
+x = variable.item.set_item_enchantments(item("stone"))
 ```
 
-Другие формы записи: `variable.item.set_item_enchantments` · `action("set_variable_set_item_enchantments", ...)`.
+Другие формы записи: `variable.set_item_enchantments` (краткая) · `action("set_variable_set_item_enchantments", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -3001,10 +3001,10 @@ x = variable.set_item_enchantments(item("stone"))
 **Установить звук ломания предмета** - Устанавливает звук, который проигрывается при поломке указанного предмета, и присваивает результат к переменной.
 
 ```python
-x = variable.set_item_break_sound(item("stone"))
+x = variable.item.set_item_break_sound(item("stone"))
 ```
 
-Другие формы записи: `variable.item.set_item_break_sound` · `action("set_variable_set_item_break_sound", ...)`.
+Другие формы записи: `variable.set_item_break_sound` (краткая) · `action("set_variable_set_item_break_sound", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -3017,10 +3017,10 @@ x = variable.set_item_break_sound(item("stone"))
 **Установить изображение карте** - Устанавливает карте изображение по указанной ссылке и присваивает результат к переменной. После перезагрузки сервера изображения могут пропасть, поэтому рекомендуется заново устанавливать их тем же картам при запуске мира.
 
 ```python
-x = variable.set_texture_to_map(item("stone"))
+x = variable.item.set_texture_to_map(item("stone"))
 ```
 
-Другие формы записи: `variable.item.set_texture_to_map` · `action("set_variable_set_texture_to_map", ...)`.
+Другие формы записи: `variable.set_texture_to_map` (краткая) · `action("set_variable_set_texture_to_map", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -3033,10 +3033,10 @@ x = variable.set_texture_to_map(item("stone"))
 **Установить имя предмета** - Устанавливает отображаемое имя предмета.
 
 ```python
-x = variable.set_item_name(item("stone"))
+x = variable.item.set_item_name(item("stone"))
 ```
 
-Другие формы записи: `variable.item.set_item_name` · `action("set_variable_set_item_name", ...)`.
+Другие формы записи: `variable.set_item_name` (краткая) · `action("set_variable_set_item_name", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -3049,10 +3049,10 @@ x = variable.set_item_name(item("stone"))
 **Установить кастомный тег предмету** - Устанавливает кастомный тег предмету и присваивает результат к переменной.
 
 ```python
-x = variable.set_item_custom_tag(item("stone"))
+x = variable.item.set_item_custom_tag(item("stone"))
 ```
 
-Другие формы записи: `variable.item.set_item_custom_tag` · `action("set_variable_set_item_custom_tag", ...)`.
+Другие формы записи: `variable.set_item_custom_tag` (краткая) · `action("set_variable_set_item_custom_tag", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -3066,10 +3066,10 @@ x = variable.set_item_custom_tag(item("stone"))
 **Установить количество предметов** - Устанавливает количество предметов в стаке.
 
 ```python
-x = variable.set_item_amount(item("stone"))
+x = variable.item.set_item_amount(item("stone"))
 ```
 
-Другие формы записи: `variable.item.set_item_amount` · `action("set_variable_set_item_amount", ...)`.
+Другие формы записи: `variable.set_item_amount` (краткая) · `action("set_variable_set_item_amount", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -3085,10 +3085,10 @@ x = variable.set_item_amount(item("stone"))
 - Значение 0 вернёт максимальное количество к значению по умолчанию.
 
 ```python
-x = variable.set_item_max_stack_size(item("stone"))
+x = variable.item.set_item_max_stack_size(item("stone"))
 ```
 
-Другие формы записи: `variable.item.set_item_max_stack_size` · `action("set_variable_set_item_max_stack_size", ...)`.
+Другие формы записи: `variable.set_item_max_stack_size` (краткая) · `action("set_variable_set_item_max_stack_size", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -3101,10 +3101,10 @@ x = variable.set_item_max_stack_size(item("stone"))
 **Установить местоположение магнетита** - Устанавливает компасу местоположение магнетита и присваивает результат к переменной.
 
 ```python
-x = variable.set_compass_lodestone(item("stone"))
+x = variable.item.set_compass_lodestone(item("stone"))
 ```
 
-Другие формы записи: `variable.item.set_compass_lodestone` · `action("set_variable_set_compass_lodestone", ...)`.
+Другие формы записи: `variable.set_compass_lodestone` (краткая) · `action("set_variable_set_compass_lodestone", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -3118,10 +3118,10 @@ x = variable.set_compass_lodestone(item("stone"))
 **Установить минимальный заряд атаки** - Устанавливает минимальный заряд атаки (от 0 до 1), необходимый для удара этим предметом, и присваивает результат к переменной.
 
 ```python
-x = variable.set_item_minimum_attack_charge(item("stone"))
+x = variable.item.set_item_minimum_attack_charge(item("stone"))
 ```
 
-Другие формы записи: `variable.item.set_item_minimum_attack_charge` · `action("set_variable_set_item_minimum_attack_charge", ...)`.
+Другие формы записи: `variable.set_item_minimum_attack_charge` (краткая) · `action("set_variable_set_item_minimum_attack_charge", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -3134,10 +3134,10 @@ x = variable.set_item_minimum_attack_charge(item("stone"))
 **Установить модель предмета** - Устанавливает модель указанному предмету и присваивает результат к переменной.
 
 ```python
-x = variable.set_item_model_data(item("stone"))
+x = variable.item.set_item_model_data(item("stone"))
 ```
 
-Другие формы записи: `variable.item.set_item_model_data` · `action("set_variable_set_item_model_data", ...)`.
+Другие формы записи: `variable.set_item_model_data` (краткая) · `action("set_variable_set_item_model_data", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -3150,10 +3150,10 @@ x = variable.set_item_model_data(item("stone"))
 **Установить неломаемость предмета** - Устанавливает предмету неломаемость и присваивает результат к переменной.
 
 ```python
-x = variable.set_item_unbreakable(item("stone"))
+x = variable.item.set_item_unbreakable(item("stone"))
 ```
 
-Другие формы записи: `variable.item.set_item_unbreakable` · `action("set_variable_set_item_unbreakable", ...)`.
+Другие формы записи: `variable.set_item_unbreakable` (краткая) · `action("set_variable_set_item_unbreakable", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -3168,10 +3168,10 @@ x = variable.set_item_unbreakable(item("stone"))
 - Очищает описание, если новое не указано.
 
 ```python
-x = variable.set_item_lore("Привет", "Привет")
+x = variable.item.set_item_lore("Привет", "Привет")
 ```
 
-Другие формы записи: `variable.item.set_item_lore` · `action("set_variable_set_item_lore", ...)`.
+Другие формы записи: `variable.set_item_lore` (краткая) · `action("set_variable_set_item_lore", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -3184,10 +3184,10 @@ x = variable.set_item_lore("Привет", "Привет")
 **Установить превращение предмета** - Устанавливает предмет, в который превратится указанный предмет после использования, и присваивает результат к переменной.
 
 ```python
-x = variable.set_item_use_remainder(item("stone"))
+x = variable.item.set_item_use_remainder(item("stone"))
 ```
 
-Другие формы записи: `variable.item.set_item_use_remainder` · `action("set_variable_set_item_use_remainder", ...)`.
+Другие формы записи: `variable.set_item_use_remainder` (краткая) · `action("set_variable_set_item_use_remainder", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -3200,10 +3200,10 @@ x = variable.set_item_use_remainder(item("stone"))
 **Установить предмету блоки для ломания** - Устанавливает предмету блоки, которые можно им ломать, и присваивает результат к переменной.
 
 ```python
-x = variable.set_item_destroyable_blocks(item("stone"))
+x = variable.item.set_item_destroyable_blocks(item("stone"))
 ```
 
-Другие формы записи: `variable.item.set_item_destroyable_blocks` · `action("set_variable_set_item_destroyable_blocks", ...)`.
+Другие формы записи: `variable.set_item_destroyable_blocks` (краткая) · `action("set_variable_set_item_destroyable_blocks", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -3216,10 +3216,10 @@ x = variable.set_item_destroyable_blocks(item("stone"))
 **Установить предмету блоки для установки** - Устанавливает предмету блоки, на которые его можно поставить, и присваивает результат к переменной.
 
 ```python
-x = variable.set_item_placeable_blocks(item("stone"))
+x = variable.item.set_item_placeable_blocks(item("stone"))
 ```
 
-Другие формы записи: `variable.item.set_item_placeable_blocks` · `action("set_variable_set_item_placeable_blocks", ...)`.
+Другие формы записи: `variable.set_item_placeable_blocks` (краткая) · `action("set_variable_set_item_placeable_blocks", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -3232,10 +3232,10 @@ x = variable.set_item_placeable_blocks(item("stone"))
 **Установить предмету данные компонента еды** - Устанавливает предмету данные компонента еды и присваивает результат к переменной.
 
 ```python
-x = variable.set_item_food_properties(item("stone"))
+x = variable.item.set_item_food_properties(item("stone"))
 ```
 
-Другие формы записи: `variable.item.set_item_food_properties` · `action("set_variable_set_item_food_properties", ...)`.
+Другие формы записи: `variable.set_item_food_properties` (краткая) · `action("set_variable_set_item_food_properties", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -3250,10 +3250,10 @@ x = variable.set_item_food_properties(item("stone"))
 **Установить предмету данные компонента оружия** - Устанавливает предмету данные компонента оружия и присваивает результат к переменной.
 
 ```python
-x = variable.set_item_weapon(item("stone"))
+x = variable.item.set_item_weapon(item("stone"))
 ```
 
-Другие формы записи: `variable.item.set_item_weapon` · `action("set_variable_set_item_weapon", ...)`.
+Другие формы записи: `variable.set_item_weapon` (краткая) · `action("set_variable_set_item_weapon", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -3267,10 +3267,10 @@ x = variable.set_item_weapon(item("stone"))
 **Установить предмету компонент** - Устанавливает предмету компонент с указанным значением и присваивает результат к переменной.
 
 ```python
-x = variable.set_item_component(item("stone"))
+x = variable.item.set_item_component(item("stone"))
 ```
 
-Другие формы записи: `variable.item.set_item_component` · `action("set_variable_set_item_component", ...)`.
+Другие формы записи: `variable.set_item_component` (краткая) · `action("set_variable_set_item_component", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -3286,10 +3286,10 @@ x = variable.set_item_component(item("stone"))
 - Экипировав предмет, имеющий скольжение, игрок сможет скользить и летать, как если бы на нём были надеты элитры.
 
 ```python
-x = variable.set_item_glider(item("stone"))
+x = variable.item.set_item_glider(item("stone"))
 ```
 
-Другие формы записи: `variable.item.set_item_glider` · `action("set_variable_set_item_glider", ...)`.
+Другие формы записи: `variable.set_item_glider` (краткая) · `action("set_variable_set_item_glider", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -3302,10 +3302,10 @@ x = variable.set_item_glider(item("stone"))
 **Установить пробитие** - Устанавливает пробитие предмету и присваивает результат к переменной.
 
 ```python
-x = variable.set_item_piercing_weapon(item("stone"))
+x = variable.item.set_item_piercing_weapon(item("stone"))
 ```
 
-Другие формы записи: `variable.item.set_item_piercing_weapon` · `action("set_variable_set_item_piercing_weapon", ...)`.
+Другие формы записи: `variable.set_item_piercing_weapon` (краткая) · `action("set_variable_set_item_piercing_weapon", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -3321,10 +3321,10 @@ x = variable.set_item_piercing_weapon(item("stone"))
 **Установить прочность предмета** - Устанавливает прочность предмета и присваивает результат к переменной.
 
 ```python
-x = variable.set_item_durability(item("stone"))
+x = variable.item.set_item_durability(item("stone"))
 ```
 
-Другие формы записи: `variable.item.set_item_durability` · `action("set_variable_set_item_durability", ...)`.
+Другие формы записи: `variable.set_item_durability` (краткая) · `action("set_variable_set_item_durability", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -3338,10 +3338,10 @@ x = variable.set_item_durability(item("stone"))
 **Установить радиус атаки** - Устанавливает радиус атаки указанного предмета в блоках и присваивает результат к переменной.
 
 ```python
-x = variable.set_item_attack_range(item("stone"))
+x = variable.item.set_item_attack_range(item("stone"))
 ```
 
-Другие формы записи: `variable.item.set_item_attack_range` · `action("set_variable_set_item_attack_range", ...)`.
+Другие формы записи: `variable.set_item_attack_range` (краткая) · `action("set_variable_set_item_attack_range", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -3359,10 +3359,10 @@ x = variable.set_item_attack_range(item("stone"))
 **Установить редкость предмета** - Устанавливает редкость предмета и присваивает результат к переменной.
 
 ```python
-x = variable.set_item_rarity(item("stone"))
+x = variable.item.set_item_rarity(item("stone"))
 ```
 
-Другие формы записи: `variable.item.set_item_rarity` · `action("set_variable_set_item_rarity", ...)`.
+Другие формы записи: `variable.set_item_rarity` (краткая) · `action("set_variable_set_item_rarity", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -3375,10 +3375,10 @@ x = variable.set_item_rarity(item("stone"))
 **Установить содержимое предмета** - Устанавливает содержимое указанного предмета и присваивает результат к переменной.
 
 ```python
-x = variable.set_item_contents(item("stone"))
+x = variable.item.set_item_contents(item("stone"))
 ```
 
-Другие формы записи: `variable.item.set_item_contents` · `action("set_variable_set_item_contents", ...)`.
+Другие формы записи: `variable.set_item_contents` (краткая) · `action("set_variable_set_item_contents", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -3392,10 +3392,10 @@ x = variable.set_item_contents(item("stone"))
 **Установить стиль всплывающей подсказки предмета** - Устанавливает стиль всплывающей подсказки предмета и присваивает результат к переменной.
 
 ```python
-x = variable.set_item_tooltip_style(item("stone"))
+x = variable.item.set_item_tooltip_style(item("stone"))
 ```
 
-Другие формы записи: `variable.item.set_item_tooltip_style` · `action("set_variable_set_item_tooltip_style", ...)`.
+Другие формы записи: `variable.set_item_tooltip_style` (краткая) · `action("set_variable_set_item_tooltip_style", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -3408,10 +3408,10 @@ x = variable.set_item_tooltip_style(item("stone"))
 **Установить строку описания предмета** - Устанавливает строку описания предмета.
 
 ```python
-x = variable.set_item_lore_line(item("stone"))
+x = variable.item.set_item_lore_line(item("stone"))
 ```
 
-Другие формы записи: `variable.item.set_item_lore_line` · `action("set_variable_set_item_lore_line", ...)`.
+Другие формы записи: `variable.set_item_lore_line` (краткая) · `action("set_variable_set_item_lore_line", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -3426,10 +3426,10 @@ x = variable.set_item_lore_line(item("stone"))
 **Установить текст книги** - Устанавливает текст книги и присваивает результат к переменной.
 
 ```python
-x = variable.set_book_pages(item("stone"))
+x = variable.item.set_book_pages(item("stone"))
 ```
 
-Другие формы записи: `variable.item.set_book_pages` · `action("set_variable_set_book_pages", ...)`.
+Другие формы записи: `variable.set_book_pages` (краткая) · `action("set_variable_set_book_pages", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -3442,10 +3442,10 @@ x = variable.set_book_pages(item("stone"))
 **Установить текст книги на странице** - Устанавливает текст книги на определённой странице и присваивает результат к переменной.
 
 ```python
-x = variable.set_book_page(item("stone"))
+x = variable.item.set_book_page(item("stone"))
 ```
 
-Другие формы записи: `variable.item.set_book_page` · `action("set_variable_set_book_page", ...)`.
+Другие формы записи: `variable.set_book_page` (краткая) · `action("set_variable_set_book_page", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -3460,10 +3460,10 @@ x = variable.set_book_page(item("stone"))
 **Установить тип предмета** - Меняет тип предмета, не изменяя другие данные предмета.
 
 ```python
-x = variable.set_item_type(item("stone"))
+x = variable.item.set_item_type(item("stone"))
 ```
 
-Другие формы записи: `variable.item.set_item_type` · `action("set_variable_set_item_type", ...)`.
+Другие формы записи: `variable.set_item_type` (краткая) · `action("set_variable_set_item_type", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -3476,10 +3476,10 @@ x = variable.set_item_type(item("stone"))
 **Установить флаги видимости предмета** - Устанавливает определённые флаги видимости предмету и присваивает результат к переменной.
 
 ```python
-x = variable.set_item_visibility_flags(item("stone"))
+x = variable.item.set_item_visibility_flags(item("stone"))
 ```
 
-Другие формы записи: `variable.item.set_item_visibility_flags` · `action("set_variable_set_item_visibility_flags", ...)`.
+Другие формы записи: `variable.set_item_visibility_flags` (краткая) · `action("set_variable_set_item_visibility_flags", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -3501,10 +3501,10 @@ x = variable.set_item_visibility_flags(item("stone"))
 - Работает с: Заполненными картами, Звёздочками фейерверков, Кожаной бронёй, Зельями, Стрелами с эффектом
 
 ```python
-x = variable.set_item_color(item("stone"))
+x = variable.item.set_item_color(item("stone"))
 ```
 
-Другие формы записи: `variable.item.set_item_color` · `action("set_variable_set_item_color", ...)`.
+Другие формы записи: `variable.set_item_color` (краткая) · `action("set_variable_set_item_color", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -3517,10 +3517,10 @@ x = variable.set_item_color(item("stone"))
 **Установить эффекты использования** - Устанавливает предмету эффекты, появляющиеся при использовании, и присваивает результат к переменной.
 
 ```python
-x = variable.set_item_use_effects(item("stone"))
+x = variable.item.set_item_use_effects(item("stone"))
 ```
 
-Другие формы записи: `variable.item.set_item_use_effects` · `action("set_variable_set_item_use_effects", ...)`.
+Другие формы записи: `variable.set_item_use_effects` (краткая) · `action("set_variable_set_item_use_effects", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -3539,10 +3539,10 @@ x = variable.set_item_use_effects(item("stone"))
 **Изменить тип стилизуемого текста** - Изменяет тип стилизуемого текста, преобразуя его стили из одного формата в другой, и присваивает результат к переменной.
 
 ```python
-x = variable.change_component_parsing("Привет")
+x = variable.component.change_component_parsing("Привет")
 ```
 
-Другие формы записи: `variable.component.change_component_parsing` · `action("set_variable_change_component_parsing", ...)`.
+Другие формы записи: `variable.change_component_parsing` (краткая) · `action("set_variable_change_component_parsing", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -3555,10 +3555,10 @@ x = variable.change_component_parsing("Привет")
 **Объединить стилизуемые тексты** - Объединяет указанные стилизуемые тексты в единый стилизуемый текст и присваивает результат к переменной.
 
 ```python
-x = variable.append_component("Привет", "Привет")
+x = variable.component.append_component("Привет", "Привет")
 ```
 
-Другие формы записи: `variable.component.append_component` · `action("set_variable_append_component", ...)`.
+Другие формы записи: `variable.append_component` (краткая) · `action("set_variable_append_component", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -3571,10 +3571,10 @@ x = variable.append_component("Привет", "Привет")
 **Получить HEX-цвет стилизуемого текста** - Присваивает к переменной HEX-цвет указанного стилизуемого текста.
 
 ```python
-x = variable.get_component_hex_color("Привет")
+x = variable.component.get_component_hex_color("Привет")
 ```
 
-Другие формы записи: `variable.component.get_component_hex_color` · `action("set_variable_get_component_hex_color", ...)`.
+Другие формы записи: `variable.get_component_hex_color` (краткая) · `action("set_variable_get_component_hex_color", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -3586,10 +3586,10 @@ x = variable.get_component_hex_color("Привет")
 **Получить декорации стилизуемого текста** - Присваивает к переменной все декорации (стилизацию) стилизуемого текста.
 
 ```python
-x = variable.get_component_decorations("Привет")
+x = variable.component.get_component_decorations("Привет")
 ```
 
-Другие формы записи: `variable.component.get_component_decorations` · `action("set_variable_get_component_decorations", ...)`.
+Другие формы записи: `variable.get_component_decorations` (краткая) · `action("set_variable_get_component_decorations", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -3601,10 +3601,10 @@ x = variable.get_component_decorations("Привет")
 **Получить дочерние части стилизуемого текста** - Присваивает к переменной список дочерних частей указанного стилизуемого текста.
 
 ```python
-x = variable.get_component_children("Привет")
+x = variable.component.get_component_children("Привет")
 ```
 
-Другие формы записи: `variable.component.get_component_children` · `action("set_variable_get_component_children", ...)`.
+Другие формы записи: `variable.get_component_children` (краткая) · `action("set_variable_get_component_children", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -3616,10 +3616,10 @@ x = variable.get_component_children("Привет")
 **Получить тип стилизуемого текста** - Присваивает к переменной значение типа преобразования указанного стилизуемого текста.
 
 ```python
-x = variable.get_component_parsing("Привет")
+x = variable.component.get_component_parsing("Привет")
 ```
 
-Другие формы записи: `variable.component.get_component_parsing` · `action("set_variable_get_component_parsing", ...)`.
+Другие формы записи: `variable.get_component_parsing` (краткая) · `action("set_variable_get_component_parsing", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -3631,10 +3631,10 @@ x = variable.get_component_parsing("Привет")
 **Сжать стилизуемый текст** - Оптимизирует структуру стилизуемого текста, объединяя части с одинаковым стилем и убирая лишние стили без изменения внешнего вида, и присваивает результат к переменной.
 
 ```python
-x = variable.compact_component("Привет")
+x = variable.component.compact_component("Привет")
 ```
 
-Другие формы записи: `variable.component.compact_component` · `action("set_variable_compact_component", ...)`.
+Другие формы записи: `variable.compact_component` (краткая) · `action("set_variable_compact_component", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -3646,10 +3646,10 @@ x = variable.compact_component("Привет")
 **Соединить список в стилизуемый текст** - Присваивает к переменной стилизуемый текст, соединённый из элементов списка.
 
 ```python
-x = variable.join_to_component([1, 2])
+x = variable.component.join_to_component([1, 2])
 ```
 
-Другие формы записи: `variable.component.join_to_component` · `action("set_variable_join_to_component", ...)`.
+Другие формы записи: `variable.join_to_component` (краткая) · `action("set_variable_join_to_component", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -3666,10 +3666,10 @@ x = variable.join_to_component([1, 2])
 - Если запасное сообщение не задано и указанный ключ не имеет перевода, конечное сообщение будет равно указанному ключу.
 
 ```python
-x = variable.create_translatable_component("Привет")
+x = variable.component.create_translatable_component("Привет")
 ```
 
-Другие формы записи: `variable.component.create_translatable_component` · `action("set_variable_create_translatable_component", ...)`.
+Другие формы записи: `variable.create_translatable_component` (краткая) · `action("set_variable_create_translatable_component", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -3683,10 +3683,10 @@ x = variable.create_translatable_component("Привет")
 **Создать стилизуемый текст из дочерних частей** - Создаёт стилизуемый текст из указанных дочерних стилизуемых текстов и присваивает результат к переменной.
 
 ```python
-variable.component_of_children(x)
+variable.component.component_of_children(x)
 ```
 
-Другие формы записи: `variable.component.component_of_children` · `action("set_variable_component_of_children", ...)`.
+Другие формы записи: `variable.component_of_children` (краткая) · `action("set_variable_component_of_children", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -3698,10 +3698,10 @@ variable.component_of_children(x)
 **Создать стилизуемый текст с головой** - Присваивает к переменной стилизуемый текст с головой указанного скина.
 
 ```python
-x = variable.create_head_object_component("Привет")
+x = variable.component.create_head_object_component("Привет")
 ```
 
-Другие формы записи: `variable.component.create_head_object_component` · `action("set_variable_create_head_object_component", ...)`.
+Другие формы записи: `variable.create_head_object_component` (краткая) · `action("set_variable_create_head_object_component", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -3714,10 +3714,10 @@ x = variable.create_head_object_component("Привет")
 **Создать стилизуемый текст с клавишей** - Присваивает к переменной стилизуемый текст, привязанный к клавише клиента.
 
 ```python
-x = variable.create_keybind_component("Привет")
+x = variable.component.create_keybind_component("Привет")
 ```
 
-Другие формы записи: `variable.component.create_keybind_component` · `action("set_variable_create_keybind_component", ...)`.
+Другие формы записи: `variable.create_keybind_component` (краткая) · `action("set_variable_create_keybind_component", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -3731,10 +3731,10 @@ x = variable.create_keybind_component("Привет")
 - Если не указать аргумент "Атлас спрайта", для спрайта будет выбран атлас "block".
 
 ```python
-x = variable.create_sprite_object_component("Привет")
+x = variable.component.create_sprite_object_component("Привет")
 ```
 
-Другие формы записи: `variable.component.create_sprite_object_component` · `action("set_variable_create_sprite_object_component", ...)`.
+Другие формы записи: `variable.create_sprite_object_component` (краткая) · `action("set_variable_create_sprite_object_component", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -3747,10 +3747,10 @@ x = variable.create_sprite_object_component("Привет")
 **Установить HEX-цвет стилизуемого текста** - Устанавливает HEX-цвет указанному стилизуемому тексту и присваивает результат к переменной. Цвет указывается в формате #RRGGBB.
 
 ```python
-x = variable.set_component_hex_color("Привет")
+x = variable.component.set_component_hex_color("Привет")
 ```
 
-Другие формы записи: `variable.component.set_component_hex_color` · `action("set_variable_set_component_hex_color", ...)`.
+Другие формы записи: `variable.set_component_hex_color` (краткая) · `action("set_variable_set_component_hex_color", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -3763,10 +3763,10 @@ x = variable.set_component_hex_color("Привет")
 **Установить декорации стилизуемого текста** - Устанавливает декорации указанному стилизуемому тексту и присваивает результат к переменной.
 
 ```python
-x = variable.set_component_decorations("Привет")
+x = variable.component.set_component_decorations("Привет")
 ```
 
-Другие формы записи: `variable.component.set_component_decorations` · `action("set_variable_set_component_decorations", ...)`.
+Другие формы записи: `variable.set_component_decorations` (краткая) · `action("set_variable_set_component_decorations", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -3783,10 +3783,10 @@ x = variable.set_component_decorations("Привет")
 **Установить дочерние части стилизуемому тексту** - Присваивает к переменной стилизуемый текст с указанными дочерними частями.
 
 ```python
-variable.set_component_children(x)
+variable.component.set_component_children(x)
 ```
 
-Другие формы записи: `variable.component.set_component_children` · `action("set_variable_set_component_children", ...)`.
+Другие формы записи: `variable.set_component_children` (краткая) · `action("set_variable_set_component_children", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -3799,10 +3799,10 @@ variable.set_component_children(x)
 **Установить стилизуемому тексту действие при нажатии** - Устанавливает указанному стилизуемому тексту действие при нажатии и присваивает результат к переменной.
 
 ```python
-x = variable.set_component_click("Привет")
+x = variable.component.set_component_click("Привет")
 ```
 
-Другие формы записи: `variable.component.set_component_click` · `action("set_variable_set_component_click", ...)`.
+Другие формы записи: `variable.set_component_click` (краткая) · `action("set_variable_set_component_click", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -3816,10 +3816,10 @@ x = variable.set_component_click("Привет")
 **Установить стилизуемому тексту предлагаемое сообщение** - Устанавливает указанному стилизуемому тексту сообщение, которое вставляется в строку чата при нажатии с Shift, и присваивает результат к переменной.
 
 ```python
-x = variable.set_component_insertion("Привет")
+x = variable.component.set_component_insertion("Привет")
 ```
 
-Другие формы записи: `variable.component.set_component_insertion` · `action("set_variable_set_component_insertion", ...)`.
+Другие формы записи: `variable.set_component_insertion` (краткая) · `action("set_variable_set_component_insertion", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -3832,10 +3832,10 @@ x = variable.set_component_insertion("Привет")
 **Установить стилизуемому тексту предмет при наведении** - Устанавливает указанному стилизуемому тексту предмет, отображаемый при наведении, и присваивает результат к переменной.
 
 ```python
-x = variable.set_component_item_hover("Привет")
+x = variable.component.set_component_item_hover("Привет")
 ```
 
-Другие формы записи: `variable.component.set_component_item_hover` · `action("set_variable_set_component_item_hover", ...)`.
+Другие формы записи: `variable.set_component_item_hover` (краткая) · `action("set_variable_set_component_item_hover", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -3848,10 +3848,10 @@ x = variable.set_component_item_hover("Привет")
 **Установить стилизуемому тексту сущность при наведении** - Устанавливает указанному стилизуемому тексту сущность, отображаемую при наведении, и присваивает результат к переменной. Сущность должна находиться в мире.
 
 ```python
-x = variable.set_component_entity_hover("Привет")
+x = variable.component.set_component_entity_hover("Привет")
 ```
 
-Другие формы записи: `variable.component.set_component_entity_hover` · `action("set_variable_set_component_entity_hover", ...)`.
+Другие формы записи: `variable.set_component_entity_hover` (краткая) · `action("set_variable_set_component_entity_hover", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -3864,10 +3864,10 @@ x = variable.set_component_entity_hover("Привет")
 **Установить стилизуемому тексту текст при наведении** - Устанавливает указанному стилизуемому тексту текст, отображаемый при наведении, и присваивает результат к переменной.
 
 ```python
-x = variable.set_component_hover("Привет")
+x = variable.component.set_component_hover("Привет")
 ```
 
-Другие формы записи: `variable.component.set_component_hover` · `action("set_variable_set_component_hover", ...)`.
+Другие формы записи: `variable.set_component_hover` (краткая) · `action("set_variable_set_component_hover", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -3880,10 +3880,10 @@ x = variable.set_component_hover("Привет")
 **Установить тип стилизуемого текста** - Устанавливает тип стилизуемого текста, не меняя его содержимое, и присваивает результат к переменной.
 
 ```python
-x = variable.parse_to_component("Привет")
+x = variable.component.parse_to_component("Привет")
 ```
 
-Другие формы записи: `variable.component.parse_to_component` · `action("set_variable_parse_to_component", ...)`.
+Другие формы записи: `variable.parse_to_component` (краткая) · `action("set_variable_parse_to_component", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -3896,10 +3896,10 @@ x = variable.parse_to_component("Привет")
 **Установить цвет тени стилизуемого текста** - Устанавливает цвет тени указанному стилизуемому тексту и присваивает результат к переменной.
 
 ```python
-x = variable.set_component_shadow_color("Привет")
+x = variable.component.set_component_shadow_color("Привет")
 ```
 
-Другие формы записи: `variable.component.set_component_shadow_color` · `action("set_variable_set_component_shadow_color", ...)`.
+Другие формы записи: `variable.set_component_shadow_color` (краткая) · `action("set_variable_set_component_shadow_color", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -3912,10 +3912,10 @@ x = variable.set_component_shadow_color("Привет")
 **Установить шрифт стилизуемому тексту** - Устанавливает шрифт указанному стилизуемому тексту и присваивает результат к переменной.
 
 ```python
-x = variable.set_component_font("Привет")
+x = variable.component.set_component_font("Привет")
 ```
 
-Другие формы записи: `variable.component.set_component_font` · `action("set_variable_set_component_font", ...)`.
+Другие формы записи: `variable.set_component_font` (краткая) · `action("set_variable_set_component_font", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -3933,10 +3933,10 @@ x = variable.set_component_font("Привет")
 **Закодировать байты** - Кодирует или декодирует байты выбранным методом и присваивает результат к переменной.
 
 ```python
-x = variable.code_bytes([1, 2])
+x = variable.text_group.code_bytes([1, 2])
 ```
 
-Другие формы записи: `variable.text_group.code_bytes` · `action("set_variable_code_bytes", ...)`.
+Другие формы записи: `variable.code_bytes` (краткая) · `action("set_variable_code_bytes", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -3949,10 +3949,10 @@ x = variable.code_bytes([1, 2])
 **Заменить совпадение с регулярным выражением** - Заменяет части текста, соответствующие регулярному выражению, и присваивает результат к переменной. Аргумент "Замена" может содержать $1 или $<название группы> для ссылки на группу. Включайте только нужные флаги.
 
 ```python
-x = variable.regex_replace_text("Привет")
+x = variable.text_group.regex_replace_text("Привет")
 ```
 
-Другие формы записи: `variable.text_group.regex_replace_text` · `action("set_variable_regex_replace_text", ...)`.
+Другие формы записи: `variable.regex_replace_text` (краткая) · `action("set_variable_regex_replace_text", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -3974,10 +3974,10 @@ x = variable.regex_replace_text("Привет")
 **Заменить текст** - Заменяет весь текст или его часть и присваивает результат к переменной.
 
 ```python
-x = variable.replace_text("Привет")
+x = variable.text_group.replace_text("Привет")
 ```
 
-Другие формы записи: `variable.text_group.replace_text` · `action("set_variable_replace_text", ...)`.
+Другие формы записи: `variable.replace_text` (краткая) · `action("set_variable_replace_text", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -3993,10 +3993,10 @@ x = variable.replace_text("Привет")
 **Обрезать текст** - Обрезает текст и присваивает результат к переменной.
 
 ```python
-x = variable.trim_text("Привет")
+x = variable.text_group.trim_text("Привет")
 ```
 
-Другие формы записи: `variable.text_group.trim_text` · `action("set_variable_trim_text", ...)`.
+Другие формы записи: `variable.trim_text` (краткая) · `action("set_variable_trim_text", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -4010,10 +4010,10 @@ x = variable.trim_text("Привет")
 **Объединить список в текст** - Объединяет элементы списка в единый текст и присваивает результат к переменной.
 
 ```python
-x = variable.join_text([1, 2])
+x = variable.text_group.join_text([1, 2])
 ```
 
-Другие формы записи: `variable.text_group.join_text` · `action("set_variable_join_text", ...)`.
+Другие формы записи: `variable.join_text` (краткая) · `action("set_variable_join_text", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -4030,10 +4030,10 @@ x = variable.join_text([1, 2])
 **Очистить цвета текста** - Очищает текст от цветовых кодов и присваивает результат к переменной.
 
 ```python
-x = variable.clear_color_codes("Привет")
+x = variable.text_group.clear_color_codes("Привет")
 ```
 
-Другие формы записи: `variable.text_group.clear_color_codes` · `action("set_variable_clear_color_codes", ...)`.
+Другие формы записи: `variable.clear_color_codes` (краткая) · `action("set_variable_clear_color_codes", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -4045,10 +4045,10 @@ x = variable.clear_color_codes("Привет")
 **Перенос по словам** - Разделяет текст по словам на список строк и присваивает результат к переменной.
 
 ```python
-x = variable.split_text_by_length("Привет")
+x = variable.text_group.split_text_by_length("Привет")
 ```
 
-Другие формы записи: `variable.text_group.split_text_by_length` · `action("set_variable_split_text_by_length", ...)`.
+Другие формы записи: `variable.split_text_by_length` (краткая) · `action("set_variable_split_text_by_length", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -4061,10 +4061,10 @@ x = variable.split_text_by_length("Привет")
 **Повторить текст** - Присваивает к переменной текст, повторённый определённое количество раз.
 
 ```python
-x = variable.repeat_text("Привет")
+x = variable.text_group.repeat_text("Привет")
 ```
 
-Другие формы записи: `variable.text_group.repeat_text` · `action("set_variable_repeat_text", ...)`.
+Другие формы записи: `variable.repeat_text` (краткая) · `action("set_variable_repeat_text", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -4077,10 +4077,10 @@ x = variable.repeat_text("Привет")
 **Получить длину текста** - Присваивает к переменной значение количества символов в тексте.
 
 ```python
-x = variable.text_length("Привет")
+x = variable.text_group.text_length("Привет")
 ```
 
-Другие формы записи: `variable.text_group.text_length` · `action("set_variable_text_length", ...)`.
+Другие формы записи: `variable.text_length` (краткая) · `action("set_variable_text_length", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -4092,10 +4092,10 @@ x = variable.text_length("Привет")
 **Получить индекс подтекста** - Получает индекс подтекста из текста и присваивает результат к переменной.
 
 ```python
-x = variable.get_index_of_subtext("Привет")
+x = variable.text_group.get_index_of_subtext("Привет")
 ```
 
-Другие формы записи: `variable.text_group.get_index_of_subtext` · `action("set_variable_get_index_of_subtext", ...)`.
+Другие формы записи: `variable.get_index_of_subtext` (краткая) · `action("set_variable_get_index_of_subtext", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -4110,10 +4110,10 @@ x = variable.get_index_of_subtext("Привет")
 **Получить символ по индексу** - Получает символ из текста по указанному индексу и присваивает результат к переменной.
 
 ```python
-x = variable.get_char_at("Привет")
+x = variable.text_group.get_char_at("Привет")
 ```
 
-Другие формы записи: `variable.text_group.get_char_at` · `action("set_variable_get_char_at", ...)`.
+Другие формы записи: `variable.get_char_at` (краткая) · `action("set_variable_get_char_at", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -4126,10 +4126,10 @@ x = variable.get_char_at("Привет")
 **Получить символ по коду** - Получает символ по его числовому коду и присваивает результат к переменной.
 
 ```python
-x = variable.to_char(1)
+x = variable.text_group.to_char(1)
 ```
 
-Другие формы записи: `variable.text_group.to_char` · `action("set_variable_to_char", ...)`.
+Другие формы записи: `variable.to_char` (краткая) · `action("set_variable_to_char", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -4141,10 +4141,10 @@ x = variable.to_char(1)
 **Получить схожесть текстов** - Получает коэффициент схожести текстов и присваивает результат к переменной.
 
 ```python
-x = variable.get_text_similarity("Привет")
+x = variable.text_group.get_text_similarity("Привет")
 ```
 
-Другие формы записи: `variable.text_group.get_text_similarity` · `action("set_variable_get_text_similarity", ...)`.
+Другие формы записи: `variable.get_text_similarity` (краткая) · `action("set_variable_get_text_similarity", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -4158,10 +4158,10 @@ x = variable.get_text_similarity("Привет")
 **Получить хеш текста** - Присваивает к переменной значение хеша текста.
 
 ```python
-x = variable.hash("Привет")
+x = variable.text_group.hash("Привет")
 ```
 
-Другие формы записи: `variable.text_group.hash` · `action("set_variable_hash", ...)`.
+Другие формы записи: `variable.hash` (краткая) · `action("set_variable_hash", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -4174,10 +4174,10 @@ x = variable.hash("Привет")
 **Получить число по символу** - Получает определённое число из символа и присваивает результат к переменной.
 
 ```python
-x = variable.char_to_number("Привет")
+x = variable.text_group.char_to_number("Привет")
 ```
 
-Другие формы записи: `variable.text_group.char_to_number` · `action("set_variable_char_to_number", ...)`.
+Другие формы записи: `variable.char_to_number` (краткая) · `action("set_variable_char_to_number", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -4191,10 +4191,10 @@ x = variable.char_to_number("Привет")
 - Значения могут быть неточными, если используется ресурспак со своими шрифтами.
 
 ```python
-x = variable.get_text_width("Привет")
+x = variable.text_group.get_text_width("Привет")
 ```
 
-Другие формы записи: `variable.text_group.get_text_width` · `action("set_variable_get_text_width", ...)`.
+Другие формы записи: `variable.get_text_width` (краткая) · `action("set_variable_get_text_width", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -4206,10 +4206,10 @@ x = variable.get_text_width("Привет")
 **Преобразовать байты в текст** - Преобразовывает байты в текст и присваивает результат в переменную.
 
 ```python
-x = variable.bytes_to_text([1, 2])
+x = variable.text_group.bytes_to_text([1, 2])
 ```
 
-Другие формы записи: `variable.text_group.bytes_to_text` · `action("set_variable_bytes_to_text", ...)`.
+Другие формы записи: `variable.bytes_to_text` (краткая) · `action("set_variable_bytes_to_text", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -4222,10 +4222,10 @@ x = variable.bytes_to_text([1, 2])
 **Преобразовать в JSON** - Преобразует словари и списки в JSON-текст.
 
 ```python
-x = variable.to_json("Привет")
+x = variable.text_group.to_json("Привет")
 ```
 
-Другие формы записи: `variable.text_group.to_json` · `action("set_variable_to_json", ...)`.
+Другие формы записи: `variable.to_json` (краткая) · `action("set_variable_to_json", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -4238,10 +4238,10 @@ x = variable.to_json("Привет")
 **Преобразовать текст в байты** - Преобразовывает текст в байты и присваивает результат в переменную.
 
 ```python
-x = variable.text_to_bytes("Привет")
+x = variable.text_group.text_to_bytes("Привет")
 ```
 
-Другие формы записи: `variable.text_group.text_to_bytes` · `action("set_variable_text_to_bytes", ...)`.
+Другие формы записи: `variable.text_to_bytes` (краткая) · `action("set_variable_text_to_bytes", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -4254,10 +4254,10 @@ x = variable.text_to_bytes("Привет")
 **Преобразовать текст в символы** - Преобразовывает текст в символы выбранного типа и присваивает результат к переменной.
 
 ```python
-x = variable.text_to_chars("Привет")
+x = variable.text_group.text_to_chars("Привет")
 ```
 
-Другие формы записи: `variable.text_group.text_to_chars` · `action("set_variable_text_to_chars", ...)`.
+Другие формы записи: `variable.text_to_chars` (краткая) · `action("set_variable_text_to_chars", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -4273,10 +4273,10 @@ x = variable.text_to_chars("Привет")
 - Работает только с целыми числами.
 
 ```python
-x = variable.convert_number_to_text(1)
+x = variable.text_group.convert_number_to_text(1)
 ```
 
-Другие формы записи: `variable.text_group.convert_number_to_text` · `action("set_variable_convert_number_to_text", ...)`.
+Другие формы записи: `variable.convert_number_to_text` (краткая) · `action("set_variable_convert_number_to_text", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -4289,10 +4289,10 @@ x = variable.convert_number_to_text(1)
 **Разделить текст на элементы** - Разделяет текст на элементы списка по указанному разделителю и присваивает результат к переменной.
 
 ```python
-x = variable.split_text("Привет")
+x = variable.text_group.split_text("Привет")
 ```
 
-Другие формы записи: `variable.text_group.split_text` · `action("set_variable_split_text", ...)`.
+Другие формы записи: `variable.split_text` (краткая) · `action("set_variable_split_text", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -4305,10 +4305,10 @@ x = variable.split_text("Привет")
 **Разобрать JSON** - Разбирает текст JSON на элементы: словари (если текст заключен в фигурные скобки) и списки (если текст заключен в квадратные скобки), с которыми можно работать, чтобы получить нужные значения.
 
 ```python
-x = variable.parse_json("Привет")
+x = variable.text_group.parse_json("Привет")
 ```
 
-Другие формы записи: `variable.text_group.parse_json` · `action("set_variable_parse_json", ...)`.
+Другие формы записи: `variable.parse_json` (краткая) · `action("set_variable_parse_json", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -4320,10 +4320,10 @@ x = variable.parse_json("Привет")
 **Разобрать по регулярному выражению** - Разбирает текст по регулярному выражению и присваивает к переменной найденные совпадения: содержимое всех групп захвата или только указанной группы.
 
 ```python
-x = variable.get_text_regex_groups("Привет")
+x = variable.text_group.get_text_regex_groups("Привет")
 ```
 
-Другие формы записи: `variable.text_group.get_text_regex_groups` · `action("set_variable_get_text_regex_groups", ...)`.
+Другие формы записи: `variable.get_text_regex_groups` (краткая) · `action("set_variable_get_text_regex_groups", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -4346,10 +4346,10 @@ x = variable.get_text_regex_groups("Привет")
 **Создать формат времени** - Преобразовывает число (миллисекунды) в указанный формат времени и присваивает результат к переменной.
 
 ```python
-x = variable.format_timestamp(1)
+x = variable.text_group.format_timestamp(1)
 ```
 
-Другие формы записи: `variable.text_group.format_timestamp` · `action("set_variable_format_timestamp", ...)`.
+Другие формы записи: `variable.format_timestamp` (краткая) · `action("set_variable_format_timestamp", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -4365,10 +4365,10 @@ x = variable.format_timestamp(1)
 **Удалить пробелы** - Удаляет пробелы в тексте и присваивает результат к переменной.
 
 ```python
-x = variable.strip_text("Привет")
+x = variable.text_group.strip_text("Привет")
 ```
 
-Другие формы записи: `variable.text_group.strip_text` · `action("set_variable_strip_text", ...)`.
+Другие формы записи: `variable.strip_text` (краткая) · `action("set_variable_strip_text", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -4381,10 +4381,10 @@ x = variable.strip_text("Привет")
 **Удалить текст** - Удаляет весь текст или его часть и присваивает результат к переменной.
 
 ```python
-x = variable.remove_text("Привет")
+x = variable.text_group.remove_text("Привет")
 ```
 
-Другие формы записи: `variable.text_group.remove_text` · `action("set_variable_remove_text", ...)`.
+Другие формы записи: `variable.remove_text` (краткая) · `action("set_variable_remove_text", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -4398,10 +4398,10 @@ x = variable.remove_text("Привет")
 **Установить регистр текста** - Изменяет регистр букв текста и присваивает результат к переменной.
 
 ```python
-x = variable.text_case("Привет")
+x = variable.text_group.text_case("Привет")
 ```
 
-Другие формы записи: `variable.text_group.text_case` · `action("set_variable_text_case", ...)`.
+Другие формы записи: `variable.text_case` (краткая) · `action("set_variable_text_case", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -4414,10 +4414,10 @@ x = variable.text_case("Привет")
 **Установить текст в переменную** - Объединяет и присваивает к переменной одно или несколько значений текста.
 
 ```python
-x = variable.text("Привет", "Привет")
+x = variable.text_group.text("Привет", "Привет")
 ```
 
-Другие формы записи: `variable.text_group.text` · `action("set_variable_text", ...)`.
+Другие формы записи: `variable.text` (краткая) · `action("set_variable_text", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -4430,10 +4430,10 @@ x = variable.text("Привет", "Привет")
 **Фрагментировать текст** - Фрагментирует текст по указанному числу символов на список строк и присваивает результат к переменной.
 
 ```python
-x = variable.chunk_text("Привет")
+x = variable.text_group.chunk_text("Привет")
 ```
 
-Другие формы записи: `variable.text_group.chunk_text` · `action("set_variable_chunk_text", ...)`.
+Другие формы записи: `variable.chunk_text` (краткая) · `action("set_variable_chunk_text", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -4450,10 +4450,10 @@ x = variable.chunk_text("Привет")
 **Очистить переменные** - Очищает значения, которые находятся в переменных.
 
 ```python
-variable.remove(x, x)
+variable.setting.remove(x, x)
 ```
 
-Другие формы записи: `variable.setting.remove` · `action("set_variable_remove", ...)`.
+Другие формы записи: `variable.remove` (краткая) · `action("set_variable_remove", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -4464,10 +4464,10 @@ variable.remove(x, x)
 **Очистить переменные по имени** - Очищает все переменные, подходящие под выбранные имена.
 
 ```python
-variable.purge("Привет", "Привет")
+variable.setting.purge("Привет", "Привет")
 ```
 
-Другие формы записи: `variable.setting.purge` · `action("set_variable_purge", ...)`.
+Другие формы записи: `variable.purge` (краткая) · `action("set_variable_purge", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -4481,10 +4481,10 @@ variable.purge("Привет", "Привет")
 **Получить имена переменных** - Получает список имён всех переменных и присваивает результат к переменной.
 
 ```python
-x = variable.get_list_variables("Привет", "Привет")
+x = variable.setting.get_list_variables("Привет", "Привет")
 ```
 
-Другие формы записи: `variable.setting.get_list_variables` · `action("set_variable_get_list_variables", ...)`.
+Другие формы записи: `variable.get_list_variables` (краткая) · `action("set_variable_get_list_variables", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -4499,10 +4499,10 @@ x = variable.get_list_variables("Привет", "Привет")
 **Установить значение (=)** - Присваивает значение к переменной.
 
 ```python
-x = variable.value("Привет")
+x = variable.setting.value("Привет")
 ```
 
-Другие формы записи: `variable.setting.value` · `action("set_variable_value", ...)`.
+Другие формы записи: `variable.value` (краткая) · `action("set_variable_value", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -4514,10 +4514,10 @@ x = variable.value("Привет")
 **Установить значения нескольких переменных (=)** - Присваивает указанные значения к указанным переменным.
 
 ```python
-x = variable.multiple("Привет", "Привет")
+x = variable.setting.multiple("Привет", "Привет")
 ```
 
-Другие формы записи: `variable.setting.multiple` · `action("set_variable_multiple", ...)`.
+Другие формы записи: `variable.multiple` (краткая) · `action("set_variable_multiple", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -4529,10 +4529,10 @@ x = variable.multiple("Привет", "Привет")
 **Установить случайное значение** - Присваивает случайное значение к переменной.
 
 ```python
-x = variable.random("Привет", "Привет")
+x = variable.setting.random("Привет", "Привет")
 ```
 
-Другие формы записи: `variable.setting.random` · `action("set_variable_random", ...)`.
+Другие формы записи: `variable.random` (краткая) · `action("set_variable_random", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -4548,10 +4548,10 @@ x = variable.random("Привет", "Привет")
 **Арктангенс значений (atan2)** - Возвращает арктангенс от двух указанных чисел.
 
 ```python
-x = variable.atan2(1)
+x = variable.numerical.atan2(1)
 ```
 
-Другие формы записи: `variable.numerical.atan2` · `action("set_variable_atan2", ...)`.
+Другие формы записи: `variable.atan2` (краткая) · `action("set_variable_atan2", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -4564,10 +4564,10 @@ x = variable.atan2(1)
 **Ближайшее число** - Находит среди указанных чисел ближайшее к заданному числу и присваивает результат к переменной.
 
 ```python
-x = variable.find_nearest_number(1)
+x = variable.numerical.find_nearest_number(1)
 ```
 
-Другие формы записи: `variable.numerical.find_nearest_number` · `action("set_variable_find_nearest_number", ...)`.
+Другие формы записи: `variable.find_nearest_number` (краткая) · `action("set_variable_find_nearest_number", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -4580,10 +4580,10 @@ x = variable.find_nearest_number(1)
 **Вычитание чисел (-)** - Присваивает к переменной разницу чисел.
 
 ```python
-x = variable.subtract(1, 2)
+x = variable.numerical.subtract(1, 2)
 ```
 
-Другие формы записи: `variable.numerical.subtract` · `action("set_variable_subtract", ...)`.
+Другие формы записи: `variable.subtract` (краткая) · `action("set_variable_subtract", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -4598,10 +4598,10 @@ x = variable.subtract(1, 2)
 - Является обобщением факториала.
 
 ```python
-x = variable.gamma_function(1)
+x = variable.numerical.gamma_function(1)
 ```
 
-Другие формы записи: `variable.numerical.gamma_function` · `action("set_variable_gamma_function", ...)`.
+Другие формы записи: `variable.gamma_function` (краткая) · `action("set_variable_gamma_function", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -4613,10 +4613,10 @@ x = variable.gamma_function(1)
 **Деление чисел (÷)** - Присваивает к переменной частное чисел.
 
 ```python
-x = variable.divide(1, 2)
+x = variable.numerical.divide(1, 2)
 ```
 
-Другие формы записи: `variable.numerical.divide` · `action("set_variable_divide", ...)`.
+Другие формы записи: `variable.divide` (краткая) · `action("set_variable_divide", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -4629,10 +4629,10 @@ x = variable.divide(1, 2)
 **Интерполировать число** - Вычисляет число между двумя числами с определённым коэффициентом и присваивает результат к переменной. При коэффициенте 0 будет возвращено первое число, при 1 - второе, при 0.5 - среднее значение.
 
 ```python
-x = variable.lerp_number(1)
+x = variable.numerical.lerp_number(1)
 ```
 
-Другие формы записи: `variable.numerical.lerp_number` · `action("set_variable_lerp_number", ...)`.
+Другие формы записи: `variable.lerp_number` (краткая) · `action("set_variable_lerp_number", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -4647,10 +4647,10 @@ x = variable.lerp_number(1)
 **Корень числа (√)** - Присваивает к переменной значение корня с выбранным подкоренным числом и показателем.
 
 ```python
-x = variable.root(1)
+x = variable.numerical.root(1)
 ```
 
-Другие формы записи: `variable.numerical.root` · `action("set_variable_root", ...)`.
+Другие формы записи: `variable.root` (краткая) · `action("set_variable_root", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -4663,10 +4663,10 @@ x = variable.root(1)
 **Косинус числа** - Возвращает косинус от числа.
 
 ```python
-x = variable.cosine(1)
+x = variable.numerical.cosine(1)
 ```
 
-Другие формы записи: `variable.numerical.cosine` · `action("set_variable_cosine", ...)`.
+Другие формы записи: `variable.cosine` (краткая) · `action("set_variable_cosine", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -4680,10 +4680,10 @@ x = variable.cosine(1)
 **Котангенс числа** - Возвращает котангенс от числа.
 
 ```python
-x = variable.cotangent(1)
+x = variable.numerical.cotangent(1)
 ```
 
-Другие формы записи: `variable.numerical.cotangent` · `action("set_variable_cotangent", ...)`.
+Другие формы записи: `variable.cotangent` (краткая) · `action("set_variable_cotangent", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -4697,10 +4697,10 @@ x = variable.cotangent(1)
 **Логарифм числа (log)** - Присваивает к переменной значение логарифма с выбранным аргументом и основанием.
 
 ```python
-x = variable.log(1)
+x = variable.numerical.log(1)
 ```
 
-Другие формы записи: `variable.numerical.log` · `action("set_variable_log", ...)`.
+Другие формы записи: `variable.log` (краткая) · `action("set_variable_log", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -4713,10 +4713,10 @@ x = variable.log(1)
 **Максимальное значение** - Присваивает к переменной наибольшее из указанных чисел.
 
 ```python
-x = variable.max(1, 2)
+x = variable.numerical.max(1, 2)
 ```
 
-Другие формы записи: `variable.numerical.max` · `action("set_variable_max", ...)`.
+Другие формы записи: `variable.max` (краткая) · `action("set_variable_max", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -4728,10 +4728,10 @@ x = variable.max(1, 2)
 **Математическое ожидание** - Вычисляет математическое ожидание, то есть средневзвешенное значение всех возможных исходов случайной величины, и присваивает результат к переменной. Вычисляется как Σ nᵢ * pᵢ, где n - исход, p - его вероятность.
 
 ```python
-x = variable.mathematical_expectation(1, 2)
+x = variable.numerical.mathematical_expectation(1, 2)
 ```
 
-Другие формы записи: `variable.numerical.mathematical_expectation` · `action("set_variable_mathematical_expectation", ...)`.
+Другие формы записи: `variable.mathematical_expectation` (краткая) · `action("set_variable_mathematical_expectation", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -4744,10 +4744,10 @@ x = variable.mathematical_expectation(1, 2)
 **Медианное значение** - Присваивает к переменной медианное (серединное) значение чисел.
 
 ```python
-x = variable.median(1, 2)
+x = variable.numerical.median(1, 2)
 ```
 
-Другие формы записи: `variable.numerical.median` · `action("set_variable_median", ...)`.
+Другие формы записи: `variable.median` (краткая) · `action("set_variable_median", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -4759,10 +4759,10 @@ x = variable.median(1, 2)
 **Минимальное значение** - Присваивает к переменной наименьшее из указанных чисел.
 
 ```python
-x = variable.min(1, 2)
+x = variable.numerical.min(1, 2)
 ```
 
-Другие формы записи: `variable.numerical.min` · `action("set_variable_min", ...)`.
+Другие формы записи: `variable.min` (краткая) · `action("set_variable_min", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -4774,10 +4774,10 @@ x = variable.min(1, 2)
 **Модуль числа** - Присваивает к переменной значение модуля выбранного числа.
 
 ```python
-x = variable.absolute(1)
+x = variable.numerical.absolute(1)
 ```
 
-Другие формы записи: `variable.numerical.absolute` · `action("set_variable_absolute", ...)`.
+Другие формы записи: `variable.absolute` (краткая) · `action("set_variable_absolute", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -4789,10 +4789,10 @@ x = variable.absolute(1)
 **Нормально распределённое случайное число** - Выдаёт случайное число, близкое к среднему значению μ, со стандартным отклонением σ с шансом, заданным графиком нормального распределения.
 
 ```python
-x = variable.gaussian_distribution(1)
+x = variable.numerical.gaussian_distribution(1)
 ```
 
-Другие формы записи: `variable.numerical.gaussian_distribution` · `action("set_variable_gaussian_distribution", ...)`.
+Другие формы записи: `variable.gaussian_distribution` (краткая) · `action("set_variable_gaussian_distribution", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -4806,10 +4806,10 @@ x = variable.gaussian_distribution(1)
 **Обернуть число** - Проверяет, находится ли число между двумя границами, и если нет, оборачивает его вокруг этой границы.
 
 ```python
-x = variable.warp(1)
+x = variable.numerical.warp(1)
 ```
 
-Другие формы записи: `variable.numerical.warp` · `action("set_variable_warp", ...)`.
+Другие формы записи: `variable.warp` (краткая) · `action("set_variable_warp", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -4823,10 +4823,10 @@ x = variable.warp(1)
 **Ограничить число** - Проверяет, находится ли число между минимальным и максимальным значением, и если нет, устанавливает его на ближайшее.
 
 ```python
-x = variable.clamp(1)
+x = variable.numerical.clamp(1)
 ```
 
-Другие формы записи: `variable.numerical.clamp` · `action("set_variable_clamp", ...)`.
+Другие формы записи: `variable.clamp` (краткая) · `action("set_variable_clamp", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -4840,10 +4840,10 @@ x = variable.clamp(1)
 **Округлить число** - Присваивает к переменной округлённое выбранным способом число.
 
 ```python
-x = variable.round(1)
+x = variable.numerical.round(1)
 ```
 
-Другие формы записи: `variable.numerical.round` · `action("set_variable_round", ...)`.
+Другие формы записи: `variable.round` (краткая) · `action("set_variable_round", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -4857,10 +4857,10 @@ x = variable.round(1)
 **Остаток от деления (%)** - Присваивает к переменной остаток от деления двух чисел.
 
 ```python
-x = variable.remainder(1)
+x = variable.numerical.remainder(1)
 ```
 
-Другие формы записи: `variable.numerical.remainder` · `action("set_variable_remainder", ...)`.
+Другие формы записи: `variable.remainder` (краткая) · `action("set_variable_remainder", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -4874,10 +4874,10 @@ x = variable.remainder(1)
 **Отнимание (-=)** - Отнимает от переменной выбранное число.
 
 ```python
-x = variable.decrement(1)
+x = variable.numerical.decrement(1)
 ```
 
-Другие формы записи: `variable.numerical.decrement` · `action("set_variable_decrement", ...)`.
+Другие формы записи: `variable.decrement` (краткая) · `action("set_variable_decrement", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -4889,10 +4889,10 @@ x = variable.decrement(1)
 **Перевести число в другой диапазон** - Переводит число из одного диапазона в другой с сохранением пропорции и присваивает результат к переменной.
 
 ```python
-x = variable.map_range(1)
+x = variable.numerical.map_range(1)
 ```
 
-Другие формы записи: `variable.numerical.map_range` · `action("set_variable_map_range", ...)`.
+Другие формы записи: `variable.map_range` (краткая) · `action("set_variable_map_range", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -4908,10 +4908,10 @@ x = variable.map_range(1)
 **Побитовая операция над числами** - Присваивает к переменной результат побитовой операции над числами.
 
 ```python
-x = variable.bitwise_operation(1)
+x = variable.numerical.bitwise_operation(1)
 ```
 
-Другие формы записи: `variable.numerical.bitwise_operation` · `action("set_variable_bitwise_operation", ...)`.
+Другие формы записи: `variable.bitwise_operation` (краткая) · `action("set_variable_bitwise_operation", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -4925,10 +4925,10 @@ x = variable.bitwise_operation(1)
 **Преобразовать текст в число** - Преобразует текст в число и присваивает результат к переменной. Если указано основание системы счисления, отличное от 10, текст считается целым числом в этой системе и переводится в десятичную.
 
 ```python
-x = variable.convert_text_to_number("Привет")
+x = variable.numerical.convert_text_to_number("Привет")
 ```
 
-Другие формы записи: `variable.numerical.convert_text_to_number` · `action("set_variable_convert_text_to_number", ...)`.
+Другие формы записи: `variable.convert_text_to_number` (краткая) · `action("set_variable_convert_text_to_number", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -4941,10 +4941,10 @@ x = variable.convert_text_to_number("Привет")
 **Прибавление (+=)** - Прибавляет к переменной выбранное число.
 
 ```python
-x = variable.increment(1)
+x = variable.numerical.increment(1)
 ```
 
-Другие формы записи: `variable.numerical.increment` · `action("set_variable_increment", ...)`.
+Другие формы записи: `variable.increment` (краткая) · `action("set_variable_increment", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -4956,10 +4956,10 @@ x = variable.increment(1)
 **Синус числа** - Возвращает синус от числа.
 
 ```python
-x = variable.sine(1)
+x = variable.numerical.sine(1)
 ```
 
-Другие формы записи: `variable.numerical.sine` · `action("set_variable_sine", ...)`.
+Другие формы записи: `variable.sine` (краткая) · `action("set_variable_sine", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -4973,10 +4973,10 @@ x = variable.sine(1)
 **Сложение чисел (+)** - Присваивает к переменной сумму чисел.
 
 ```python
-x = variable.add(1, 2)
+x = variable.numerical.add(1, 2)
 ```
 
-Другие формы записи: `variable.numerical.add` · `action("set_variable_add", ...)`.
+Другие формы записи: `variable.add` (краткая) · `action("set_variable_add", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -4988,10 +4988,10 @@ x = variable.add(1, 2)
 **Случайное число** - Присваивает к переменной случайное целое или дробное число в указанном диапазоне.
 
 ```python
-x = variable.random_number(1)
+x = variable.numerical.random_number(1)
 ```
 
-Другие формы записи: `variable.numerical.random_number` · `action("set_variable_random_number", ...)`.
+Другие формы записи: `variable.random_number` (краткая) · `action("set_variable_random_number", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -5005,10 +5005,10 @@ x = variable.random_number(1)
 **Среднее значение** - Присваивает к переменной среднее значение чисел.
 
 ```python
-x = variable.average(1, 2)
+x = variable.numerical.average(1, 2)
 ```
 
-Другие формы записи: `variable.numerical.average` · `action("set_variable_average", ...)`.
+Другие формы записи: `variable.average` (краткая) · `action("set_variable_average", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -5021,10 +5021,10 @@ x = variable.average(1, 2)
 **Степень числа (^)** - Присваивает к переменной значение степени с выбранным основанием и показателем.
 
 ```python
-x = variable.pow(1)
+x = variable.numerical.pow(1)
 ```
 
-Другие формы записи: `variable.numerical.pow` · `action("set_variable_pow", ...)`.
+Другие формы записи: `variable.pow` (краткая) · `action("set_variable_pow", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -5037,10 +5037,10 @@ x = variable.pow(1)
 **Тангенс числа** - Возвращает тангенс от числа.
 
 ```python
-x = variable.tangent(1)
+x = variable.numerical.tangent(1)
 ```
 
-Другие формы записи: `variable.numerical.tangent` · `action("set_variable_tangent", ...)`.
+Другие формы записи: `variable.tangent` (краткая) · `action("set_variable_tangent", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -5054,10 +5054,10 @@ x = variable.tangent(1)
 **Умножение чисел (×)** - Присваивает к переменной произведение чисел.
 
 ```python
-x = variable.multiply(1, 2)
+x = variable.numerical.multiply(1, 2)
 ```
 
-Другие формы записи: `variable.numerical.multiply` · `action("set_variable_multiply", ...)`.
+Другие формы записи: `variable.multiply` (краткая) · `action("set_variable_multiply", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -5069,10 +5069,10 @@ x = variable.multiply(1, 2)
 **Шум Вороного** - Присваивает к переменной значение шума Вороного в определённом местоположении. Возвращает число от 0 до 1 или от -1 до 1 в зависимости от параметра "Диапазон значений".
 
 ```python
-x = variable.voronoi_noise_3d(location(0, 64, 0))
+x = variable.numerical.voronoi_noise_3d(location(0, 64, 0))
 ```
 
-Другие формы записи: `variable.numerical.voronoi_noise_3d` · `action("set_variable_voronoi_noise_3d", ...)`.
+Другие формы записи: `variable.voronoi_noise_3d` (краткая) · `action("set_variable_voronoi_noise_3d", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -5089,10 +5089,10 @@ x = variable.voronoi_noise_3d(location(0, 64, 0))
 **Шум Перлина** - Присваивает к переменной значение шума Перлина в указанном местоположении. Диапазон результата зависит от параметра "Диапазон значений".
 
 ```python
-x = variable.perlin_noise_3d(location(0, 64, 0))
+x = variable.numerical.perlin_noise_3d(location(0, 64, 0))
 ```
 
-Другие формы записи: `variable.numerical.perlin_noise_3d` · `action("set_variable_perlin_noise_3d", ...)`.
+Другие формы записи: `variable.perlin_noise_3d` (краткая) · `action("set_variable_perlin_noise_3d", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -5111,10 +5111,10 @@ x = variable.perlin_noise_3d(location(0, 64, 0))
 **Шум Симплекс** - Присваивает к переменной значение шума Симплекс в определённом местоположении. Возвращает число от -1 до 1 или от 0 до 1 в зависимости от параметра "Диапазон значений".
 
 ```python
-x = variable.simplex_noise_3d(location(0, 64, 0))
+x = variable.numerical.simplex_noise_3d(location(0, 64, 0))
 ```
 
-Другие формы записи: `variable.numerical.simplex_noise_3d` · `action("set_variable_simplex_noise_3d", ...)`.
+Другие формы записи: `variable.simplex_noise_3d` (краткая) · `action("set_variable_simplex_noise_3d", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -5135,10 +5135,10 @@ x = variable.simplex_noise_3d(location(0, 64, 0))
 **Добавить хранимое зачарование предмету** - Добавляет хранимое зачарование предмету и присваивает результат к переменной.
 
 ```python
-x = variable.add_item_stored_enchantment(item("stone"))
+x = variable.other.add_item_stored_enchantment(item("stone"))
 ```
 
-Другие формы записи: `variable.other.add_item_stored_enchantment` · `action("set_variable_add_item_stored_enchantment", ...)`.
+Другие формы записи: `variable.add_item_stored_enchantment` (краткая) · `action("set_variable_add_item_stored_enchantment", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -5152,10 +5152,10 @@ x = variable.add_item_stored_enchantment(item("stone"))
 **Объединить два списка** - Объединяет два указанных списка в один.
 
 ```python
-x = variable.append_list([1, 2])
+x = variable.other.append_list([1, 2])
 ```
 
-Другие формы записи: `variable.other.append_list` · `action("set_variable_append_list", ...)`.
+Другие формы записи: `variable.append_list` (краткая) · `action("set_variable_append_list", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -5168,10 +5168,10 @@ x = variable.append_list([1, 2])
 **Объединить словари** - Объединяет два словаря и присваивает результат к переменной.
 
 ```python
-x = variable.append_map({"a": 1})
+x = variable.other.append_map({"a": 1})
 ```
 
-Другие формы записи: `variable.other.append_map` · `action("set_variable_append_map", ...)`.
+Другие формы записи: `variable.append_map` (краткая) · `action("set_variable_append_map", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -5184,10 +5184,10 @@ x = variable.append_map({"a": 1})
 **Очистить словарь** - Очищает словарь.
 
 ```python
-x = variable.clear_map()
+x = variable.other.clear_map()
 ```
 
-Другие формы записи: `variable.other.clear_map` · `action("set_variable_clear_map", ...)`.
+Другие формы записи: `variable.clear_map` (краткая) · `action("set_variable_clear_map", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -5200,10 +5200,10 @@ x = variable.clear_map()
 - Работает с: Блоками-сущностями (сундуки, таблички, бочки и т.д.)
 
 ```python
-x = variable.get_tile_block_nbt(location(0, 64, 0))
+x = variable.block.get_tile_block_nbt(location(0, 64, 0))
 ```
 
-Другие формы записи: `variable.block.get_tile_block_nbt` · `action("set_variable_get_tile_block_nbt", ...)`.
+Другие формы записи: `variable.get_tile_block_nbt` (краткая) · `action("set_variable_get_tile_block_nbt", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -5217,10 +5217,10 @@ x = variable.get_tile_block_nbt(location(0, 64, 0))
 **Получить данные модели предмета** - Получает данные модели предмета (CustomModelData) и присваивает результат к переменной. Если данных нет, присваивается 0.
 
 ```python
-x = variable.get_item_custom_model_data(item("stone"))
+x = variable.other.get_item_custom_model_data(item("stone"))
 ```
 
-Другие формы записи: `variable.other.get_item_custom_model_data` · `action("set_variable_get_item_custom_model_data", ...)`.
+Другие формы записи: `variable.get_item_custom_model_data` (краткая) · `action("set_variable_get_item_custom_model_data", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -5232,10 +5232,10 @@ x = variable.get_item_custom_model_data(item("stone"))
 **Получить значение словаря по индексу** - Получает значение по индексу и присваивает результат к переменной.
 
 ```python
-x = variable.get_map_value_by_index({"a": 1})
+x = variable.other.get_map_value_by_index({"a": 1})
 ```
 
-Другие формы записи: `variable.other.get_map_value_by_index` · `action("set_variable_get_map_value_by_index", ...)`.
+Другие формы записи: `variable.get_map_value_by_index` (краткая) · `action("set_variable_get_map_value_by_index", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -5251,10 +5251,10 @@ x = variable.get_map_value_by_index({"a": 1})
 - Работает с: Блоками-сущностями (сундуки, таблички, бочки и т.д.)
 
 ```python
-x = variable.get_tile_block_custom_tag(location(0, 64, 0))
+x = variable.block.get_tile_block_custom_tag(location(0, 64, 0))
 ```
 
-Другие формы записи: `variable.block.get_tile_block_custom_tag` · `action("set_variable_get_tile_block_custom_tag", ...)`.
+Другие формы записи: `variable.get_tile_block_custom_tag` (краткая) · `action("set_variable_get_tile_block_custom_tag", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -5268,10 +5268,10 @@ x = variable.get_tile_block_custom_tag(location(0, 64, 0))
 **Получить ключ словаря по индексу** - Получает ключ по индексу и присваивает результат к переменной.
 
 ```python
-x = variable.get_map_key_by_index({"a": 1})
+x = variable.other.get_map_key_by_index({"a": 1})
 ```
 
-Другие формы записи: `variable.other.get_map_key_by_index` · `action("set_variable_get_map_key_by_index", ...)`.
+Другие формы записи: `variable.get_map_key_by_index` (краткая) · `action("set_variable_get_map_key_by_index", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -5285,10 +5285,10 @@ x = variable.get_map_key_by_index({"a": 1})
 **Получить результат рейкаста** - Запускает луч с заданными параметрами. При столкновении луча с указанными объектами (с сущностью или блоком) можно получить местоположение падения луча, местоположение и сторону блока, UUID сущности и сторону хитбокса. Ширина луча работает только на сущности (увеличивает или уменьшает хитбоксы существ).
 
 ```python
-variable_for_hit_location, variable_for_hit_block_location, variable_for_hit_block_face, variable_for_hit_entity_uuid = variable.ray_trace_result(location(0, 64, 0))
+variable_for_hit_location, variable_for_hit_block_location, variable_for_hit_block_face, variable_for_hit_entity_uuid = variable.other.ray_trace_result(location(0, 64, 0))
 ```
 
-Другие формы записи: `variable.other.ray_trace_result` · `action("set_variable_ray_trace_result", ...)`.
+Другие формы записи: `variable.ray_trace_result` (краткая) · `action("set_variable_ray_trace_result", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -5310,10 +5310,10 @@ variable_for_hit_location, variable_for_hit_block_location, variable_for_hit_blo
 **Получить хранимые зачарования предмета** - Получает хранимые зачарования предмета и присваивает результат к переменной.
 
 ```python
-x = variable.get_item_stored_enchantments(item("stone"))
+x = variable.other.get_item_stored_enchantments(item("stone"))
 ```
 
-Другие формы записи: `variable.other.get_item_stored_enchantments` · `action("set_variable_get_item_stored_enchantments", ...)`.
+Другие формы записи: `variable.get_item_stored_enchantments` (краткая) · `action("set_variable_get_item_stored_enchantments", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -5325,10 +5325,10 @@ x = variable.get_item_stored_enchantments(item("stone"))
 **Удалить данные модели предмета** - Удаляет данные модели предмета (CustomModelData) и присваивает результат к переменной.
 
 ```python
-x = variable.remove_item_custom_model_data(item("stone"))
+x = variable.other.remove_item_custom_model_data(item("stone"))
 ```
 
-Другие формы записи: `variable.other.remove_item_custom_model_data` · `action("set_variable_remove_item_custom_model_data", ...)`.
+Другие формы записи: `variable.remove_item_custom_model_data` (краткая) · `action("set_variable_remove_item_custom_model_data", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -5340,10 +5340,10 @@ x = variable.remove_item_custom_model_data(item("stone"))
 **Удалить хранимое зачарование предмета** - Удаляет указанное хранимое зачарование предмета и присваивает результат к переменной.
 
 ```python
-x = variable.remove_item_stored_enchantment(item("stone"))
+x = variable.other.remove_item_stored_enchantment(item("stone"))
 ```
 
-Другие формы записи: `variable.other.remove_item_stored_enchantment` · `action("set_variable_remove_item_stored_enchantment", ...)`.
+Другие формы записи: `variable.remove_item_stored_enchantment` (краткая) · `action("set_variable_remove_item_stored_enchantment", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -5356,10 +5356,10 @@ x = variable.remove_item_stored_enchantment(item("stone"))
 **Установить данные модели предмета** - Устанавливает данные модели предмета (CustomModelData) и присваивает результат к переменной.
 
 ```python
-x = variable.set_item_custom_model_data(item("stone"))
+x = variable.other.set_item_custom_model_data(item("stone"))
 ```
 
-Другие формы записи: `variable.other.set_item_custom_model_data` · `action("set_variable_set_item_custom_model_data", ...)`.
+Другие формы записи: `variable.set_item_custom_model_data` (краткая) · `action("set_variable_set_item_custom_model_data", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -5378,10 +5378,10 @@ x = variable.set_item_custom_model_data(item("stone"))
 - Возвращает пустой текст, если используется случайный сид.
 
 ```python
-x = variable.get_sound_variation(sound("minecraft:entity.experience_orb.pickup"))
+x = variable.misc.get_sound_variation(sound("minecraft:entity.experience_orb.pickup"))
 ```
 
-Другие формы записи: `variable.misc.get_sound_variation` · `action("set_variable_get_sound_variation", ...)`.
+Другие формы записи: `variable.get_sound_variation` (краткая) · `action("set_variable_get_sound_variation", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -5393,10 +5393,10 @@ x = variable.get_sound_variation(sound("minecraft:entity.experience_orb.pickup")
 **Получить высоту звука** - Присваивает к переменной значение высоты звука.
 
 ```python
-x = variable.get_sound_pitch(sound("minecraft:entity.experience_orb.pickup"))
+x = variable.misc.get_sound_pitch(sound("minecraft:entity.experience_orb.pickup"))
 ```
 
-Другие формы записи: `variable.misc.get_sound_pitch` · `action("set_variable_get_sound_pitch", ...)`.
+Другие формы записи: `variable.get_sound_pitch` (краткая) · `action("set_variable_get_sound_pitch", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -5408,10 +5408,10 @@ x = variable.get_sound_pitch(sound("minecraft:entity.experience_orb.pickup"))
 **Получить громкость звука** - Присваивает к переменной значение громкости звука.
 
 ```python
-x = variable.get_sound_volume_action(sound("minecraft:entity.experience_orb.pickup"))
+x = variable.misc.get_sound_volume_action(sound("minecraft:entity.experience_orb.pickup"))
 ```
 
-Другие формы записи: `variable.misc.get_sound_volume_action` · `action("set_variable_get_sound_volume_action", ...)`.
+Другие формы записи: `variable.get_sound_volume_action` (краткая) · `action("set_variable_get_sound_volume_action", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -5423,10 +5423,10 @@ x = variable.get_sound_volume_action(sound("minecraft:entity.experience_orb.pick
 **Получить длительность зелья** - Присваивает к переменной значение длительности зелья.
 
 ```python
-x = variable.get_potion_effect_duration(potion("minecraft:speed", duration=100))
+x = variable.misc.get_potion_effect_duration(potion("minecraft:speed", duration=100))
 ```
 
-Другие формы записи: `variable.misc.get_potion_effect_duration` · `action("set_variable_get_potion_effect_duration", ...)`.
+Другие формы записи: `variable.get_potion_effect_duration` (краткая) · `action("set_variable_get_potion_effect_duration", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -5438,10 +5438,10 @@ x = variable.get_potion_effect_duration(potion("minecraft:speed", duration=100))
 **Получить звук блока** - Получает звук указанного блока и присваивает его к переменной.
 
 ```python
-x = variable.get_block_sound(block("minecraft:stone"))
+x = variable.misc.get_block_sound(block("minecraft:stone"))
 ```
 
-Другие формы записи: `variable.misc.get_block_sound` · `action("set_variable_get_block_sound", ...)`.
+Другие формы записи: `variable.get_block_sound` (краткая) · `action("set_variable_get_block_sound", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -5454,10 +5454,10 @@ x = variable.get_block_sound(block("minecraft:stone"))
 **Получить источник звука** - Получает источник звука и присваивает результат к переменной.
 
 ```python
-x = variable.get_sound_source(sound("minecraft:entity.experience_orb.pickup"))
+x = variable.misc.get_sound_source(sound("minecraft:entity.experience_orb.pickup"))
 ```
 
-Другие формы записи: `variable.misc.get_sound_source` · `action("set_variable_get_sound_source", ...)`.
+Другие формы записи: `variable.get_sound_source` (краткая) · `action("set_variable_get_sound_source", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -5469,10 +5469,10 @@ x = variable.get_sound_source(sound("minecraft:entity.experience_orb.pickup"))
 **Получить код из шаблона** - Присваивает к переменной код из шаблона.
 
 ```python
-x = variable.get_template_code(item("stone"))
+x = variable.misc.get_template_code(item("stone"))
 ```
 
-Другие формы записи: `variable.misc.get_template_code` · `action("set_variable_get_template_code", ...)`.
+Другие формы записи: `variable.get_template_code` (краткая) · `action("set_variable_get_template_code", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -5485,10 +5485,10 @@ x = variable.get_template_code(item("stone"))
 **Получить текст из диалогового окна** - Получает текст, введённый игроком в поле с указанным ID, и присваивает результат к переменной. Для переключателя возвращает true или false, для выбора варианта - ID выбранного варианта.
 
 ```python
-x = variable.get_dialog_text("Привет")
+x = variable.misc.get_dialog_text("Привет")
 ```
 
-Другие формы записи: `variable.misc.get_dialog_text` · `action("set_variable_get_dialog_text", ...)`.
+Другие формы записи: `variable.get_dialog_text` (краткая) · `action("set_variable_get_dialog_text", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -5500,10 +5500,10 @@ x = variable.get_dialog_text("Привет")
 **Получить тип звука** - Присваивает к переменной значение типа звука.
 
 ```python
-x = variable.get_sound_type(sound("minecraft:entity.experience_orb.pickup"))
+x = variable.misc.get_sound_type(sound("minecraft:entity.experience_orb.pickup"))
 ```
 
-Другие формы записи: `variable.misc.get_sound_type` · `action("set_variable_get_sound_type", ...)`.
+Другие формы записи: `variable.get_sound_type` (краткая) · `action("set_variable_get_sound_type", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -5515,10 +5515,10 @@ x = variable.get_sound_type(sound("minecraft:entity.experience_orb.pickup"))
 **Получить тип зелья** - Присваивает к переменной значение типа зелья.
 
 ```python
-x = variable.get_potion_effect_type(potion("minecraft:speed", duration=100))
+x = variable.misc.get_potion_effect_type(potion("minecraft:speed", duration=100))
 ```
 
-Другие формы записи: `variable.misc.get_potion_effect_type` · `action("set_variable_get_potion_effect_type", ...)`.
+Другие формы записи: `variable.get_potion_effect_type` (краткая) · `action("set_variable_get_potion_effect_type", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -5530,10 +5530,10 @@ x = variable.get_potion_effect_type(potion("minecraft:speed", duration=100))
 **Получить типы сущностей по Minecraft-тегу** - Получает список типов сущностей с указанным Minecraft-тегом (например, "aquatic") и присваивает результат к переменной.
 
 ```python
-x = variable.get_entity_types_by_tag("Привет")
+x = variable.misc.get_entity_types_by_tag("Привет")
 ```
 
-Другие формы записи: `variable.misc.get_entity_types_by_tag` · `action("set_variable_get_entity_types_by_tag", ...)`.
+Другие формы записи: `variable.get_entity_types_by_tag` (краткая) · `action("set_variable_get_entity_types_by_tag", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -5546,10 +5546,10 @@ x = variable.get_entity_types_by_tag("Привет")
 **Получить усиление зелья** - Присваивает к переменной значение силы зелья.
 
 ```python
-x = variable.get_potion_effect_amplifier(potion("minecraft:speed", duration=100))
+x = variable.misc.get_potion_effect_amplifier(potion("minecraft:speed", duration=100))
 ```
 
-Другие формы записи: `variable.misc.get_potion_effect_amplifier` · `action("set_variable_get_potion_effect_amplifier", ...)`.
+Другие формы записи: `variable.get_potion_effect_amplifier` (краткая) · `action("set_variable_get_potion_effect_amplifier", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -5561,10 +5561,10 @@ x = variable.get_potion_effect_amplifier(potion("minecraft:speed", duration=100)
 **Получить цветовые каналы** - Получает числовые значения RGB/HSB/HSL цвета в виде списка.
 
 ```python
-x = variable.get_color_channels("Привет")
+x = variable.misc.get_color_channels("Привет")
 ```
 
-Другие формы записи: `variable.misc.get_color_channels` · `action("set_variable_get_color_channels", ...)`.
+Другие формы записи: `variable.get_color_channels` (краткая) · `action("set_variable_get_color_channels", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -5577,10 +5577,10 @@ x = variable.get_color_channels("Привет")
 **Получить число из диалогового окна** - Присваивает к переменной число, выбранное игроком на ползунке с указанным ID.
 
 ```python
-x = variable.get_dialog_number("Привет")
+x = variable.misc.get_dialog_number("Привет")
 ```
 
-Другие формы записи: `variable.misc.get_dialog_number` · `action("set_variable_get_dialog_number", ...)`.
+Другие формы записи: `variable.get_dialog_number` (краткая) · `action("set_variable_get_dialog_number", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -5592,10 +5592,10 @@ x = variable.get_dialog_number("Привет")
 **Создать HSB-цвет** - Создаёт HEX-цвет на основе оттенка, насыщенности и яркости.
 
 ```python
-x = variable.to_hsb(1)
+x = variable.misc.to_hsb(1)
 ```
 
-Другие формы записи: `variable.misc.to_hsb` · `action("set_variable_to_hsb", ...)`.
+Другие формы записи: `variable.to_hsb` (краткая) · `action("set_variable_to_hsb", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -5609,10 +5609,10 @@ x = variable.to_hsb(1)
 **Создать HSL-цвет** - Создаёт HEX-цвет на основе оттенка, насыщенности и светлоты.
 
 ```python
-x = variable.to_hsl(1)
+x = variable.misc.to_hsl(1)
 ```
 
-Другие формы записи: `variable.misc.to_hsl` · `action("set_variable_to_hsl", ...)`.
+Другие формы записи: `variable.to_hsl` (краткая) · `action("set_variable_to_hsl", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -5626,10 +5626,10 @@ x = variable.to_hsl(1)
 **Создать RGB-цвет** - Создаёт HEX-цвет в зависимости от красного, зелёного и синего каналов.
 
 ```python
-x = variable.to_rgb(1)
+x = variable.misc.to_rgb(1)
 ```
 
-Другие формы записи: `variable.misc.to_rgb` · `action("set_variable_to_rgb", ...)`.
+Другие формы записи: `variable.to_rgb` (краткая) · `action("set_variable_to_rgb", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -5646,10 +5646,10 @@ x = variable.to_rgb(1)
 - Можно указать как текстовую вариацию, так и числовой сид.
 
 ```python
-x = variable.set_sound_variation(sound("minecraft:entity.experience_orb.pickup"))
+x = variable.misc.set_sound_variation(sound("minecraft:entity.experience_orb.pickup"))
 ```
 
-Другие формы записи: `variable.misc.set_sound_variation` · `action("set_variable_set_sound_variation", ...)`.
+Другие формы записи: `variable.set_sound_variation` (краткая) · `action("set_variable_set_sound_variation", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -5662,10 +5662,10 @@ x = variable.set_sound_variation(sound("minecraft:entity.experience_orb.pickup")
 **Установить высоту звука** - Устанавливает высоту звука (от 0.5 до 2) и присваивает результат к переменной.
 
 ```python
-x = variable.set_sound_pitch(sound("minecraft:entity.experience_orb.pickup"))
+x = variable.misc.set_sound_pitch(sound("minecraft:entity.experience_orb.pickup"))
 ```
 
-Другие формы записи: `variable.misc.set_sound_pitch` · `action("set_variable_set_sound_pitch", ...)`.
+Другие формы записи: `variable.set_sound_pitch` (краткая) · `action("set_variable_set_sound_pitch", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -5678,10 +5678,10 @@ x = variable.set_sound_pitch(sound("minecraft:entity.experience_orb.pickup"))
 **Установить громкость звука** - Устанавливает громкость звука (не меньше 0) и присваивает результат к переменной.
 
 ```python
-x = variable.set_sound_volume_action(sound("minecraft:entity.experience_orb.pickup"))
+x = variable.misc.set_sound_volume_action(sound("minecraft:entity.experience_orb.pickup"))
 ```
 
-Другие формы записи: `variable.misc.set_sound_volume_action` · `action("set_variable_set_sound_volume_action", ...)`.
+Другие формы записи: `variable.set_sound_volume_action` (краткая) · `action("set_variable_set_sound_volume_action", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -5694,10 +5694,10 @@ x = variable.set_sound_volume_action(sound("minecraft:entity.experience_orb.pick
 **Установить длительность зелья** - Устанавливает зелью длительность эффекта в тиках и присваивает результат к переменной.
 
 ```python
-x = variable.set_potion_effect_duration(potion("minecraft:speed", duration=100))
+x = variable.misc.set_potion_effect_duration(potion("minecraft:speed", duration=100))
 ```
 
-Другие формы записи: `variable.misc.set_potion_effect_duration` · `action("set_variable_set_potion_effect_duration", ...)`.
+Другие формы записи: `variable.set_potion_effect_duration` (краткая) · `action("set_variable_set_potion_effect_duration", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -5710,10 +5710,10 @@ x = variable.set_potion_effect_duration(potion("minecraft:speed", duration=100))
 **Установить источник звука** - Устанавливает источник звука и присваивает результат к переменной.
 
 ```python
-x = variable.set_sound_source(sound("minecraft:entity.experience_orb.pickup"))
+x = variable.misc.set_sound_source(sound("minecraft:entity.experience_orb.pickup"))
 ```
 
-Другие формы записи: `variable.misc.set_sound_source` · `action("set_variable_set_sound_source", ...)`.
+Другие формы записи: `variable.set_sound_source` (краткая) · `action("set_variable_set_sound_source", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -5726,10 +5726,10 @@ x = variable.set_sound_source(sound("minecraft:entity.experience_orb.pickup"))
 **Установить код в шаблон** - Устанавливает код в шаблон и присваивает результат к переменной.
 
 ```python
-x = variable.set_template_code(item("stone"))
+x = variable.misc.set_template_code(item("stone"))
 ```
 
-Другие формы записи: `variable.misc.set_template_code` · `action("set_variable_set_template_code", ...)`.
+Другие формы записи: `variable.set_template_code` (краткая) · `action("set_variable_set_template_code", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -5742,10 +5742,10 @@ x = variable.set_template_code(item("stone"))
 **Установить тип звука** - Устанавливает тип звуку и присваивает результат к переменной.
 
 ```python
-x = variable.set_sound_type(sound("minecraft:entity.experience_orb.pickup"))
+x = variable.misc.set_sound_type(sound("minecraft:entity.experience_orb.pickup"))
 ```
 
-Другие формы записи: `variable.misc.set_sound_type` · `action("set_variable_set_sound_type", ...)`.
+Другие формы записи: `variable.set_sound_type` (краткая) · `action("set_variable_set_sound_type", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -5759,10 +5759,10 @@ x = variable.set_sound_type(sound("minecraft:entity.experience_orb.pickup"))
 **Установить усиление зелья** - Устанавливает силу зелью и присваивает результат к переменной.
 
 ```python
-x = variable.set_potion_effect_amplifier(potion("minecraft:speed", duration=100))
+x = variable.misc.set_potion_effect_amplifier(potion("minecraft:speed", duration=100))
 ```
 
-Другие формы записи: `variable.misc.set_potion_effect_amplifier` · `action("set_variable_set_potion_effect_amplifier", ...)`.
+Другие формы записи: `variable.set_potion_effect_amplifier` (краткая) · `action("set_variable_set_potion_effect_amplifier", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -5775,10 +5775,10 @@ x = variable.set_potion_effect_amplifier(potion("minecraft:speed", duration=100)
 **Установить эффект зелью** - Устанавливает зелью эффект по ID и присваивает результат к переменной.
 
 ```python
-x = variable.set_potion_effect_type(potion("minecraft:speed", duration=100))
+x = variable.misc.set_potion_effect_type(potion("minecraft:speed", duration=100))
 ```
 
-Другие формы записи: `variable.misc.set_potion_effect_type` · `action("set_variable_set_potion_effect_type", ...)`.
+Другие формы записи: `variable.set_potion_effect_type` (краткая) · `action("set_variable_set_potion_effect_type", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -5795,11 +5795,11 @@ x = variable.set_potion_effect_type(potion("minecraft:speed", duration=100))
 - Minecraft-тег можно указать как с префиксом "#minecraft:", так и без него.
 
 ```python
-if variable.block_is_minecraft_tagged(block("minecraft:stone")):
+if variable.conditions.block_is_minecraft_tagged(block("minecraft:stone")):
     player.send_message("Да")
 ```
 
-Другие формы записи: `variable.conditions.block_is_minecraft_tagged` · `action("if_variable_block_is_minecraft_tagged", ...)`.
+Другие формы записи: `variable.block_is_minecraft_tagged` (краткая) · `action("if_variable_block_is_minecraft_tagged", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -5811,11 +5811,11 @@ if variable.block_is_minecraft_tagged(block("minecraft:stone")):
 **Блок равен** - Проверяет, равен ли блок хотя бы одному значению из указанных.
 
 ```python
-if variable.block_equals(block("minecraft:stone")):
+if variable.conditions.block_equals(block("minecraft:stone")):
     player.send_message("Да")
 ```
 
-Другие формы записи: `variable.conditions.block_equals` · `action("if_variable_block_equals", ...)`.
+Другие формы записи: `variable.block_equals` (краткая) · `action("if_variable_block_equals", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -5827,11 +5827,11 @@ if variable.block_equals(block("minecraft:stone")):
 **Блок является твёрдым** - Проверяет, является ли указанный блок твёрдым.
 
 ```python
-if variable.block_is_solid(block("minecraft:stone")):
+if variable.conditions.block_is_solid(block("minecraft:stone")):
     player.send_message("Да")
 ```
 
-Другие формы записи: `variable.conditions.block_is_solid` · `action("if_variable_block_is_solid", ...)`.
+Другие формы записи: `variable.block_is_solid` (краткая) · `action("if_variable_block_is_solid", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -5842,11 +5842,11 @@ if variable.block_is_solid(block("minecraft:stone")):
 **Больше** - Проверяет, больше ли числовая переменная указанного значения.
 
 ```python
-if variable.greater(1):
+if variable.conditions.greater(1):
     player.send_message("Да")
 ```
 
-Другие формы записи: `variable.conditions.greater` · `action("if_variable_greater", ...)`.
+Другие формы записи: `variable.greater` (краткая) · `action("if_variable_greater", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -5858,11 +5858,11 @@ if variable.greater(1):
 **Больше или равна** - Проверяет, больше или равна ли числовая переменная указанного значения.
 
 ```python
-if variable.greater_or_equals(1):
+if variable.conditions.greater_or_equals(1):
     player.send_message("Да")
 ```
 
-Другие формы записи: `variable.conditions.greater_or_equals` · `action("if_variable_greater_or_equals", ...)`.
+Другие формы записи: `variable.greater_or_equals` (краткая) · `action("if_variable_greater_or_equals", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -5874,11 +5874,11 @@ if variable.greater_or_equals(1):
 **В диапазоне** - Проверяет, находится ли переменная в указанном диапазоне.
 
 ```python
-if variable.in_range("Привет"):
+if variable.conditions.in_range("Привет"):
     player.send_message("Да")
 ```
 
-Другие формы записи: `variable.conditions.in_range` · `action("if_variable_in_range", ...)`.
+Другие формы записи: `variable.in_range` (краткая) · `action("if_variable_in_range", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -5891,11 +5891,11 @@ if variable.in_range("Привет"):
 **В диапазоне** - Проверяет, в указанном диапазоне ли числовая переменная указанного значения.
 
 ```python
-if variable.number_in_range(1):
+if variable.conditions.number_in_range(1):
     player.send_message("Да")
 ```
 
-Другие формы записи: `variable.conditions.number_in_range` · `action("if_variable_number_in_range", ...)`.
+Другие формы записи: `variable.number_in_range` (краткая) · `action("if_variable_number_in_range", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -5911,11 +5911,11 @@ if variable.number_in_range(1):
 - Работает с: Пустыми значениями, Предметами, Списками, Словарями, Несуществующими переменными, Текстами
 
 ```python
-if variable.list_is_empty("Привет", "Привет"):
+if variable.conditions.list_is_empty("Привет", "Привет"):
     player.send_message("Да")
 ```
 
-Другие формы записи: `variable.conditions.list_is_empty` · `action("if_variable_list_is_empty", ...)`.
+Другие формы записи: `variable.list_is_empty` (краткая) · `action("if_variable_list_is_empty", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -5927,11 +5927,11 @@ if variable.list_is_empty("Привет", "Привет"):
 **Значение элемента словаря равно** - Проверяет, равно ли значение элемента словаря по ключу хотя бы одному из сравниваемых значений.
 
 ```python
-if variable.map_value_equals({"a": 1}):
+if variable.conditions.map_value_equals({"a": 1}):
     player.send_message("Да")
 ```
 
-Другие формы записи: `variable.conditions.map_value_equals` · `action("if_variable_map_value_equals", ...)`.
+Другие формы записи: `variable.map_value_equals` (краткая) · `action("if_variable_map_value_equals", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -5944,11 +5944,11 @@ if variable.map_value_equals({"a": 1}):
 **Значение элемента списка равно** - Проверяет, равно ли значение элемента списка по индексу хотя бы одному из сравниваемых значений.
 
 ```python
-if variable.list_value_equals([1, 2]):
+if variable.conditions.list_value_equals([1, 2]):
     player.send_message("Да")
 ```
 
-Другие формы записи: `variable.conditions.list_value_equals` · `action("if_variable_list_value_equals", ...)`.
+Другие формы записи: `variable.list_value_equals` (краткая) · `action("if_variable_list_value_equals", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -5961,11 +5961,11 @@ if variable.list_value_equals([1, 2]):
 **Меньше** - Проверяет, меньше ли числовая переменная указанного значения.
 
 ```python
-if variable.less(1):
+if variable.conditions.less(1):
     player.send_message("Да")
 ```
 
-Другие формы записи: `variable.conditions.less` · `action("if_variable_less", ...)`.
+Другие формы записи: `variable.less` (краткая) · `action("if_variable_less", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -5977,11 +5977,11 @@ if variable.less(1):
 **Меньше или равна** - Проверяет, меньше или равна ли числовая переменная указанного значения.
 
 ```python
-if variable.less_or_equals(1):
+if variable.conditions.less_or_equals(1):
     player.send_message("Да")
 ```
 
-Другие формы записи: `variable.conditions.less_or_equals` · `action("if_variable_less_or_equals", ...)`.
+Другие формы записи: `variable.less_or_equals` (краткая) · `action("if_variable_less_or_equals", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -5993,11 +5993,11 @@ if variable.less_or_equals(1):
 **Местоположение в диапазоне** - Проверяет, находится ли местоположение в указанном диапазоне.
 
 ```python
-if variable.location_in_range(location(0, 64, 0)):
+if variable.conditions.location_in_range(location(0, 64, 0)):
     player.send_message("Да")
 ```
 
-Другие формы записи: `variable.conditions.location_in_range` · `action("if_variable_location_in_range", ...)`.
+Другие формы записи: `variable.location_in_range` (краткая) · `action("if_variable_location_in_range", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -6011,11 +6011,11 @@ if variable.location_in_range(location(0, 64, 0)):
 **Не равна** - Проверяет, не равна ли переменная всем сравниваемым значениям.
 
 ```python
-if variable.not_equals("Привет"):
+if variable.conditions.not_equals("Привет"):
     player.send_message("Да")
 ```
 
-Другие формы записи: `variable.conditions.not_equals` · `action("if_variable_not_equals", ...)`.
+Другие формы записи: `variable.not_equals` (краткая) · `action("if_variable_not_equals", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -6028,11 +6028,11 @@ if variable.not_equals("Привет"):
 **Переменная существует** - Проверяет, существует ли выбранная переменная.
 
 ```python
-if variable.exists(x, x):
+if variable.conditions.exists(x, x):
     player.send_message("Да")
 ```
 
-Другие формы записи: `variable.conditions.exists` · `action("if_variable_exists", ...)`.
+Другие формы записи: `variable.exists` (краткая) · `action("if_variable_exists", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -6046,11 +6046,11 @@ if variable.exists(x, x):
 - Minecraft-тег можно указать как с префиксом "#minecraft:", так и без него.
 
 ```python
-if variable.item_is_minecraft_tagged(item("stone")):
+if variable.conditions.item_is_minecraft_tagged(item("stone")):
     player.send_message("Да")
 ```
 
-Другие формы записи: `variable.conditions.item_is_minecraft_tagged` · `action("if_variable_item_is_minecraft_tagged", ...)`.
+Другие формы записи: `variable.item_is_minecraft_tagged` (краткая) · `action("if_variable_item_is_minecraft_tagged", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -6062,11 +6062,11 @@ if variable.item_is_minecraft_tagged(item("stone")):
 **Предмет имеет зачарование** - Проверяет, имеет ли предметная переменная указанное зачарование определённого уровня.
 
 ```python
-if variable.item_has_enchantment(item("stone")):
+if variable.conditions.item_has_enchantment(item("stone")):
     player.send_message("Да")
 ```
 
-Другие формы записи: `variable.conditions.item_has_enchantment` · `action("if_variable_item_has_enchantment", ...)`.
+Другие формы записи: `variable.item_has_enchantment` (краткая) · `action("if_variable_item_has_enchantment", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -6080,11 +6080,11 @@ if variable.item_has_enchantment(item("stone")):
 **Предмет имеет тег** - Проверяет, имеет ли предметная переменная указанный тег с выбранным значением.
 
 ```python
-if variable.item_has_tag(item("stone")):
+if variable.conditions.item_has_tag(item("stone")):
     player.send_message("Да")
 ```
 
-Другие формы записи: `variable.conditions.item_has_tag` · `action("if_variable_item_has_tag", ...)`.
+Другие формы записи: `variable.item_has_tag` (краткая) · `action("if_variable_item_has_tag", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -6098,11 +6098,11 @@ if variable.item_has_tag(item("stone")):
 **Предмет имеет хранимое зачарование** - Проверяет, имеет ли предмет указанное хранимое зачарование указанного уровня.
 
 ```python
-if variable.item_has_stored_enchantment(item("stone")):
+if variable.conditions.item_has_stored_enchantment(item("stone")):
     player.send_message("Да")
 ```
 
-Другие формы записи: `variable.conditions.item_has_stored_enchantment` · `action("if_variable_item_has_stored_enchantment", ...)`.
+Другие формы записи: `variable.item_has_stored_enchantment` (краткая) · `action("if_variable_item_has_stored_enchantment", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -6115,11 +6115,11 @@ if variable.item_has_stored_enchantment(item("stone")):
 **Предмет равен** - Проверяет, равна ли предметная переменная хотя бы одной из указанных.
 
 ```python
-if variable.item_equals(item("stone")):
+if variable.conditions.item_equals(item("stone")):
     player.send_message("Да")
 ```
 
-Другие формы записи: `variable.conditions.item_equals` · `action("if_variable_item_equals", ...)`.
+Другие формы записи: `variable.item_equals` (краткая) · `action("if_variable_item_equals", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -6132,11 +6132,11 @@ if variable.item_equals(item("stone")):
 **Предмет является блоком** - Проверяет, является ли указанный предмет блоком.
 
 ```python
-if variable.item_is_block(item("stone")):
+if variable.conditions.item_is_block(item("stone")):
     player.send_message("Да")
 ```
 
-Другие формы записи: `variable.conditions.item_is_block` · `action("if_variable_item_is_block", ...)`.
+Другие формы записи: `variable.item_is_block` (краткая) · `action("if_variable_item_is_block", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -6147,11 +6147,11 @@ if variable.item_is_block(item("stone")):
 **Равна** - Проверяет, равна ли переменная хотя бы одному из сравниваемых значений.
 
 ```python
-if variable.equals("Привет"):
+if variable.conditions.equals("Привет"):
     player.send_message("Да")
 ```
 
-Другие формы записи: `variable.conditions.equals` · `action("if_variable_equals", ...)`.
+Другие формы записи: `variable.equals` (краткая) · `action("if_variable_equals", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -6164,11 +6164,11 @@ if variable.equals("Привет"):
 **Равны** - Проверяет, равны ли переменные сравниваемым значениям.
 
 ```python
-if variable.multiple_equals("Привет", "Привет"):
+if variable.conditions.multiple_equals("Привет", "Привет"):
     player.send_message("Да")
 ```
 
-Другие формы записи: `variable.conditions.multiple_equals` · `action("if_variable_multiple_equals", ...)`.
+Другие формы записи: `variable.multiple_equals` (краткая) · `action("if_variable_multiple_equals", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -6181,11 +6181,11 @@ if variable.multiple_equals("Привет", "Привет"):
 **Регион пересекается с регионом** - Проверяет, пересекается ли один регион с другим.
 
 ```python
-if variable.range_intersects_range(location(0, 64, 0)):
+if variable.conditions.range_intersects_range(location(0, 64, 0)):
     player.send_message("Да")
 ```
 
-Другие формы записи: `variable.conditions.range_intersects_range` · `action("if_variable_range_intersects_range", ...)`.
+Другие формы записи: `variable.range_intersects_range` (краткая) · `action("if_variable_range_intersects_range", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -6200,11 +6200,11 @@ if variable.range_intersects_range(location(0, 64, 0)):
 **Рядом с местоположением** - Проверяет, находится ли переменная местоположения рядом с указанным местоположением.
 
 ```python
-if variable.location_is_near(location(0, 64, 0)):
+if variable.conditions.location_is_near(location(0, 64, 0)):
     player.send_message("Да")
 ```
 
-Другие формы записи: `variable.conditions.location_is_near` · `action("if_variable_location_is_near", ...)`.
+Другие формы записи: `variable.location_is_near` (краткая) · `action("if_variable_location_is_near", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -6218,11 +6218,11 @@ if variable.location_is_near(location(0, 64, 0)):
 **Словарь имеет ключ** - Проверяет, имеет ли словарь определённый ключ.
 
 ```python
-if variable.map_has_key({"a": 1}):
+if variable.conditions.map_has_key({"a": 1}):
     player.send_message("Да")
 ```
 
-Другие формы записи: `variable.conditions.map_has_key` · `action("if_variable_map_has_key", ...)`.
+Другие формы записи: `variable.map_has_key` (краткая) · `action("if_variable_map_has_key", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -6235,11 +6235,11 @@ if variable.map_has_key({"a": 1}):
 **Список содержит значение** - Проверяет, содержит ли список определённое значение.
 
 ```python
-if variable.list_contains_value([1, 2]):
+if variable.conditions.list_contains_value([1, 2]):
     player.send_message("Да")
 ```
 
-Другие формы записи: `variable.conditions.list_contains_value` · `action("if_variable_list_contains_value", ...)`.
+Другие формы записи: `variable.list_contains_value` (краткая) · `action("if_variable_list_contains_value", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -6252,11 +6252,11 @@ if variable.list_contains_value([1, 2]):
 **Текст заканчивается на** - Проверяет, заканчивается ли текстовая переменная хотя бы на один из указанных текстов.
 
 ```python
-if variable.text_ends_with("Привет"):
+if variable.conditions.text_ends_with("Привет"):
     player.send_message("Да")
 ```
 
-Другие формы записи: `variable.conditions.text_ends_with` · `action("if_variable_text_ends_with", ...)`.
+Другие формы записи: `variable.text_ends_with` (краткая) · `action("if_variable_text_ends_with", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -6269,11 +6269,11 @@ if variable.text_ends_with("Привет"):
 **Текст начинается с** - Проверяет, начинается ли текстовая переменная хотя бы с одного из указанных текстов.
 
 ```python
-if variable.text_starts_with("Привет"):
+if variable.conditions.text_starts_with("Привет"):
     player.send_message("Да")
 ```
 
-Другие формы записи: `variable.conditions.text_starts_with` · `action("if_variable_text_starts_with", ...)`.
+Другие формы записи: `variable.text_starts_with` (краткая) · `action("if_variable_text_starts_with", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -6286,11 +6286,11 @@ if variable.text_starts_with("Привет"):
 **Текст совпадает** - Проверяет, совпадает ли хотя бы одна из текстовых переменных с указанным текстом или регулярным выражением (RegEx).
 
 ```python
-if variable.text_matches("Привет"):
+if variable.conditions.text_matches("Привет"):
     player.send_message("Да")
 ```
 
-Другие формы записи: `variable.conditions.text_matches` · `action("if_variable_text_matches", ...)`.
+Другие формы записи: `variable.text_matches` (краткая) · `action("if_variable_text_matches", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -6304,11 +6304,11 @@ if variable.text_matches("Привет"):
 **Текст содержит** - Проверяет, содержит ли текстовая переменная хотя бы один из указанных текстов.
 
 ```python
-if variable.text_contains("Привет"):
+if variable.conditions.text_contains("Привет"):
     player.send_message("Да")
 ```
 
-Другие формы записи: `variable.conditions.text_contains` · `action("if_variable_text_contains", ...)`.
+Другие формы записи: `variable.text_contains` (краткая) · `action("if_variable_text_contains", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -6321,11 +6321,11 @@ if variable.text_contains("Привет"):
 **Тип переменной равен** - Проверяет, равен ли тип значения переменной указанному.
 
 ```python
-if variable.is_type("Привет", "Привет"):
+if variable.conditions.is_type("Привет", "Привет"):
     player.send_message("Да")
 ```
 
-Другие формы записи: `variable.conditions.is_type` · `action("if_variable_is_type", ...)`.
+Другие формы записи: `variable.is_type` (краткая) · `action("if_variable_is_type", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -6338,11 +6338,11 @@ if variable.is_type("Привет", "Привет"):
 **Ячейка загружена** - Проверяет, загружена ли ячейка этим миром.
 
 ```python
-if variable.cell_loaded(cell("ячейка")):
+if variable.conditions.cell_loaded(cell("ячейка")):
     player.send_message("Да")
 ```
 
-Другие формы записи: `variable.conditions.cell_loaded` · `action("if_variable_cell_loaded", ...)`.
+Другие формы записи: `variable.cell_loaded` (краткая) · `action("if_variable_cell_loaded", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -6356,11 +6356,11 @@ if variable.cell_loaded(cell("ячейка")):
 - Не работает в фильтре выборки по условию.
 
 ```python
-if variable.cell_exists(cell("ячейка")):
+if variable.conditions.cell_exists(cell("ячейка")):
     player.send_message("Да")
 ```
 
-Другие формы записи: `variable.conditions.cell_exists` · `action("if_variable_cell_exists", ...)`.
+Другие формы записи: `variable.cell_exists` (краткая) · `action("if_variable_cell_exists", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|

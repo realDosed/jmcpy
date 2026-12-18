@@ -32,10 +32,10 @@
 - Работает с: Зажжённым динамитом
 
 ```python
-entity.set_primed_tnt_block(block("minecraft:stone"))
+entity.appearance.set_primed_tnt_block(block("minecraft:stone"))
 ```
 
-Другие формы записи: `entity.appearance.set_primed_tnt_block` · `action("entity_set_primed_tnt_block", ...)`.
+Другие формы записи: `entity.set_primed_tnt_block` (краткая) · `action("entity_set_primed_tnt_block", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -46,10 +46,10 @@ entity.set_primed_tnt_block(block("minecraft:stone"))
 **Замаскировать сущность под блок** - Маскирует сущность под блок.
 
 ```python
-entity.disguise_as_block(block("minecraft:stone"))
+entity.appearance.disguise_as_block(block("minecraft:stone"))
 ```
 
-Другие формы записи: `entity.appearance.disguise_as_block` · `action("entity_disguise_as_block", ...)`.
+Другие формы записи: `entity.disguise_as_block` (краткая) · `action("entity_disguise_as_block", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -60,10 +60,10 @@ entity.disguise_as_block(block("minecraft:stone"))
 **Замаскировать сущность под игрока** - Маскирует сущность под игрока.
 
 ```python
-entity.disguise_as_player("Привет")
+entity.appearance.disguise_as_player("Привет")
 ```
 
-Другие формы записи: `entity.appearance.disguise_as_player` · `action("entity_disguise_as_player", ...)`.
+Другие формы записи: `entity.disguise_as_player` (краткая) · `action("entity_disguise_as_player", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -76,10 +76,10 @@ entity.disguise_as_player("Привет")
 **Замаскировать сущность под предмет** - Маскирует сущность под предмет.
 
 ```python
-entity.disguise_as_item(item("stone"))
+entity.appearance.disguise_as_item(item("stone"))
 ```
 
-Другие формы записи: `entity.appearance.disguise_as_item` · `action("entity_disguise_as_item", ...)`.
+Другие формы записи: `entity.disguise_as_item` (краткая) · `action("entity_disguise_as_item", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -90,10 +90,10 @@ entity.disguise_as_item(item("stone"))
 **Замаскировать сущность под сущность** - Замаскировать сущность под сущность.
 
 ```python
-entity.disguise_as_entity(item("stone"))
+entity.appearance.disguise_as_entity(item("stone"))
 ```
 
-Другие формы записи: `entity.appearance.disguise_as_entity` · `action("entity_disguise_as_entity", ...)`.
+Другие формы записи: `entity.disguise_as_entity` (краткая) · `action("entity_disguise_as_entity", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -104,10 +104,10 @@ entity.disguise_as_entity(item("stone"))
 **Замаскировать сущность под сущность из мира** - Маскирует сущность под указанную сущность из мира.
 
 ```python
-entity.mimic_disguise_from_entity("Привет")
+entity.appearance.mimic_disguise_from_entity("Привет")
 ```
 
-Другие формы записи: `entity.appearance.mimic_disguise_from_entity` · `action("entity_mimic_disguise_from_entity", ...)`.
+Другие формы записи: `entity.mimic_disguise_from_entity` (краткая) · `action("entity_mimic_disguise_from_entity", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -120,10 +120,10 @@ entity.mimic_disguise_from_entity("Привет")
 **Отображать огонь** - Отображает огонь на существе.
 
 ```python
-entity.set_visual_fire(enums.visual_fire.NOT_SET)
+entity.appearance.set_visual_fire(enums.visual_fire.NOT_SET)
 ```
 
-Другие формы записи: `entity.appearance.set_visual_fire` · `action("entity_set_visual_fire", ...)`.
+Другие формы записи: `entity.set_visual_fire` (краткая) · `action("entity_set_visual_fire", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -134,10 +134,10 @@ entity.set_visual_fire(enums.visual_fire.NOT_SET)
 **Отобразить анимацию получения урона** - Отображает существу анимацию получения урона с определённым наклоном.
 
 ```python
-entity.play_hurt_animation(1)
+entity.appearance.play_hurt_animation(1)
 ```
 
-Другие формы записи: `entity.appearance.play_hurt_animation` · `action("entity_play_hurt_animation", ...)`.
+Другие формы записи: `entity.play_hurt_animation` (краткая) · `action("entity_play_hurt_animation", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -148,10 +148,10 @@ entity.play_hurt_animation(1)
 **Отобразить анимацию урона** - Отображает анимацию урона существу.
 
 ```python
-entity.play_damage_animation(enums.damage_type.DAMAGE)
+entity.appearance.play_damage_animation(enums.damage_type.DAMAGE)
 ```
 
-Другие формы записи: `entity.appearance.play_damage_animation` · `action("entity_play_damage_animation", ...)`.
+Другие формы записи: `entity.play_damage_animation` (краткая) · `action("entity_play_damage_animation", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -164,20 +164,20 @@ entity.play_damage_animation(enums.damage_type.DAMAGE)
 - Работает с: Манекенами
 
 ```python
-entity.reset_mannequin_description()
+entity.appearance.reset_mannequin_description()
 ```
 
-Другие формы записи: `entity.appearance.reset_mannequin_description` · `action("entity_reset_mannequin_description", ...)`.
+Другие формы записи: `entity.reset_mannequin_description` (краткая) · `action("entity_reset_mannequin_description", ...)`.
 
 #### `entity.swing_hand`
 
 **Проиграть анимацию взмаха руки** - Проигрывает для сущности анимацию взмаха рукой.
 
 ```python
-entity.swing_hand(enums.hand_type.MAIN)
+entity.appearance.swing_hand(enums.hand_type.MAIN)
 ```
 
-Другие формы записи: `entity.appearance.swing_hand` · `action("entity_swing_hand", ...)`.
+Другие формы записи: `entity.swing_hand` (краткая) · `action("entity_swing_hand", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -188,10 +188,10 @@ entity.swing_hand(enums.hand_type.MAIN)
 **Убрать маскировку** - Убирает маскировку с сущности.
 
 ```python
-entity.remove_disguise()
+entity.appearance.remove_disguise()
 ```
 
-Другие формы записи: `entity.appearance.remove_disguise` · `action("entity_remove_disguise", ...)`.
+Другие формы записи: `entity.remove_disguise` (краткая) · `action("entity_remove_disguise", ...)`.
 
 #### `entity.set_mob_aggressive`
 
@@ -200,10 +200,10 @@ entity.remove_disguise()
 - Работает с: Утопленниками, Иллюзорами, Пандами, Пиглинами, Брутальными пиглинами, Разбойниками, Скелетами, Поборниками, Зомби, Зомби-жителями
 
 ```python
-entity.set_mob_aggressive(enums.aggressive.TRUE)
+entity.appearance.set_mob_aggressive(enums.aggressive.TRUE)
 ```
 
-Другие формы записи: `entity.appearance.set_mob_aggressive` · `action("entity_set_mob_aggressive", ...)`.
+Другие формы записи: `entity.set_mob_aggressive` (краткая) · `action("entity_set_mob_aggressive", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -216,10 +216,10 @@ entity.set_mob_aggressive(enums.aggressive.TRUE)
 - Работает с: Лисами
 
 ```python
-entity.set_fox_leaping(enums.leaping.TRUE)
+entity.appearance.set_fox_leaping(enums.leaping.TRUE)
 ```
 
-Другие формы записи: `entity.appearance.set_fox_leaping` · `action("entity_set_fox_leaping", ...)`.
+Другие формы записи: `entity.set_fox_leaping` (краткая) · `action("entity_set_fox_leaping", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -232,10 +232,10 @@ entity.set_fox_leaping(enums.leaping.TRUE)
 - Работает с: Жителями
 
 ```python
-entity.set_villager_biome(enums.biome.DESERT)
+entity.appearance.set_villager_biome(enums.biome.DESERT)
 ```
 
-Другие формы записи: `entity.appearance.set_villager_biome` · `action("entity_set_villager_biome", ...)`.
+Другие формы записи: `entity.set_villager_biome` (краткая) · `action("entity_set_villager_biome", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -248,10 +248,10 @@ entity.set_villager_biome(enums.biome.DESERT)
 - Работает с: Вагонетками
 
 ```python
-entity.set_minecart_block(block("minecraft:stone"))
+entity.appearance.set_minecart_block(block("minecraft:stone"))
 ```
 
-Другие формы записи: `entity.appearance.set_minecart_block` · `action("entity_set_minecart_block", ...)`.
+Другие формы записи: `entity.set_minecart_block` (краткая) · `action("entity_set_minecart_block", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -265,10 +265,10 @@ entity.set_minecart_block(block("minecraft:stone"))
 - Работает с: Эндерменами
 
 ```python
-entity.set_enderman_block(block("minecraft:stone"))
+entity.appearance.set_enderman_block(block("minecraft:stone"))
 ```
 
-Другие формы записи: `entity.appearance.set_enderman_block` · `action("entity_set_enderman_block", ...)`.
+Другие формы записи: `entity.set_enderman_block` (краткая) · `action("entity_set_enderman_block", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -281,10 +281,10 @@ entity.set_enderman_block(block("minecraft:stone"))
 - Работает с: Светящимися спрутами
 
 ```python
-entity.set_glow_squid_dark(1)
+entity.appearance.set_glow_squid_dark(1)
 ```
 
-Другие формы записи: `entity.appearance.set_glow_squid_dark` · `action("entity_set_glow_squid_dark", ...)`.
+Другие формы записи: `entity.set_glow_squid_dark` (краткая) · `action("entity_set_glow_squid_dark", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -297,10 +297,10 @@ entity.set_glow_squid_dark(1)
 - Работает с: Стойками для брони
 
 ```python
-entity.set_armor_stand_parts(enums.arms.ENABLE)
+entity.appearance.set_armor_stand_parts(enums.arms.ENABLE)
 ```
 
-Другие формы записи: `entity.appearance.set_armor_stand_parts` · `action("entity_set_armor_stand_parts", ...)`.
+Другие формы записи: `entity.set_armor_stand_parts` (краткая) · `action("entity_set_armor_stand_parts", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -314,10 +314,10 @@ entity.set_armor_stand_parts(enums.arms.ENABLE)
 - Работает с: Манекенами
 
 ```python
-entity.set_mannequin_skin_model(enums.model.CLASSIC)
+entity.appearance.set_mannequin_skin_model(enums.model.CLASSIC)
 ```
 
-Другие формы записи: `entity.appearance.set_mannequin_skin_model` · `action("entity_set_mannequin_skin_model", ...)`.
+Другие формы записи: `entity.set_mannequin_skin_model` (краткая) · `action("entity_set_mannequin_skin_model", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -330,10 +330,10 @@ entity.set_mannequin_skin_model(enums.model.CLASSIC)
 - Работает с: Манекенами
 
 ```python
-entity.set_mannequin_description("Привет")
+entity.appearance.set_mannequin_description("Привет")
 ```
 
-Другие формы записи: `entity.appearance.set_mannequin_description` · `action("entity_set_mannequin_description", ...)`.
+Другие формы записи: `entity.set_mannequin_description` (краткая) · `action("entity_set_mannequin_description", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -346,10 +346,10 @@ entity.set_mannequin_description("Привет")
 - Работает с: Манекенами
 
 ```python
-entity.set_mannequin_main_hand(enums.hand.RIGHT)
+entity.appearance.set_mannequin_main_hand(enums.hand.RIGHT)
 ```
 
-Другие формы записи: `entity.appearance.set_mannequin_main_hand` · `action("entity_set_mannequin_main_hand", ...)`.
+Другие формы записи: `entity.set_mannequin_main_hand` (краткая) · `action("entity_set_mannequin_main_hand", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -362,10 +362,10 @@ entity.set_mannequin_main_hand(enums.hand.RIGHT)
 - Работает с: Стойками для брони
 
 ```python
-entity.set_armor_stand_pose(1)
+entity.appearance.set_armor_stand_pose(1)
 ```
 
-Другие формы записи: `entity.appearance.set_armor_stand_pose` · `action("entity_set_armor_stand_pose", ...)`.
+Другие формы записи: `entity.set_armor_stand_pose` (краткая) · `action("entity_set_armor_stand_pose", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -379,10 +379,10 @@ entity.set_armor_stand_pose(1)
 **Установить позу сущности** - Устанавливает определённую позу существу.
 
 ```python
-entity.set_pose(enums.pose.STANDING)
+entity.appearance.set_pose(enums.pose.STANDING)
 ```
 
-Другие формы записи: `entity.appearance.set_pose` · `action("entity_set_pose", ...)`.
+Другие формы записи: `entity.set_pose` (краткая) · `action("entity_set_pose", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -395,10 +395,10 @@ entity.set_pose(enums.pose.STANDING)
 - Работает с: Рамками
 
 ```python
-entity.set_item_in_frame(item("stone"))
+entity.appearance.set_item_in_frame(item("stone"))
 ```
 
-Другие формы записи: `entity.appearance.set_item_in_frame` · `action("entity_set_item_in_frame", ...)`.
+Другие формы записи: `entity.set_item_in_frame` (краткая) · `action("entity_set_item_in_frame", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -412,10 +412,10 @@ entity.set_item_in_frame(item("stone"))
 - Работает с: Яйцами, Эндер-жемчугами, Пузырьками опыта, Очами Края, Огненными шарами гаста, Огненными шарами, Снежками, Брошенными зельями
 
 ```python
-entity.set_projectile_display_item(item("stone"))
+entity.appearance.set_projectile_display_item(item("stone"))
 ```
 
-Другие формы записи: `entity.appearance.set_projectile_display_item` · `action("entity_set_projectile_display_item", ...)`.
+Другие формы записи: `entity.set_projectile_display_item` (краткая) · `action("entity_set_projectile_display_item", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -428,10 +428,10 @@ entity.set_projectile_display_item(item("stone"))
 - Работает с: Шалкерами
 
 ```python
-entity.set_shulker_peek(1)
+entity.appearance.set_shulker_peek(1)
 ```
 
-Другие формы записи: `entity.appearance.set_shulker_peek` · `action("entity_set_shulker_peek", ...)`.
+Другие формы записи: `entity.set_shulker_peek` (краткая) · `action("entity_set_shulker_peek", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -445,10 +445,10 @@ entity.set_shulker_peek(1)
 - Работает с: Пчёлами
 
 ```python
-entity.set_bee_nectar(enums.nectar.TRUE)
+entity.appearance.set_bee_nectar(enums.nectar.TRUE)
 ```
 
-Другие формы записи: `entity.appearance.set_bee_nectar` · `action("entity_set_bee_nectar", ...)`.
+Другие формы записи: `entity.set_bee_nectar` (краткая) · `action("entity_set_bee_nectar", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -461,10 +461,10 @@ entity.set_bee_nectar(enums.nectar.TRUE)
 - Работает с: Кошками
 
 ```python
-entity.set_cat_lying_down(enums.lying_down.TRUE)
+entity.appearance.set_cat_lying_down(enums.lying_down.TRUE)
 ```
 
-Другие формы записи: `entity.appearance.set_cat_lying_down` · `action("entity_set_cat_lying_down", ...)`.
+Другие формы записи: `entity.set_cat_lying_down` (краткая) · `action("entity_set_cat_lying_down", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -475,10 +475,10 @@ entity.set_cat_lying_down(enums.lying_down.TRUE)
 **Установить свечение сущности** - Устанавливает существу эффект свечения.
 
 ```python
-entity.set_glowing(enums.glowing.TRUE)
+entity.appearance.set_glowing(enums.glowing.TRUE)
 ```
 
-Другие формы записи: `entity.appearance.set_glowing` · `action("entity_set_glowing", ...)`.
+Другие формы записи: `entity.set_glowing` (краткая) · `action("entity_set_glowing", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -491,10 +491,10 @@ entity.set_glowing(enums.glowing.TRUE)
 - Работает с: Манекенами
 
 ```python
-entity.set_mannequin_skin("Привет")
+entity.appearance.set_mannequin_skin("Привет")
 ```
 
-Другие формы записи: `entity.appearance.set_mannequin_skin` · `action("entity_set_mannequin_skin", ...)`.
+Другие формы записи: `entity.set_mannequin_skin` (краткая) · `action("entity_set_mannequin_skin", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -508,10 +508,10 @@ entity.set_mannequin_skin("Привет")
 - Работает с: Манекенами
 
 ```python
-entity.set_mannequin_skin_parts(enums.hat.NOT_SET)
+entity.appearance.set_mannequin_skin_parts(enums.hat.NOT_SET)
 ```
 
-Другие формы записи: `entity.appearance.set_mannequin_skin_parts` · `action("entity_set_mannequin_skin_parts", ...)`.
+Другие формы записи: `entity.set_mannequin_skin_parts` (краткая) · `action("entity_set_mannequin_skin_parts", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -531,10 +531,10 @@ entity.set_mannequin_skin_parts(enums.hat.NOT_SET)
 - Работает с: Манекенами
 
 ```python
-entity.set_mannequin_skin_patch("Привет")
+entity.appearance.set_mannequin_skin_patch("Привет")
 ```
 
-Другие формы записи: `entity.appearance.set_mannequin_skin_patch` · `action("entity_set_mannequin_skin_patch", ...)`.
+Другие формы записи: `entity.set_mannequin_skin_patch` (краткая) · `action("entity_set_mannequin_skin_patch", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -548,10 +548,10 @@ entity.set_mannequin_skin_patch("Привет")
 - Работает с: Аксолотлями
 
 ```python
-entity.set_axolotl_type(enums.axolotl_type.LUCY)
+entity.appearance.set_axolotl_type(enums.axolotl_type.LUCY)
 ```
 
-Другие формы записи: `entity.appearance.set_axolotl_type` · `action("entity_set_axolotl_type", ...)`.
+Другие формы записи: `entity.set_axolotl_type` (краткая) · `action("entity_set_axolotl_type", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -564,10 +564,10 @@ entity.set_axolotl_type(enums.axolotl_type.LUCY)
 - Работает с: Волками
 
 ```python
-entity.set_wolf_type(enums.wolf_type.ASHEN)
+entity.appearance.set_wolf_type(enums.wolf_type.ASHEN)
 ```
 
-Другие формы записи: `entity.appearance.set_wolf_type` · `action("entity_set_wolf_type", ...)`.
+Другие формы записи: `entity.set_wolf_type` (краткая) · `action("entity_set_wolf_type", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -580,10 +580,10 @@ entity.set_wolf_type(enums.wolf_type.ASHEN)
 - Работает с: Грибными коровами
 
 ```python
-entity.set_mushroom_cow_type(enums.cow_type.RED)
+entity.appearance.set_mushroom_cow_type(enums.cow_type.RED)
 ```
 
-Другие формы записи: `entity.appearance.set_mushroom_cow_type` · `action("entity_set_mushroom_cow_type", ...)`.
+Другие формы записи: `entity.set_mushroom_cow_type` (краткая) · `action("entity_set_mushroom_cow_type", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -596,10 +596,10 @@ entity.set_mushroom_cow_type(enums.cow_type.RED)
 - Работает с: Лягушками
 
 ```python
-entity.set_frog_type(enums.frog_variant.TEMPERATE)
+entity.appearance.set_frog_type(enums.frog_variant.TEMPERATE)
 ```
 
-Другие формы записи: `entity.appearance.set_frog_type` · `action("entity_set_frog_type", ...)`.
+Другие формы записи: `entity.set_frog_type` (краткая) · `action("entity_set_frog_type", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -612,10 +612,10 @@ entity.set_frog_type(enums.frog_variant.TEMPERATE)
 - Работает с: Зомби-наутилусами
 
 ```python
-entity.set_zombie_nautilus_variant(enums.variant.TEMPERATE)
+entity.appearance.set_zombie_nautilus_variant(enums.variant.TEMPERATE)
 ```
 
-Другие формы записи: `entity.appearance.set_zombie_nautilus_variant` · `action("entity_set_zombie_nautilus_variant", ...)`.
+Другие формы записи: `entity.set_zombie_nautilus_variant` (краткая) · `action("entity_set_zombie_nautilus_variant", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -628,10 +628,10 @@ entity.set_zombie_nautilus_variant(enums.variant.TEMPERATE)
 - Работает с: Коровами
 
 ```python
-entity.set_cow_type(enums.variant.COLD)
+entity.appearance.set_cow_type(enums.variant.COLD)
 ```
 
-Другие формы записи: `entity.appearance.set_cow_type` · `action("entity_set_cow_type", ...)`.
+Другие формы записи: `entity.set_cow_type` (краткая) · `action("entity_set_cow_type", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -644,10 +644,10 @@ entity.set_cow_type(enums.variant.COLD)
 - Работает с: Кошками
 
 ```python
-entity.set_cat_type(enums.cat_type.TABBY)
+entity.appearance.set_cat_type(enums.cat_type.TABBY)
 ```
 
-Другие формы записи: `entity.appearance.set_cat_type` · `action("entity_set_cat_type", ...)`.
+Другие формы записи: `entity.set_cat_type` (краткая) · `action("entity_set_cat_type", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -660,10 +660,10 @@ entity.set_cat_type(enums.cat_type.TABBY)
 - Работает с: Кроликами
 
 ```python
-entity.set_rabbit_type(enums.rabbit_type.BROWN)
+entity.appearance.set_rabbit_type(enums.rabbit_type.BROWN)
 ```
 
-Другие формы записи: `entity.appearance.set_rabbit_type` · `action("entity_set_rabbit_type", ...)`.
+Другие формы записи: `entity.set_rabbit_type` (краткая) · `action("entity_set_rabbit_type", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -676,10 +676,10 @@ entity.set_rabbit_type(enums.rabbit_type.BROWN)
 - Работает с: Курицами
 
 ```python
-entity.set_chicken_type(enums.variant.COLD)
+entity.appearance.set_chicken_type(enums.variant.COLD)
 ```
 
-Другие формы записи: `entity.appearance.set_chicken_type` · `action("entity_set_chicken_type", ...)`.
+Другие формы записи: `entity.set_chicken_type` (краткая) · `action("entity_set_chicken_type", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -692,10 +692,10 @@ entity.set_chicken_type(enums.variant.COLD)
 - Работает с: Лисами
 
 ```python
-entity.set_fox_type(enums.fox_type.RED)
+entity.appearance.set_fox_type(enums.fox_type.RED)
 ```
 
-Другие формы записи: `entity.appearance.set_fox_type` · `action("entity_set_fox_type", ...)`.
+Другие формы записи: `entity.set_fox_type` (краткая) · `action("entity_set_fox_type", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -708,10 +708,10 @@ entity.set_fox_type(enums.fox_type.RED)
 - Работает с: Попугаями
 
 ```python
-entity.set_parrot_type(enums.parrot_type.RED)
+entity.appearance.set_parrot_type(enums.parrot_type.RED)
 ```
 
-Другие формы записи: `entity.appearance.set_parrot_type` · `action("entity_set_parrot_type", ...)`.
+Другие формы записи: `entity.set_parrot_type` (краткая) · `action("entity_set_parrot_type", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -724,10 +724,10 @@ entity.set_parrot_type(enums.parrot_type.RED)
 - Работает с: Свиньями
 
 ```python
-entity.set_pig_type(enums.variant.COLD)
+entity.appearance.set_pig_type(enums.variant.COLD)
 ```
 
-Другие формы записи: `entity.appearance.set_pig_type` · `action("entity_set_pig_type", ...)`.
+Другие формы записи: `entity.set_pig_type` (краткая) · `action("entity_set_pig_type", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -740,10 +740,10 @@ entity.set_pig_type(enums.variant.COLD)
 - Работает с: Снежными големами
 
 ```python
-entity.set_snowman_pumpkin(enums.pumpkin.TRUE)
+entity.appearance.set_snowman_pumpkin(enums.pumpkin.TRUE)
 ```
 
-Другие формы записи: `entity.appearance.set_snowman_pumpkin` · `action("entity_set_snowman_pumpkin", ...)`.
+Другие формы записи: `entity.set_snowman_pumpkin` (краткая) · `action("entity_set_snowman_pumpkin", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -756,10 +756,10 @@ entity.set_snowman_pumpkin(enums.pumpkin.TRUE)
 - Работает с: Лошадьми
 
 ```python
-entity.set_horse_pattern(enums.horse_color.WHITE)
+entity.appearance.set_horse_pattern(enums.horse_color.WHITE)
 ```
 
-Другие формы записи: `entity.appearance.set_horse_pattern` · `action("entity_set_horse_pattern", ...)`.
+Другие формы записи: `entity.set_horse_pattern` (краткая) · `action("entity_set_horse_pattern", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -773,10 +773,10 @@ entity.set_horse_pattern(enums.horse_color.WHITE)
 - Работает с: Тропическими рыбами
 
 ```python
-entity.set_tropical_fish_pattern(enums.pattern_color.WHITE)
+entity.appearance.set_tropical_fish_pattern(enums.pattern_color.WHITE)
 ```
 
-Другие формы записи: `entity.appearance.set_tropical_fish_pattern` · `action("entity_set_tropical_fish_pattern", ...)`.
+Другие формы записи: `entity.set_tropical_fish_pattern` (краткая) · `action("entity_set_tropical_fish_pattern", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -791,10 +791,10 @@ entity.set_tropical_fish_pattern(enums.pattern_color.WHITE)
 - Работает с: Ламами
 
 ```python
-entity.set_llama_type(enums.type.CREAMY)
+entity.appearance.set_llama_type(enums.type.CREAMY)
 ```
 
-Другие формы записи: `entity.appearance.set_llama_type` · `action("entity_set_llama_type", ...)`.
+Другие формы записи: `entity.set_llama_type` (краткая) · `action("entity_set_llama_type", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -807,10 +807,10 @@ entity.set_llama_type(enums.type.CREAMY)
 - Работает с: Ошейниками кошек, Ошейниками собак, Овцами, Шалкерами
 
 ```python
-entity.set_dye_color(enums.color.WHITE)
+entity.appearance.set_dye_color(enums.color.WHITE)
 ```
 
-Другие формы записи: `entity.appearance.set_dye_color` · `action("entity_set_dye_color", ...)`.
+Другие формы записи: `entity.set_dye_color` (краткая) · `action("entity_set_dye_color", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -825,10 +825,10 @@ entity.set_dye_color(enums.color.WHITE)
 **Заглушить сущность** - Убирает звуки сущности.
 
 ```python
-entity.set_silenced(enums.silenced.TRUE)
+entity.settings.set_silenced(enums.silenced.TRUE)
 ```
 
-Другие формы записи: `entity.settings.set_silenced` · `action("entity_set_silenced", ...)`.
+Другие формы записи: `entity.set_silenced` (краткая) · `action("entity_set_silenced", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -842,10 +842,10 @@ entity.set_silenced(enums.silenced.TRUE)
 - Работает с: Пиглинами
 
 ```python
-entity.modify_piglin_interested_materials(item("stone"), item("stone"))
+entity.settings.modify_piglin_interested_materials(item("stone"), item("stone"))
 ```
 
-Другие формы записи: `entity.settings.modify_piglin_interested_materials` · `action("entity_modify_piglin_interested_materials", ...)`.
+Другие формы записи: `entity.modify_piglin_interested_materials` (краткая) · `action("entity_modify_piglin_interested_materials", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -860,10 +860,10 @@ entity.modify_piglin_interested_materials(item("stone"), item("stone"))
 - Работает с: Пиглинами
 
 ```python
-entity.modify_piglin_barter_materials(item("stone"), item("stone"))
+entity.settings.modify_piglin_barter_materials(item("stone"), item("stone"))
 ```
 
-Другие формы записи: `entity.settings.modify_piglin_barter_materials` · `action("entity_modify_piglin_barter_materials", ...)`.
+Другие формы записи: `entity.modify_piglin_barter_materials` (краткая) · `action("entity_modify_piglin_barter_materials", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -877,10 +877,10 @@ entity.modify_piglin_barter_materials(item("stone"), item("stone"))
 - Работает с: Жителями, Странствующими торговцами
 
 ```python
-entity.clear_merchant_recipes()
+entity.settings.clear_merchant_recipes()
 ```
 
-Другие формы записи: `entity.settings.clear_merchant_recipes` · `action("entity_clear_merchant_recipes", ...)`.
+Другие формы записи: `entity.clear_merchant_recipes` (краткая) · `action("entity_clear_merchant_recipes", ...)`.
 
 #### `entity.set_panda_on_back`
 
@@ -889,10 +889,10 @@ entity.clear_merchant_recipes()
 - Работает с: Пандами
 
 ```python
-entity.set_panda_on_back(enums.on_back.TRUE)
+entity.settings.set_panda_on_back(enums.on_back.TRUE)
 ```
 
-Другие формы записи: `entity.settings.set_panda_on_back` · `action("entity_set_panda_on_back", ...)`.
+Другие формы записи: `entity.set_panda_on_back` (краткая) · `action("entity_set_panda_on_back", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -905,10 +905,10 @@ entity.set_panda_on_back(enums.on_back.TRUE)
 - Работает с: Кошками, Лошадьми, Ламами, Мулами, Попугаями, Волками
 
 ```python
-entity.set_tame("Привет")
+entity.settings.set_tame("Привет")
 ```
 
-Другие формы записи: `entity.settings.set_tame` · `action("entity_set_tame", ...)`.
+Другие формы записи: `entity.set_tame` (краткая) · `action("entity_set_tame", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -922,10 +922,10 @@ entity.set_tame("Привет")
 - Работает с: Мобами
 
 ```python
-entity.reset_waypoint_color()
+entity.settings.reset_waypoint_color()
 ```
 
-Другие формы записи: `entity.settings.reset_waypoint_color` · `action("entity_reset_waypoint_color", ...)`.
+Другие формы записи: `entity.reset_waypoint_color` (краткая) · `action("entity_reset_waypoint_color", ...)`.
 
 #### `entity.remove_merchant_recipe`
 
@@ -934,10 +934,10 @@ entity.reset_waypoint_color()
 - Работает с: Жителями, Странствующими торговцами
 
 ```python
-entity.remove_merchant_recipe(1)
+entity.settings.remove_merchant_recipe(1)
 ```
 
-Другие формы записи: `entity.settings.remove_merchant_recipe` · `action("entity_remove_merchant_recipe", ...)`.
+Другие формы записи: `entity.remove_merchant_recipe` (краткая) · `action("entity_remove_merchant_recipe", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -950,10 +950,10 @@ entity.remove_merchant_recipe(1)
 - Работает с: Пчёлами
 
 ```python
-entity.set_bee_has_stinger(enums.stinger.TRUE)
+entity.settings.set_bee_has_stinger(enums.stinger.TRUE)
 ```
 
-Другие формы записи: `entity.settings.set_bee_has_stinger` · `action("entity_set_bee_has_stinger", ...)`.
+Другие формы записи: `entity.set_bee_has_stinger` (краткая) · `action("entity_set_bee_has_stinger", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -964,10 +964,10 @@ entity.set_bee_has_stinger(enums.stinger.TRUE)
 **Установить анимацию "Тягун"** - Устанавливает сущности анимацию зачарования трезубца "Тягун".
 
 ```python
-entity.set_riptiding(enums.riptiding.TRUE)
+entity.settings.set_riptiding(enums.riptiding.TRUE)
 ```
 
-Другие формы записи: `entity.settings.set_riptiding` · `action("entity_set_riptiding", ...)`.
+Другие формы записи: `entity.set_riptiding` (краткая) · `action("entity_set_riptiding", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -980,10 +980,10 @@ entity.set_riptiding(enums.riptiding.TRUE)
 - Работает с: Верблюдами
 
 ```python
-entity.set_camel_dashing(enums.dashing.TRUE)
+entity.settings.set_camel_dashing(enums.dashing.TRUE)
 ```
 
-Другие формы записи: `entity.settings.set_camel_dashing` · `action("entity_set_camel_dashing", ...)`.
+Другие формы записи: `entity.set_camel_dashing` (краткая) · `action("entity_set_camel_dashing", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -996,10 +996,10 @@ entity.set_camel_dashing(enums.dashing.TRUE)
 - Работает с: Стареющими
 
 ```python
-entity.set_age_lock(enums.age_lock.TRUE)
+entity.settings.set_age_lock(enums.age_lock.TRUE)
 ```
 
-Другие формы записи: `entity.settings.set_age_lock` · `action("entity_set_age_lock", ...)`.
+Другие формы записи: `entity.set_age_lock` (краткая) · `action("entity_set_age_lock", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -1012,10 +1012,10 @@ entity.set_age_lock(enums.age_lock.TRUE)
 - Видимость сущности для отдельных игроков может быть изменена действием "Скрыть сущность от игрока".
 
 ```python
-entity.set_default_visible(enums.default_visible.TRUE)
+entity.settings.set_default_visible(enums.default_visible.TRUE)
 ```
 
-Другие формы записи: `entity.settings.set_default_visible` · `action("entity_set_default_visible", ...)`.
+Другие формы записи: `entity.set_default_visible` (краткая) · `action("entity_set_default_visible", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -1026,10 +1026,10 @@ entity.set_default_visible(enums.default_visible.TRUE)
 **Установить видимость имени** - Устанавливает видимость имени существа.
 
 ```python
-entity.set_custom_name_visibility(enums.visibility.TRUE)
+entity.settings.set_custom_name_visibility(enums.visibility.TRUE)
 ```
 
-Другие формы записи: `entity.settings.set_custom_name_visibility` · `action("entity_set_custom_name_visibility", ...)`.
+Другие формы записи: `entity.set_custom_name_visibility` (краткая) · `action("entity_set_custom_name_visibility", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -1042,10 +1042,10 @@ entity.set_custom_name_visibility(enums.visibility.TRUE)
 - Работает с: Лошадьми, Свиньями, Лавомерками
 
 ```python
-entity.set_wearing_saddle(enums.wearing.TRUE)
+entity.settings.set_wearing_saddle(enums.wearing.TRUE)
 ```
 
-Другие формы записи: `entity.settings.set_wearing_saddle` · `action("entity_set_wearing_saddle", ...)`.
+Другие формы записи: `entity.set_wearing_saddle` (краткая) · `action("entity_set_wearing_saddle", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -1058,10 +1058,10 @@ entity.set_wearing_saddle(enums.wearing.TRUE)
 - Работает с: Ослами, Ламами, Мулами
 
 ```python
-entity.set_carrying_chest(enums.carrying.TRUE)
+entity.settings.set_carrying_chest(enums.carrying.TRUE)
 ```
 
-Другие формы записи: `entity.settings.set_carrying_chest` · `action("entity_set_carrying_chest", ...)`.
+Другие формы записи: `entity.set_carrying_chest` (краткая) · `action("entity_set_carrying_chest", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -1074,10 +1074,10 @@ entity.set_carrying_chest(enums.carrying.TRUE)
 - Работает с: Предметами
 
 ```python
-entity.set_item_owner("Привет")
+entity.settings.set_item_owner("Привет")
 ```
 
-Другие формы записи: `entity.settings.set_item_owner` · `action("entity_set_item_owner", ...)`.
+Другие формы записи: `entity.set_item_owner` (краткая) · `action("entity_set_item_owner", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -1090,10 +1090,10 @@ entity.set_item_owner("Привет")
 - Работает с: Сущностями предметов
 
 ```python
-entity.set_pickup(enums.can_mob_pickup.TRUE)
+entity.settings.set_pickup(enums.can_mob_pickup.TRUE)
 ```
 
-Другие формы записи: `entity.settings.set_pickup` · `action("entity_set_pickup", ...)`.
+Другие формы записи: `entity.set_pickup` (краткая) · `action("entity_set_pickup", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -1107,10 +1107,10 @@ entity.set_pickup(enums.can_mob_pickup.TRUE)
 - Работает с: Медными големами
 
 ```python
-entity.set_copper_golem_oxidizing(enums.oxidizing_state.WAXED)
+entity.settings.set_copper_golem_oxidizing(enums.oxidizing_state.WAXED)
 ```
 
-Другие формы записи: `entity.settings.set_copper_golem_oxidizing` · `action("entity_set_copper_golem_oxidizing", ...)`.
+Другие формы записи: `entity.set_copper_golem_oxidizing` (краткая) · `action("entity_set_copper_golem_oxidizing", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -1123,10 +1123,10 @@ entity.set_copper_golem_oxidizing(enums.oxidizing_state.WAXED)
 - Работает с: Медными големами
 
 ```python
-entity.set_copper_golem_oxidizing_at_time(1)
+entity.settings.set_copper_golem_oxidizing_at_time(1)
 ```
 
-Другие формы записи: `entity.settings.set_copper_golem_oxidizing_at_time` · `action("entity_set_copper_golem_oxidizing_at_time", ...)`.
+Другие формы записи: `entity.set_copper_golem_oxidizing_at_time` (краткая) · `action("entity_set_copper_golem_oxidizing_at_time", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -1137,10 +1137,10 @@ entity.set_copper_golem_oxidizing_at_time(1)
 **Установить выпадение предметов** - Устанавливает, будут ли выпадать предметы из сущности.
 
 ```python
-entity.set_death_drops(enums.drops.TRUE)
+entity.settings.set_death_drops(enums.drops.TRUE)
 ```
 
-Другие формы записи: `entity.settings.set_death_drops` · `action("entity_set_death_drops", ...)`.
+Другие формы записи: `entity.set_death_drops` (краткая) · `action("entity_set_death_drops", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -1153,10 +1153,10 @@ entity.set_death_drops(enums.drops.TRUE)
 - Работает с: Пандами
 
 ```python
-entity.set_panda_gene(enums.gene.MAIN)
+entity.settings.set_panda_gene(enums.gene.MAIN)
 ```
 
-Другие формы записи: `entity.settings.set_panda_gene` · `action("entity_set_panda_gene", ...)`.
+Другие формы записи: `entity.set_panda_gene` (краткая) · `action("entity_set_panda_gene", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -1168,10 +1168,10 @@ entity.set_panda_gene(enums.gene.MAIN)
 **Установить горение сущности днём** - Устанавливает сущности возможность гореть днём.
 
 ```python
-entity.set_should_burn_in_day(enums.should_burn.TRUE)
+entity.settings.set_should_burn_in_day(enums.should_burn.TRUE)
 ```
 
-Другие формы записи: `entity.settings.set_should_burn_in_day` · `action("entity_set_should_burn_in_day", ...)`.
+Другие формы записи: `entity.set_should_burn_in_day` (краткая) · `action("entity_set_should_burn_in_day", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -1184,10 +1184,10 @@ entity.set_should_burn_in_day(enums.should_burn.TRUE)
 - Работает с: Криперами
 
 ```python
-entity.set_creeper_charge(enums.charged.TRUE)
+entity.settings.set_creeper_charge(enums.charged.TRUE)
 ```
 
-Другие формы записи: `entity.settings.set_creeper_charge` · `action("entity_set_creeper_charge", ...)`.
+Другие формы записи: `entity.set_creeper_charge` (краткая) · `action("entity_set_creeper_charge", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -1200,10 +1200,10 @@ entity.set_creeper_charge(enums.charged.TRUE)
 - Работает с: Волками
 
 ```python
-entity.set_wolf_sound_variant(enums.sound_variant.ANGRY)
+entity.settings.set_wolf_sound_variant(enums.sound_variant.ANGRY)
 ```
 
-Другие формы записи: `entity.settings.set_wolf_sound_variant` · `action("entity_set_wolf_sound_variant", ...)`.
+Другие формы записи: `entity.set_wolf_sound_variant` (краткая) · `action("entity_set_wolf_sound_variant", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -1216,10 +1216,10 @@ entity.set_wolf_sound_variant(enums.sound_variant.ANGRY)
 - Работает с: Хоглинами, Пиглинами, Брутальными пиглинами
 
 ```python
-entity.set_immune_to_zombification(enums.is_immune.TRUE)
+entity.settings.set_immune_to_zombification(enums.is_immune.TRUE)
 ```
 
-Другие формы записи: `entity.settings.set_immune_to_zombification` · `action("entity_set_immune_to_zombification", ...)`.
+Другие формы записи: `entity.set_immune_to_zombification` (краткая) · `action("entity_set_immune_to_zombification", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -1230,10 +1230,10 @@ entity.set_immune_to_zombification(enums.is_immune.TRUE)
 **Установить имя** - Устанавливает имя сущности.
 
 ```python
-entity.set_custom_name("Привет")
+entity.settings.set_custom_name("Привет")
 ```
 
-Другие формы записи: `entity.settings.set_custom_name` · `action("entity_set_custom_name", ...)`.
+Другие формы записи: `entity.set_custom_name` (краткая) · `action("entity_set_custom_name", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -1246,10 +1246,10 @@ entity.set_custom_name("Привет")
 - Работает с: Падающими блоками, Предметами
 
 ```python
-entity.set_persistence(enums.persistence.TRUE)
+entity.settings.set_persistence(enums.persistence.TRUE)
 ```
 
-Другие формы записи: `entity.settings.set_persistence` · `action("entity_set_persistence", ...)`.
+Другие формы записи: `entity.set_persistence` (краткая) · `action("entity_set_persistence", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -1262,10 +1262,10 @@ entity.set_persistence(enums.persistence.TRUE)
 - Работает с: Козами
 
 ```python
-entity.set_goat_screaming(enums.screams.TRUE)
+entity.settings.set_goat_screaming(enums.screams.TRUE)
 ```
 
-Другие формы записи: `entity.settings.set_goat_screaming` · `action("entity_set_goat_screaming", ...)`.
+Другие формы записи: `entity.set_goat_screaming` (краткая) · `action("entity_set_goat_screaming", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -1278,10 +1278,10 @@ entity.set_goat_screaming(enums.screams.TRUE)
 - Работает с: Кристаллами Энда
 
 ```python
-entity.set_end_crystal_beam(location(0, 64, 0))
+entity.settings.set_end_crystal_beam(location(0, 64, 0))
 ```
 
-Другие формы записи: `entity.settings.set_end_crystal_beam` · `action("entity_set_end_crystal_beam", ...)`.
+Другие формы записи: `entity.set_end_crystal_beam` (краткая) · `action("entity_set_end_crystal_beam", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -1294,10 +1294,10 @@ entity.set_end_crystal_beam(location(0, 64, 0))
 - Работает с: Манекенами
 
 ```python
-entity.set_mannequin_immovable(enums.immovable.TRUE)
+entity.settings.set_mannequin_immovable(enums.immovable.TRUE)
 ```
 
-Другие формы записи: `entity.settings.set_mannequin_immovable` · `action("entity_set_mannequin_immovable", ...)`.
+Другие формы записи: `entity.set_mannequin_immovable` (краткая) · `action("entity_set_mannequin_immovable", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -1308,10 +1308,10 @@ entity.set_mannequin_immovable(enums.immovable.TRUE)
 **Установить неуязвимость сущности** - Устанавливает неуязвимость сущности, но в режиме креатива можно нанести урон.
 
 ```python
-entity.set_invulnerable(enums.invulnerable.TRUE)
+entity.settings.set_invulnerable(enums.invulnerable.TRUE)
 ```
 
-Другие формы записи: `entity.settings.set_invulnerable` · `action("entity_set_invulnerable", ...)`.
+Другие формы записи: `entity.set_invulnerable` (краткая) · `action("entity_set_invulnerable", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -1324,10 +1324,10 @@ entity.set_invulnerable(enums.invulnerable.TRUE)
 - Работает с: Медными големами
 
 ```python
-entity.set_copper_golem_weathering(enums.weathering_state.UNAFFECTED)
+entity.settings.set_copper_golem_weathering(enums.weathering_state.UNAFFECTED)
 ```
 
-Другие формы записи: `entity.settings.set_copper_golem_weathering` · `action("entity_set_copper_golem_weathering", ...)`.
+Другие формы записи: `entity.set_copper_golem_weathering` (краткая) · `action("entity_set_copper_golem_weathering", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -1340,10 +1340,10 @@ entity.set_copper_golem_weathering(enums.weathering_state.UNAFFECTED)
 - Работает с: Сущностями взаимодействия
 
 ```python
-entity.set_interaction_responsive(enums.responsive.TRUE)
+entity.settings.set_interaction_responsive(enums.responsive.TRUE)
 ```
 
-Другие формы записи: `entity.settings.set_interaction_responsive` · `action("entity_set_interaction_responsive", ...)`.
+Другие формы записи: `entity.set_interaction_responsive` (краткая) · `action("entity_set_interaction_responsive", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -1356,10 +1356,10 @@ entity.set_interaction_responsive(enums.responsive.TRUE)
 - Работает с: Лошадьми
 
 ```python
-entity.set_rearing(enums.rearing.TRUE)
+entity.settings.set_rearing(enums.rearing.TRUE)
 ```
 
-Другие формы записи: `entity.settings.set_rearing` · `action("entity_set_rearing", ...)`.
+Другие формы записи: `entity.set_rearing` (краткая) · `action("entity_set_rearing", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -1370,10 +1370,10 @@ entity.set_rearing(enums.rearing.TRUE)
 **Установить пропадание существа** - Устанавливает, будет ли пропадать существо.
 
 ```python
-entity.set_despawning(enums.despawning.TRUE)
+entity.settings.set_despawning(enums.despawning.TRUE)
 ```
 
-Другие формы записи: `entity.settings.set_despawning` · `action("entity_set_despawning", ...)`.
+Другие формы записи: `entity.set_despawning` (краткая) · `action("entity_set_despawning", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -1386,10 +1386,10 @@ entity.set_despawning(enums.despawning.TRUE)
 - Работает с: Жителями, Зомби-жителями
 
 ```python
-entity.set_villager_profession(enums.profession.NONE)
+entity.settings.set_villager_profession(enums.profession.NONE)
 ```
 
-Другие формы записи: `entity.settings.set_villager_profession` · `action("entity_set_villager_profession", ...)`.
+Другие формы записи: `entity.set_villager_profession` (краткая) · `action("entity_set_villager_profession", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -1402,10 +1402,10 @@ entity.set_villager_profession(enums.profession.NONE)
 - Работает с: Фантомами, Слизнями
 
 ```python
-entity.set_size(1)
+entity.settings.set_size(1)
 ```
 
-Другие формы записи: `entity.settings.set_size` · `action("entity_set_size", ...)`.
+Другие формы записи: `entity.set_size` (краткая) · `action("entity_set_size", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -1418,10 +1418,10 @@ entity.set_size(1)
 - Работает с: Сущностями взаимодействия
 
 ```python
-entity.set_interaction_size(1)
+entity.settings.set_interaction_size(1)
 ```
 
-Другие формы записи: `entity.settings.set_interaction_size` · `action("entity_set_interaction_size", ...)`.
+Другие формы записи: `entity.set_interaction_size` (краткая) · `action("entity_set_interaction_size", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -1436,10 +1436,10 @@ entity.set_interaction_size(1)
 - Работает с: Пчёлами, Эндерменами, Мобами, Волками, Зомбифицированными пиглинами
 
 ```python
-entity.set_angry(enums.angry.TRUE)
+entity.settings.set_angry(enums.angry.TRUE)
 ```
 
-Другие формы записи: `entity.settings.set_angry` · `action("entity_set_angry", ...)`.
+Другие формы записи: `entity.set_angry` (краткая) · `action("entity_set_angry", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -1451,10 +1451,10 @@ entity.set_angry(enums.angry.TRUE)
 **Установить режим детёныша** - Устанавливает существу режим ребёнка.
 
 ```python
-entity.set_baby(enums.baby.TRUE)
+entity.settings.set_baby(enums.baby.TRUE)
 ```
 
-Другие формы записи: `entity.settings.set_baby` · `action("entity_set_baby", ...)`.
+Другие формы записи: `entity.set_baby` (краткая) · `action("entity_set_baby", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -1467,10 +1467,10 @@ entity.set_baby(enums.baby.TRUE)
 - Работает с: Стойками для брони
 
 ```python
-entity.set_marker(enums.marker.TRUE)
+entity.settings.set_marker(enums.marker.TRUE)
 ```
 
-Другие формы записи: `entity.settings.set_marker` · `action("entity_set_marker", ...)`.
+Другие формы записи: `entity.set_marker` (краткая) · `action("entity_set_marker", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -1481,10 +1481,10 @@ entity.set_marker(enums.marker.TRUE)
 **Установить режим невидимости** - Устанавливает сущности режим невидимости.
 
 ```python
-entity.set_invisible(enums.invisible.TRUE)
+entity.settings.set_invisible(enums.invisible.TRUE)
 ```
 
-Другие формы записи: `entity.settings.set_invisible` · `action("entity_set_invisible", ...)`.
+Другие формы записи: `entity.set_invisible` (краткая) · `action("entity_set_invisible", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -1497,10 +1497,10 @@ entity.set_invisible(enums.invisible.TRUE)
 - Работает с: Кошками, Лисами, Пандами, Попугаями, Волками
 
 ```python
-entity.set_sitting(enums.sitting.TRUE)
+entity.settings.set_sitting(enums.sitting.TRUE)
 ```
 
-Другие формы записи: `entity.settings.set_sitting` · `action("entity_set_sitting", ...)`.
+Другие формы записи: `entity.set_sitting` (краткая) · `action("entity_set_sitting", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -1511,10 +1511,10 @@ entity.set_sitting(enums.sitting.TRUE)
 **Установить режим столкновения** - Устанавливает существу режим столкновения с другими существами.
 
 ```python
-entity.set_collidable(enums.collidable.TRUE)
+entity.settings.set_collidable(enums.collidable.TRUE)
 ```
 
-Другие формы записи: `entity.settings.set_collidable` · `action("entity_set_collidable", ...)`.
+Другие формы записи: `entity.set_collidable` (краткая) · `action("entity_set_collidable", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -1527,10 +1527,10 @@ entity.set_collidable(enums.collidable.TRUE)
 - Работает с: Нюхачами
 
 ```python
-entity.set_sniffer_state(enums.state.IDLING)
+entity.settings.set_sniffer_state(enums.state.IDLING)
 ```
 
-Другие формы записи: `entity.settings.set_sniffer_state` · `action("entity_set_sniffer_state", ...)`.
+Другие формы записи: `entity.set_sniffer_state` (краткая) · `action("entity_set_sniffer_state", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -1546,10 +1546,10 @@ entity.set_sniffer_state(enums.state.IDLING)
 - Работает с: Мобами
 
 ```python
-entity.set_waypoint_style("Привет")
+entity.settings.set_waypoint_style("Привет")
 ```
 
-Другие формы записи: `entity.settings.set_waypoint_style` · `action("entity_set_waypoint_style", ...)`.
+Другие формы записи: `entity.set_waypoint_style` (краткая) · `action("entity_set_waypoint_style", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -1563,10 +1563,10 @@ entity.set_waypoint_style("Привет")
 - Работает с: Светящимися рамками, Рамками, Картинами
 
 ```python
-entity.set_hanging_facing_location(enums.facing.NORTH)
+entity.settings.set_hanging_facing_location(enums.facing.NORTH)
 ```
 
-Другие формы записи: `entity.settings.set_hanging_facing_location` · `action("entity_set_hanging_facing_location", ...)`.
+Другие формы записи: `entity.set_hanging_facing_location` (краткая) · `action("entity_set_hanging_facing_location", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -1578,10 +1578,10 @@ entity.set_hanging_facing_location(enums.facing.NORTH)
 **Установить стрелка снаряду** - Устанавливает указанное существо как стрелка для снаряда.
 
 ```python
-entity.set_projectile_shooter("Привет")
+entity.settings.set_projectile_shooter("Привет")
 ```
 
-Другие формы записи: `entity.settings.set_projectile_shooter` · `action("entity_set_projectile_shooter", ...)`.
+Другие формы записи: `entity.set_projectile_shooter` (краткая) · `action("entity_set_projectile_shooter", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -1592,10 +1592,10 @@ entity.set_projectile_shooter("Привет")
 **Установить сущности сохранение** - Устанавливает сущности состояние, будет ли она сохранена после выгрузки мира.
 
 ```python
-entity.set_persistent(enums.persistent.TRUE)
+entity.settings.set_persistent(enums.persistent.TRUE)
 ```
 
-Другие формы записи: `entity.settings.set_persistent` · `action("entity_set_persistent", ...)`.
+Другие формы записи: `entity.set_persistent` (краткая) · `action("entity_set_persistent", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -1608,10 +1608,10 @@ entity.set_persistent(enums.persistent.TRUE)
 - Работает с: Жителями, Странствующими торговцами
 
 ```python
-entity.set_merchant_recipe(item("stone"))
+entity.settings.set_merchant_recipe(item("stone"))
 ```
 
-Другие формы записи: `entity.settings.set_merchant_recipe` · `action("entity_set_merchant_recipe", ...)`.
+Другие формы записи: `entity.set_merchant_recipe` (краткая) · `action("entity_set_merchant_recipe", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -1634,10 +1634,10 @@ entity.set_merchant_recipe(item("stone"))
 **Установить физику для сущности** - Устанавливает существу физику.
 
 ```python
-entity.set_no_physics(enums.no_physics.TRUE)
+entity.settings.set_no_physics(enums.no_physics.TRUE)
 ```
 
-Другие формы записи: `entity.settings.set_no_physics` · `action("entity_set_no_physics", ...)`.
+Другие формы записи: `entity.set_no_physics` (краткая) · `action("entity_set_no_physics", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -1651,10 +1651,10 @@ entity.set_no_physics(enums.no_physics.TRUE)
 - Работает с: Мобами
 
 ```python
-entity.set_waypoint_color(1)
+entity.settings.set_waypoint_color(1)
 ```
 
-Другие формы записи: `entity.settings.set_waypoint_color` · `action("entity_set_waypoint_color", ...)`.
+Другие формы записи: `entity.set_waypoint_color` (краткая) · `action("entity_set_waypoint_color", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -1671,10 +1671,10 @@ entity.set_waypoint_color(1)
 **Выдать эффекты** - Выдаёт выбранные эффекты существу.
 
 ```python
-entity.give_potion_effects(potion("minecraft:speed", duration=100), potion("minecraft:speed", duration=100))
+entity.parameters.give_potion_effects(potion("minecraft:speed", duration=100), potion("minecraft:speed", duration=100))
 ```
 
-Другие формы записи: `entity.parameters.give_potion_effects` · `action("entity_give_potion_effects", ...)`.
+Другие формы записи: `entity.give_potion_effects` (краткая) · `action("entity_give_potion_effects", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -1688,10 +1688,10 @@ entity.give_potion_effects(potion("minecraft:speed", duration=100), potion("mine
 **Исцелить сущность** - Исцеляет существо.
 
 ```python
-entity.heal(1)
+entity.parameters.heal(1)
 ```
 
-Другие формы записи: `entity.parameters.heal` · `action("entity_heal", ...)`.
+Другие формы записи: `entity.heal` (краткая) · `action("entity_heal", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -1702,10 +1702,10 @@ entity.heal(1)
 **Нанести урон** - Наносит урон существу.
 
 ```python
-entity.damage(1)
+entity.parameters.damage(1)
 ```
 
-Другие формы записи: `entity.parameters.damage` · `action("entity_damage", ...)`.
+Другие формы записи: `entity.damage` (краткая) · `action("entity_damage", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -1717,20 +1717,20 @@ entity.damage(1)
 **Очистить эффекты** - Очищает все эффекты у существа.
 
 ```python
-entity.celar_potion_effects()
+entity.parameters.celar_potion_effects()
 ```
 
-Другие формы записи: `entity.parameters.celar_potion_effects` · `action("entity_celar_potion_effects", ...)`.
+Другие формы записи: `entity.celar_potion_effects` (краткая) · `action("entity_celar_potion_effects", ...)`.
 
 #### `entity.set_fire_ticks`
 
 **Поджечь сущность** - Поджигает существо на выбранное время.
 
 ```python
-entity.set_fire_ticks(1)
+entity.parameters.set_fire_ticks(1)
 ```
 
-Другие формы записи: `entity.parameters.set_fire_ticks` · `action("entity_set_fire_ticks", ...)`.
+Другие формы записи: `entity.set_fire_ticks` (краткая) · `action("entity_set_fire_ticks", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -1741,10 +1741,10 @@ entity.set_fire_ticks(1)
 **Получить значение атрибута сущности** - Получает значение указанного атрибута сущности и присваивает результат к переменной.
 
 ```python
-x = entity.get_attribute(enums.attribute_type.GENERIC_MAX_HEALTH)
+x = entity.parameters.get_attribute(enums.attribute_type.GENERIC_MAX_HEALTH)
 ```
 
-Другие формы записи: `entity.parameters.get_attribute` · `action("entity_get_attribute", ...)`.
+Другие формы записи: `entity.get_attribute` (краткая) · `action("entity_get_attribute", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -1757,10 +1757,10 @@ x = entity.get_attribute(enums.attribute_type.GENERIC_MAX_HEALTH)
 **Удалить эффекты** - Удаляет выбранные эффекты у существа.
 
 ```python
-entity.remove_potion_effect(potion("minecraft:speed", duration=100), potion("minecraft:speed", duration=100))
+entity.parameters.remove_potion_effect(potion("minecraft:speed", duration=100), potion("minecraft:speed", duration=100))
 ```
 
-Другие формы записи: `entity.parameters.remove_potion_effect` · `action("entity_remove_potion_effect", ...)`.
+Другие формы записи: `entity.remove_potion_effect` (краткая) · `action("entity_remove_potion_effect", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -1771,10 +1771,10 @@ entity.remove_potion_effect(potion("minecraft:speed", duration=100), potion("min
 **Установить атрибут** - Устанавливает указанный атрибут на указанное значение существу.
 
 ```python
-entity.set_attribute(1)
+entity.parameters.set_attribute(1)
 ```
 
-Другие формы записи: `entity.parameters.set_attribute` · `action("entity_set_attribute", ...)`.
+Другие формы записи: `entity.set_attribute` (краткая) · `action("entity_set_attribute", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -1790,10 +1790,10 @@ entity.set_attribute(1)
 - Работает с: Стрелами, Трезубцами
 
 ```python
-entity.set_base_arrow_damage(1)
+entity.parameters.set_base_arrow_damage(1)
 ```
 
-Другие формы записи: `entity.parameters.set_base_arrow_damage` · `action("entity_set_base_arrow_damage", ...)`.
+Другие формы записи: `entity.set_base_arrow_damage` (краткая) · `action("entity_set_base_arrow_damage", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -1804,10 +1804,10 @@ entity.set_base_arrow_damage(1)
 **Установить возраст животному** - Устанавливает возраст животному.
 
 ```python
-entity.set_animal_age(1)
+entity.parameters.set_animal_age(1)
 ```
 
-Другие формы записи: `entity.parameters.set_animal_age` · `action("entity_set_animal_age", ...)`.
+Другие формы записи: `entity.set_animal_age` (краткая) · `action("entity_set_animal_age", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -1821,10 +1821,10 @@ entity.set_animal_age(1)
 - Работает с: Пандами
 
 ```python
-entity.set_panda_sad_ticks(1)
+entity.parameters.set_panda_sad_ticks(1)
 ```
 
-Другие формы записи: `entity.parameters.set_panda_sad_ticks` · `action("entity_set_panda_sad_ticks", ...)`.
+Другие формы записи: `entity.set_panda_sad_ticks` (краткая) · `action("entity_set_panda_sad_ticks", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -1837,10 +1837,10 @@ entity.set_panda_sad_ticks(1)
 - Работает с: Криперами, Фейерверками, Серными слаймами, Динамитом, Вагонетками с динамитом
 
 ```python
-entity.set_fuse_ticks(1)
+entity.parameters.set_fuse_ticks(1)
 ```
 
-Другие формы записи: `entity.parameters.set_fuse_ticks` · `action("entity_set_fuse_ticks", ...)`.
+Другие формы записи: `entity.set_fuse_ticks` (краткая) · `action("entity_set_fuse_ticks", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -1853,10 +1853,10 @@ entity.set_fuse_ticks(1)
 - Работает с: Врединами
 
 ```python
-entity.set_vex_limited_lifetime_ticks(1)
+entity.parameters.set_vex_limited_lifetime_ticks(1)
 ```
 
-Другие формы записи: `entity.parameters.set_vex_limited_lifetime_ticks` · `action("entity_set_vex_limited_lifetime_ticks", ...)`.
+Другие формы записи: `entity.set_vex_limited_lifetime_ticks` (краткая) · `action("entity_set_vex_limited_lifetime_ticks", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -1867,10 +1867,10 @@ entity.set_vex_limited_lifetime_ticks(1)
 **Установить время заморозки** - Устанавливает существу время заморозки (количество тиков, которое сущность провела в рыхлом снегу).
 
 ```python
-entity.set_freeze_ticks(1)
+entity.parameters.set_freeze_ticks(1)
 ```
 
-Другие формы записи: `entity.parameters.set_freeze_ticks` · `action("entity_set_freeze_ticks", ...)`.
+Другие формы записи: `entity.set_freeze_ticks` (краткая) · `action("entity_set_freeze_ticks", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -1882,10 +1882,10 @@ entity.set_freeze_ticks(1)
 **Установить дистанцию падения** - Устанавливает дистанцию, с которой падает существо.
 
 ```python
-entity.set_fall_distance(1)
+entity.parameters.set_fall_distance(1)
 ```
 
-Другие формы записи: `entity.parameters.set_fall_distance` · `action("entity_set_fall_distance", ...)`.
+Другие формы записи: `entity.set_fall_distance` (краткая) · `action("entity_set_fall_distance", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -1896,10 +1896,10 @@ entity.set_fall_distance(1)
 **Установить длительность неуязвимости** - Устанавливает длительность неуязвимости для существа.
 
 ```python
-entity.set_invulnerability_ticks(1)
+entity.parameters.set_invulnerability_ticks(1)
 ```
 
-Другие формы записи: `entity.parameters.set_invulnerability_ticks` · `action("entity_set_invulnerability_ticks", ...)`.
+Другие формы записи: `entity.set_invulnerability_ticks` (краткая) · `action("entity_set_invulnerability_ticks", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -1910,10 +1910,10 @@ entity.set_invulnerability_ticks(1)
 **Установить длительность смерти** - Устанавливает длительность смерти для существа.
 
 ```python
-entity.set_death_time(1)
+entity.parameters.set_death_time(1)
 ```
 
-Другие формы записи: `entity.parameters.set_death_time` · `action("entity_set_death_time", ...)`.
+Другие формы записи: `entity.set_death_time` (краткая) · `action("entity_set_death_time", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -1924,10 +1924,10 @@ entity.set_death_time(1)
 **Установить дополнительное здоровье** - Устанавливает дополнительное здоровье существа.
 
 ```python
-entity.set_absorption_health(1)
+entity.parameters.set_absorption_health(1)
 ```
 
-Другие формы записи: `entity.parameters.set_absorption_health` · `action("entity_set_absorption_health", ...)`.
+Другие формы записи: `entity.set_absorption_health` (краткая) · `action("entity_set_absorption_health", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -1940,10 +1940,10 @@ entity.set_absorption_health(1)
 - Работает с: Предметами
 
 ```python
-entity.set_pickup_delay(1)
+entity.parameters.set_pickup_delay(1)
 ```
 
-Другие формы записи: `entity.parameters.set_pickup_delay` · `action("entity_set_pickup_delay", ...)`.
+Другие формы записи: `entity.set_pickup_delay` (краткая) · `action("entity_set_pickup_delay", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -1956,10 +1956,10 @@ entity.set_pickup_delay(1)
 - Работает с: Поплавками удочки
 
 ```python
-entity.set_fishing_wait(1)
+entity.parameters.set_fishing_wait(1)
 ```
 
-Другие формы записи: `entity.parameters.set_fishing_wait` · `action("entity_set_fishing_wait", ...)`.
+Другие формы записи: `entity.set_fishing_wait` (краткая) · `action("entity_set_fishing_wait", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -1971,10 +1971,10 @@ entity.set_fishing_wait(1)
 **Установить здоровье сущности** - Устанавливает здоровье существа на выбранное количество.
 
 ```python
-entity.set_current_health(1)
+entity.parameters.set_current_health(1)
 ```
 
-Другие формы записи: `entity.parameters.set_current_health` · `action("entity_set_current_health", ...)`.
+Другие формы записи: `entity.set_current_health` (краткая) · `action("entity_set_current_health", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -1987,10 +1987,10 @@ entity.set_current_health(1)
 - Работает с: Ослами, Лошадьми, Ламами, Мулами
 
 ```python
-entity.set_horse_jump(1)
+entity.parameters.set_horse_jump(1)
 ```
 
-Другие формы записи: `entity.parameters.set_horse_jump` · `action("entity_set_horse_jump", ...)`.
+Другие формы записи: `entity.set_horse_jump` (краткая) · `action("entity_set_horse_jump", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -2003,10 +2003,10 @@ entity.set_horse_jump(1)
 - Работает с: Криперами
 
 ```python
-entity.set_creeper_fuse(1)
+entity.parameters.set_creeper_fuse(1)
 ```
 
-Другие формы записи: `entity.parameters.set_creeper_fuse` · `action("entity_set_creeper_fuse", ...)`.
+Другие формы записи: `entity.set_creeper_fuse` (краткая) · `action("entity_set_creeper_fuse", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -2017,10 +2017,10 @@ entity.set_creeper_fuse(1)
 **Установить максимальное здоровье сущности** - Устанавливает максимальное количество здоровья для существа.
 
 ```python
-entity.set_max_health(1)
+entity.parameters.set_max_health(1)
 ```
 
-Другие формы записи: `entity.parameters.set_max_health` · `action("entity_set_max_health", ...)`.
+Другие формы записи: `entity.set_max_health` (краткая) · `action("entity_set_max_health", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -2032,10 +2032,10 @@ entity.set_max_health(1)
 **Установить максимальную длительность неуязвимости** - Устанавливает максимальную длительность неуязвимости для существа.
 
 ```python
-entity.set_max_invulnerability_ticks(1)
+entity.parameters.set_max_invulnerability_ticks(1)
 ```
 
-Другие формы записи: `entity.parameters.set_max_invulnerability_ticks` · `action("entity_set_max_invulnerability_ticks", ...)`.
+Другие формы записи: `entity.set_max_invulnerability_ticks` (краткая) · `action("entity_set_max_invulnerability_ticks", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -2048,10 +2048,10 @@ entity.set_max_invulnerability_ticks(1)
 - Работает с: Иссушителями
 
 ```python
-entity.set_wither_invulnerability_ticks(1)
+entity.parameters.set_wither_invulnerability_ticks(1)
 ```
 
-Другие формы записи: `entity.parameters.set_wither_invulnerability_ticks` · `action("entity_set_wither_invulnerability_ticks", ...)`.
+Другие формы записи: `entity.set_wither_invulnerability_ticks` (краткая) · `action("entity_set_wither_invulnerability_ticks", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -2064,10 +2064,10 @@ entity.set_wither_invulnerability_ticks(1)
 - Работает с: Жителями
 
 ```python
-entity.set_villager_experience(1)
+entity.parameters.set_villager_experience(1)
 ```
 
-Другие формы записи: `entity.parameters.set_villager_experience` · `action("entity_set_villager_experience", ...)`.
+Другие формы записи: `entity.set_villager_experience` (краткая) · `action("entity_set_villager_experience", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -2080,10 +2080,10 @@ entity.set_villager_experience(1)
 - Работает с: Облаками эффекта
 
 ```python
-entity.set_potion_cloud_radius(1)
+entity.parameters.set_potion_cloud_radius(1)
 ```
 
-Другие формы записи: `entity.parameters.set_potion_cloud_radius` · `action("entity_set_potion_cloud_radius", ...)`.
+Другие формы записи: `entity.set_potion_cloud_radius` (краткая) · `action("entity_set_potion_cloud_radius", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -2097,10 +2097,10 @@ entity.set_potion_cloud_radius(1)
 - Работает с: Криперами, Огненными шарами, Динамитом
 
 ```python
-entity.set_explosive_power(1)
+entity.parameters.set_explosive_power(1)
 ```
 
-Другие формы записи: `entity.parameters.set_explosive_power` · `action("entity_set_explosive_power", ...)`.
+Другие формы записи: `entity.set_explosive_power` (краткая) · `action("entity_set_explosive_power", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -2113,10 +2113,10 @@ entity.set_explosive_power(1)
 - Работает с: Зарядами дракона, Огненными шарами, Головами Иссушителя
 
 ```python
-entity.set_projectile_power(vector(0, 1, 0))
+entity.parameters.set_projectile_power(vector(0, 1, 0))
 ```
 
-Другие формы записи: `entity.parameters.set_projectile_power` · `action("entity_set_projectile_power", ...)`.
+Другие формы записи: `entity.set_projectile_power` (краткая) · `action("entity_set_projectile_power", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -2127,10 +2127,10 @@ entity.set_projectile_power(vector(0, 1, 0))
 **Установить стреле количество пронзаний** - Устанавливает стреле количество раз, которые она может пронзить сущность (от 0 до 127).
 
 ```python
-entity.set_arrow_pierce(1)
+entity.parameters.set_arrow_pierce(1)
 ```
 
-Другие формы записи: `entity.parameters.set_arrow_pierce` · `action("entity_set_arrow_pierce", ...)`.
+Другие формы записи: `entity.set_arrow_pierce` (краткая) · `action("entity_set_arrow_pierce", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -2144,10 +2144,10 @@ entity.set_arrow_pierce(1)
 - Работает с: Хранителями
 
 ```python
-entity.set_warden_anger_level("Привет")
+entity.parameters.set_warden_anger_level("Привет")
 ```
 
-Другие формы записи: `entity.parameters.set_warden_anger_level` · `action("entity_set_warden_anger_level", ...)`.
+Другие формы записи: `entity.set_warden_anger_level` (краткая) · `action("entity_set_warden_anger_level", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -2163,20 +2163,20 @@ entity.set_warden_anger_level("Привет")
 **Высадить из транспорта** - Высаживает сущность из транспорта или с другой сущности.
 
 ```python
-entity.leave_vehicle()
+entity.movement.leave_vehicle()
 ```
 
-Другие формы записи: `entity.movement.leave_vehicle` · `action("entity_leave_vehicle", ...)`.
+Другие формы записи: `entity.leave_vehicle` (краткая) · `action("entity_leave_vehicle", ...)`.
 
 #### `entity.launch_forward`
 
 **Запустить вперёд** - Запускает существо вперёд или назад по направлению взгляда в зависимости от силы.
 
 ```python
-entity.launch_forward(1)
+entity.movement.launch_forward(1)
 ```
 
-Другие формы записи: `entity.movement.launch_forward` · `action("entity_launch_forward", ...)`.
+Другие формы записи: `entity.launch_forward` (краткая) · `action("entity_launch_forward", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -2189,10 +2189,10 @@ entity.launch_forward(1)
 **Запустить к местоположению** - Запускает сущность к указанному местоположению.
 
 ```python
-entity.launch_to_location(location(0, 64, 0))
+entity.movement.launch_to_location(location(0, 64, 0))
 ```
 
-Другие формы записи: `entity.movement.launch_to_location` · `action("entity_launch_to_location", ...)`.
+Другие формы записи: `entity.launch_to_location` (краткая) · `action("entity_launch_to_location", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -2205,10 +2205,10 @@ entity.launch_to_location(location(0, 64, 0))
 **Запустить по вектору** - Запускает существо по указанному вектору.
 
 ```python
-entity.set_location(vector(0, 1, 0))
+entity.movement.set_location(vector(0, 1, 0))
 ```
 
-Другие формы записи: `entity.movement.set_location` · `action("entity_set_location", ...)`.
+Другие формы записи: `entity.set_location` (краткая) · `action("entity_set_location", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -2220,10 +2220,10 @@ entity.set_location(vector(0, 1, 0))
 **Повернуть к местоположению** - Поворачивает существо в сторону к местоположению.
 
 ```python
-entity.face_location(location(0, 64, 0))
+entity.movement.face_location(location(0, 64, 0))
 ```
 
-Другие формы записи: `entity.movement.face_location` · `action("entity_face_location", ...)`.
+Другие формы записи: `entity.face_location` (краткая) · `action("entity_face_location", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -2234,10 +2234,10 @@ entity.face_location(location(0, 64, 0))
 **Подбросить вверх** - Подбрасывает существо вверх или вниз в зависимости от силы.
 
 ```python
-entity.launch_up(1)
+entity.movement.launch_up(1)
 ```
 
-Другие формы записи: `entity.movement.launch_up` · `action("entity_launch_up", ...)`.
+Другие формы записи: `entity.launch_up` (краткая) · `action("entity_launch_up", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -2249,10 +2249,10 @@ entity.launch_up(1)
 **Посадить на сущность** - Сажает сущность на другую сущность или игрока.
 
 ```python
-entity.ride_entity("Привет")
+entity.movement.ride_entity("Привет")
 ```
 
-Другие формы записи: `entity.movement.ride_entity` · `action("entity_ride_entity", ...)`.
+Другие формы записи: `entity.ride_entity` (краткая) · `action("entity_ride_entity", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -2263,10 +2263,10 @@ entity.ride_entity("Привет")
 **Привязать на поводок** - Привязывает существо на поводок к забору или существу.
 
 ```python
-entity.attach_lead("Привет")
+entity.movement.attach_lead("Привет")
 ```
 
-Другие формы записи: `entity.movement.attach_lead` · `action("entity_attach_lead", ...)`.
+Другие формы записи: `entity.attach_lead` (краткая) · `action("entity_attach_lead", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -2278,10 +2278,10 @@ entity.attach_lead("Привет")
 **Телепортация** - Телепортирует сущность в указанное местоположение.
 
 ```python
-entity.teleport(location(0, 64, 0))
+entity.movement.teleport(location(0, 64, 0))
 ```
 
-Другие формы записи: `entity.movement.teleport` · `action("entity_teleport", ...)`.
+Другие формы записи: `entity.teleport` (краткая) · `action("entity_teleport", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -2293,10 +2293,10 @@ entity.teleport(location(0, 64, 0))
 **Установить гравитацию** - Устанавливает, будет ли сущность подчиняться гравитации.
 
 ```python
-entity.set_gravity(enums.gravity.TRUE)
+entity.movement.set_gravity(enums.gravity.TRUE)
 ```
 
-Другие формы записи: `entity.movement.set_gravity` · `action("entity_set_gravity", ...)`.
+Другие формы записи: `entity.set_gravity` (краткая) · `action("entity_set_gravity", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -2307,10 +2307,10 @@ entity.set_gravity(enums.gravity.TRUE)
 **Установить поворот** - Устанавливает поворот сущности.
 
 ```python
-entity.set_rotation(1)
+entity.movement.set_rotation(1)
 ```
 
-Другие формы записи: `entity.movement.set_rotation` · `action("entity_set_rotation", ...)`.
+Другие формы записи: `entity.set_rotation` (краткая) · `action("entity_set_rotation", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -2322,10 +2322,10 @@ entity.set_rotation(1)
 **Установить поворот по вектору** - Устанавливает поворот сущности по вектору.
 
 ```python
-entity.set_rotation_by_vector(vector(0, 1, 0))
+entity.movement.set_rotation_by_vector(vector(0, 1, 0))
 ```
 
-Другие формы записи: `entity.movement.set_rotation_by_vector` · `action("entity_set_rotation_by_vector", ...)`.
+Другие формы записи: `entity.set_rotation_by_vector` (краткая) · `action("entity_set_rotation_by_vector", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -2336,10 +2336,10 @@ entity.set_rotation_by_vector(vector(0, 1, 0))
 **Установить полёт на элитрах** - Устанавливает для существа состояние полёта на элитрах.
 
 ```python
-entity.set_gliding(enums.is_gliding.TRUE)
+entity.movement.set_gliding(enums.is_gliding.TRUE)
 ```
 
-Другие формы записи: `entity.movement.set_gliding` · `action("entity_set_gliding", ...)`.
+Другие формы записи: `entity.set_gliding` (краткая) · `action("entity_set_gliding", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -2350,10 +2350,10 @@ entity.set_gliding(enums.is_gliding.TRUE)
 **Установить трение** - Устанавливает, будет ли сущность испытывать трение.
 
 ```python
-entity.set_friction(enums.friction.NOT_SET)
+entity.movement.set_friction(enums.friction.NOT_SET)
 ```
 
-Другие формы записи: `entity.movement.set_friction` · `action("entity_set_friction", ...)`.
+Другие формы записи: `entity.set_friction` (краткая) · `action("entity_set_friction", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -2368,10 +2368,10 @@ entity.set_friction(enums.friction.NOT_SET)
 **Запустить снаряд** - Запустить снаряд из указанного местоположения от лица существа.
 
 ```python
-entity.launch_projectile(item("stone"))
+entity.miscellaneous.launch_projectile(item("stone"))
 ```
 
-Другие формы записи: `entity.miscellaneous.launch_projectile` · `action("entity_launch_projectile", ...)`.
+Другие формы записи: `entity.launch_projectile` (краткая) · `action("entity_launch_projectile", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -2389,20 +2389,20 @@ entity.launch_projectile(item("stone"))
 - Работает с: Болотниками, Грибными коровами, Овцами, Снеговиками
 
 ```python
-entity.shear()
+entity.miscellaneous.shear()
 ```
 
-Другие формы записи: `entity.miscellaneous.shear` · `action("entity_shear", ...)`.
+Другие формы записи: `entity.shear` (краткая) · `action("entity_shear", ...)`.
 
 #### `entity.get_nbt`
 
 **Получить NBT-теги сущности** - Получает NBT-теги сущности по указанному пути и присваивает результат к переменной.
 
 ```python
-x = entity.get_nbt("Привет", "Привет")
+x = entity.miscellaneous.get_nbt("Привет", "Привет")
 ```
 
-Другие формы записи: `entity.miscellaneous.get_nbt` · `action("entity_get_nbt", ...)`.
+Другие формы записи: `entity.get_nbt` (краткая) · `action("entity_get_nbt", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -2415,10 +2415,10 @@ x = entity.get_nbt("Привет", "Привет")
 **Получить кастомные теги** - Получает все кастомные теги сущности в виде словаря и присваивает результат к переменной.
 
 ```python
-x = entity.get_custom_tags()
+x = entity.miscellaneous.get_custom_tags()
 ```
 
-Другие формы записи: `entity.miscellaneous.get_custom_tags` · `action("entity_get_custom_tags", ...)`.
+Другие формы записи: `entity.get_custom_tags` (краткая) · `action("entity_get_custom_tags", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -2429,10 +2429,10 @@ x = entity.get_custom_tags()
 **Получить кастомный тег** - Получает кастомный нбт-тег существа.
 
 ```python
-x = entity.get_custom_tag("Привет")
+x = entity.miscellaneous.get_custom_tag("Привет")
 ```
 
-Другие формы записи: `entity.miscellaneous.get_custom_tag` · `action("entity_get_custom_tag", ...)`.
+Другие формы записи: `entity.get_custom_tag` (краткая) · `action("entity_get_custom_tag", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -2445,10 +2445,10 @@ x = entity.get_custom_tag("Привет")
 **Получить снаряжение сущности** - Получает снаряжение сущности из указанного слота и присваивает результат к переменной.
 
 ```python
-x = entity.get_equipment_item(enums.slot.HAND)
+x = entity.miscellaneous.get_equipment_item(enums.slot.HAND)
 ```
 
-Другие формы записи: `entity.miscellaneous.get_equipment_item` · `action("entity_get_equipment_item", ...)`.
+Другие формы записи: `entity.get_equipment_item` (краткая) · `action("entity_get_equipment_item", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -2460,20 +2460,20 @@ x = entity.get_equipment_item(enums.slot.HAND)
 **Удалить кастомные теги** - Удаляет все кастомные теги сущности.
 
 ```python
-entity.remove_custom_tags()
+entity.miscellaneous.remove_custom_tags()
 ```
 
-Другие формы записи: `entity.miscellaneous.remove_custom_tags` · `action("entity_remove_custom_tags", ...)`.
+Другие формы записи: `entity.remove_custom_tags` (краткая) · `action("entity_remove_custom_tags", ...)`.
 
 #### `entity.remove_custom_tag`
 
 **Удалить кастомный тег** - Удаляет кастомный нбт-тег у существа.
 
 ```python
-entity.remove_custom_tag("Привет", "Привет")
+entity.miscellaneous.remove_custom_tag("Привет", "Привет")
 ```
 
-Другие формы записи: `entity.miscellaneous.remove_custom_tag` · `action("entity_remove_custom_tag", ...)`.
+Другие формы записи: `entity.remove_custom_tag` (краткая) · `action("entity_remove_custom_tag", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -2484,10 +2484,10 @@ entity.remove_custom_tag("Привет", "Привет")
 **Удалить сущность** - Удаляет сущность из мира.
 
 ```python
-entity.remove()
+entity.miscellaneous.remove()
 ```
 
-Другие формы записи: `entity.miscellaneous.remove` · `action("entity_remove", ...)`.
+Другие формы записи: `entity.remove` (краткая) · `action("entity_remove", ...)`.
 
 #### `entity.set_warden_digging`
 
@@ -2496,10 +2496,10 @@ entity.remove()
 - Работает с: Хранителями
 
 ```python
-entity.set_warden_digging(enums.digging.EMERGE)
+entity.miscellaneous.set_warden_digging(enums.digging.EMERGE)
 ```
 
-Другие формы записи: `entity.miscellaneous.set_warden_digging` · `action("entity_set_warden_digging", ...)`.
+Другие формы записи: `entity.set_warden_digging` (краткая) · `action("entity_set_warden_digging", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -2512,10 +2512,10 @@ entity.set_warden_digging(enums.digging.EMERGE)
 - Любой предмет или блок будет отображаться на голове, если положить его в слот шлема.
 
 ```python
-entity.set_armor_items(item("stone"))
+entity.miscellaneous.set_armor_items(item("stone"))
 ```
 
-Другие формы записи: `entity.miscellaneous.set_armor_items` · `action("entity_set_armor_items", ...)`.
+Другие формы записи: `entity.set_armor_items` (краткая) · `action("entity_set_armor_items", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -2532,10 +2532,10 @@ entity.set_armor_items(item("stone"))
 - Работает с: Стрелами, Трезубцами
 
 ```python
-entity.set_arrow_hit_sound(sound("minecraft:entity.experience_orb.pickup"))
+entity.miscellaneous.set_arrow_hit_sound(sound("minecraft:entity.experience_orb.pickup"))
 ```
 
-Другие формы записи: `entity.miscellaneous.set_arrow_hit_sound` · `action("entity_set_arrow_hit_sound", ...)`.
+Другие формы записи: `entity.set_arrow_hit_sound` (краткая) · `action("entity_set_arrow_hit_sound", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -2546,10 +2546,10 @@ entity.set_arrow_hit_sound(sound("minecraft:entity.experience_orb.pickup"))
 **Установить кастомный тег** - Устанавливает кастомный нбт-тег существу.
 
 ```python
-entity.set_custom_tag("Привет", "Привет")
+entity.miscellaneous.set_custom_tag("Привет", "Привет")
 ```
 
-Другие формы записи: `entity.miscellaneous.set_custom_tag` · `action("entity_set_custom_tag", ...)`.
+Другие формы записи: `entity.set_custom_tag` (краткая) · `action("entity_set_custom_tag", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -2563,10 +2563,10 @@ entity.set_custom_tag("Привет", "Привет")
 - Работает с: Картинами
 
 ```python
-entity.set_painting_art("Привет")
+entity.miscellaneous.set_painting_art("Привет")
 ```
 
-Другие формы записи: `entity.miscellaneous.set_painting_art` · `action("entity_set_painting_art", ...)`.
+Другие формы записи: `entity.set_painting_art` (краткая) · `action("entity_set_painting_art", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -2580,10 +2580,10 @@ entity.set_painting_art("Привет")
 - Работает с: Падающими блоками
 
 ```python
-entity.set_falling_block_type(block("minecraft:stone"))
+entity.miscellaneous.set_falling_block_type(block("minecraft:stone"))
 ```
 
-Другие формы записи: `entity.miscellaneous.set_falling_block_type` · `action("entity_set_falling_block_type", ...)`.
+Другие формы записи: `entity.set_falling_block_type` (краткая) · `action("entity_set_falling_block_type", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -2596,10 +2596,10 @@ entity.set_falling_block_type(block("minecraft:stone"))
 - Работает с: Предметами
 
 ```python
-entity.set_item(item("stone"))
+entity.miscellaneous.set_item(item("stone"))
 ```
 
-Другие формы записи: `entity.miscellaneous.set_item` · `action("entity_set_item", ...)`.
+Другие формы записи: `entity.set_item` (краткая) · `action("entity_set_item", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -2612,10 +2612,10 @@ entity.set_item(item("stone"))
 - Работает с: Светящимися рамками, Рамками
 
 ```python
-entity.set_item_frame_item_drop_chance(1)
+entity.miscellaneous.set_item_frame_item_drop_chance(1)
 ```
 
-Другие формы записи: `entity.miscellaneous.set_item_frame_item_drop_chance` · `action("entity_set_item_frame_item_drop_chance", ...)`.
+Другие формы записи: `entity.set_item_frame_item_drop_chance` (краткая) · `action("entity_set_item_frame_item_drop_chance", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -2626,10 +2626,10 @@ entity.set_item_frame_item_drop_chance(1)
 **Установить экипировку** - Устанавливает предмет в один из слотов экипировки сущности (броня и предметы в руках).
 
 ```python
-entity.set_equipment_item(item("stone"))
+entity.miscellaneous.set_equipment_item(item("stone"))
 ```
 
-Другие формы записи: `entity.miscellaneous.set_equipment_item` · `action("entity_set_equipment_item", ...)`.
+Другие формы записи: `entity.set_equipment_item` (краткая) · `action("entity_set_equipment_item", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -2647,10 +2647,10 @@ entity.set_equipment_item(item("stone"))
 - Работает с: Визуализаторами блока, Визуализаторами предмета
 
 ```python
-entity.reset_display_glow_color()
+entity.display_entity.reset_display_glow_color()
 ```
 
-Другие формы записи: `entity.display_entity.reset_display_glow_color` · `action("entity_reset_display_glow_color", ...)`.
+Другие формы записи: `entity.reset_display_glow_color` (краткая) · `action("entity_reset_display_glow_color", ...)`.
 
 #### `entity.reset_text_display_background`
 
@@ -2659,10 +2659,10 @@ entity.reset_display_glow_color()
 - Работает с: Визуализаторами текста
 
 ```python
-entity.reset_text_display_background()
+entity.display_entity.reset_text_display_background()
 ```
 
-Другие формы записи: `entity.display_entity.reset_text_display_background` · `action("entity_reset_text_display_background", ...)`.
+Другие формы записи: `entity.reset_text_display_background` (краткая) · `action("entity_reset_text_display_background", ...)`.
 
 #### `entity.reset_display_brightness`
 
@@ -2671,10 +2671,10 @@ entity.reset_text_display_background()
 - Работает с: Любыми сущностями-визуализаторами
 
 ```python
-entity.reset_display_brightness()
+entity.display_entity.reset_display_brightness()
 ```
 
-Другие формы записи: `entity.display_entity.reset_display_brightness` · `action("entity_reset_display_brightness", ...)`.
+Другие формы записи: `entity.reset_display_brightness` (краткая) · `action("entity_reset_display_brightness", ...)`.
 
 #### `entity.set_text_display_see_through`
 
@@ -2683,10 +2683,10 @@ entity.reset_display_brightness()
 - Работает с: Визуализаторами текста
 
 ```python
-entity.set_text_display_see_through(enums.enable_see_through.TRUE)
+entity.display_entity.set_text_display_see_through(enums.enable_see_through.TRUE)
 ```
 
-Другие формы записи: `entity.display_entity.set_text_display_see_through` · `action("entity_set_text_display_see_through", ...)`.
+Другие формы записи: `entity.set_text_display_see_through` (краткая) · `action("entity_set_text_display_see_through", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -2699,10 +2699,10 @@ entity.set_text_display_see_through(enums.enable_see_through.TRUE)
 - Работает с: Визуализаторами текста
 
 ```python
-entity.set_text_display_alignment(enums.text_alignment.CENTER)
+entity.display_entity.set_text_display_alignment(enums.text_alignment.CENTER)
 ```
 
-Другие формы записи: `entity.display_entity.set_text_display_alignment` · `action("entity_set_text_display_alignment", ...)`.
+Другие формы записи: `entity.set_text_display_alignment` (краткая) · `action("entity_set_text_display_alignment", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -2715,10 +2715,10 @@ entity.set_text_display_alignment(enums.text_alignment.CENTER)
 - Работает с: Любыми сущностями-визуализаторами
 
 ```python
-entity.set_display_view_range(1)
+entity.display_entity.set_display_view_range(1)
 ```
 
-Другие формы записи: `entity.display_entity.set_display_view_range` · `action("entity_set_display_view_range", ...)`.
+Другие формы записи: `entity.set_display_view_range` (краткая) · `action("entity_set_display_view_range", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -2731,10 +2731,10 @@ entity.set_display_view_range(1)
 - Работает с: Любыми сущностями-визуализаторами
 
 ```python
-entity.set_display_teleport_duration(1)
+entity.display_entity.set_display_teleport_duration(1)
 ```
 
-Другие формы записи: `entity.display_entity.set_display_teleport_duration` · `action("entity_set_display_teleport_duration", ...)`.
+Другие формы записи: `entity.set_display_teleport_duration` (краткая) · `action("entity_set_display_teleport_duration", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -2747,10 +2747,10 @@ entity.set_display_teleport_duration(1)
 - Работает с: Любыми сущностями-визуализаторами
 
 ```python
-entity.set_display_interpolation(1)
+entity.display_entity.set_display_interpolation(1)
 ```
 
-Другие формы записи: `entity.display_entity.set_display_interpolation` · `action("entity_set_display_interpolation", ...)`.
+Другие формы записи: `entity.set_display_interpolation` (краткая) · `action("entity_set_display_interpolation", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -2764,10 +2764,10 @@ entity.set_display_interpolation(1)
 - Работает с: Любыми сущностями-визуализаторами
 
 ```python
-entity.set_display_correct_transformation_matrix(1, 2)
+entity.display_entity.set_display_correct_transformation_matrix(1, 2)
 ```
 
-Другие формы записи: `entity.display_entity.set_display_correct_transformation_matrix` · `action("entity_set_display_correct_transformation_matrix", ...)`.
+Другие формы записи: `entity.set_display_correct_transformation_matrix` (краткая) · `action("entity_set_display_correct_transformation_matrix", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -2780,10 +2780,10 @@ entity.set_display_correct_transformation_matrix(1, 2)
 - Работает с: Любыми сущностями-визуализаторами
 
 ```python
-entity.set_display_shadow(1)
+entity.display_entity.set_display_shadow(1)
 ```
 
-Другие формы записи: `entity.display_entity.set_display_shadow` · `action("entity_set_display_shadow", ...)`.
+Другие формы записи: `entity.set_display_shadow` (краткая) · `action("entity_set_display_shadow", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -2797,10 +2797,10 @@ entity.set_display_shadow(1)
 - Работает с: Визуализаторами блока
 
 ```python
-entity.set_block_display_block(block("minecraft:stone"))
+entity.display_entity.set_block_display_block(block("minecraft:stone"))
 ```
 
-Другие формы записи: `entity.display_entity.set_block_display_block` · `action("entity_set_block_display_block", ...)`.
+Другие формы записи: `entity.set_block_display_block` (краткая) · `action("entity_set_block_display_block", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -2813,10 +2813,10 @@ entity.set_block_display_block(block("minecraft:stone"))
 - Работает с: Визуализаторами предмета
 
 ```python
-entity.set_item_display_item(item("stone"))
+entity.display_entity.set_item_display_item(item("stone"))
 ```
 
-Другие формы записи: `entity.display_entity.set_item_display_item` · `action("entity_set_item_display_item", ...)`.
+Другие формы записи: `entity.set_item_display_item` (краткая) · `action("entity_set_item_display_item", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -2829,10 +2829,10 @@ entity.set_item_display_item(item("stone"))
 - Работает с: Визуализаторами текста
 
 ```python
-entity.set_text_display_text("Привет", "Привет")
+entity.display_entity.set_text_display_text("Привет", "Привет")
 ```
 
-Другие формы записи: `entity.display_entity.set_text_display_text` · `action("entity_set_text_display_text", ...)`.
+Другие формы записи: `entity.set_text_display_text` (краткая) · `action("entity_set_text_display_text", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -2846,10 +2846,10 @@ entity.set_text_display_text("Привет", "Привет")
 - Работает с: Любыми сущностями-визуализаторами
 
 ```python
-entity.set_display_rotation_from_vector(vector(0, 1, 0))
+entity.display_entity.set_display_rotation_from_vector(vector(0, 1, 0))
 ```
 
-Другие формы записи: `entity.display_entity.set_display_rotation_from_vector` · `action("entity_set_display_rotation_from_vector", ...)`.
+Другие формы записи: `entity.set_display_rotation_from_vector` (краткая) · `action("entity_set_display_rotation_from_vector", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -2864,10 +2864,10 @@ entity.set_display_rotation_from_vector(vector(0, 1, 0))
 - Работает с: Любыми сущностями-визуализаторами
 
 ```python
-entity.set_display_rotation_from_axis_angle(vector(0, 1, 0))
+entity.display_entity.set_display_rotation_from_axis_angle(vector(0, 1, 0))
 ```
 
-Другие формы записи: `entity.display_entity.set_display_rotation_from_axis_angle` · `action("entity_set_display_rotation_from_axis_angle", ...)`.
+Другие формы записи: `entity.set_display_rotation_from_axis_angle` (краткая) · `action("entity_set_display_rotation_from_axis_angle", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -2884,10 +2884,10 @@ entity.set_display_rotation_from_axis_angle(vector(0, 1, 0))
 - Работает с: Любыми сущностями-визуализаторами
 
 ```python
-entity.set_display_rotation_from_euler_angles(1)
+entity.display_entity.set_display_rotation_from_euler_angles(1)
 ```
 
-Другие формы записи: `entity.display_entity.set_display_rotation_from_euler_angles` · `action("entity_set_display_rotation_from_euler_angles", ...)`.
+Другие формы записи: `entity.set_display_rotation_from_euler_angles` (краткая) · `action("entity_set_display_rotation_from_euler_angles", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -2905,10 +2905,10 @@ entity.set_display_rotation_from_euler_angles(1)
 - Работает с: Визуализаторами текста
 
 ```python
-entity.set_text_display_opacity(1)
+entity.display_entity.set_text_display_opacity(1)
 ```
 
-Другие формы записи: `entity.display_entity.set_text_display_opacity` · `action("entity_set_text_display_opacity", ...)`.
+Другие формы записи: `entity.set_text_display_opacity` (краткая) · `action("entity_set_text_display_opacity", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -2921,10 +2921,10 @@ entity.set_text_display_opacity(1)
 - Работает с: Любыми сущностями-визуализаторами
 
 ```python
-entity.set_display_scale(vector(0, 1, 0))
+entity.display_entity.set_display_scale(vector(0, 1, 0))
 ```
 
-Другие формы записи: `entity.display_entity.set_display_scale` · `action("entity_set_display_scale", ...)`.
+Другие формы записи: `entity.set_display_scale` (краткая) · `action("entity_set_display_scale", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -2938,10 +2938,10 @@ entity.set_display_scale(vector(0, 1, 0))
 - Работает с: Любыми сущностями-визуализаторами
 
 ```python
-entity.set_display_culling_suze(1)
+entity.display_entity.set_display_culling_suze(1)
 ```
 
-Другие формы записи: `entity.display_entity.set_display_culling_suze` · `action("entity_set_display_culling_suze", ...)`.
+Другие формы записи: `entity.set_display_culling_suze` (краткая) · `action("entity_set_display_culling_suze", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -2955,10 +2955,10 @@ entity.set_display_culling_suze(1)
 - Работает с: Любыми сущностями-визуализаторами
 
 ```python
-entity.set_display_billboard(enums.billboard_type.FIXED)
+entity.display_entity.set_display_billboard(enums.billboard_type.FIXED)
 ```
 
-Другие формы записи: `entity.display_entity.set_display_billboard` · `action("entity_set_display_billboard", ...)`.
+Другие формы записи: `entity.set_display_billboard` (краткая) · `action("entity_set_display_billboard", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -2971,10 +2971,10 @@ entity.set_display_billboard(enums.billboard_type.FIXED)
 - Работает с: Любыми сущностями-визуализаторами
 
 ```python
-entity.set_display_translation(vector(0, 1, 0))
+entity.display_entity.set_display_translation(vector(0, 1, 0))
 ```
 
-Другие формы записи: `entity.display_entity.set_display_translation` · `action("entity_set_display_translation", ...)`.
+Другие формы записи: `entity.set_display_translation` (краткая) · `action("entity_set_display_translation", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -2988,10 +2988,10 @@ entity.set_display_translation(vector(0, 1, 0))
 - Работает с: Визуализаторами текста
 
 ```python
-entity.set_text_display_text_shadow(enums.enable_text_shadow.TRUE)
+entity.display_entity.set_text_display_text_shadow(enums.enable_text_shadow.TRUE)
 ```
 
-Другие формы записи: `entity.display_entity.set_text_display_text_shadow` · `action("entity_set_text_display_text_shadow", ...)`.
+Другие формы записи: `entity.set_text_display_text_shadow` (краткая) · `action("entity_set_text_display_text_shadow", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -3004,10 +3004,10 @@ entity.set_text_display_text_shadow(enums.enable_text_shadow.TRUE)
 - Работает с: Визуализаторами предмета
 
 ```python
-entity.set_item_display_model_type(enums.display_model_type.NONE)
+entity.display_entity.set_item_display_model_type(enums.display_model_type.NONE)
 ```
 
-Другие формы записи: `entity.display_entity.set_item_display_model_type` · `action("entity_set_item_display_model_type", ...)`.
+Другие формы записи: `entity.set_item_display_model_type` (краткая) · `action("entity_set_item_display_model_type", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -3020,10 +3020,10 @@ entity.set_item_display_model_type(enums.display_model_type.NONE)
 - Работает с: Визуализаторами блока, Визуализаторами предмета
 
 ```python
-entity.set_display_glow_color("Привет")
+entity.display_entity.set_display_glow_color("Привет")
 ```
 
-Другие формы записи: `entity.display_entity.set_display_glow_color` · `action("entity_set_display_glow_color", ...)`.
+Другие формы записи: `entity.set_display_glow_color` (краткая) · `action("entity_set_display_glow_color", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -3036,10 +3036,10 @@ entity.set_display_glow_color("Привет")
 - Работает с: Визуализаторами текста
 
 ```python
-entity.set_text_display_background("Привет")
+entity.display_entity.set_text_display_background("Привет")
 ```
 
-Другие формы записи: `entity.display_entity.set_text_display_background` · `action("entity_set_text_display_background", ...)`.
+Другие формы записи: `entity.set_text_display_background` (краткая) · `action("entity_set_text_display_background", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -3053,10 +3053,10 @@ entity.set_text_display_background("Привет")
 - Работает с: Визуализаторами текста
 
 ```python
-entity.set_text_display_line_width(1)
+entity.display_entity.set_text_display_line_width(1)
 ```
 
-Другие формы записи: `entity.display_entity.set_text_display_line_width` · `action("entity_set_text_display_line_width", ...)`.
+Другие формы записи: `entity.set_text_display_line_width` (краткая) · `action("entity_set_text_display_line_width", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -3069,10 +3069,10 @@ entity.set_text_display_line_width(1)
 - Работает с: Любыми сущностями-визуализаторами
 
 ```python
-entity.set_display_brightness(1)
+entity.display_entity.set_display_brightness(1)
 ```
 
-Другие формы записи: `entity.display_entity.set_display_brightness` · `action("entity_set_display_brightness", ...)`.
+Другие формы записи: `entity.set_display_brightness` (краткая) · `action("entity_set_display_brightness", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -3090,10 +3090,10 @@ entity.set_display_brightness(1)
 - Работает с: Поплавками удочек
 
 ```python
-entity.retrieve_fishing_hook(enums.slot.MAIN_HAND)
+entity.goals.retrieve_fishing_hook(enums.slot.MAIN_HAND)
 ```
 
-Другие формы записи: `entity.goals.retrieve_fishing_hook` · `action("entity_retrieve_fishing_hook", ...)`.
+Другие формы записи: `entity.retrieve_fishing_hook` (краткая) · `action("entity_retrieve_fishing_hook", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -3106,10 +3106,10 @@ entity.retrieve_fishing_hook(enums.slot.MAIN_HAND)
 - Работает с: Криперами, Фейерверками, Серными слаймами, Динамитом, Вагонетками с динамитом
 
 ```python
-entity.explode()
+entity.goals.explode()
 ```
 
-Другие формы записи: `entity.goals.explode` · `action("entity_explode", ...)`.
+Другие формы записи: `entity.explode` (краткая) · `action("entity_explode", ...)`.
 
 #### `entity.complete_using_active_item`
 
@@ -3118,10 +3118,10 @@ entity.explode()
 - Работает с: Мобами
 
 ```python
-entity.complete_using_active_item()
+entity.goals.complete_using_active_item()
 ```
 
-Другие формы записи: `entity.goals.complete_using_active_item` · `action("entity_complete_using_active_item", ...)`.
+Другие формы записи: `entity.complete_using_active_item` (краткая) · `action("entity_complete_using_active_item", ...)`.
 
 #### `entity.use_item`
 
@@ -3130,10 +3130,10 @@ entity.complete_using_active_item()
 - Работает с: Мобами
 
 ```python
-entity.use_item(enums.hand.MAIN_HAND)
+entity.goals.use_item(enums.hand.MAIN_HAND)
 ```
 
-Другие формы записи: `entity.goals.use_item` · `action("entity_use_item", ...)`.
+Другие формы записи: `entity.use_item` (краткая) · `action("entity_use_item", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -3147,10 +3147,10 @@ entity.use_item(enums.hand.MAIN_HAND)
 - Работает с: Мобами
 
 ```python
-entity.set_pathfinder_settings(enums.navigation_type.DEFAULT)
+entity.goals.set_pathfinder_settings(enums.navigation_type.DEFAULT)
 ```
 
-Другие формы записи: `entity.goals.set_pathfinder_settings` · `action("entity_set_pathfinder_settings", ...)`.
+Другие формы записи: `entity.set_pathfinder_settings` (краткая) · `action("entity_set_pathfinder_settings", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -3166,10 +3166,10 @@ entity.set_pathfinder_settings(enums.navigation_type.DEFAULT)
 - Работает с: Мобами
 
 ```python
-entity.move_to_location_stop()
+entity.goals.move_to_location_stop()
 ```
 
-Другие формы записи: `entity.goals.move_to_location_stop` · `action("entity_move_to_location_stop", ...)`.
+Другие формы записи: `entity.move_to_location_stop` (краткая) · `action("entity_move_to_location_stop", ...)`.
 
 #### `entity.ignite_creeper`
 
@@ -3178,10 +3178,10 @@ entity.move_to_location_stop()
 - Работает с: Криперами, Серными слаймами, Вагонетками с динамитом
 
 ```python
-entity.ignite_creeper()
+entity.goals.ignite_creeper()
 ```
 
-Другие формы записи: `entity.goals.ignite_creeper` · `action("entity_ignite_creeper", ...)`.
+Другие формы записи: `entity.ignite_creeper` (краткая) · `action("entity_ignite_creeper", ...)`.
 
 #### `entity.jump`
 
@@ -3190,10 +3190,10 @@ entity.ignite_creeper()
 - Работает с: Мобами
 
 ```python
-entity.jump()
+entity.goals.jump()
 ```
 
-Другие формы записи: `entity.goals.jump` · `action("entity_jump", ...)`.
+Другие формы записи: `entity.jump` (краткая) · `action("entity_jump", ...)`.
 
 #### `entity.set_allay_dancing`
 
@@ -3202,10 +3202,10 @@ entity.jump()
 - Работает с: Тихонями
 
 ```python
-entity.set_allay_dancing(enums.dance.TRUE)
+entity.goals.set_allay_dancing(enums.dance.TRUE)
 ```
 
-Другие формы записи: `entity.goals.set_allay_dancing` · `action("entity_set_allay_dancing", ...)`.
+Другие формы записи: `entity.set_allay_dancing` (краткая) · `action("entity_set_allay_dancing", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -3218,10 +3218,10 @@ entity.set_allay_dancing(enums.dance.TRUE)
 - Работает с: Овцами
 
 ```python
-entity.eat_grass()
+entity.goals.eat_grass()
 ```
 
-Другие формы записи: `entity.goals.eat_grass` · `action("entity_eat_grass", ...)`.
+Другие формы записи: `entity.eat_grass` (краткая) · `action("entity_eat_grass", ...)`.
 
 #### `entity.ram_target`
 
@@ -3230,10 +3230,10 @@ entity.eat_grass()
 - Работает с: Козами
 
 ```python
-entity.ram_target("Привет")
+entity.goals.ram_target("Привет")
 ```
 
-Другие формы записи: `entity.goals.ram_target` · `action("entity_ram_target", ...)`.
+Другие формы записи: `entity.ram_target` (краткая) · `action("entity_ram_target", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -3246,10 +3246,10 @@ entity.ram_target("Привет")
 - Работает с: Лисами
 
 ```python
-entity.sleep(enums.sleep.TRUE)
+entity.goals.sleep(enums.sleep.TRUE)
 ```
 
-Другие формы записи: `entity.goals.sleep` · `action("entity_sleep", ...)`.
+Другие формы записи: `entity.sleep` (краткая) · `action("entity_sleep", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -3262,10 +3262,10 @@ entity.sleep(enums.sleep.TRUE)
 - Работает с: Броненосцами
 
 ```python
-entity.roll_armadillo(enums.roll.ROLL_OUT)
+entity.goals.roll_armadillo(enums.roll.ROLL_OUT)
 ```
 
-Другие формы записи: `entity.goals.roll_armadillo` · `action("entity_roll_armadillo", ...)`.
+Другие формы записи: `entity.roll_armadillo` (краткая) · `action("entity_roll_armadillo", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -3278,10 +3278,10 @@ entity.roll_armadillo(enums.roll.ROLL_OUT)
 - Работает с: Врединами
 
 ```python
-entity.set_vex_charging(enums.charging.TRUE)
+entity.goals.set_vex_charging(enums.charging.TRUE)
 ```
 
-Другие формы записи: `entity.goals.set_vex_charging` · `action("entity_set_vex_charging", ...)`.
+Другие формы записи: `entity.set_vex_charging` (краткая) · `action("entity_set_vex_charging", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -3294,10 +3294,10 @@ entity.set_vex_charging(enums.charging.TRUE)
 - Работает с: Мобами
 
 ```python
-entity.move_to_location(location(0, 64, 0), location(0, 64, 0))
+entity.goals.move_to_location(location(0, 64, 0), location(0, 64, 0))
 ```
 
-Другие формы записи: `entity.goals.move_to_location` · `action("entity_move_to_location", ...)`.
+Другие формы записи: `entity.move_to_location` (краткая) · `action("entity_move_to_location", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -3311,10 +3311,10 @@ entity.move_to_location(location(0, 64, 0), location(0, 64, 0))
 **Установить интеллект сущности** - Устанавливает интеллект сущности.
 
 ```python
-entity.set_ai(enums.ai.TRUE)
+entity.goals.set_ai(enums.ai.TRUE)
 ```
 
-Другие формы записи: `entity.goals.set_ai` · `action("entity_set_ai", ...)`.
+Другие формы записи: `entity.set_ai` (краткая) · `action("entity_set_ai", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -3327,10 +3327,10 @@ entity.set_ai(enums.ai.TRUE)
 - Работает с: Мобами
 
 ```python
-entity.set_aware(enums.aware.TRUE)
+entity.goals.set_aware(enums.aware.TRUE)
 ```
 
-Другие формы записи: `entity.goals.set_aware` · `action("entity_set_aware", ...)`.
+Другие формы записи: `entity.set_aware` (краткая) · `action("entity_set_aware", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -3343,10 +3343,10 @@ entity.set_aware(enums.aware.TRUE)
 - Работает с: Пандами
 
 ```python
-entity.set_panda_rolling(enums.rolling.TRUE)
+entity.goals.set_panda_rolling(enums.rolling.TRUE)
 ```
 
-Другие формы записи: `entity.goals.set_panda_rolling` · `action("entity_set_panda_rolling", ...)`.
+Другие формы записи: `entity.set_panda_rolling` (краткая) · `action("entity_set_panda_rolling", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -3359,10 +3359,10 @@ entity.set_panda_rolling(enums.rolling.TRUE)
 - Работает с: Пиглинами, Рейдерами
 
 ```python
-entity.set_celebrating(enums.celebrating.TRUE)
+entity.goals.set_celebrating(enums.celebrating.TRUE)
 ```
 
-Другие формы записи: `entity.goals.set_celebrating` · `action("entity_set_celebrating", ...)`.
+Другие формы записи: `entity.set_celebrating` (краткая) · `action("entity_set_celebrating", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -3375,10 +3375,10 @@ entity.set_celebrating(enums.celebrating.TRUE)
 - Работает с: Пиглинами
 
 ```python
-entity.set_piglin_charging_crossbow(enums.charging.TRUE)
+entity.goals.set_piglin_charging_crossbow(enums.charging.TRUE)
 ```
 
-Другие формы записи: `entity.goals.set_piglin_charging_crossbow` · `action("entity_set_piglin_charging_crossbow", ...)`.
+Другие формы записи: `entity.set_piglin_charging_crossbow` (краткая) · `action("entity_set_piglin_charging_crossbow", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -3391,10 +3391,10 @@ entity.set_piglin_charging_crossbow(enums.charging.TRUE)
 - Работает с: Пиглинами
 
 ```python
-entity.set_piglin_able_to_hunt(enums.able.TRUE)
+entity.goals.set_piglin_able_to_hunt(enums.able.TRUE)
 ```
 
-Другие формы записи: `entity.goals.set_piglin_able_to_hunt` · `action("entity_set_piglin_able_to_hunt", ...)`.
+Другие формы записи: `entity.set_piglin_able_to_hunt` (краткая) · `action("entity_set_piglin_able_to_hunt", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -3408,10 +3408,10 @@ entity.set_piglin_able_to_hunt(enums.able.TRUE)
 - Работает с: Пиглинами
 
 ```python
-entity.set_piglin_dancing(1)
+entity.goals.set_piglin_dancing(1)
 ```
 
-Другие формы записи: `entity.goals.set_piglin_dancing` · `action("entity_set_piglin_dancing", ...)`.
+Другие формы записи: `entity.set_piglin_dancing` (краткая) · `action("entity_set_piglin_dancing", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -3424,10 +3424,10 @@ entity.set_piglin_dancing(1)
 - Работает с: Эндер-драконами
 
 ```python
-entity.set_dragon_phase(enums.phase.CIRCLING)
+entity.goals.set_dragon_phase(enums.phase.CIRCLING)
 ```
 
-Другие формы записи: `entity.goals.set_dragon_phase` · `action("entity_set_dragon_phase", ...)`.
+Другие формы записи: `entity.set_dragon_phase` (краткая) · `action("entity_set_dragon_phase", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -3440,10 +3440,10 @@ entity.set_dragon_phase(enums.phase.CIRCLING)
 - Работает с: Лягушками
 
 ```python
-entity.eat_target("Привет")
+entity.goals.eat_target("Привет")
 ```
 
-Другие формы записи: `entity.goals.eat_target` · `action("entity_eat_target", ...)`.
+Другие формы записи: `entity.eat_target` (краткая) · `action("entity_eat_target", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -3456,10 +3456,10 @@ entity.eat_target("Привет")
 - Работает с: Снарядами шалкера
 
 ```python
-entity.set_shulker_bullet_target("Привет")
+entity.goals.set_shulker_bullet_target("Привет")
 ```
 
-Другие формы записи: `entity.goals.set_shulker_bullet_target` · `action("entity_set_shulker_bullet_target", ...)`.
+Другие формы записи: `entity.set_shulker_bullet_target` (краткая) · `action("entity_set_shulker_bullet_target", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -3473,10 +3473,10 @@ entity.set_shulker_bullet_target("Привет")
 - Работает с: Мобами
 
 ```python
-entity.set_target("Привет")
+entity.goals.set_target("Привет")
 ```
 
-Другие формы записи: `entity.goals.set_target` · `action("entity_set_target", ...)`.
+Другие формы записи: `entity.set_target` (краткая) · `action("entity_set_target", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -3489,20 +3489,20 @@ entity.set_target("Привет")
 **Подстричь овцу** - Подстригает овцу.
 
 ```python
-entity.shear_sheep()
+entity.other.shear_sheep()
 ```
 
-Другие формы записи: `entity.other.shear_sheep` · `action("entity_shear_sheep", ...)`.
+Другие формы записи: `entity.shear_sheep` (краткая) · `action("entity_shear_sheep", ...)`.
 
 #### `entity.set_display_transformation_matrix`
 
 **Установить матрицу преобразования** - Устанавливает матрицу преобразования (ряд-столбец) сущности-визуализатору.
 
 ```python
-entity.set_display_transformation_matrix(1, 2)
+entity.other.set_display_transformation_matrix(1, 2)
 ```
 
-Другие формы записи: `entity.other.set_display_transformation_matrix` · `action("entity_set_display_transformation_matrix", ...)`.
+Другие формы записи: `entity.set_display_transformation_matrix` (краткая) · `action("entity_set_display_transformation_matrix", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -3513,10 +3513,10 @@ entity.set_display_transformation_matrix(1, 2)
 **Установить поднятие рук зомби** - Устанавливает анимацию поднятия рук для зомби.
 
 ```python
-entity.set_zombie_arms_raised(enums.arms_raised.TRUE)
+entity.other.set_zombie_arms_raised(enums.arms_raised.TRUE)
 ```
 
-Другие формы записи: `entity.other.set_zombie_arms_raised` · `action("entity_set_zombie_arms_raised", ...)`.
+Другие формы записи: `entity.set_zombie_arms_raised` (краткая) · `action("entity_set_zombie_arms_raised", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -3527,10 +3527,10 @@ entity.set_zombie_arms_raised(enums.arms_raised.TRUE)
 **Установить шерсть овце** - Устанавливает, будет ли шерсть на овце.
 
 ```python
-entity.set_sheep_sheared(enums.sheared.TRUE)
+entity.other.set_sheep_sheared(enums.sheared.TRUE)
 ```
 
-Другие формы записи: `entity.other.set_sheep_sheared` · `action("entity_set_sheep_sheared", ...)`.
+Другие формы записи: `entity.set_sheep_sheared` (краткая) · `action("entity_set_sheep_sheared", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -3543,11 +3543,11 @@ entity.set_sheep_sheared(enums.sheared.TRUE)
 **Внутри региона** - Проверяет, находится ли сущность в указанном регионе.
 
 ```python
-if entity.in_area(location(0, 64, 0)):
+if entity.conditions.in_area(location(0, 64, 0)):
     player.send_message("Да")
 ```
 
-Другие формы записи: `entity.conditions.in_area` · `action("if_entity_in_area", ...)`.
+Другие формы записи: `entity.in_area` (краткая) · `action("if_entity_in_area", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -3562,11 +3562,11 @@ if entity.in_area(location(0, 64, 0)):
 **Замаскирована** - Проверяет, замаскирована ли сущность.
 
 ```python
-if entity.is_disguised():
+if entity.conditions.is_disguised():
     player.send_message("Да")
 ```
 
-Другие формы записи: `entity.conditions.is_disguised` · `action("if_entity_is_disguised", ...)`.
+Другие формы записи: `entity.is_disguised` (краткая) · `action("if_entity_is_disguised", ...)`.
 
 #### `entity.is_minecraft_tagged`
 
@@ -3575,11 +3575,11 @@ if entity.is_disguised():
 - Тег можно указывать с "#" и пространством имён или без них, например "#minecraft:aquatic" или "aquatic".
 
 ```python
-if entity.is_minecraft_tagged("Привет"):
+if entity.conditions.is_minecraft_tagged("Привет"):
     player.send_message("Да")
 ```
 
-Другие формы записи: `entity.conditions.is_minecraft_tagged` · `action("if_entity_is_minecraft_tagged", ...)`.
+Другие формы записи: `entity.is_minecraft_tagged` (краткая) · `action("if_entity_is_minecraft_tagged", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -3590,22 +3590,22 @@ if entity.is_minecraft_tagged("Привет"):
 **Имеет доступный путь** - Проверяет, может ли моб дойти до конечной точки своего текущего пути.
 
 ```python
-if entity.has_available_path():
+if entity.conditions.has_available_path():
     player.send_message("Да")
 ```
 
-Другие формы записи: `entity.conditions.has_available_path` · `action("if_entity_has_available_path", ...)`.
+Другие формы записи: `entity.has_available_path` (краткая) · `action("if_entity_has_available_path", ...)`.
 
 #### `entity.has_custom_tag`
 
 **Имеет кастомный тег** - Проверяет, имеет ли существо кастомный тег с указанным значением.
 
 ```python
-if entity.has_custom_tag("Привет"):
+if entity.conditions.has_custom_tag("Привет"):
     player.send_message("Да")
 ```
 
-Другие формы записи: `entity.conditions.has_custom_tag` · `action("if_entity_has_custom_tag", ...)`.
+Другие формы записи: `entity.has_custom_tag` (краткая) · `action("if_entity_has_custom_tag", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -3618,11 +3618,11 @@ if entity.has_custom_tag("Привет"):
 **Имеет эффект зелья** - Проверяет, имеет ли существо эффект от зелья.
 
 ```python
-if entity.has_potion_effect(potion("minecraft:speed", duration=100), potion("minecraft:speed", duration=100)):
+if entity.conditions.has_potion_effect(potion("minecraft:speed", duration=100), potion("minecraft:speed", duration=100)):
     player.send_message("Да")
 ```
 
-Другие формы записи: `entity.conditions.has_potion_effect` · `action("if_entity_has_potion_effect", ...)`.
+Другие формы записи: `entity.has_potion_effect` (краткая) · `action("if_entity_has_potion_effect", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -3634,11 +3634,11 @@ if entity.has_potion_effect(potion("minecraft:speed", duration=100), potion("min
 **Имя равно** - Проверяет, равно ли имя существа имени в сундуке.
 
 ```python
-if entity.name_equals("Привет", "Привет"):
+if entity.conditions.name_equals("Привет", "Привет"):
     player.send_message("Да")
 ```
 
-Другие формы записи: `entity.conditions.name_equals` · `action("if_entity_name_equals", ...)`.
+Другие формы записи: `entity.name_equals` (краткая) · `action("if_entity_name_equals", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -3649,22 +3649,22 @@ if entity.name_equals("Привет", "Привет"):
 **Касается поверхности блока** - Проверяет, касается ли сущность поверхности блока.
 
 ```python
-if entity.is_grounded():
+if entity.conditions.is_grounded():
     player.send_message("Да")
 ```
 
-Другие формы записи: `entity.conditions.is_grounded` · `action("if_entity_is_grounded", ...)`.
+Другие формы записи: `entity.is_grounded` (краткая) · `action("if_entity_is_grounded", ...)`.
 
 #### `entity.spawn_reason_equals`
 
 **Причина появления равна** - Проверяет, равна ли причина появления существа определённому значению.
 
 ```python
-if entity.spawn_reason_equals(enums.reason.BEEHIVE):
+if entity.conditions.spawn_reason_equals(enums.reason.BEEHIVE):
     player.send_message("Да")
 ```
 
-Другие формы записи: `entity.conditions.spawn_reason_equals` · `action("if_entity_spawn_reason_equals", ...)`.
+Другие формы записи: `entity.spawn_reason_equals` (краткая) · `action("if_entity_spawn_reason_equals", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -3675,11 +3675,11 @@ if entity.spawn_reason_equals(enums.reason.BEEHIVE):
 **Рядом с местоположением** - Проверяет, находится ли существо рядом с указанным местоположением.
 
 ```python
-if entity.is_near_location(enums.ignore_y_axis.TRUE):
+if entity.conditions.is_near_location(enums.ignore_y_axis.TRUE):
     player.send_message("Да")
 ```
 
-Другие формы записи: `entity.conditions.is_near_location` · `action("if_entity_is_near_location", ...)`.
+Другие формы записи: `entity.is_near_location` (краткая) · `action("if_entity_is_near_location", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -3692,11 +3692,11 @@ if entity.is_near_location(enums.ignore_y_axis.TRUE):
 **Сталкивается в местоположении** - Проверяет, сталкивается ли сущность с блоками, шалкерами, лодками и границей мира на указанном местоположении.
 
 ```python
-if entity.collides_at_location(location(0, 64, 0)):
+if entity.conditions.collides_at_location(location(0, 64, 0)):
     player.send_message("Да")
 ```
 
-Другие формы записи: `entity.conditions.collides_at_location` · `action("if_entity_collides_at_location", ...)`.
+Другие формы записи: `entity.collides_at_location` (краткая) · `action("if_entity_collides_at_location", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -3707,11 +3707,11 @@ if entity.collides_at_location(location(0, 64, 0)):
 **Сталкивается с сущностью** - Проверяет, пересекается ли хитбокс сущности с хитбоксом другой указанной сущности или полностью содержит его.
 
 ```python
-if entity.collides_with_entity("Привет"):
+if entity.conditions.collides_with_entity("Привет"):
     player.send_message("Да")
 ```
 
-Другие формы записи: `entity.conditions.collides_with_entity` · `action("if_entity_collides_with_entity", ...)`.
+Другие формы записи: `entity.collides_with_entity` (краткая) · `action("if_entity_collides_with_entity", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -3723,11 +3723,11 @@ if entity.collides_with_entity("Привет"):
 **Сталкивается, используя кастомный хитбокс** - Проверяет, сталкивается ли сущность с блоками, шалкерами, лодками и границей мира, используя кастомный хитбокс.
 
 ```python
-if entity.collides_using_hitbox(location(0, 64, 0)):
+if entity.conditions.collides_using_hitbox(location(0, 64, 0)):
     player.send_message("Да")
 ```
 
-Другие формы записи: `entity.conditions.collides_using_hitbox` · `action("if_entity_collides_using_hitbox", ...)`.
+Другие формы записи: `entity.collides_using_hitbox` (краткая) · `action("if_entity_collides_using_hitbox", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -3739,11 +3739,11 @@ if entity.collides_using_hitbox(location(0, 64, 0)):
 **Стоит на блоке** - Проверяет, стоит ли сущность на определённом блоке или местоположении.
 
 ```python
-if entity.is_standing_on_block(block("minecraft:stone"), block("minecraft:stone")):
+if entity.conditions.is_standing_on_block(block("minecraft:stone"), block("minecraft:stone")):
     player.send_message("Да")
 ```
 
-Другие формы записи: `entity.conditions.is_standing_on_block` · `action("if_entity_is_standing_on_block", ...)`.
+Другие формы записи: `entity.is_standing_on_block` (краткая) · `action("if_entity_is_standing_on_block", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -3756,22 +3756,22 @@ if entity.is_standing_on_block(block("minecraft:stone"), block("minecraft:stone"
 **Существует** - Проверяет, находится ли существо в мире.
 
 ```python
-if entity.exists():
+if entity.conditions.exists():
     player.send_message("Да")
 ```
 
-Другие формы записи: `entity.conditions.exists` · `action("if_entity_exists", ...)`.
+Другие формы записи: `entity.exists` (краткая) · `action("if_entity_exists", ...)`.
 
 #### `entity.is_riding_entity`
 
 **Сущность оседлала сущность** - Проверяет, оседлала ли сущность любую из других указанных сущностей.
 
 ```python
-if entity.is_riding_entity("Привет", "Привет"):
+if entity.conditions.is_riding_entity("Привет", "Привет"):
     player.send_message("Да")
 ```
 
-Другие формы записи: `entity.conditions.is_riding_entity` · `action("if_entity_is_riding_entity", ...)`.
+Другие формы записи: `entity.is_riding_entity` (краткая) · `action("if_entity_is_riding_entity", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -3783,11 +3783,11 @@ if entity.is_riding_entity("Привет", "Привет"):
 **Тип сущности равен** - Проверяет, равен ли тип существа типу в сундуке.
 
 ```python
-if entity.is_type(item("stone"), item("stone")):
+if entity.conditions.is_type(item("stone"), item("stone")):
     player.send_message("Да")
 ```
 
-Другие формы записи: `entity.conditions.is_type` · `action("if_entity_is_type", ...)`.
+Другие формы записи: `entity.is_type` (краткая) · `action("if_entity_is_type", ...)`.
 
 | Аргумент | Тип | Описание |
 |:--|:--|:--|
@@ -3798,52 +3798,52 @@ if entity.is_type(item("stone"), item("stone")):
 **Является мобом** - Проверяет, является ли сущность мобом.
 
 ```python
-if entity.is_mob():
+if entity.conditions.is_mob():
     player.send_message("Да")
 ```
 
-Другие формы записи: `entity.conditions.is_mob` · `action("if_entity_is_mob", ...)`.
+Другие формы записи: `entity.is_mob` (краткая) · `action("if_entity_is_mob", ...)`.
 
 #### `entity.is_undead`
 
 **Является нежитью** - Проверяет, является ли сущность нежитью.
 
 ```python
-if entity.is_undead():
+if entity.conditions.is_undead():
     player.send_message("Да")
 ```
 
-Другие формы записи: `entity.conditions.is_undead` · `action("if_entity_is_undead", ...)`.
+Другие формы записи: `entity.is_undead` (краткая) · `action("if_entity_is_undead", ...)`.
 
 #### `entity.is_item`
 
 **Является предметом** - Проверяет, является ли сущность выброшенным предметом.
 
 ```python
-if entity.is_item():
+if entity.conditions.is_item():
     player.send_message("Да")
 ```
 
-Другие формы записи: `entity.conditions.is_item` · `action("if_entity_is_item", ...)`.
+Другие формы записи: `entity.is_item` (краткая) · `action("if_entity_is_item", ...)`.
 
 #### `entity.is_projectile`
 
 **Является снарядом** - Проверяет, является ли сущность снарядом.
 
 ```python
-if entity.is_projectile():
+if entity.conditions.is_projectile():
     player.send_message("Да")
 ```
 
-Другие формы записи: `entity.conditions.is_projectile` · `action("if_entity_is_projectile", ...)`.
+Другие формы записи: `entity.is_projectile` (краткая) · `action("if_entity_is_projectile", ...)`.
 
 #### `entity.is_vehicle`
 
 **Является транспортом** - Проверяет, является ли сущность транспортом.
 
 ```python
-if entity.is_vehicle():
+if entity.conditions.is_vehicle():
     player.send_message("Да")
 ```
 
-Другие формы записи: `entity.conditions.is_vehicle` · `action("if_entity_is_vehicle", ...)`.
+Другие формы записи: `entity.is_vehicle` (краткая) · `action("if_entity_is_vehicle", ...)`.

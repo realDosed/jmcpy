@@ -143,7 +143,7 @@ def _ret_names(a) -> list[str]:
 
 def example(m, a) -> str | None:
     """Пример вызова, который собирается в это действие; None - не подобрался."""
-    path = f"{a.cls}.{a.method}"
+    path = f"{a.cls}.{a.group}.{a.method}" if a.group else f"{a.cls}.{a.method}"  # как пишет декомпилятор
     inputs = [g for g in a.args if g.id not in a.returns]
     arg_sets = []
     if inputs:
@@ -215,7 +215,7 @@ def action_block(m, a) -> list[str]:
         out += ["```python", ex, "```", ""]
     alt = []
     if a.group:
-        alt.append(f"`{a.cls}.{a.group}.{a.method}`")
+        alt.append(f"`{a.cls}.{a.method}` (краткая)")
     alt.append(f'`action("{a.id}", ...)`')
     out.append("Другие формы записи: " + " · ".join(alt) + ".")
     out.append("")
