@@ -5,12 +5,13 @@
 """
 from __future__ import annotations
 
-import functools
-
+import ast
 import base64
+import functools
 import gzip
 import io
 import struct
+import zlib
 
 from .consts import EMPTY_ITEM
 
@@ -131,9 +132,12 @@ class _Reader:
 def read(data: bytes):
     """Корневой тег (обычно compound). Возвращает (имя, значение)."""
     r = _Reader(data)
-    t = r.take(">b")
-    name = r.string()
-    v = r.payload(t)
+    try:
+        t = r.take(">b")
+        name = r.string()
+        v = r.payload(t)
+    except (struct.error, RecursionError) as e:
+        raise ValueError(f"повреждённый NBT: {e}") from None
     if r.b.read(1):
         raise ValueError("лишние байты после NBT")
     return name, v
@@ -198,9 +202,12 @@ def _w_payload(out, v, t=None):
 
 def write(value, name: str = "") -> bytes:
     out = io.BytesIO()
-    out.write(struct.pack(">b", tag_type(value)))
-    _w_string(out, name)
-    _w_payload(out, value)
+    try:
+        out.write(struct.pack(">b", tag_type(value)))
+        _w_string(out, name)
+        _w_payload(out, value)
+    except (struct.error, OverflowError, RecursionError) as e:
+        raise ValueError(f"значение не помещается в NBT: {e}") from None
     return out.getvalue()
 
 
@@ -211,7 +218,11 @@ def decode_item(b64: str):
     raw = base64.b64decode(b64)
     if raw == b"\x00" * 8:
         return None
-    name, v = read(gzip.decompress(raw))
+    try:
+        raw = gzip.decompress(raw)
+    except (zlib.error, EOFError, OSError) as e:
+        raise ValueError(f"повреждённый предмет: {e}") from None
+    name, v = read(raw)
     if name != "" or not isinstance(v, dict):
         raise ValueError("корень предмета не compound")
     return v
@@ -273,7 +284,6 @@ def render(v) -> str:
 
 def from_ast(node, err):
     """Литерал Python (узел ast) -> NBT. err(msg, node) -> исключение."""
-    import ast
     if isinstance(node, ast.Constant):
         v = node.value
         if isinstance(v, bool):

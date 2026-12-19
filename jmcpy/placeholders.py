@@ -224,8 +224,6 @@ def _tokens(segs):
                 continue
             for op in _OPS:
                 if x.startswith(op, i):
-                    if op == "=":
-                        raise MathError("=")
                     toks.append(("op", op))
                     i += len(op)
                     break
@@ -403,7 +401,7 @@ _PP = {"**": 90, "*": 70, "/": 70, "//": 70, "%": 70, "+": 60, "-": 60, "<<": 50
        "|": 35, "<": 30, "<=": 30, ">": 30, ">=": 30, "==": 30, "!=": 30, "and": 20, "or": 15}
 
 
-def _pprec(t):
+def py_prec(t):
     k = t[0]
     if k == "bin":
         return _PP[_PY_BIN[t[1]]]
@@ -516,7 +514,7 @@ class PyRender:
         s = self._expr(t)
         if s is None:
             return None
-        return f"({s})" if _pprec(t) < need else s
+        return f"({s})" if py_prec(t) < need else s
 
     def _expr(self, t):
         k = t[0]
@@ -569,5 +567,3 @@ def _lit_part(s: str) -> str:
     return inner.replace("{", "{{").replace("}", "}}")
 
 
-def py_prec(t) -> int:
-    return _pprec(t)

@@ -2,7 +2,7 @@
 
     python -m jmcpy decompile world.json [-o world.py] [-f] [--trust-source]
     python -m jmcpy decompile world.json --split [group] [-o папка] [-f]   # по файлам
-    python -m jmcpy compile world.py|папка [-o world.json] [--pretty] [--no-source] [-O] [--compile-time]
+    python -m jmcpy compile world.py|папка [-o world.json] [-f] [--pretty] [--no-source] [-O] [--compile-time]
     python -m jmcpy optimize world.json [-o out.json]       # оптимизировать готовый JSON
     python -m jmcpy roundtrip world.json [--split]           # JSON -> py -> JSON, сравнение по смыслу
     python -m jmcpy update [--check]                         # свежие данные действий/событий
@@ -13,10 +13,12 @@
 """
 import argparse
 import json
+import os
 import sys
 from pathlib import Path
 
 from .compiler import CompileError, Compiler, compile_project
+from .consts import SKIP_DIRS
 from .decompiler import SPLIT_LEVELS, decompile, decompile_split
 from .normalize import diff, normalize
 
@@ -51,10 +53,24 @@ def check_free(path: Path, text: str, force: bool) -> None:
 
 def write(path: Path, text: str) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(text, encoding="utf-8")
+    tmp = path.with_name(path.name + ".tmp")  # при ошибке прежний файл остаётся целым
+    try:
+        tmp.write_text(text, encoding="utf-8")
+        os.replace(tmp, path)
+    finally:
+        tmp.unlink(missing_ok=True)
 
 
-SKIP_DIRS = {"__pycache__", "site-packages", "build", "dist", "node_modules", "venv"}
+def check_export(path: Path) -> None:
+    """compile без -o не затирает выгрузку мира, из которой получен код: в ней нет исходника jmcpy."""
+    from .embed import has_source
+    if path.exists():
+        try:
+            ours = has_source(json.loads(path.read_text(encoding="utf-8-sig")))
+        except (ValueError, OSError):
+            ours = False
+        if not ours:
+            raise ValueError(f"{path} уже есть и собран не из этого кода; -o файл - другое имя, -f - перезаписать")
 
 
 def project_files(root: Path) -> list[tuple[str, str]]:
@@ -85,6 +101,7 @@ def _main(argv=None):
     c = sub.add_parser("compile", help=".py -> JSON")
     c.add_argument("input")
     c.add_argument("-o", "--output")
+    c.add_argument("-f", "--force", action="store_true", help="перезаписывать любой .json")
     c.add_argument("--pretty", action="store_true")
     c.add_argument("-O", "--optimize", action="store_true", help="убрать лишние блоки (optimize.py)")
     c.add_argument("--compile-time", action="store_true",
@@ -139,6 +156,10 @@ def _main(argv=None):
             check_free(root / rel, src, a.force)
         for rel, src in files.items():
             write(root / rel, src)
+        extra = [rel for rel, _ in project_files(root) if rel not in files]
+        if extra:
+            print(f"предупреждение: в папке есть и другие .py, они тоже войдут в сборку: {', '.join(extra[:10])}"
+                  + (f" и ещё {len(extra) - 10}" if len(extra) > 10 else ""), file=sys.stderr)
         from .editor import write_config
         try:  # чтобы VS Code не подчёркивал то, что в jmcpy правильно; если настройки есть выше - не нужно
             made = write_config(root, inherit=True)
@@ -177,6 +198,8 @@ def _main(argv=None):
                           separators=None if a.pretty else (",", ":"))
         out = Path(a.output) if a.output else (inp.with_name(inp.name + ".json") if inp.is_dir()
                                                else inp.with_suffix(".json"))
+        if not a.output and not a.force:
+            check_export(out)
         write(out, text)
         print(f"{out}: {len(data['handlers'])} обработчиков")
         return 0
@@ -201,7 +224,7 @@ def _main(argv=None):
                     back, _ = compile_project(list(decompile_split(data, split=a.split).items()))
                 else:
                     back = Compiler(decompile(data), f).run()
-            except CompileError as e:
+            except (CompileError, SyntaxError) as e:
                 print(f"{f}: не собирается: {e}")
                 bad += 1
                 continue

@@ -6,7 +6,6 @@
 """
 from __future__ import annotations
 
-import re
 import json
 
 from . import nbt
@@ -15,11 +14,9 @@ from .meta import meta
 
 from .consts import EMPTY_DESC as _EMPTY_DESC
 from .consts import EMPTY_ITEM as EMPTY_ICON
+from .consts import JAVA_NUM
 
 EMPTY_DESC = json.loads(_EMPTY_DESC)
-
-
-_JAVA_NUM = re.compile(r"[+-]?(\d+\.?\d*|\.\d+)([eE][+-]?\d+)?")
 
 
 def _num(x):
@@ -34,7 +31,7 @@ def _num(x):
             return "Infinity" if x > 0 else "-Infinity"
         return float(x)
     if isinstance(x, str):
-        if not _JAVA_NUM.fullmatch(x.strip()):
+        if not JAVA_NUM.fullmatch(x.strip()):
             return x
         try:
             return float(x)
@@ -221,8 +218,21 @@ def normalize(data: dict) -> dict:
     return {"handlers": hs}
 
 
+def same(a, b) -> bool:
+    """Структуры равны вместе с типами: 1, 1.0 и True - разные значения."""
+    if type(a) is not type(b):
+        return False
+    if isinstance(a, dict):
+        return len(a) == len(b) and all(k in b and same(x, b[k]) for k, x in a.items())
+    if isinstance(a, list):
+        return len(a) == len(b) and all(map(same, a, b))
+    return a == b
+
+
 def diff(a, b, path="$"):
     """Первое различие двух нормализованных структур: строка или None."""
+    if path == "$" and same(a, b):
+        return None
     if type(a) is not type(b):
         return f"{path}: {a!r:.200} != {b!r:.200}"
     if isinstance(a, dict):

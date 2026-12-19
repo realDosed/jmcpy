@@ -5,7 +5,9 @@ import ast
 import copy
 import difflib
 import struct
+import functools
 import inspect
+import io
 import json
 import keyword
 import math
@@ -15,7 +17,9 @@ from . import comptime, dsl, nbt
 from . import placeholders as P
 from .inline import InlineFn, InlineMixin, add_inits, constants, init_types, is_const_ann, link_enums, link_imports, \
     name as name_node, python_locals, resolve_all
-from .literals import CREATE_LIST, CREATE_MAP, MAP_FROM, builds_list, builds_map, dynamic, mentions, room
+from .literals import CREATE_LIST, CREATE_MAP, MAP_FROM, builds_list, builds_map, dynamic, mentions, room, \
+    spreads
+from .tree import FIELDS, num_text, walk
 from .wrap import WIDEST, fit_lines
 from .meta import CLASSES, CONSTRUCTORS, RESERVED_GLOBAL, SCOPES, TYPES, TEXT_PARSINGS, Action, Arg, meta, py_ident
 from .consts import EMPTY_DESC, RESULT, TEMP
@@ -73,16 +77,22 @@ NOT_METHODS = {"items", "keys", "values"}
 NOT_VALUES = set(CLASSES) | {"value", "target", "enums", "event", "placeholder", "action", "call"}
 
 
+def lines_of(source: str) -> list[str]:
+    """Строки текста так, как их считает Python: \\x0c, \\x85 и \\u2028 внутри текста строку не заканчивают."""
+    return io.StringIO(source, newline="").readlines()
+
+
 def _replace_in(root, pick):
     """Заменить в дереве узлы, для которых pick(узел) даёт новый узел; в новые узлы не заходить.
-    Обход ast.walk быстрее NodeTransformer: подстановки редки, а дерево большое."""
-    for parent in ast.walk(root):
-        for field, value in ast.iter_fields(parent):
+    Обход walk быстрее NodeTransformer: подстановки редки, а дерево большое."""
+    for parent in walk(root):
+        for field in FIELDS[parent.__class__]:
+            value = getattr(parent, field, None)
             if isinstance(value, ast.AST):
                 new = pick(value)
                 if new is not None:
                     setattr(parent, field, new)
-            elif isinstance(value, list):
+            elif value.__class__ is list:
                 for k, x in enumerate(value):
                     if isinstance(x, ast.AST):
                         new = pick(x)
@@ -151,7 +161,7 @@ def _scope_attrs(tree, source):
             return ast.copy_location(ast.Subscript(value=n.value, slice=ast.copy_location(ast.Constant(n.attr), n),
                                                    ctx=n.ctx), n)
         return None
-    _replace_where(tree.body, source.splitlines(keepends=True), _SCOPE_DOT, pick)
+    _replace_where(tree.body, lines_of(source), _SCOPE_DOT, pick)
     return tree
 
 
@@ -194,7 +204,7 @@ class _Aliases:
         return out
 
     def run(self, tree, source=""):
-        self.lines = source.splitlines(keepends=True)
+        self.lines = lines_of(source)
         aliases: dict = {}
         tree.body = self.collect(tree.body, aliases, top=True)
         for st in tree.body:  # короткое имя не должно совпадать с функцией, классом или постоянной
@@ -247,7 +257,7 @@ class _Aliases:
         if clash:
             raise CompileError(f"{next(iter(clash))}: имя параметра нельзя объявить другой переменной", n,
                                self.filename)
-        redecl = {st.target.id for st in ast.walk(n) if isinstance(st, ast.AnnAssign)
+        redecl = {st.target.id for st in walk(n) if isinstance(st, ast.AnnAssign)
                   and isinstance(st.target, ast.Name) and self.alias_of(st) is None
                   and (isinstance(st.annotation, ast.Name) and st.annotation.id in SCOPES
                        or isinstance(st.annotation, ast.Subscript) and isinstance(st.annotation.value, ast.Name)
@@ -280,7 +290,7 @@ def _dsl_sig(name):
 def _changes_fields(fn) -> bool:
     """Метод присваивает полям self."""
     me = fn.args.args[0].arg
-    for x in ast.walk(fn):
+    for x in walk(fn):
         if isinstance(x, (ast.Attribute, ast.Subscript)) and isinstance(x.ctx, ast.Store):
             while isinstance(x, (ast.Attribute, ast.Subscript)):
                 x = x.value
@@ -411,7 +421,7 @@ class Compiler(InlineMixin):
         self.m = meta()
         self.compile_time = comptime.allowed(compile_time)  # выполнять ли Python при сборке
         self.src = source
-        self.src_lines = source.splitlines(keepends=True)
+        self.src_lines = lines_of(source)
         self.filename = filename
         tree = constants(ast.parse(source, filename), self.err)
         self.tree = _Aliases(filename).run(_scope_attrs(tree, source), source)
@@ -427,6 +437,7 @@ class Compiler(InlineMixin):
         self.lazy_chain = {}         # временная -> член цепочки сравнений, который считается при первом сравнении
         self.calls = 0               # сколько вызовов функций-со-значением в текущей инструкции
         self.ntmp = 0
+        self.stored: set[str] = set()  # PI и E, которым обработчик присваивает значение
         self.as_is = False  # внутри list(...) и map(...)
         self.var_params: set[str] = set()
         self.returning: set[str] = set()       # def, у которых есть return значение
@@ -452,7 +463,9 @@ class Compiler(InlineMixin):
 
     def warn(self, msg, node=None):
         line = getattr(node, "lineno", "?")
-        self.warnings.append(f"{self.filename}:{line}: {msg}")
+        msg = f"{self.filename}:{line}: {msg}"
+        if msg not in self.warnings[-20:]:  # выражение может разбираться дважды
+            self.warnings.append(msg)
 
     # ---------- литералы ----------
 
@@ -471,15 +484,24 @@ class Compiler(InlineMixin):
         """Строка или f-строка (плейсхолдеры через {...}) -> текст для сервера."""
         if isinstance(node, ast.JoinedStr):
             return self.fstring(node)
-        return self.const_str(node, what)
+        c = self.const_value(node) if self.is_const_name(node) else None  # game[NAME]
+        return c if isinstance(c, str) else self.const_str(node, what)
 
     def number_lit(self, node):
         if isinstance(node, ast.Constant) and isinstance(node.value, (int, float)) and not isinstance(node.value, bool):
+            if isinstance(node.value, float) and not math.isfinite(node.value):
+                raise self.err("число слишком большое", node)
             return node.value
         if isinstance(node, ast.UnaryOp) and isinstance(node.op, (ast.USub, ast.UAdd)):
             v = self.number_lit(node.operand)
             return -v if isinstance(node.op, ast.USub) else v
         raise self.err("ожидалось число", node)
+
+    def as_json(self, v, node) -> str:
+        try:
+            return json.dumps(v, ensure_ascii=False, separators=(",", ":"), allow_nan=False)
+        except (TypeError, ValueError):
+            raise self.err("значение не записать в JSON: нужны числа, строки, списки и словари", node) from None
 
     def call_kwargs(self, node: ast.Call) -> dict:
         out = {}
@@ -514,8 +536,7 @@ class Compiler(InlineMixin):
     def target(self, node, top=True):
         if isinstance(node, ast.Name) and node.id == "_":
             return {}
-        if isinstance(node, ast.Name) and node.id in self.consts and node.id not in self.params \
-                and node.id not in self.local_decl:
+        if self.is_const_name(node):
             raise self.err(f"{node.id} - постоянная, ей нельзя присваивать", node)
         if top and isinstance(node, ast.List):
             return {"type": "array", "values": [self.target(x, False) for x in node.elts]}
@@ -552,8 +573,7 @@ class Compiler(InlineMixin):
     def key_name(self, node):
         """Имя переменной для проверки типа: x или game["x"] (если x объявлена в этой области)."""
         if isinstance(node, ast.Name):
-            if node.id in SCOPES or node.id == "_" or (node.id in self.consts and node.id not in self.params
-                                                       and node.id not in self.local_decl):
+            if node.id in SCOPES or node.id == "_" or self.is_const_name(node):
                 return None
             return node.id
         if isinstance(node, ast.Subscript) and isinstance(node.value, ast.Name) and node.value.id in SCOPES \
@@ -640,7 +660,7 @@ class Compiler(InlineMixin):
 
     def needs_branch(self, node) -> bool:
         """В выражении есть то, чего нет в формуле: условие-действие, in / not in, цепочка сравнений."""
-        for x in ast.walk(node):
+        for x in walk(node):
             if isinstance(x, ast.Compare) and (len(x.ops) > 1 or any(isinstance(o, (ast.In, ast.NotIn))
                                                                     for o in x.ops)):
                 return True
@@ -653,9 +673,9 @@ class Compiler(InlineMixin):
     def bool_value(self, node) -> bool:
         """Значение-условие, которое считается через if в 1/0 (а не формулой)."""
         if isinstance(node, ast.BoolOp):
-            return self.has_calls(node) or self.needs_branch(node)
+            return self.has_calls(node) or self.needs_branch(node) or not self.numeric_expr(node)
         if isinstance(node, ast.Compare) or (isinstance(node, ast.UnaryOp) and isinstance(node.op, ast.Not)):
-            return self.needs_branch(node)
+            return self.needs_branch(node) or not self.numeric_expr(node)
         if isinstance(node, ast.Call) and isinstance(node.func, ast.Attribute):
             act = self.resolve_action(node)
             return act is not None and act.is_condition
@@ -672,18 +692,35 @@ class Compiler(InlineMixin):
     def fold_const(self, e):
         """L[0], D["a"], len(L) от постоянных - готовое значение (в f-строках, формулах и значениях)."""
         e = self.fold_item(e)
+        if isinstance(e, (ast.IfExp, ast.BoolOp, ast.Compare)) or isinstance(e, ast.UnaryOp) and isinstance(e.op, ast.Not):
+            return self.fold_test(e)
         if isinstance(e, ast.Call) and isinstance(e.func, ast.Name) and e.func.id == "len" and len(e.args) == 1 \
                 and not e.keywords and e.func.id not in self.funcs:
             x = self.fold_item(e.args[0])
-            if isinstance(x, ast.Name) and x.id in self.consts and x.id not in self.params \
-                    and x.id not in self.local_decl:
+            if self.is_const_name(x):
                 x = self.consts[x.id]
             if isinstance(x, (ast.List, ast.Dict)) and not any(isinstance(y, ast.Starred) for y in getattr(x, "elts", [])) \
                     and None not in getattr(x, "keys", []):
                 return ast.copy_location(ast.Constant(len(x.elts if isinstance(x, ast.List) else x.keys)), e)
-            if isinstance(x, ast.Constant) and isinstance(x.value, str):
+            if isinstance(x, ast.Constant) and isinstance(x.value, str) and "%" not in x.value:
                 return ast.copy_location(ast.Constant(len(x.value)), e)
         return e
+
+    def fold_test(self, e):
+        """1 if DEBUG else 2, DEBUG and x - известная при сборке часть. Без постоянных - как написано."""
+        test = e.test if isinstance(e, ast.IfExp) else e
+        if not any(self.is_const_name(x) or getattr(x, "_known", False) for x in walk(test)):
+            return e
+        x = self.fold_bool(test)
+        c = self.const_value(x)
+        if isinstance(e, ast.IfExp):
+            return e if c is None else self.fold_const(e.body if c else e.orelse)
+        if c is not None:
+            return ast.copy_location(ast.Constant(int(bool(c))), e)
+        if x is e or isinstance(x, (ast.Compare, ast.BoolOp)) or isinstance(x, ast.UnaryOp) and isinstance(x.op, ast.Not):
+            return x
+        return ast.copy_location(ast.Compare(left=x, ops=[ast.NotEq()], comparators=[ast.copy_location(
+            ast.Constant(0), e)]), e)  # DEBUG and y - это 1 или 0, а не y
 
     def fold_item(self, node, depth=0):
         """SPAWNS[0] от постоянного списка/словаря с постоянным индексом -> сам элемент (при сборке)."""
@@ -692,7 +729,7 @@ class Compiler(InlineMixin):
         base = node.value
         if isinstance(base, ast.Subscript):
             base = self.fold_item(base, depth + 1)
-        elif base.id in self.consts and base.id not in self.params and base.id not in self.local_decl:
+        elif self.is_const_name(base):
             base = self.consts[base.id]
         else:
             return node
@@ -710,7 +747,7 @@ class Compiler(InlineMixin):
     def value(self, node, arg: Arg | None = None, elem=False):
         node = self.fold_const(node)
         if isinstance(node, ast.Name) or (isinstance(node, (ast.BinOp, ast.UnaryOp)) and any(
-                isinstance(x, ast.Name) for x in ast.walk(node))):
+                isinstance(x, ast.Name) for x in walk(node))):
             # S = "a" + "b", Y = X * 2, -X -> готовое значение; 180 / 3.14 без имён остаётся формулой (как в мире)
             c = self.const_value(node)
             if c is not None and not isinstance(c, bool):
@@ -728,7 +765,7 @@ class Compiler(InlineMixin):
             if isinstance(v, bool):
                 raise self.err("в JustMC нет логических значений: используйте 1/0", node)
             if isinstance(v, (int, float)):
-                return {"type": "number", "number": v}
+                return {"type": "number", "number": self.number_lit(node)}
             if isinstance(v, str):
                 if arg is not None and arg.type == "enum":
                     self.check_enum(arg, v, node)
@@ -738,8 +775,7 @@ class Compiler(InlineMixin):
         if isinstance(node, ast.UnaryOp) and isinstance(node.op, (ast.USub, ast.UAdd)) \
                 and isinstance(node.operand, ast.Constant):
             return {"type": "number", "number": self.number_lit(node)}
-        if isinstance(node, ast.Name) and node.id in self.consts and node.id not in self.params \
-                and node.id not in self.local_decl:
+        if self.is_const_name(node):
             return self.value(self.consts[node.id], arg, elem)
         if self.is_inline(node):
             return self.inline_value(node)
@@ -755,12 +791,7 @@ class Compiler(InlineMixin):
             return t
         if self.bool_value(node):  # a and f(), x in l, 0 < a < 5, player.is_sneaking(): 1/0 через условие
             t = self.tmp()
-            one = self.make_op("set_variable_value", [{"name": "variable", "value": t},
-                                                      {"name": "value", "value": {"type": "number", "number": 1}}], None)
-            zero = self.make_op("set_variable_value", [{"name": "variable", "value": t},
-                                                       {"name": "value", "value": {"type": "number", "number": 0}}],
-                                None)
-            self.pre.extend(self.branch(node, [one], [zero]))
+            self.pre.extend(self.branch(node, [self.set_num(t, 1)], [self.set_num(t, 0)]))
             return t
         if isinstance(node, ast.IfExp) and (not self.numeric_expr(node) or self.has_calls(node)
                                             or self.needs_branch(node.test)):
@@ -833,9 +864,16 @@ class Compiler(InlineMixin):
         if v["type"] == "array":
             if not cells:
                 return [op(CREATE_LIST)]
-            n = room(CREATE_LIST, "values")
-            return [op(CREATE_LIST, ("values", arr(cells[:n])))] + [
-                op("set_variable_append_value", ("values", arr(cells[i:i + n]))) for i in range(n, len(cells), n)]
+            n, out = room(CREATE_LIST, "values"), []
+            while cells:
+                k = min(n, len(cells))
+                while k and cells[k - 1] == {}:  # пустой хвост действия не учитывается: пропуск - в следующее
+                    k -= 1
+                if not k:
+                    raise self.err(f"в списке больше {n} пропусков подряд")
+                out.append(op("set_variable_append_value" if out else CREATE_LIST, ("values", arr(cells[:k]))))
+                cells = cells[k:]
+            return out
         if not keys:
             return [op(CREATE_MAP)]
         n = room(MAP_FROM, "keys")
@@ -999,14 +1037,15 @@ class Compiler(InlineMixin):
                 raise self.err("localized_text({...}) или localized_text(\"json\")", node)
             d = self.literal(a[0])
             if isinstance(d, dict):
-                d = json.dumps(d, ensure_ascii=False, separators=(",", ":"))
+                d = self.as_json(d, node)
             if not isinstance(d, str):
                 raise self.err("localized_text: словарь или строка JSON", node)
             return {"type": "localized_text", "data": d}
         if name == "raw":
             o = self.literal(a[0])
             if not isinstance(o, dict):
-                raise self.err("Raw: нужен словарь", node)
+                raise self.err("raw: нужен словарь", node)
+            self.as_json(o, node)
             return o
         if name in ("list", "array", "map"):  # array - прежнее имя list
             want = ast.Dict if name == "map" else ast.List
@@ -1014,7 +1053,7 @@ class Compiler(InlineMixin):
                                           else ast.List(elts=[], ctx=ast.Load()))
             if not isinstance(inner, want) or len(a) > 2:
                 raise self.err(f"{name}(литерал, name=...)", node)
-            out = self.literal_value(inner, arg)
+            out = self.literal_value(inner, None if arg is not None and arg.type == "item" else arg)
             nm = kw.get("name", a[1] if len(a) > 1 else None)
             if nm is not None:
                 out["custom_name"] = self.const_str(nm)
@@ -1091,11 +1130,15 @@ class Compiler(InlineMixin):
         (строка-имя в game["k"] / x["ключ"] - не текст)."""
         if isinstance(node, ast.Subscript):
             sl = node.slice
+            if self.expr_type(node) not in (None, "any", "number"):
+                return False
             return self.numeric_expr(node.value) and (
                 isinstance(sl, ast.JoinedStr) or (isinstance(sl, ast.Constant) and isinstance(sl.value, str))
                 or self.numeric_expr(sl))
         if isinstance(node, ast.JoinedStr) or (isinstance(node, ast.Constant) and isinstance(node.value, str)):
             return False
+        if isinstance(node, ast.Name) and self.expr_type(node) not in (None, "any", "number"):
+            return False  # t: text
         if isinstance(node, ast.Call) and isinstance(node.func, ast.Name) and node.func.id in CONSTRUCTORS:
             return False
         if isinstance(node, (ast.List, ast.Dict, ast.Tuple)):
@@ -1105,17 +1148,22 @@ class Compiler(InlineMixin):
     def has_calls(self, node) -> bool:
         """Есть вызов функции со значением или конструктор объекта (их нельзя считать заранее)."""
         return any(isinstance(x, ast.Call) and (self.is_fn_value(x) or self.ctor_class(x) is not None)
-                   for x in ast.walk(node))
+                   for x in walk(node))
+
+    def math_const(self, node) -> bool:
+        """PI и E - числа, если в коде нет своей переменной с таким именем."""
+        return isinstance(node, ast.Name) and node.id in P.MATH_CONSTS and not (
+            node.id in self.stored or node.id in self.params or node.id in self.local_decl or node.id in self.decl
+            or node.id in self.consts)
 
     def is_formula(self, node) -> bool:
         """Выражение, которое станет числом-формулой: a + 1, -x, floor(x), len(l), a if c else b, ..."""
         if isinstance(node, (ast.BinOp, ast.BoolOp, ast.Compare, ast.IfExp)):
             return True
-        if isinstance(node, ast.UnaryOp):
-            return not isinstance(node.operand, ast.Constant)
-        if isinstance(node, ast.Call) and isinstance(node.func, ast.Name) and node.func.id in P.MATH_FUNCS | {"len"}:
+        if isinstance(node, ast.UnaryOp) or self.math_const(node):
             return True
-        return False
+        return isinstance(node, ast.Call) and isinstance(node.func, ast.Name) \
+            and (node.func.id in P.MATH_FUNCS or node.func.id == "len")
 
     def formula_text(self, node) -> str:
         if isinstance(node, ast.Call) and isinstance(node.func, ast.Name) and node.func.id == "len":
@@ -1139,28 +1187,28 @@ class Compiler(InlineMixin):
         """Переменная в плейсхолдере: x / game["имя"] / game[f"..."] -> Ph(var)."""
         if isinstance(node, ast.Name) and node.id in self.var_params:
             t = self.tmp()
-            self.pre.append(self.make_op("set_variable_value", [{"name": "variable", "value": t},
-                                                                {"name": "value", "value": self.variable(node)}], None))
+            self.pre.append(self.set_op(t, self.variable(node)))
             return P.Ph("var", "line", [t["variable"]])
+        if self.is_const_name(node) or self.math_const(node):
+            return None
         if isinstance(node, ast.Name) and node.id not in SCOPES and node.id != "_":
             return P.Ph("var", self.scope_of(node.id), [node.id])
         if isinstance(node, ast.Subscript) and isinstance(node.value, ast.Name) and node.value.id in SCOPES:
             name = self.str_value(node.slice, "строка-имя переменной")
             if lit_has(name, ")"):  # сервер закончит имя на первой ")": копия во временную
                 t = self.tmp()
-                self.pre.append(self.make_op("set_variable_value", [
-                    {"name": "variable", "value": t}, {"name": "value", "value": self.variable(node)}], None))
+                self.pre.append(self.set_op(t, self.variable(node)))
                 return P.Ph("var", "line", [t["variable"]])
             return P.Ph("var", node.value.id, [name])
         return None
 
     def fv(self, e):
-        e = self.fold_const(self.lazy_temp(e))
+        e = self.lazy_temp(self.fold_const(e))
         literal_math = isinstance(e, (ast.BinOp, ast.UnaryOp)) and not any(
-            isinstance(x, ast.Name) for x in ast.walk(e))
+            isinstance(x, ast.Name) for x in walk(e))
         c = None if literal_math else self.const_value(e)
-        if c is not None and not isinstance(c, bool):
-            return str(c)
+        if c is not None:
+            return num_text(c) if isinstance(c, (int, float)) else c
         r = self.ph_ref(e)
         if r is not None:
             return r
@@ -1239,7 +1287,7 @@ class Compiler(InlineMixin):
 
     def mtree(self, e):
         """Выражение Python -> дерево формулы %math."""
-        e = self.fold_const(self.lazy_temp(e))
+        e = self.lazy_temp(self.fold_const(e))
         if isinstance(e, ast.Constant):
             v = e.value
             if isinstance(v, bool) or not isinstance(v, (int, float)):
@@ -1255,10 +1303,10 @@ class Compiler(InlineMixin):
             if e.id in SCOPES or e.id == "_":
                 raise self.err(f"{e.id} в формуле", e)
             self.check_var("number", e, "в формуле")
-            if e.id in self.consts and e.id not in self.params and e.id not in self.local_decl:
+            if self.is_const_name(e):
                 return self.mtree(self.consts[e.id])
-            if e.id in self.var_params:
-                return ("ph", self.ph_ref(e))
+            if e.id in self.var_params or e.id in P.MATH_CONSTS and not self.math_const(e):
+                return ("ph", self.ph_ref(e))  # своя переменная E: голое имя в формуле - число Эйлера
             return ("id", e.id)
         a = self.ph_atom(e)
         if a is not None:
@@ -1312,7 +1360,10 @@ class Compiler(InlineMixin):
             for x in node.args:
                 if isinstance(x, ast.Starred):
                     raise self.err("*аргументы не поддерживаются", x)
-            vals.append({"name": a.id, "value": {"type": "array", "values": [self.value(x, a, True) for x in node.args]}})
+            xs = node.args
+            if len(xs) == 1 and isinstance(xs[0], ast.List) and spreads(a):  # send_message(["а", "б"])
+                xs = xs[0].elts
+            vals.append({"name": a.id, "value": {"type": "array", "values": [self.value(x, a, True) for x in xs]}})
             names.add(a.id)
             node = ast.Call(func=node.func, args=[], keywords=node.keywords)
         for i, x in enumerate(node.args):
@@ -1444,7 +1495,9 @@ class Compiler(InlineMixin):
         if isinstance(node, ast.Compare):
             ops = node.ops
             if len(ops) == 2 and all(isinstance(o, ast.LtE) for o in ops) \
-                    and not self.has_calls(node.comparators[1]):  # a <= x <= b (с f() в конце - лениво, branch)
+                    and not self.has_calls(node.comparators[1]) \
+                    and not (self.has_calls(node.left) and self.has_calls(node.comparators[0])):
+                # a <= x <= b; вызовы в конце или в двух местах - по порядку, см. branch
                 act = self.m.actions["if_variable_in_range"]
                 return "if_variable_in_range", [
                     {"name": "value", "value": self.value(node.comparators[0], act.arg("value"))},
@@ -1490,8 +1543,7 @@ class Compiler(InlineMixin):
         """Постоянная Python (литерал, имя из `ИМЯ = ...` вверху файла, выражение из них) или None."""
         if depth > 50:
             return None
-        if isinstance(node, ast.Name) and node.id in self.consts and node.id not in self.params \
-                and node.id not in self.local_decl:
+        if self.is_const_name(node):
             node = self.consts[node.id]
         if isinstance(node, ast.Constant) and isinstance(node.value, (bool, int, float, str)):
             return node.value
@@ -1545,30 +1597,28 @@ class Compiler(InlineMixin):
             op["is_inverted"] = True
         return op
 
-    def emit_true(self, node, on_true, flag):
+    def emit_true(self, node, on_true):
         """Операции, которые выполнят on_true, если node истинно (с коротким замыканием and/or)."""
         if not isinstance(node, ast.BoolOp) and any(isinstance(x, ast.Compare) and len(x.ops) > 1
-                                                    for x in ast.walk(node)):
+                                                    for x in walk(node)):
             hoisted, node2 = self.hoist_chains(node)  # 0 < f() < 10: f() один раз, здесь же (лениво)
             if hoisted or node2 is not node:
-                return hoisted + self.emit_true(node2, on_true, flag)
+                return hoisted + self.emit_true(node2, on_true)
         node = self._push_not(node)
+        c = self.const_value(self.fold_bool(node))  # f() and DEBUG: f() уже посчитана
+        if c is not None:
+            return list(on_true) if c else []
         if isinstance(node, ast.BoolOp) and isinstance(node.op, ast.And):
             ops = on_true
             for v in reversed(node.values):
-                ops = self.emit_true(v, ops, flag)
+                ops = self.emit_true(v, ops)
             return ops
         if isinstance(node, ast.BoolOp) and len(on_true) > 1:
             t = self.tmp()
             tn = ast.Name(id=t["variable"], ctx=ast.Load())
             self.params.add(t["variable"])
 
-            def set1(v):
-                return self.make_op("set_variable_value", [{"name": "variable", "value": t},
-                                                           {"name": "value", "value": {"type": "number", "number": v}}],
-                                    None)
-
-            return [set1(0)] + self.emit_true(node, [set1(1)], tn) + [
+            return [self.set_num(t, 0)] + self.emit_true(node, [self.set_num(t, 1)]) + [
                 self.if_op(self.cmp_op("if_variable_equals", tn, ast.Constant(1)), list(on_true))]
         if isinstance(node, ast.BoolOp):
             first, rest = node.values[0], node.values[1:]
@@ -1579,7 +1629,7 @@ class Compiler(InlineMixin):
             if r is None:
                 rest_ops = None
             else:
-                rest_ops = self.emit_true(rest_node, list(on_true), flag)
+                rest_ops = self.emit_true(rest_node, list(on_true))
             if r is not None:
                 return pre + [self.if_op(r, list(on_true)), self.make_op("else", [], None, operations=rest_ops)]
             # первый член - сам and/or: свой флаг, чтобы остальные члены считались, только если он ложен
@@ -1587,14 +1637,9 @@ class Compiler(InlineMixin):
             tn = ast.Name(id=t["variable"], ctx=ast.Load())
             self.params.add(t["variable"])
 
-            def set_(v):
-                return self.make_op("set_variable_value", [{"name": "variable", "value": t},
-                                                           {"name": "value", "value": {"type": "number", "number": v}}],
-                                    None)
-
-            return [set_(0)] + self.emit_true(first, [set_(1)], tn) + [
+            return h0 + [self.set_num(t, 0)] + self.emit_true(first, [self.set_num(t, 1)]) + [
                 self.if_op(self.cmp_op("if_variable_equals", tn, ast.Constant(0)),
-                           self.emit_true(rest_node, [set_(1)], tn)),
+                           self.emit_true(rest_node, [self.set_num(t, 1)])),
                 self.if_op(self.cmp_op("if_variable_equals", tn, ast.Constant(1)), list(on_true))]
         hoisted, node = self.hoist_chains(node)
         r, pre = self.try_simple(node)
@@ -1613,21 +1658,22 @@ class Compiler(InlineMixin):
             def visit_Compare(self, n):
                 self.generic_visit(n)
                 cs = list(n.comparators)
+                if len(n.ops) > 1 and comp.has_calls(n.left) and any(map(comp.has_calls, cs)):
+                    t = comp.tmp()  # f() < g() < 3: сначала f()
+                    comp.params.add(t["variable"])
+                    comp.pre.append(comp.set_op(t, comp.value(n.left)))
+                    n.left = ast.Name(id=t["variable"], ctx=ast.Load(), lineno=n.lineno, col_offset=n.col_offset)
                 for x in cs if len(n.ops) == 1 else ():  # отложенный член цепочки: посчитать сейчас
                     if isinstance(x, ast.Name) and x.id in comp.lazy_chain:
                         e = comp.lazy_chain.pop(x.id)
-                        comp.pre.append(comp.make_op("set_variable_value", [
-                            {"name": "variable", "value": {"type": "variable", "variable": x.id, "scope": "line"}},
-                            {"name": "value", "value": comp.value(e)}], None))
+                        comp.pre.append(comp.set_op({"type": "variable", "variable": x.id, "scope": "line"}, comp.value(e)))
                 if len(n.ops) > 1:
                     for i, x in enumerate(cs[:-1]):
                         if comp.has_calls(x):
                             t = comp.tmp()
                             comp.params.add(t["variable"])
                             if i == 0:  # первый средний член считается всегда
-                                comp.pre.append(comp.make_op("set_variable_value", [
-                                    {"name": "variable", "value": t}, {"name": "value", "value": comp.value(x)}],
-                                    None))
+                                comp.pre.append(comp.set_op(t, comp.value(x)))
                             else:  # остальные - только если предыдущие сравнения истинны (как в Python)
                                 comp.lazy_chain[t["variable"]] = x
                             cs[i] = ast.Name(id=t["variable"], ctx=ast.Load(), lineno=n.lineno,
@@ -1666,17 +1712,12 @@ class Compiler(InlineMixin):
         node = self._push_not(test)
         if else_ops is None and isinstance(node, ast.BoolOp) and isinstance(node.op, ast.And) and \
                 not any(isinstance(self._push_not(v), ast.BoolOp) for v in node.values):
-            return self.emit_true(node, then_ops, None)  # and без else - вложенные if
+            return self.emit_true(node, then_ops)  # and без else - вложенные if
         t = self.tmp()
         flag = ast.Name(id=t["variable"], ctx=ast.Load())
         self.params.add(t["variable"])  # строчная
 
-        def set_(v):
-            return self.make_op("set_variable_value", [{"name": "variable", "value": t},
-                                                       {"name": "value", "value": {"type": "number", "number": v}}],
-                                None)
-
-        ops = [set_(0)] + self.emit_true(node, [set_(1)], flag)
+        ops = [self.set_num(t, 0)] + self.emit_true(node, [self.set_num(t, 1)])
         ops.append(self.if_op(self.cmp_op("if_variable_equals", flag, ast.Constant(1)), then_ops))
         if else_ops is not None:
             ops.append(self.make_op("else", [], None, operations=else_ops))
@@ -1692,7 +1733,7 @@ class Compiler(InlineMixin):
                 return ast.copy_location(ast.Constant(not c), node)
             return node if x is node.operand else ast.copy_location(ast.UnaryOp(op=ast.Not(), operand=x), node)
         if isinstance(node, ast.Compare) and any(self.is_const_name(x) or getattr(x, "_known", False)
-                                                     for x in ast.walk(node)):
+                                                     for x in walk(node)):
             c = self.known_compare(node)  # WAVES > 5; сравнение одних литералов остаётся как написано
             return node if c is None else ast.copy_location(ast.Constant(c), node)
         if not isinstance(node, ast.BoolOp):
@@ -1757,6 +1798,13 @@ class Compiler(InlineMixin):
         self.ntmp += 1
         return {"type": "variable", "variable": f"{TEMP}{self.ntmp}", "scope": "line"}
 
+    def set_op(self, into, v):
+        return self.make_op("set_variable_value", [{"name": "variable", "value": into}, {"name": "value", "value": v}],
+                            None)
+
+    def set_num(self, into, n):
+        return self.set_op(into, {"type": "number", "number": n})
+
     def result_var(self, fname):
         return {"type": "variable", "variable": RESULT + fname, "scope": "local"}
 
@@ -1772,7 +1820,7 @@ class Compiler(InlineMixin):
                 parts.extend(x if isinstance(x, list) else [x])
         n = other = 0
         for p in parts:
-            for x in ast.walk(p):
+            for x in walk(p):
                 if isinstance(x, ast.Call) and isinstance(x.func, ast.Name):
                     if x.func.id in self.returning:
                         n += 1
@@ -1807,7 +1855,7 @@ class Compiler(InlineMixin):
                     return self.assign(s.value._self, s.value, s)
                 if self.is_inline(s.value):
                     ops, v = self.inline_call(s.value)
-                    if v is not None and any(isinstance(x, ast.Call) and not self.pure(x) for x in ast.walk(v)):
+                    if v is not None and any(isinstance(x, ast.Call) and not self.pure(x) for x in walk(v)):
                         self.pre += ops  # результат не нужен, но вызовы в нём должны выполниться
                         return self.assign(self.tmp(), v, s)
                     return ops
@@ -1932,9 +1980,10 @@ class Compiler(InlineMixin):
             sn = self.number_or_none(step) if step is not None else None
             if step is not None and sn is None:
                 raise self.err("шаг range - число: от его знака зависит конец диапазона", step)
+            first = self.value(start, act.arg("start"))  # до конца диапазона: порядок вызовов - как в Python
             end = self.shift(stop, 1 if (sn is not None and sn < 0) else -1)
             vals = [{"name": "variable", "value": self.target(tg)},
-                    {"name": "start", "value": self.value(start, act.arg("start"))},
+                    {"name": "start", "value": first},
                     {"name": "end", "value": end}]
             if step is not None:
                 vals.append({"name": "interval", "value": self.value(step, act.arg("interval"))})
@@ -2066,8 +2115,7 @@ class Compiler(InlineMixin):
         res = self.result_var(self.funcs.get(node.func.id, node.func.id))
         if self.calls > 1:
             t = self.tmp()
-            self.pre.append(self.make_op("set_variable_value", [{"name": "variable", "value": t},
-                                                                {"name": "value", "value": res}], None))
+            self.pre.append(self.set_op(t, res))
             return t
         return res
 
@@ -2076,6 +2124,8 @@ class Compiler(InlineMixin):
 
     def assign(self, tnode, vnode, s) -> list:
         vnode = self.fold_const(vnode)
+        if isinstance(tnode, ast.List) and not (isinstance(vnode, ast.Call) and self.resolve_action(vnode) is not None):
+            tnode = ast.copy_location(ast.Tuple(elts=tnode.elts, ctx=ast.Store()), tnode)  # [a, b] = [1, 2]
         tdict = tnode if isinstance(tnode, dict) else None
         if tdict is None:
             n = self.key_name(tnode)
@@ -2151,8 +2201,7 @@ class Compiler(InlineMixin):
         if self.is_fn_value(vnode):
             call = self.call_stmt(vnode)
             res = self.result_var(self.funcs.get(vnode.func.id, vnode.func.id))
-            return [call, self.make_op("set_variable_value", [{"name": "variable", "value": tv},
-                                                              {"name": "value", "value": res}], None)]
+            return [call, self.set_op(tv, res)]
         if self.is_item(vnode):
             return [self.get_item(vnode, tv)]
         lit = vnode
@@ -2161,9 +2210,7 @@ class Compiler(InlineMixin):
         if isinstance(lit, (ast.List, ast.Dict)) and tv.get("type") == "variable":
             return self.build(tv, self.parts(lit))
         act = self.m.actions["set_variable_value"]
-        return [self.make_op("set_variable_value", [{"name": "variable", "value": tv},
-                                                    {"name": "value", "value": self.value(vnode, act.arg("value"))}],
-                             None)]
+        return [self.set_op(tv, self.value(vnode, act.arg("value")))]
 
     def parts(self, node):
         """[..] или {..} без временной переменной для самого списка; вложенные вычисляются."""
@@ -2181,20 +2228,18 @@ class Compiler(InlineMixin):
             self.params.add(ti)
             self.pre.extend(self.assign(ast.Name(id=ti, ctx=ast.Store(), lineno=s.lineno, col_offset=s.col_offset),
                                         s.target.slice, s))  # в подготовку: до чтения l[индекс]
-            ops = []
             self.local_types[ti] = "text" if key else "number"
             tgt = ast.Subscript(value=s.target.value, slice=ast.Name(id=ti, ctx=ast.Load()), ctx=ast.Store(),
                                 lineno=s.lineno, col_offset=s.col_offset)
-            return ops + self.aug_assign(ast.AugAssign(target=tgt, op=s.op, value=s.value, lineno=s.lineno,
-                                                       col_offset=s.col_offset))
+            return self.aug_assign(ast.AugAssign(target=tgt, op=s.op, value=s.value, lineno=s.lineno,
+                                                 col_offset=s.col_offset))
         if self.is_item(s.target):  # l[i] += 1: взять, изменить, положить
             t = self.tmp()
             tn = ast.Name(id=t["variable"], ctx=ast.Load())
             self.params.add(t["variable"])
             # l[i] += f(): сначала чтение l[i], потом f() (как в Python) - чтение в подготовку перед вызовами
             self.pre.append(self.get_item(s.target, t))
-            ops = []
-            ops += self.aug_assign(ast.AugAssign(target=tn, op=s.op, value=s.value, lineno=s.lineno,
+            ops = self.aug_assign(ast.AugAssign(target=tn, op=s.op, value=s.value, lineno=s.lineno,
                                                  col_offset=s.col_offset))
             ops.append(self.set_item(s.target, t))
             return ops
@@ -2257,6 +2302,13 @@ class Compiler(InlineMixin):
 
     def fn_args_map(self, node: ast.Call, skip=(), obj=None):
         vals = {}
+
+        def put(key, v, at):
+            key = jdump(key)
+            if key in vals:
+                raise self.err(f"аргумент {ast.unparse(at)} задан дважды", at)
+            vals[key] = v
+
         if node.args and isinstance(node.func, ast.Name) and node.func.id not in ("call", "process"):
             params = self.fn_params.get(node.func.id)
             if params is None:
@@ -2277,7 +2329,7 @@ class Compiler(InlineMixin):
                 if not isinstance(k.value, ast.Dict):
                     raise self.err("**аргументы: нужен словарь-литерал", k.value)
                 for kk, vv in zip(k.value.keys, k.value.values):
-                    vals[jdump(self.value(kk))] = self.value(vv)
+                    put(self.value(kk), self.value(vv), kk)
             else:
                 name = k.arg
                 fid0 = node.func.id if isinstance(node.func, ast.Name) else None
@@ -2290,8 +2342,8 @@ class Compiler(InlineMixin):
                     pt = self.fn_ptypes.get(fid0) or []
                     i = self.fn_params[fid0].index(name)
                     self.check_var(pt[i] if i < len(pt) else None, k.value, f"{fid0}({name})")
-                vals[jdump(text(name, "plain"))] = self.value(k.value) if py is None else \
-                    self.ref_value(fid0, i, k.value)
+                put(text(name, "plain"), self.value(k.value) if py is None else self.ref_value(fid0, i, k.value),
+                    ast.Name(id=name, lineno=getattr(k.value, "lineno", 1), col_offset=0))
         fid = node.func.id if isinstance(node.func, ast.Name) else None
         if fid in self.fn_required and fid != "call":
             # сервер ищет функцию по полному набору имён: пропущенные необязательные передаются пустыми
@@ -2316,8 +2368,7 @@ class Compiler(InlineMixin):
         if self.const_root(x) is None or self.type_of(x) is None:
             return v
         t = self.tmp()
-        self.pre.append(self.make_op("set_variable_value", [{"name": "variable", "value": t},
-                                                            {"name": "value", "value": v}], None))
+        self.pre.append(self.set_op(t, v))
         return t
 
     def fn_name(self, node: ast.Call, table: dict, what: str):
@@ -2455,6 +2506,8 @@ class Compiler(InlineMixin):
         out = []
         names = set()
         for i, (p, d) in enumerate(zip(a.args, defaults)):
+            if p.arg in names:
+                raise self.err(f"параметр {p.arg} задан дважды", p)
             out.append(self.parameter(i, p, d))
             names.add(p.arg)
         return out, names
@@ -2506,10 +2559,15 @@ class Compiler(InlineMixin):
         if tk == "enum":
             slot("slot", i)
             els = []
-            for e in (kw.pop("elements").elts if "elements" in kw else []):
+            given = kw.pop("elements", ast.List(elts=[]))
+            if not isinstance(given, (ast.List, ast.Tuple)):
+                raise self.err("elements: список enum_element(...)", given)
+            for e in given.elts:
                 if not (isinstance(e, ast.Call) and isinstance(e.func, ast.Name) and e.func.id == "enum_element"):
                     raise self.err("elements: список enum_element(...)", e)
                 ek = self.call_kwargs(e)
+                if len(e.args) != 1:
+                    raise self.err('enum_element("имя", icon=..., display_name=...)', e)
                 el = {"name": self.const_str(e.args[0])}
                 el["display_name"] = self.literal(ek["display_name"]) if "display_name" in ek else {"translations": {}}
                 if "icon" in ek:
@@ -2545,7 +2603,10 @@ class Compiler(InlineMixin):
 
     def handler(self, fn: ast.FunctionDef, kind, name, kw, position):
         if "position" in kw:
-            position = self.literal(kw.pop("position"))
+            at = kw.pop("position")
+            position = self.literal(at)
+            if isinstance(position, (bool, str)):
+                raise self.err("position: целое число", at)
         h = {"type": kind, "position": position}
         if "custom_data" in kw:
             cd = self.custom_data(kw.pop("custom_data"))
@@ -2559,12 +2620,18 @@ class Compiler(InlineMixin):
             self.local_decl = dict.fromkeys(python_locals(fn, self.py_globals, self.err, self.warn), "line")
         self.cur_ret = self.type_name(fn.returns) if kind == "function" else None
         self.params = set()
+        self.pre = []
         self.ntmp = 0
+        self.stored = {x.id for x in walk(fn) if isinstance(x, ast.Name) and isinstance(x.ctx, ast.Store)
+                       and x.id in P.MATH_CONSTS}
         if self.inlines:  # имена локальных переменных прошлых @inline в новой строке свободны
             for nm in self.taken:
                 self.consts.pop(nm, None)
             self.taken = set()
-            self.used_names = {x.id for x in ast.walk(fn) if isinstance(x, ast.Name)}
+            self.used_names = {x.id for x in walk(fn) if isinstance(x, ast.Name)} | {  # и line.x, line["x"]
+                x.attr if isinstance(x, ast.Attribute) else x.slice.value
+                for x in walk(fn) if isinstance(x, (ast.Attribute, ast.Subscript)) and isinstance(x.value, ast.Name)
+                and x.value.id == "line" and (isinstance(x, ast.Attribute) or isinstance(x.slice, ast.Constant))}
         self.cur_kind, self.cur_name = kind, name
         self.obj_types = {a.arg: a.annotation.id for a in fn.args.args
                           if isinstance(a.annotation, ast.Name) and a.annotation.id in self.classes}
@@ -2584,9 +2651,9 @@ class Compiler(InlineMixin):
                 "hidden" in kw and self.literal(kw.pop("hidden"))) else "FALSE"}}
             kw.pop("hidden", None)
             if "description" in kw:
-                values["description"] = self.value(kw.pop("description"), Arg("d", "text", True, None))
+                values["description"] = self.literal_value(kw.pop("description"), Arg("d", "text", True, None))
             if "icon" in kw:
-                values["icon"] = self.value(kw.pop("icon"))
+                values["icon"] = self.literal_value(kw.pop("icon"))
             if params:
                 values["parameters"] = {"type": "array", "values": params}
             if "extra" in kw:
@@ -2598,9 +2665,12 @@ class Compiler(InlineMixin):
                     if isinstance(v, ast.Constant) and v.value is None:
                         values.pop(key, None)
                     elif isinstance(v, ast.List) and key == "parameters":
-                        values[key] = {"type": "array", "values": [self.value(x) for x in v.elts]}
+                        values[key] = {"type": "array", "values": [self.literal_value(x) for x in v.elts]}
                     else:
-                        values[key] = self.value(v)
+                        values[key] = self.literal_value(v)
+            if self.pre:
+                raise self.err("значения по умолчанию и настройки обработчика - готовые значения: вызовы функций, "
+                               "элементы списков и условия здесь недоступны", fn)
             h["values"] = [{"name": k, "value": v} for k, v in values.items()]
         if kw:
             raise self.err(f"неизвестные настройки обработчика: {sorted(kw)}", fn)
@@ -2634,7 +2704,7 @@ class Compiler(InlineMixin):
                 return n
 
         v = Sub().visit(copy.deepcopy(v))
-        if any(isinstance(x, ast.Name) and x.id == name for x in ast.walk(v)):
+        if any(isinstance(x, ast.Name) and x.id == name for x in walk(v)):
             raise self.err(f"постоянная {name} ссылается на себя", s)
         self.consts[name] = v
         self.own_consts.add(name)
@@ -2681,23 +2751,21 @@ class Compiler(InlineMixin):
             s = self.take_init(s)
             if s is None:
                 continue
-            if isinstance(s, ast.AnnAssign) and s.value is None and isinstance(s.target, ast.Name) \
-                    and isinstance(s.annotation, ast.Name) and s.annotation.id in SCOPES:
-                self.decl[s.target.id] = s.annotation.id
-                continue
-            if isinstance(s, ast.AnnAssign) and s.value is None and isinstance(s.target, ast.Name) \
-                    and isinstance(s.annotation, ast.Subscript) and isinstance(s.annotation.value, ast.Name) \
-                    and s.annotation.value.id in SCOPES and isinstance(s.annotation.slice, ast.Name) \
-                    and self.type_name(s.annotation.slice) and s.annotation.slice.id not in self.classes:
-                self.decl[s.target.id] = s.annotation.value.id  # x: game[number]
-                self.declare_type(s.target.id, self.type_name(s.annotation.slice), s, self.var_types)
-                continue
-            if isinstance(s, ast.AnnAssign) and s.value is None and isinstance(s.target, ast.Name) \
-                    and isinstance(s.annotation, ast.Subscript) and isinstance(s.annotation.value, ast.Name) \
-                    and s.annotation.value.id in SCOPES and isinstance(s.annotation.slice, ast.Name):
-                self.decl[s.target.id] = s.annotation.value.id  # x: game[Класс]
-                self.global_obj[s.target.id] = s.annotation.slice.id
-                continue
+            if isinstance(s, ast.AnnAssign) and s.value is None and isinstance(s.target, ast.Name):
+                name, a = s.target.id, s.annotation
+                of = a.slice if isinstance(a, ast.Subscript) else None
+                a = a.value if of is not None else a
+                if isinstance(a, ast.Name) and a.id in SCOPES and (of is None or isinstance(of, ast.Name)):
+                    if self.decl.get(name, a.id) != a.id:
+                        raise self.err(f"{name} уже объявлена как {self.decl[name]}", s)
+                    self.decl[name] = a.id
+                    if of is None:
+                        continue
+                    if self.type_name(of) and of.id not in self.classes:
+                        self.declare_type(name, self.type_name(of), s, self.var_types)  # x: game[number]
+                    else:
+                        self.global_obj[name] = of.id  # x: game[Класс]
+                    continue
             if isinstance(s, ast.ClassDef):
                 self.collect_class(s)
                 continue
@@ -2714,6 +2782,8 @@ class Compiler(InlineMixin):
         key = key or s.name
         if key in self.inlines or kind == "inline" and (key in self.funcs or key in self.procs):
             raise self.err(f"{key} определена дважды", s)
+        if kind in ("function", "process") and key in self.fn_params:
+            self.warn(f"{key} определена дважды", s)
         if kind != "inline":
             self.defs.append((s, kind, name, kw))
         dflts = [None] * (len(s.args.args) - len(s.args.defaults)) + list(s.args.defaults)
@@ -2818,7 +2888,7 @@ class Compiler(InlineMixin):
                 if s.name == "__init__" and not static:
                     info.init = InlineFn(name, fn, self)
                     me = s.args.args[0].arg
-                    for x in ast.walk(s):  # self.title = ... в __init__ - тоже поле
+                    for x in walk(s):  # self.title = ... в __init__ - тоже поле
                         if isinstance(x, ast.Attribute) and isinstance(x.ctx, ast.Store) \
                                 and isinstance(x.value, ast.Name) and x.value.id == me:
                             own_fields.setdefault(x.attr, None)
@@ -2854,13 +2924,15 @@ class Compiler(InlineMixin):
             return None
         return act
 
-    def class_fields(self, cls) -> dict:
+    def class_fields(self, cls, _seen=()) -> dict:
         info = self.classes[cls]
+        if _seen and cls in _seen:
+            raise CompileError(f"класс {cls} наследует сам себя", None, self.filename)
         out = {}
         for b in info.bases:
             if b not in self.classes:
                 raise CompileError(f"нет класса {b}", None, self.filename)
-            out.update(self.class_fields(b))
+            out.update(self.class_fields(b, (*_seen, cls)))
         out.update({k: v for k, v in info.fields.items() if v is not None or k not in out})
         return out
 
@@ -2888,6 +2960,11 @@ class Compiler(InlineMixin):
 
     def construct(self, cls, node, tv) -> list:
         """tv = Класс(...): словарь полей по умолчанию, затем __init__ или поля из аргументов."""
+        own = str(tv.get("variable"))
+        if any(isinstance(x, ast.Name) and x.id == own or isinstance(x, ast.Constant) and own in str(x.value)
+               for a in [*node.args, *node.keywords] for x in walk(a)):  # p = P(p.x + 1): старый p ещё нужен
+            t = self.tmp()
+            return self.construct(cls, node, t) + [self.set_op(tv, t)]
         fields = self.class_fields(cls)
         dflt = {k: v for k, v in fields.items() if v is not None}
         mp = ast.Dict(keys=[ast.Constant(k) for k in dflt], values=list(dflt.values()))
@@ -2904,9 +2981,11 @@ class Compiler(InlineMixin):
         if len(node.args) > len(names):
             raise self.err(f"у {cls} {len(names)} полей", node)
         given = list(zip(names, node.args)) + [(k.arg, k.value) for k in node.keywords]
-        for k, v in given:
+        for i, (k, v) in enumerate(given):
             if k not in fields:
                 raise self.err(f"у {cls} нет поля {k}", v)
+            if any(k == x for x, _ in given[:i]):
+                raise self.err(f"{cls}: поле {k} задано дважды", v)
             act = self.m.actions["set_variable_set_map_value"]
             ops.append(self.make_op(act.id, [
                 {"name": "variable", "value": tv}, {"name": "map", "value": tv},
@@ -2954,7 +3033,7 @@ class Compiler(InlineMixin):
                 exprs.append(v)
             elif isinstance(v, list):
                 exprs.extend(x for x in v if isinstance(x, (ast.expr, ast.withitem)))
-        if not any(isinstance(x, ast.Attribute) and self.object_attr(x) for e in exprs for x in ast.walk(e)):
+        if not any(isinstance(x, ast.Attribute) and self.object_attr(x) for e in exprs for x in walk(e)):
             return s  # нечего переписывать (player.x(...), enums.y - почти всегда) - без трансформера
         t = _Objectify(self)
         for name, v in ast.iter_fields(s):
@@ -3050,6 +3129,8 @@ def link(comps: list):
             whole.update(part)
         for c in comps:
             setattr(c, attr, whole)
+    for cls in comps[0].classes if comps else ():
+        comps[0].class_fields(cls)  # нет базового класса или наследование по кругу
     if any(c.own_consts for c in comps):
         for c in comps:  # значения полей - в постоянных своего файла, а объект создают из любого
             for s in c.tree.body:
@@ -3062,6 +3143,18 @@ def link(comps: list):
     init_types(comps)
 
 
+def _deep(f):
+    """Слишком глубокое выражение - ошибка сборки, а не падение."""
+    @functools.wraps(f)
+    def run(*args, **kw):
+        try:
+            return f(*args, **kw)
+        except RecursionError:
+            raise CompileError("слишком длинное или глубоко вложенное выражение") from None
+    return run
+
+
+@_deep
 def compile_project(files: list[tuple[str, str]], embed_source=False, optimize=False,
                     compile_time=False) -> tuple[dict, list[str]]:
     """Несколько файлов как один код мира: [(путь, исходник)] -> (JSON, предупреждения).
@@ -3093,6 +3186,7 @@ def compile_project(files: list[tuple[str, str]], embed_source=False, optimize=F
     return data, warnings
 
 
+@_deep
 def compile_source(source: str, filename="<jmcpy>", embed_source=False, compile_time=False) -> dict:
     if embed_source:
         name = filename if filename.endswith(".py") else "main.py"

@@ -14,6 +14,8 @@ import hashlib
 import json
 import zlib
 
+from .consts import DEVICES
+
 LIMIT = 256
 MAX_SOURCE = 16 * 1024 * 1024  # исходник проекта после распаковки, байт
 MARK = "jmcpy:"
@@ -105,16 +107,19 @@ def _chunk(cd):
     return None
 
 
-_RESERVED = {"con", "prn", "aux", "nul"} | {f"{a}{i}" for a in ("com", "lpt") for i in range(10)}
-
-
 def safe_path(p: str) -> bool:
-    """Относительный путь вида dir/file.py без .., дисков, \\ и имён устройств Windows."""
+    """Относительный путь вида dir/file.py без .., скрытых папок и того, чего не бывает в именах Windows."""
     if not p.endswith(".py") or "\\" in p or ":" in p or p.startswith("/") or len(p) > 255:
         return False
     parts = p.split("/")
-    return all(x not in ("", ".", "..") and x.split(".")[0].lower() not in _RESERVED
-               and not any(ord(c) < 32 for c in x) for x in parts)
+    return all(x and x[0] != "." and x[-1] not in ". " and x.split(".")[0].strip().lower() not in DEVICES
+               and not any(ord(c) < 32 or c in '<>"|?*' for c in x) for x in parts)
+
+
+def has_source(data) -> bool:
+    """Мир собран jmcpy вместе с исходником."""
+    hs = data.get("handlers") if isinstance(data, dict) else None
+    return isinstance(hs, list) and any(_chunk(h.get("custom_data")) for h in hs if isinstance(h, dict))
 
 
 def extract(data: dict) -> tuple[dict | None, dict]:
@@ -154,7 +159,7 @@ def extract(data: dict) -> tuple[dict | None, dict]:
             if _tag(raw) != tag:
                 continue
             payload = json.loads(raw.decode("utf-8"))
-        except (ValueError, zlib.error):
+        except (ValueError, zlib.error, RecursionError):
             continue
         if not isinstance(payload, dict):
             continue

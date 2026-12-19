@@ -8,11 +8,12 @@
 """
 from __future__ import annotations
 
+import ast
 import http.client
 import json
 import os
-import shutil
 import re
+import shutil
 import urllib.request
 from pathlib import Path
 
@@ -112,6 +113,20 @@ def read_properties(text: str) -> dict[str, str]:
     return out
 
 
+def check_names(file, v, key=""):
+    """Имена из данных попадают в api.py как код: в них не должно быть ничего постороннего."""
+    if isinstance(v, dict):
+        for k, x in v.items():
+            check_names(file, x, k)
+    elif isinstance(v, list):
+        for x in v:
+            if isinstance(x, dict) and key == "" and not re.fullmatch(r"[A-Za-z_]\w*", str(x.get("id")), re.A):
+                raise UpdateError(f"{file}.json: недопустимый id {x.get('id')!r}")
+            check_names(file, x, key)
+    elif isinstance(v, str) and key not in ("defaultValue", "name") and not re.fullmatch(r"[\w:./-]*", v, re.A):
+        raise UpdateError(f"{file}.json: недопустимое значение {key}: {v!r}")
+
+
 def load(assets: str | None = None, loc: str | None = None) -> dict[str, object]:
     """Новые данные: {"actions": [...], "events": [...], "values": [...], "ru": {...}}."""
     new: dict[str, object] = {}
@@ -127,6 +142,7 @@ def load(assets: str | None = None, loc: str | None = None) -> dict[str, object]
             raise UpdateError(f"{name}.json: не JSON ({e})") from e
         if not isinstance(v, list) or not v or not all(isinstance(x, dict) and "id" in x for x in v):
             raise UpdateError(f"{name}.json: ожидался непустой список объектов с id")
+        check_names(name, v)
         new[name] = v
     try:
         raw = (Path(loc) / "creative_plus" / "ru_RU.properties").read_bytes() if loc else _fetch(LOC_URL)
@@ -214,12 +230,15 @@ def save(new: dict):
         for path, tmp in tmps.items():
             os.replace(tmp, path)
         gen_api.gen()
-    except Exception as e:
+        ast.parse(gen_api._api.read_text(encoding="utf-8"))  # иначе сломанный api.py не дал бы запустить и update
+    except BaseException as e:  # и Ctrl+C
         for path, bak in backups.items():
             os.replace(bak, path)
         backups.clear()
         from .meta import meta
         meta.cache_clear()
+        if not isinstance(e, Exception):
+            raise
         raise UpdateError(f"обновление не записано, файлы возвращены: {type(e).__name__}: {e}") from e
     finally:
         for path in texts:

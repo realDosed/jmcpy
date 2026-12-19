@@ -6,6 +6,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
 import json  # noqa: E402
+import time  # noqa: E402
 from contextlib import contextmanager  # noqa: E402
 
 from jmcpy import itemfold  # noqa: E402
@@ -940,6 +941,266 @@ def on_player_join():
     assert got[2]["values"][1]["value"]["values"][0] == {}
     assert decompile(d).strip() == src.strip(), decompile(d)
     assert ops(ev("player.set_equipment(_, slot='HEAD')")) == ops(ev("player.set_equipment(item('air'), slot='HEAD')"))
+
+
+def fails(src, part):
+    try:
+        compile_project(src if isinstance(src, list) else [("a.py", "from jmcpy import *\n" + src)])
+    except CompileError as e:
+        assert part in str(e), e
+        return
+    raise AssertionError(f"собралось: {src}")
+
+
+def project(*files):
+    return compile_project([(n, "from jmcpy import *\n" + s) for n, s in files])[0]["handlers"]
+
+
+def names(xs):
+    return [o["action"] for o in xs]
+
+
+def said(xs):
+    """Тексты всех сообщений по порядку."""
+    out = []
+    for o in xs:
+        if o["action"] == "player_send_message":
+            out += [v.get("text", v) for v in o["values"][0]["value"]["values"]]
+        out += said(o.get("operations", []))
+    return out
+
+
+def test_order_and_flags():
+    """Порядок вызовов, известные при сборке условия, значение класса из самой переменной."""
+    up = "def up() -> number:\n    return 1\ndef go(n: number) -> number:\n    return n\n"
+    src = up + ev("if up() < go(5) < 3:\n    player.send_message('a')")
+    calls = [o["values"][0]["value"]["text"] for o in project(("a.py", src))[-1]["operations"]
+             if o["action"] == "call_function"]
+    assert calls[:2] == ["up", "go"], calls
+    src = "DEBUG: const = False\nON: const = True\n"
+    got = ops(src + ev("x = 1 if DEBUG else 2\ny = ON and k\nplayer.send_message(f'{ON}')"))
+    assert got[0]["values"][1]["value"]["number"] == 2 and said(got) == ["1"], got
+    src = "class P:\n    x: number = 0\n    y: number = 0\n" + ev("p = P(1, 2)\np = P(p.y, p.x)")
+    got = ops(src)
+    assert got[-1]["values"][1]["value"]["variable"].startswith("__jmcpy"), got[-1]
+    fails("class P:\n    x: number = 0\n" + ev("p = P(1, x=2)"), "дважды")
+    fails("class A(B):\n    x: number = 0\nclass B(A):\n    y: number = 0\n" + ev("pass"), "сам себя")
+
+
+def test_plural_list():
+    """send_message([a, b]) - два значения; append_value([1, 2]) - один список."""
+    assert ops(ev("player.send_message(['a', 'b'])")) == ops(ev("player.send_message('a', 'b')"))
+    d = compile_source("from jmcpy import *\n" + ev("x = []\nx.append_value([1, 2])"))
+    v = d["handlers"][0]["operations"][1]["values"][-1]["value"]["values"]
+    assert len(v) == 1 and v[0]["type"] == "array", v
+    assert compile_source(decompile(d)) == d
+
+
+def test_bad_values():
+    for body, part in (("x = 1e999", "слишком большое"), ("h(1, a=2)", "дважды"),
+                       ("x = raw({'a': b'1'})", "JSON")):
+        fails("def h(a: number):\n    pass\n" + ev(body), part)
+    fails("def h(a=param(g(), type='number')):\n    pass\ndef g() -> number:\n    return 1\n", "")
+    fails("x: game\nx: save\n" + ev("pass"), "уже объявлена")
+    deep = "+".join(["1"] * 5000)
+    fails(f"X: const = {deep}\n" + ev("y = X"), "")
+
+
+def test_math_names():
+    """PI и E - числа, пока в обработчике нет своей переменной."""
+    got = ops(ev("x = E\nplayer.send_message(f'{PI}')"))
+    assert got[0]["values"][1]["value"]["number"] == "%math(E)" and said(got) == ["%math(PI)"], got
+    got = ops(ev("E = 5\nx = E + 1"))
+    assert got[1]["values"][1]["value"]["number"] == "%math(%var_line(E)+1)", got
+    d = compile_source("from jmcpy import *\n" + ev("line.E = 1\nline.PI = 2\nx = line.E"))
+    assert compile_source(decompile(d)) == d
+
+
+def test_inline_text():
+    """Текст с плейсхолдером при сборке не сравнивается и не измеряется; имена в нём - имена тела."""
+    got = ops("N: const = '%player%'\n" + ev("if N == 'Steve':\n    player.send_message('a')"))
+    assert got[0]["action"].startswith("if_"), got
+    fails("N: const = '%player%'\n" + ev("x = len(N)"), "len")
+    src = "@inline\ndef g(a):\n    player.send_message('<%var_line(a)>')\n"
+    assert said(ops(src + ev("g(q)"))) == ["<%var_line(q)>"]
+    assert said(ops(src + ev("g(5)"))) == ["<5>"]
+    fails("@inline\ndef g(a):\n    player.send_message('%math(a+1)')\n" + ev("g(q)"), "f-строку")
+    assert said(ops("L: const = 10 / 2\nS: const = 0.00001\n" + ev("player.send_message(f'{L}', f'{S}')"))) \
+        == ["5", "0.00001"]
+
+
+def test_inline_args():
+    """Порядок вызова, своя копия значения рядом с var, имя результата, тип результата."""
+    def of(body, src=""):
+        return ops(src + ev(body))
+    up = "def p() -> number:\n    return 1\ndef q() -> number:\n    return 2\n" \
+         "@inline\ndef h(a, b):\n    player.send_message(f'{a}{b}')\n"
+    got = [o["values"][0]["value"]["text"] for o in project(("a.py", up + ev("h(b=p(), a=q())")))[-1]["operations"]
+           if o["action"] == "call_function"]
+    assert got == ["p", "q"], got
+    got = of("h(x, x)", "@inline\ndef h(a, out: var):\n    out += 1\n    out += a\n")
+    assert names(got)[0] == "set_variable_value" and got[2]["values"][1]["value"]["variable"] != "x", got
+    fails("@inline\ndef h(m: number) -> text:\n    return 5\n" + ev("x = h(1)"), "нужен text")
+    chain = "@inline\ndef f0(a):\n    r = a + 1\n    r += 1\n    return r\n" + "".join(
+        f"@inline\ndef f{i}(a):\n    r = f{i - 1}(a) + 1\n    return r\n" for i in range(1, 16))
+    t = time.perf_counter()
+    of("x = f15(y)", chain)
+    assert time.perf_counter() - t < 2
+
+
+def test_imports():
+    """Постоянная берётся из своего файла, в том числе через третий; опечатка - ошибка."""
+    main = "from .config import MAX\n" + ev("x = MAX")
+    hs = project(("arena/config.py", "MAX: const = 1\n"), ("arena/main.py", main),
+                 ("lobby/config.py", "MAX: const = 2\n"), ("lobby/main.py", main))
+    assert [h["operations"][0]["values"][1]["value"]["number"] for h in hs] == [1, 2]
+    hs = project(("a.py", "MAX: const = 3\n"), ("b.py", "from .a import MAX\n"),
+                 ("c.py", "from .b import MAX as M\n" + ev("x = M")))
+    assert hs[0]["operations"][0]["values"][1]["value"]["number"] == 3
+    fails([("config.py", "from jmcpy import *\nMAX: const = 1\n"), ("m.py", "from .config import MAXX\n")], "MAXX")
+
+
+def test_text_modes():
+    """Текст читается по config(text=...) того файла, где он написан."""
+    show = "@inline\ndef show(t):\n    player.send_message(t)\n"
+    v = project(("a.py", "config(text='legacy')\n" + ev("show('&aHi')")), ("b.py", show))[0]["operations"]
+    assert v[0]["values"][0]["value"]["values"][0] == {"type": "text", "text": "&aHi", "parsing": "legacy"}, v
+    v = project(("a.py", "config(text='legacy')\nT: const = '&aHi'\n"),
+                ("b.py", "from .a import T\n" + ev("player.send_message(T)")))[0]["operations"]
+    assert v[0]["values"][0]["value"]["values"][0]["parsing"] == "legacy", v
+
+
+def test_item_errors():
+    """Неподходящие данные предмета остаются действием, а не ломают сборку."""
+    src = "@inline\ndef it():\n    r = item('bread')\n    r.set_item_component('food', '{}')\n    return r\n"
+    for data in ("{nutrition:300b}", "{nutrition:3000000000}"):
+        ops(src.replace("{}", data) + ev("x = it()"))
+
+
+def test_wrap_names():
+    """Переменная с составным именем и блоки controller при разбиении длинной строки."""
+    from jmcpy.wrap import WIDEST, width
+    many = "".join(f"player.send_message('{i}')\n" for i in range(80))
+    hs = project(("a.py", ev("line['x1'] = 5\ni = 1\n" + many + "player.send_message(f\"{line[f'x{i}']}\")")))
+    moved = [h for h in hs if h["type"] == "function" and "x1" in json.dumps(h["operations"])]
+    assert all("x1" in json.dumps(h["values"]) for h in moved), moved
+    hs = project(("a.py", ev("with controller.measure_time('t'):\n" + "".join(
+        "    " + x + "\n" for x in many.splitlines()))))
+    assert all(width(h["operations"]) <= WIDEST for h in hs)
+
+
+def test_foreign_source():
+    """Испорченный исходник в чужом мире не мешает переводу; опасные пути отклоняются."""
+    from jmcpy.embed import safe_path
+    assert safe_path("events/player_join.py")
+    for p in ("a?.py", "a|b.py", "dir./a.py", "aux .py", ".git/a.py", "../a.py"):
+        assert not safe_path(p), p
+
+
+def world(*handlers):
+    return {"handlers": [dict(h, position=i) for i, h in enumerate(handlers)]}
+
+
+def func(nm, body=(), params=None):
+    vals = [] if params is None else [{"name": "parameters", "value": {"type": "array", "values": params}}]
+    return {"type": "function", "name": nm, "values": vals, "operations": list(body)}
+
+
+def op(action, **values):
+    return {"action": action, "values": [{"name": k, "value": v} for k, v in values.items()]}
+
+
+def txt(s):
+    return {"type": "text", "text": s, "parsing": "plain"}
+
+
+def test_odd_worlds():
+    """Редкое в чужих мирах: перевод собирается в тот же мир."""
+    def par(nm, **kw):
+        return dict({"type": "parameter", "type_key": "singular", "name": nm, "value_type": "any",
+                     "is_required": "true", "default_value": "{}", "slot": 0, "description_slot": 9}, **kw)
+    x, num = V("x"), {"type": "number", "number": 1}
+    result = op("set_variable_value", variable=V("__jmcpy_r_f", "local"), value={"type": "array", "values": [num]})
+    args = {"type": "map", "values": {json.dumps(txt("a")): num}}
+    length = {"type": "number", "number": "%length(x)"}
+    event = {"type": "event", "event": "player_join"}
+    cases = [
+        world(func("f", params=[par("\uff58"), par("x\u00b2", slot=1, description_slot=10)])),
+        world(func("x\u00b2"), dict(event, operations=[op("call_function", function_name=txt("x\u00b2"))])),
+        world(func("f", [result, op("control_return_function")])),
+        world(func("f", params=[par("a", value_type="?")]),
+              dict(event, operations=[op("call_function", function_name=txt("f"), args=args)])),
+        world(dict(event, operations=[op("call_function", function_name=length)])),
+        world(dict(event, operations=[op("set_variable_multiply", variable=x, value={"type": "array", "values": [
+            x, txt("5")]})])),
+        world(func("f", [op("set_variable_value", variable=x, value=V("a b", "local")),
+                         op("set_variable_value", variable=V("a b", "local"), value=num)],
+                   [par("a", is_required="false", default_value=json.dumps(V("a b", "local")))])),
+        world(dict(event, operations=[op("player_set_ender_chest_contents", items={"type": "array", "values": [
+            {"type": "array", "values": [{}, x]}]})])),
+    ]
+    for w in cases:
+        for split in (None, "handler", "group"):
+            files = list(decompile_split(w, split=split).items()) if split else [("main.py", decompile(w))]
+            back, _ = compile_project(files)
+            d = diff(normalize(w), normalize(back))
+            assert d is None, (d, files)
+
+
+def test_files():
+    """Командная строка: проект из файлов, защита выгрузки мира, целый файл при ошибке записи."""
+    import contextlib
+    import io
+    import tempfile
+    from jmcpy.__main__ import main, write
+    with tempfile.TemporaryDirectory() as tmp:
+        tmp = Path(tmp)
+
+        def run(*a):
+            err = io.StringIO()
+            with contextlib.redirect_stderr(err), contextlib.redirect_stdout(io.StringIO()):
+                return main([str(x) for x in a]), err.getvalue()
+        w = world(dict(func("f"), custom_data="studio:build/x.xero"), func("g"))
+        src = tmp / "w.json"
+        src.write_text(json.dumps(w), encoding="utf-8")
+        assert run("decompile", src, "--split")[0] == 0
+        assert run("compile", tmp / "w", "-o", tmp / "o.json")[0] == 0
+        assert len(json.loads((tmp / "o.json").read_text(encoding="utf-8"))["handlers"]) == 2
+        code, err = run("compile", tmp / "w")
+        assert code == 1 and "-f" in err and json.loads(src.read_text(encoding="utf-8")) == w, err
+        assert run("compile", tmp / "w", "-f")[0] == 0 == run("compile", tmp / "w")[0]  # свой файл - без -f
+        src.write_text(json.dumps(world(func("f"))), encoding="utf-8")
+        code, err = run("decompile", src, "--split", "-f")
+        assert code == 0 and "functions/g.py" in err, err
+        with raises(ValueError):
+            write(tmp / "o.json", "\ud83d")
+        assert (tmp / "o.json").stat().st_size and not (tmp / "o.json.tmp").exists()
+
+
+def test_editor_settings():
+    """settings.json: пустой, из одних комментариев, с комментарием после скобки."""
+    import tempfile
+    from jmcpy.editor import SETTINGS, read_settings, write_config
+    for old in ("", "// заметка\n", '{"a": 1} // конец }\n', '{\n  "a": 1, // раз\n}', '\ufeff{"a": "//,]"}', "{}"):
+        with tempfile.TemporaryDirectory() as tmp:
+            p = Path(tmp) / ".vscode" / "settings.json"
+            p.parent.mkdir()
+            p.write_text(old, encoding="utf-8")
+            assert write_config(Path(tmp)) == [p]
+            got = read_settings(p)
+            assert got is not None and set(SETTINGS) <= set(got), (old, p.read_text(encoding="utf-8"))
+            assert write_config(Path(tmp)) == [], old
+            if '"a"' in old:
+                assert "a" in got, old
+
+
+def test_update_names():
+    """Данные с посторонним текстом вместо имён не принимаются."""
+    from jmcpy.update import UpdateError, check_names
+    check_names("events", [{"id": "player_join", "category": "player"}])
+    for bad in ({"id": "foo-bar"}, {"id": "a", "category": 'x"\nimport os'}):
+        with raises(UpdateError):
+            check_names("events", [bad])
 
 
 if __name__ == "__main__":

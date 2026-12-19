@@ -17,6 +17,8 @@ import re
 
 from . import dsl, itemfold
 from .meta import CLASSES, CONSTRUCTORS, RESERVED_GLOBAL, SCOPES
+from .placeholders import Ph, parse_text, to_text
+from .tree import num_text, walk
 
 CONST_NAMES = ("const", "Final")
 NBT_CALLS = {"byte", "short", "long", "float32", "byte_array", "int_array", "long_array", "empty_list"}
@@ -28,7 +30,7 @@ MAX_DEPTH = 40
 def clone(node, at=None):
     """Копия выражения. at - узел, чьё место в файле получит копия; без границ текста (он из другого места)."""
     new = copy.deepcopy(node)
-    for x in ast.walk(new):
+    for x in walk(new):
         if at is not None and hasattr(x, "lineno"):
             x.lineno, x.col_offset = getattr(at, "lineno", 1), getattr(at, "col_offset", 0)
         if hasattr(x, "end_lineno"):
@@ -108,7 +110,7 @@ def python_locals(fn, names, err, warn) -> set:
     if not names:
         return set()
     plain, aug, skip = {}, {}, set()
-    for x in ast.walk(fn):
+    for x in walk(fn):
         if isinstance(x, ast.Global):
             skip |= set(x.names)
         elif isinstance(x, ast.AnnAssign) and isinstance(x.target, ast.Name):
@@ -117,8 +119,8 @@ def python_locals(fn, names, err, warn) -> set:
                 skip.add(x.target.id)
         elif isinstance(x, ast.AugAssign) and isinstance(x.target, ast.Name):
             aug.setdefault(x.target.id, x)
-    targets = {id(x.target) for x in ast.walk(fn) if isinstance(x, ast.AugAssign)}
-    for x in ast.walk(fn):
+    targets = {id(x.target) for x in walk(fn) if isinstance(x, ast.AugAssign)}
+    for x in walk(fn):
         if isinstance(x, ast.Name) and isinstance(x.ctx, ast.Store) and id(x) not in targets:
             plain.setdefault(x.id, x)
     for nm in sorted((set(aug) - set(plain)) & names - skip):
@@ -287,6 +289,7 @@ def link_enums(comps) -> dict:
         for s in c.tree.body:
             if isinstance(s, (ast.FunctionDef, ast.ClassDef)) and s.name in enums and not is_enum(s):
                 raise c.err(f"{s.name}: имя уже занято перечислением", s)
+        c.py_enums = {s.name for s in c.tree.body if is_enum(s)}
         c.tree.body = [s for s in c.tree.body if not is_enum(s)]
         if rx.search(c.src):
             c.tree = _EnumRefs(enums, c).visit(c.tree)
@@ -298,27 +301,80 @@ def link_enums(comps) -> dict:
 
 def link_imports(comps):
     """from .shop import MAX / *: постоянные другого файла проекта. До collect()."""
-    consts = {c: [s.targets[0].id for s in c.tree.body if hasattr(s, "_const")] for c in comps}
-    paths = {c: re.sub(r"\.py$", "", c.filename.replace("\\", "/")).split("/") for c in comps}
+    consts = {c: {s.targets[0].id for s in c.tree.body if hasattr(s, "_const")} for c in comps}
+    paths = {c: tuple(re.sub(r"\.py$", "", c.filename.replace("\\", "/")).split("/")) for c in comps}
+    exact = {p: c for c, p in paths.items()}
+    by_name: dict[str, list] = {}  # последняя часть пути -> файлы
+    for d in comps:
+        by_name.setdefault(paths[d][-1], []).append(d)
+
+    def module(c, s):
+        """Файл проекта, из которого импорт, или None."""
+        mod = tuple(s.module.split("."))
+        if s.level:
+            return exact.get(paths[c][:len(paths[c]) - s.level] + mod)
+        found = [d for d in by_name.get(mod[-1], ()) if d is not c and paths[d][-len(mod):] == mod]
+        if len(found) > 1 and mod in exact:
+            return exact[mod]
+        if len(found) > 1 and any(consts[d] for d in found):
+            raise c.err(f"{s.module}: подходят файлы " + ", ".join(sorted(d.filename for d in found)), s)
+        return found[0] if found else None
+
+    def imports(c):
+        for s in c.tree.body:
+            if isinstance(s, ast.ImportFrom) and s.module and s.module != "jmcpy":
+                d = module(c, s)
+                if d is not None:
+                    yield s, d
+
+    def defined(c):
+        """Все имена верхнего уровня файла."""
+        out = set(c.file_aliases)
+        for s in c.tree.body:
+            if isinstance(s, (ast.FunctionDef, ast.ClassDef)):
+                out.add(s.name)
+            elif isinstance(s, (ast.Import, ast.ImportFrom)):
+                if getattr(s, "module", None) == "jmcpy":
+                    continue
+                out |= {(a.asname or a.name).split(".")[0] for a in s.names}
+            else:
+                out |= {x.id for x in walk(s) if isinstance(x, ast.Name) and not isinstance(x.ctx, ast.Load)}
+        return out
+
+    links = {c: list(imports(c)) for c in comps}
+    if not any(links.values()):
+        return
+    names = {c: defined(c) for c in comps}
+    exports: dict = {}
+
+    def exported(c) -> dict:
+        """Постоянные, которые можно взять из файла: свои и импортированные в него."""
+        if c not in exports:
+            out = exports[c] = {nm: f"{nm}@{c.filename}" for nm in consts[c]}
+            for s, d in links[c]:
+                theirs = exported(d)
+                for a in s.names:
+                    for nm in theirs if a.name == "*" else [a.name] if a.name in theirs else []:
+                        out.setdefault(a.asname or nm, theirs[nm])
+        return exports[c]
+
     for c in comps:
-        own = set(consts[c]) | set(c.file_aliases) | {
+        own = consts[c] | set(c.file_aliases) | {
             s.target.id if isinstance(s, ast.AnnAssign) else s.name for s in c.tree.body
             if isinstance(s, (ast.FunctionDef, ast.ClassDef)) or isinstance(s, ast.AnnAssign)
             and isinstance(s.target, ast.Name)}
-        for s in c.tree.body:
-            if not isinstance(s, ast.ImportFrom) or not s.module or s.module == "jmcpy":
-                continue
-            mod = s.module.split(".")
-            for d in comps:
-                if d is c or paths[d][-len(mod):] != mod:
-                    continue
-                for a in s.names:
-                    for nm in consts[d] if a.name == "*" else [a.name] if a.name in consts[d] else []:
-                        to = a.asname or nm
-                        if to not in own:
-                            c.imported[to] = f"{nm}@{d.filename}"
-                        elif a.name != "*":
-                            raise c.err(f"{to}: имя уже занято в этом файле", s)
+        for s, d in links[c]:
+            theirs = exported(d)
+            for a in s.names:
+                if a.name not in theirs and a.name not in names[d] and "*" not in (a.name, *names[d]) \
+                        and a.name not in d.py_enums:
+                    raise c.err(f"в {d.filename} нет имени {a.name}", s)
+                for nm in theirs if a.name == "*" else [a.name] if a.name in theirs else []:
+                    to = a.asname or nm
+                    if to not in own:
+                        c.imported[to] = theirs[nm]
+                    elif a.name != "*":
+                        raise c.err(f"{to}: имя уже занято в этом файле", s)
 
 
 # ---------- @inline ----------
@@ -372,12 +428,14 @@ class InlineFn:
             def visit_Name(self, n):
                 return n if n.id in params else at_file(n, scopes.get(n.id))
 
-        self.body = [Names().visit(s) for s in body]
+        own = params | {x.id for s in body for x in walk(s) if isinstance(x, ast.Name)
+                        and not isinstance(x.ctx, ast.Load)}
+        self.body = [Names().visit(_Texts(own, c.err).visit(s)) for s in body]
         self.defaults = [None if d is None else self.default(d) for d in dflts]
         self.used: dict[str, int] = {}
         self.stored = set()
         for s in self.body:
-            for x in ast.walk(s):
+            for x in walk(s):
                 if isinstance(x, ast.Name):
                     self.used[x.id] = self.used.get(x.id, 0) + 1
                     if not isinstance(x.ctx, ast.Load):
@@ -408,6 +466,40 @@ class InlineFn:
             def visit_Name(self, n):
                 return fn.at_file(n)
         return Names().visit(copy.deepcopy(d))
+
+
+class _Texts(ast.NodeTransformer):
+    """"%var_line(a)" в теле -> f"{a}": имена параметров и переменных тела в месте вызова другие."""
+
+    def __init__(self, own, err):
+        self.own, self.err = own, err
+        self.rx = re.compile(r"(?<!\w)(?:" + "|".join(map(re.escape, sorted(own))) + r")(?!\w)") if own else None
+
+    def parts(self, n):
+        out = []
+        for x in parse_text(n.value):
+            if isinstance(x, Ph) and x.kind == "var" and x.scope == "line" and len(x.arg) == 1 and x.arg[0] in self.own:
+                out.append(ast.copy_location(ast.FormattedValue(value=name(x.arg[0], n), conversion=-1), n))
+                continue
+            s = to_text([x])
+            if not isinstance(x, str) and ("%math(" in s or "_line(" in s) and self.rx.search(s):
+                raise self.err(f"{s}: в @inline-функции переменные в тексте пишутся через f-строку", n)
+            out.append(const(s, n))
+        return out
+
+    def visit_Constant(self, n):
+        if self.rx is None or not isinstance(n.value, str) or "%" not in n.value:
+            return n
+        ps = self.parts(n)
+        return n if all(isinstance(p, ast.Constant) for p in ps) else ast.copy_location(ast.JoinedStr(values=ps), n)
+
+    def visit_JoinedStr(self, n):
+        vs = []
+        for v in n.values:
+            v = self.visit(v)
+            vs += v.values if isinstance(v, ast.JoinedStr) else [v]
+        n.values = vs
+        return n
 
 
 class _Rename(ast.NodeTransformer):
@@ -449,7 +541,12 @@ def ends(stmts) -> bool:
 
 
 def returns(stmts) -> bool:
-    return any(isinstance(x, ast.Return) for s in stmts for x in ast.walk(s))
+    return any(isinstance(x, ast.Return) for s in stmts for x in walk(s))
+
+
+def on_server(v) -> bool:
+    """Текст с плейсхолдером: каким он будет, знает только сервер."""
+    return isinstance(v, str) and "%" in v
 
 
 def compare(op, a, b, value):
@@ -457,11 +554,11 @@ def compare(op, a, b, value):
     x, y = value(a), value(b)
     if isinstance(op, (ast.In, ast.NotIn)):
         xs = b.elts if isinstance(b, ast.List) else b.keys if isinstance(b, ast.Dict) else None
-        if xs is None or x is None or any(value(e) is None for e in xs):
+        if xs is None or x is None or any(value(e) is None or on_server(value(e)) for e in xs) or on_server(x):
             return None
         r = any(value(e) == x for e in xs)
         return r if isinstance(op, ast.In) else not r
-    if x is None or y is None or isinstance(x, str) != isinstance(y, str):
+    if x is None or y is None or isinstance(x, str) != isinstance(y, str) or on_server(x) or on_server(y):
         return None
     if isinstance(op, ast.Eq):
         return x == y
@@ -470,6 +567,29 @@ def compare(op, a, b, value):
     if isinstance(x, str):
         return None
     return {ast.Lt: x < y, ast.LtE: x <= y, ast.Gt: x > y, ast.GtE: x >= y}.get(type(op))
+
+
+def own_text(v) -> bool:
+    """В значении есть текст, который в файлах с разным config(text=...) читается по-разному."""
+    return any(isinstance(x, ast.JoinedStr) or isinstance(x, ast.Constant) and isinstance(x.value, str)
+               and re.search(r"[&§<{\[]", x.value) for x in walk(v))
+
+
+def keep_parsing(v, parsing):
+    """Постоянная для файла с другим config(text=...): "&aтекст" -> text("&aтекст", "legacy")."""
+    def wrap(x):
+        if isinstance(x, ast.List):
+            x.elts = [wrap(e) for e in x.elts]
+        elif isinstance(x, ast.Dict):
+            x.values = [wrap(e) for e in x.values]
+        elif isinstance(x, ast.Call) and isinstance(x.func, ast.Name) and x.func.id == "item":
+            for k in x.keywords:
+                if k.arg in ("name", "lore"):
+                    k.value = wrap(k.value)
+        elif isinstance(x, ast.Constant) and isinstance(x.value, str) and own_text(x):
+            return ast.copy_location(ast.Call(func=name("text", x), args=[x, const(parsing, x)], keywords=[]), x)
+        return x
+    return wrap(clone(v)) if own_text(v) else v
 
 
 class InlineMixin:
@@ -481,11 +601,13 @@ class InlineMixin:
         self.py_globals: set[str] = set()        # kills = 0 вверху файла: для изменения нужен global
         self.inits: list[tuple] = []             # (переменная, начальное значение, инструкция)
         self.soft_maps: set[str] = set()         # stats = {}: stats[k] - ключ словаря
+        self.py_enums: set[str] = set()          # перечисления этого файла
         self.imported: dict[str, str] = {}       # from .shop import MAX: MAX -> "MAX@shop.py"
         self.const_types: dict[str, ast.AST] = {}  # MAX: const[number]
         self.scope_types: dict[tuple, str] = {}  # ("game", "x") -> тип или класс, объявленный в файле функции
         self.fn_refs: dict[str, set] = {}        # def -> номера и имена параметров-ссылок
         self.inline_stack: list[str] = []
+        self.heavy: set[tuple] = set()           # вызовы, от которых остаются действия: второй раз не пробуются
         self.taken: set[str] = set()             # имена, занятые телами @inline в текущем обработчике
 
     # ---------- значения при сборке ----------
@@ -547,7 +669,7 @@ class InlineMixin:
                 v = None if x is None else self.const_value(x)
                 if v is None or isinstance(v, bool):
                     return None
-                out.append(str(v))
+                out.append(num_text(v) if isinstance(v, (int, float)) else v)
             return const("".join(out), node)
         if isinstance(node, ast.List):
             xs = [self.static(x, depth) for x in node.elts]
@@ -589,7 +711,8 @@ class InlineMixin:
         if f == "len" and len(node.args) == 1 and not node.keywords:
             v = self.static(node.args[0], depth)
             n = len(v.elts) if isinstance(v, ast.List) else len(v.keys) if isinstance(v, ast.Dict) else \
-                len(v.value) if isinstance(v, ast.Constant) and isinstance(v.value, str) else None
+                len(v.value) if isinstance(v, ast.Constant) and isinstance(v.value, str) \
+                and not on_server(v.value) else None
             return None if n is None else const(n, node)
         if f in self.classes:
             return self.static_object(f, node, depth)
@@ -641,7 +764,7 @@ class InlineMixin:
     def static_args(self, node):
         """item("stone", name=TITLE): постоянные внутри конструктора значения -> литералы."""
         for a in list(node.args) + [k.value for k in node.keywords]:
-            if any(isinstance(x, ast.Name) and x.id in self.consts for x in ast.walk(a)):
+            if any(isinstance(x, ast.Name) and x.id in self.consts for x in walk(a)):
                 return self.static(node) or node
         return node
 
@@ -723,7 +846,7 @@ class InlineMixin:
     def expand_inlines(self, s) -> bool:
         """Вызовы, от которых остаётся только выражение, заменяются им сразу - в условиях, формулах, f-строках."""
         if not any(self.is_inline(x) for f, v in ast.iter_fields(s) if f not in ("body", "orelse")
-                   for e in (v if isinstance(v, list) else [v]) if isinstance(e, ast.AST) for x in ast.walk(e)):
+                   for e in (v if isinstance(v, list) else [v]) if isinstance(e, ast.AST) for x in walk(e)):
             return False
         comp, changed = self, False
         alone = s.value if isinstance(s, ast.Expr) else None  # f(...) отдельной строкой раскрывает _stmt
@@ -735,6 +858,11 @@ class InlineMixin:
                 self.generic_visit(n)
                 if not comp.is_inline(n) or n is alone or getattr(n, "_expanded", False):
                     return n
+                key = (n.func.id, tuple(None if (x := comp.static(a)) is None else ast.dump(x)
+                                        for a in [*n.args, *(k.value for k in n.keywords)]))
+                if key in comp.heavy:
+                    n._expanded = True
+                    return n
                 saved = {k: copy.copy(getattr(comp, k)) for k in state}
                 ops, v = comp.inline_call(n)
                 if not ops and v is not None:
@@ -743,6 +871,7 @@ class InlineMixin:
                     return v
                 for k, x in saved.items():
                     setattr(comp, k, x)
+                comp.heavy.add(key)
                 n._expanded = True  # останутся действия: вызов раскроется на своём месте
                 return n
 
@@ -770,7 +899,8 @@ class InlineMixin:
         self.obj_types.pop(nm, None)
         self.consts[nm] = v
 
-    def inline_args(self, fn, node) -> list:
+    def inline_args(self, fn, node) -> dict:
+        """Параметр -> аргумент, в порядке вызова."""
         a = fn.fn.args
         if a.vararg or a.kwarg or a.kwonlyargs or a.posonlyargs:
             raise self.err(f"{fn.key}: параметры @inline - только обычные `имя: тип = значение`", node)
@@ -789,7 +919,7 @@ class InlineMixin:
                 if d is None:
                     raise self.err(f"{fn.key}: не передан обязательный аргумент {p}", node)
                 given[p] = clone(d, node)
-        return [given[p] for p in fn.params]
+        return given
 
     def inline_call(self, node):
         """Раскрыть вызов -> (операции, выражение-результат или None). Выражение читается сразу после операций."""
@@ -802,15 +932,21 @@ class InlineMixin:
         ops: list = []
         names: dict = {}
         try:
-            types = self.fn_ptypes.get(key) or [None] * len(fn.params)
-            for p, x, ann, want in zip(fn.params, self.inline_args(fn, node), fn.annotations, types):
-                self.check_type(want, x, f"{key}({p})")
-                names[p] = self.inline_param(fn, p, x, ann, ops)
+            types = dict(zip(fn.params, self.fn_ptypes.get(key) or ()))
+            anns = dict(zip(fn.params, fn.annotations))
+            given = self.inline_args(fn, node)
+            refs = {ast.dump(x) for p, x in given.items()  # их тело может изменить: f(x, x)
+                    if isinstance(anns[p], ast.Name) and (anns[p].id == "var" or anns[p].id in self.classes)}
+            for p, x in given.items():
+                self.check_type(types.get(p), x, f"{key}({p})")
+                alias = bool(refs) and any(isinstance(e, (ast.Name, ast.Subscript)) and ast.dump(e) in refs
+                                           for e in walk(x))
+                names[p] = self.inline_param(fn, p, x, anns[p], ops, alias)
             return self.inline_body(fn, node, names, ops)
         finally:
             self.pre, self.calls = saved_pre, saved_calls
 
-    def inline_param(self, fn, p, x, ann, ops):
+    def inline_param(self, fn, p, x, ann, ops, alias=False):
         """Чем заменить параметр p: имя переменной или само выражение."""
         cls = ann.id if isinstance(ann, ast.Name) and ann.id in self.classes else None
         var = self.is_variable(x)
@@ -825,17 +961,20 @@ class InlineMixin:
             if not var:
                 raise self.err(f"{fn.key}({p}): нужна переменная", x)
             return x
+        other = fn.owner.parsing != self.parsing and own_text(x)  # текст читается по правилам файла вызова
         c = self.static(x)
         if c is not None:
+            if fn.owner.parsing != self.parsing:
+                c = keep_parsing(c, self.parsing)
             v = self.fresh(fn, p)
             if cls is not None:
                 c._cls = cls
             self.know(v, c)
             return v
         if var and isinstance(x, ast.Name) and self.scope_of(x.id) == "line" and p not in fn.stored \
-                and not self.touched(fn, p):
+                and not alias and not self.touched(fn, p):
             return x
-        if fn.single and fn.used.get(p, 0) <= 1 and self.pure(x):
+        if fn.single and fn.used.get(p, 0) <= 1 and not alias and not other and self.pure(x):
             return x
         v = self.fresh(fn, p)
         if cls is not None:
@@ -862,9 +1001,15 @@ class InlineMixin:
 
         body = [_Rename(pick).visit(copy.deepcopy(s)) for s in fn.body]
         for s in body:
-            for x in ast.walk(s):
+            for x in walk(s):
                 if hasattr(x, "end_lineno"):  # границы текста указывают на файл функции, а не вызова
                     x.end_lineno = x.end_col_offset = None
+        want = self.type_name(fn.fn.returns) if fn.fn.returns is not None else None
+        if want is not None and want not in self.classes:
+            for s in body:
+                for x in walk(s):
+                    if isinstance(x, ast.Return) and x.value is not None:
+                        self.check_type(want, x.value, f"{fn.key}: return")
         o = fn.owner
         here = {"filename": o.filename, "src": "", "src_lines": [], "parsing": o.parsing}
         saved = {k: getattr(self, k) for k in here}
@@ -889,7 +1034,7 @@ class InlineMixin:
             c._cls = self.type_of(v)
         texts = self.parsing != parsing and any(  # у файла вызова другой разбор текста
             isinstance(x, ast.JoinedStr) or isinstance(x, ast.Constant) and isinstance(x.value, str)
-            for x in ast.walk(c if c is not None else v))
+            for x in walk(c if c is not None else v))
         if c is not None and not texts:
             return c
         act = self.resolve_action(v) if isinstance(v, ast.Call) else None
@@ -925,7 +1070,7 @@ class InlineMixin:
 
     def inline_branches(self, fn, stmts, ops, res):
         """return в ветках условий: результат - в переменную, остаток тела - в ветку, которая продолжается."""
-        valued = any(isinstance(x, ast.Return) and x.value is not None for s in stmts for x in ast.walk(s))
+        valued = any(isinstance(x, ast.Return) and x.value is not None for s in stmts for x in walk(s))
         out = self.fresh(fn, "result") if valued else None
 
         def put(x, stop):
@@ -1028,7 +1173,6 @@ class InlineMixin:
     def known_action(self, act, call):
         """Действие над известным предметом или списком -> новое значение или None."""
         ins = [a for a in act.args if a.id not in act.returns]
-        args = {}
         if any(k.arg is None or act.arg(k.arg) is None for k in call.keywords):
             return None
         if act.id == "set_variable_append_value":
@@ -1069,7 +1213,7 @@ class InlineMixin:
                 n = n.value
             if isinstance(n, ast.Name):
                 out.add(n.id)
-        for x in ast.walk(s):
+        for x in walk(s):
             if isinstance(x, (ast.Name, ast.Subscript, ast.Attribute)) and not isinstance(x.ctx, ast.Load):
                 root(x)
             elif isinstance(x, ast.Call):
@@ -1091,7 +1235,7 @@ class InlineMixin:
             v = self.consts.pop(nm)
             self.params.add(nm)
             if isinstance(s, (ast.Assign, ast.AnnAssign)) and not any(
-                    isinstance(x, ast.Name) and x.id == nm and isinstance(x.ctx, ast.Load) for x in ast.walk(s)):
+                    isinstance(x, ast.Name) and x.id == nm and isinstance(x.ctx, ast.Load) for x in walk(s)):
                 continue  # x = ...: старое значение не нужно
             ops += self.assign(name(nm, s, ast.Store()), v, s)
             if self.object_class(v) is not None:
@@ -1107,7 +1251,7 @@ class InlineMixin:
         """Выражение без действий и вызовов функций файла: его можно перенести в формулу."""
         return all(isinstance(n.func, ast.Name) and n.func.id in BUILTIN and n.func.id not in ("call", "action")
                    or self.game_value_id(n.func) is not None
-                   for n in ast.walk(x) if isinstance(n, ast.Call))
+                   for n in walk(x) if isinstance(n, ast.Call))
 
     def inline_value(self, node, as_var=False):
         """Вызов @inline внутри выражения: действия - в подготовку, результат - значение."""
@@ -1180,6 +1324,7 @@ def resolve_all(comps, enums):
     for c in comps:
         c.consts.update(raw)
         c.consts.update({nm: raw[k] for nm, k in c.imported.items()})
+    mixed = len({c.parsing for c in comps}) > 1
     done: dict[str, ast.AST] = {}
     active: list[str] = []
 
@@ -1191,13 +1336,13 @@ def resolve_all(comps, enums):
         class Known(ast.NodeTransformer):
             def visit_Name(self, n):
                 return clone(get(n.id), n) if inner(n) else n
-        for x in ast.walk(v):
+        for x in walk(v):
             if inner(x):
                 get(x.id)  # сначала - то, на что ссылается значение
         v = copy.deepcopy(v)
-        if any(isinstance(x, (ast.Call, ast.Attribute)) for x in ast.walk(v)):
+        if any(isinstance(x, (ast.Call, ast.Attribute)) for x in walk(v)):
             v = c.objectify(ast.copy_location(ast.Return(value=v), v)).value
-            for x in ast.walk(v):
+            for x in walk(v):
                 if c.is_inline(x):
                     raise c.err(f"{nm}: {x.func.id}(...) не вычисляется при сборке, остаются действия на сервере", x)
         cls = c.type_of(v) or c.object_class(v)
@@ -1236,6 +1381,8 @@ def resolve_all(comps, enums):
             done[full] = resolve(v, c, shown)
         finally:
             active.pop()
+        if mixed:
+            done[full] = keep_parsing(done[full], c.parsing)
         for k in comps:  # дальше все файлы видят готовое значение
             k.consts[full] = clone(done[full])  # без границ текста: они верны только в своём файле
         return done[full]

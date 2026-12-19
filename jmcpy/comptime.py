@@ -26,6 +26,7 @@ import os
 import traceback
 
 from . import dsl
+from .tree import walk
 
 DECORATOR = "compile_time"
 # функции формул jmcpy: при сборке Python их не считает (это формулы сервера), берите math.*
@@ -155,7 +156,7 @@ def to_ast(v, at, depth=0, keep_bool=False):
                         values=[to_ast(x, at, depth + 1, keep_bool) for x in v.values()])
     else:
         raise ValueError(f"значение типа {type(v).__name__} не записать в мир")
-    for x in ast.walk(node):
+    for x in walk(node):
         ast.copy_location(x, at)
         x.end_lineno, x.end_col_offset = None, None
     return node
@@ -279,15 +280,15 @@ def run(tree: ast.Module, filename: str, err) -> ast.Module:
 
 
 def _calls(n, ct) -> bool:
-    return any(isinstance(x, ast.Call) and isinstance(x.func, ast.Name) and x.func.id in ct for x in ast.walk(n))
+    return any(isinstance(x, ast.Call) and isinstance(x.func, ast.Name) and x.func.id in ct for x in walk(n))
 
 
 def _bound_inside(n) -> set[str]:
     """Имена, связанные внутри самого выражения: [i for i in ...], lambda t: ..."""
     out = set()
-    for x in ast.walk(n):
+    for x in walk(n):
         if isinstance(x, ast.comprehension):
-            out |= {y.id for y in ast.walk(x.target) if isinstance(y, ast.Name)}
+            out |= {y.id for y in walk(x.target) if isinstance(y, ast.Name)}
         elif isinstance(x, ast.Lambda):
             out |= {a.arg for a in x.args.args + x.args.kwonlyargs + x.args.posonlyargs}
             if x.args.vararg:
@@ -300,7 +301,7 @@ def _bound_inside(n) -> set[str]:
 def _locals_of(fn) -> set[str]:
     a = fn.args
     out = {x.arg for x in a.args + a.kwonlyargs + a.posonlyargs}
-    for x in ast.walk(fn):
+    for x in walk(fn):
         if isinstance(x, ast.Name) and isinstance(x.ctx, ast.Store):
             out.add(x.id)
     return out
@@ -342,7 +343,7 @@ class _Calls(ast.NodeTransformer):
         if f not in self.ct and not builtin:
             return n
         local, bound = self.scopes[-1], _bound_inside(n)
-        for x in ast.walk(n):
+        for x in walk(n):
             if not isinstance(x, ast.Name) or x.id in bound or x is n.func:
                 continue
             if x.id in local or (x.id not in self.ns and not hasattr(builtins, x.id)):

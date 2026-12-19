@@ -5,17 +5,20 @@ import ast
 import bisect
 import json
 import math
-import re
 import posixpath
+import re
+import unicodedata
 from collections import Counter, defaultdict
 from contextlib import contextmanager
 
 from . import nbt
-from .literals import CREATE_LIST, CREATE_MAP, MAP_FROM, builds_list, builds_map, dynamic, mentions, room
+from .literals import CREATE_LIST, CREATE_MAP, MAP_FROM, builds_list, builds_map, dynamic, mentions, room, \
+    spreads
 from . import placeholders as P
+from .tree import walk
 from .meta import RESERVED, RESERVED_GLOBAL, SCOPES, Action, Arg, meta, method_name, py_ident
 
-from .consts import EMPTY_DESC, RESULT
+from .consts import DEVICES, EMPTY_DESC, JAVA_NUM, RESULT, SKIP_DIRS
 from .consts import EMPTY_ITEM as EMPTY_ICON
 IND = "    "
 PARAM_ANN = {
@@ -68,9 +71,6 @@ def fmt_num(x) -> str:
     return repr(f)
 
 
-_JAVA_NUM = re.compile(r"[+-]?(\d+\.?\d*|\.\d+)([eE][+-]?\d+)?")
-
-
 def as_num(x):
     """Число из JSON (число или числовая строка) или None, если это строка с плейсхолдерами."""
     if isinstance(x, bool):
@@ -78,7 +78,7 @@ def as_num(x):
     if isinstance(x, (int, float)):
         return None if isinstance(x, float) and (math.isnan(x) or math.isinf(x)) else x
     if isinstance(x, str):
-        if not _JAVA_NUM.fullmatch(x.strip()):
+        if not JAVA_NUM.fullmatch(x.strip()):
             return None  # 1_000, inf и т.п. - Python прочтёт, Java нет
         try:
             f = float(x)
@@ -107,9 +107,14 @@ def py_lit(o) -> str:
     raise TypeError(type(o))
 
 
+def ident_chars(s: str) -> str:
+    """Буквы, цифры и _ для имени Python (²,① и подобное в именах нельзя), остальное - _."""
+    return "".join(c if ("a" + c).isidentifier() else "_" for c in unicodedata.normalize("NFKC", s)).strip("_")
+
+
 def strip_trailing_empty(vals: list) -> list:
     vals = list(vals)
-    while vals and vals[-1] == {}:
+    while vals and is_empty(vals[-1]):
         vals.pop()
     return vals
 
@@ -161,12 +166,15 @@ class Decompiler:
         self.func_names: dict[str, str] = {}  # имя функции JustMC -> имя def
         self.proc_names: dict[str, str] = {}
         self.def_names: set[str] = set()
+        self.own_defs: set[str] = set()
         self.var_names: set[str] = set()  # все имена переменных мира
         self.loop_depth = 0
         self.cur_fn = None                 # имя JustMC текущей функции
         self.returning: set[str] = set()   # функции с `return значение`
         self.fn_params: dict[str, tuple] = {}  # функция -> (параметры, обязательные)
         self.proc_params: dict[str, tuple] = {}  # процесс -> (параметры, обязательные)
+        self.plists: dict[tuple, list] = {}       # (вид, имя) -> параметры, как в JSON
+        self.plain_params: dict[tuple, bool] = {}  # (вид, имя) -> параметры записаны в def, а не как raw(...)
         self._refs: set[str] = set()       # def, на которые ссылается текущий файл
         self._used_decl: set[str] = set()  # объявленные имена, которые встретились в текущем файле
         self.pr = P.PyRender(self._ph_var, self._ph_value, lambda n: py_ident(n) and n not in RESERVED)
@@ -289,6 +297,7 @@ class Decompiler:
                     req.add(p["name"])
             if names is not None and h["name"] not in table:
                 table[h["name"]] = (names, req)
+                self.plists[h["type"], h["name"]] = ps or []
 
     def prepare(self):
         self._find_returning()
@@ -340,12 +349,12 @@ class Decompiler:
                 used.add(d)
                 table[name] = d
         self.def_names = used
+        self.own_defs = {*self.func_names.values(), *self.proc_names.values()}
 
     @staticmethod
     def _sanitize(name: str) -> str:
-        s = "".join(c if (c.isalnum() or c == "_") else "_" for c in name)
-        s = s.strip("_") or "f"
-        if not (s[0].isalpha() or s[0] == "_"):
+        s = ident_chars(name) or "f"
+        if not s[0].isidentifier():
             s = "f_" + s
         if not py_ident(s):
             s = s + "_"
@@ -357,7 +366,7 @@ class Decompiler:
         if not isinstance(name, str) or scope not in SCOPES:
             raise Unrepresentable("variable")
         if scope == "line":
-            if py_ident(name) and name not in RESERVED and name not in self.decl:
+            if py_ident(name) and name not in RESERVED and name not in self.decl and name not in P.MATH_CONSTS:
                 return name
         elif self.decl.get(name) == scope:
             self._used_decl.add(name)
@@ -741,7 +750,10 @@ class Decompiler:
                 # множественный первый аргумент: элементы массива позиционно, Player.send_message("a", "b")
                 if isinstance(v, dict) and v.get("type") == "array" and set(v) == {"type", "values"} \
                         and isinstance(v["values"], list) and strip_trailing_empty(v["values"]):
-                    parts.extend(self.elems(strip_trailing_empty(v["values"]), a))
+                    xs = self.elems(strip_trailing_empty(v["values"]), a)
+                    if len(xs) == 1 and xs[0].startswith("[") and spreads(a):
+                        xs = [f"[{xs[0]}]"]  # единственный список читался бы как значения аргумента
+                    parts.extend(xs)
                     first = False
                     continue
                 first = False
@@ -911,7 +923,7 @@ class Decompiler:
                 and self._is_plain(ops[i + 1], "control_return_function"):
             rv = self._ret_set(op, self.cur_fn)
             if rv is not None:
-                return [f"{pad}return {self.value(rv, self.m.actions['set_variable_value'].arg('value'))}"], 2
+                return [f"{pad}return {self.set_text(rv, self.m.actions['set_variable_value'].arg('value'))}"], 2
         # x = f(...): вызов функции со значением + чтение её результата
         if aid == "call_function" and select is None and i + 1 < len(ops):
             fn = values.get("function_name")
@@ -1009,7 +1021,7 @@ class Decompiler:
                 if s is not None:
                     return [f"{pad}{self.target(values['variable'])} = {s}"], 1
             if aid in ("set_variable_increment", "set_variable_decrement") and set(values) == {"variable", "number"} \
-                    and not is_empty(values["number"]) and self._is_var(values["variable"]):
+                    and self._numeric(values["number"]) and self._is_var(values["variable"]):
                 t = self.target(values["variable"])
                 if t != "_":
                     sign = "+=" if aid == "set_variable_increment" else "-="
@@ -1069,7 +1081,7 @@ class Decompiler:
         if not (isinstance(v, dict) and v.get("type") == "variable" and set(v) == {"type", "variable", "scope"}):
             return None
         t = self.target(v)
-        if t == "_" or t in self.METH_NOT or t in set(self.func_names.values()) | set(self.proc_names.values()):
+        if t == "_" or t in self.METH_NOT or t in self.own_defs:
             return None
         return t
 
@@ -1173,13 +1185,19 @@ class Decompiler:
         if aid in ("set_variable_multiply", "set_variable_divide") and keys == {"variable", "value"} \
                 and self._is_var(values["variable"]):
             xs = self._arr(values["value"], 2)
-            if xs and xs[0] == values["variable"]:
+            if xs and xs[0] == values["variable"] and self._numeric(xs[1]):
                 sign = "*=" if aid == "set_variable_multiply" else "/="
                 return f"{self.target(values['variable'])} {sign} {self.value(xs[1], act.arg('value'), True)}"
         if aid == "set_variable_remainder" and keys == {"variable", "dividend", "divisor"} \
-                and self._is_var(values["variable"]) and values["dividend"] == values["variable"]:
+                and self._is_var(values["variable"]) and values["dividend"] == values["variable"] \
+                and self._numeric(values["divisor"]):
             return f"{self.target(values['variable'])} %= {V('divisor')}"
         return None
+
+    @staticmethod
+    def _numeric(v) -> bool:
+        """Правая часть x += v: текст или список сборка в ней не примет."""
+        return isinstance(v, dict) and v.get("type") in ("number", "variable", "game_value")
 
     @staticmethod
     def item_base(code: str) -> str:
@@ -1208,8 +1226,7 @@ class Decompiler:
             raise Unrepresentable("map base")
         if not isinstance(node, (ast.Name, ast.Subscript, ast.Call, ast.Attribute)):
             raise Unrepresentable("map base")
-        if isinstance(node, ast.Name) and (node.id in self.METH_NOT or node.id in set(self.func_names.values())
-                                           | set(self.proc_names.values())):
+        if isinstance(node, ast.Name) and (node.id in self.METH_NOT or node.id in self.own_defs):
             raise Unrepresentable("map base")
         return code
 
@@ -1235,6 +1252,19 @@ class Decompiler:
         c = self.cond(cond["action"], values, select, cond["is_inverted"])
         return [f"{pad}elif {c}:"] + self.body(op.get("operations"), depth + 1), False
 
+    @staticmethod
+    def arg_names(args) -> list:
+        """Имена аргументов вызова; None - ключ не текст."""
+        out = []
+        for k in args["values"]:
+            try:
+                kv = json.loads(k)
+            except ValueError:
+                kv = None
+            t = kv.get("text") if isinstance(kv, dict) and kv.get("type") == "text" else None
+            out.append(t if isinstance(t, str) else None)
+        return out
+
     def fn_args(self, args, params=None) -> list[str]:
         """Аргументы вызова. params - параметры известной функции: пустые необязательные не пишем
         (компилятор добавит их сам), если переданы ровно все параметры."""
@@ -1245,13 +1275,7 @@ class Decompiler:
             raise Unrepresentable("args")
         items = list(args["values"].items())
         if params is not None:
-            names = []
-            for k, _ in items:
-                try:
-                    kv = json.loads(k)
-                except ValueError:
-                    kv = None
-                names.append(kv.get("text") if isinstance(kv, dict) and kv.get("type") == "text" else None)
+            names = self.arg_names(args)
             if sorted(n for n in names if n is not None) == sorted(params[0]) and None not in names:
                 # пропустить можно только ключ в том виде, в каком его добавит компилятор
                 drop = [n for (k, x), n in zip(items, names)
@@ -1299,16 +1323,23 @@ class Decompiler:
         """Переданы ровно все параметры (как ключи-тексты)."""
         if not (isinstance(args, dict) and isinstance(args.get("values"), dict)):
             return not names
-        got = []
-        for k in args["values"]:
+        got = Decompiler.arg_names(args)
+        return None not in got and sorted(got) == sorted(names)
+
+    def by_params(self, kind, name_v, ref):
+        """Короткий вызов f(a=1) - только если параметры f записаны в def, а не как raw(...)."""
+        if ref is None or not self.is_name_text(name_v):
+            return ref
+        key = (kind, name_v["text"])
+        if key not in self.plain_params:
+            saved = set(self._refs), set(self._used_decl)
             try:
-                kv = json.loads(k)
-            except ValueError:
-                return False
-            if not (isinstance(kv, dict) and kv.get("type") == "text"):
-                return False
-            got.append(kv.get("text"))
-        return sorted(got) == sorted(names)
+                self.params(self.plists.get(key, []))
+                self.plain_params[key] = True
+            except Unrepresentable:
+                self.plain_params[key] = False
+            self._refs, self._used_decl = saved
+        return ref if self.plain_params[key] else None
 
     def call_function(self, values, select):
         if select is not None or not set(values) <= {"function_name", "args"}:
@@ -1316,9 +1347,11 @@ class Decompiler:
         if "function_name" not in values:
             raise Unrepresentable("call_function without name")
         fn = values.get("function_name")
+        if not self.is_name_text(fn) and not self._is_var(fn):
+            raise Unrepresentable("function name")
         ps = self.fn_params.get(fn["text"]) if self.is_name_text(fn) else None
         args = self.fn_args(values.get("args"), ps)
-        ref = self.fn_ref(values.get("function_name"), self.func_names)
+        ref = self.by_params("function", fn, self.fn_ref(fn, self.func_names))
         if ref is not None and ps is not None and not self.full_args(values.get("args"), ps[0]):
             if "args" not in values:
                 raise Unrepresentable("call_function without args")
@@ -1338,6 +1371,7 @@ class Decompiler:
         args = self.fn_args(values.get("args"), ps)
         # p(...) - только процесс из этого мира: вызов неизвестного имени сборка считает функцией
         ref = self.fn_ref(pn, self.proc_names) if self.is_name_text(pn) and pn["text"] in self.proc_names else None
+        ref = self.by_params("process", pn, ref)
         if ref is not None and ps is not None and not self.full_args(values.get("args"), ps[0]):
             if "args" not in values:
                 raise Unrepresentable("start_process without args")
@@ -1383,7 +1417,10 @@ class Decompiler:
                     name = f"{base}_{j}"
                     j += 1
             taken.add(name)
-            tk = p.get("type_key", "singular")
+            tk = p.get("type_key")
+            if not {"plural": {"value_type", "is_required", "ignore_empty_values"}, "enum": {"elements"}}.get(
+                    tk, {"value_type", "is_required"}) <= set(p):
+                raise Unrepresentable("param keys")  # def дописал бы недостающее
             desc = p.get("description", EMPTY_DESC)
             if desc != EMPTY_DESC:
                 if not isinstance(desc, str):
@@ -1450,7 +1487,7 @@ class Decompiler:
                     kw.append("ignore_empty_values=False")
             else:
                 self._slot_kw(kw, p, "slot", i)
-                self._slot_kw(kw, p, "description_slot", i + 9, rel=None)
+                self._slot_kw(kw, p, "description_slot", i + 9)
             req = p.get("is_required", "true")
             if req not in ("true", "false"):
                 raise Unrepresentable("is_required")
@@ -1483,7 +1520,7 @@ class Decompiler:
         return out
 
     @staticmethod
-    def _slot_kw(kw, p, key, dflt, rel=None):
+    def _slot_kw(kw, p, key, dflt):
         if key not in p:
             kw.append(f"{key}=None")
             return
@@ -1606,13 +1643,11 @@ class Decompiler:
     STUDIO_RE = re.compile(r"studio:(.+)\.xero")
 
     # имена устройств Windows: такой файл не создать
-    RESERVED_FILES = {"con", "prn", "aux", "nul"} | {f"{a}{i}" for a in ("com", "lpt") for i in range(10)}
-
-    def _file_part(self, s: str) -> str:
-        s = "".join(c if (c.isalnum() or c == "_") else "_" for c in s).strip("_") or "file"
-        if s[0].isdigit():
+    def _file_part(self, s: str, folder=False) -> str:
+        s = ident_chars(s) or "file"
+        if not s[0].isidentifier():
             s = "f" + s
-        if s.lower() in self.RESERVED_FILES:
+        if s.lower() in DEVICES or folder and s in SKIP_DIRS:
             s += "_"
         return s + "_" if not py_ident(s) else s
 
@@ -1623,7 +1658,7 @@ class Decompiler:
         if m:
             parts = [x for x in m.group(1).split("/") if x not in ("", ".", "..")]
             if parts:
-                return "/".join(self._file_part(x) for x in parts)
+                return "/".join([*(self._file_part(x, True) for x in parts[:-1]), self._file_part(parts[-1])])
         t = h.get("type")
         name = h.get("name")
         if self.split == "handler":
@@ -1847,7 +1882,7 @@ def polish(src: str) -> str:
         outer = [n for n in tree.body if not isinstance(n, ast.FunctionDef) and n not in local_at.values()]
         for fn in funcs:
             outer += [fn.args, *fn.decorator_list]
-        for x in (x for n in outer for x in ast.walk(n)):
+        for x in (x for n in outer for x in walk(n)):
             if isinstance(x, ast.Name):
                 local_at.pop(x.id, None)
     raw = src.encode("utf-8")  # позиции ast - в байтах строки
@@ -1861,7 +1896,7 @@ def polish(src: str) -> str:
     want_alias = len(re.findall(r"\b(?:line|local|game|save)\[", src)) >= _ALIAS_MIN
     uses: dict[tuple, list] = defaultdict(list)  # (область, текст имени) -> [(начало, конец, expr)]
     inside: dict[int, list] = defaultdict(list)  # функция -> [(начало, конец, имя, читается ли)] local-переменных
-    aug = {id(x.target) for x in ast.walk(tree) if isinstance(x, ast.AugAssign)}  # x += 1 читает x
+    aug = {id(x.target) for x in walk(tree) if isinstance(x, ast.AugAssign)}  # x += 1 читает x
     stores: dict[int, list] = defaultdict(list)  # функция -> [(позиция, имя или (область, текст имени))]
     params: dict[int, set] = {}
     taken = set(RESERVED) | set(SCOPES)
@@ -1870,9 +1905,10 @@ def polish(src: str) -> str:
         a = fn.args
         params[id(fn)] = {x.arg for x in a.posonlyargs + a.args + a.kwonlyargs + [a.vararg, a.kwarg] if x}
         owner[id(fn)] = fn
+    heads = {id(x) for fn in funcs for n in (fn.args, *fn.decorator_list) for x in walk(n)}  # не в теле функции
     for top in tree.body:
         fid = id(top) if id(top) in owner else None
-        for x in ast.walk(top):
+        for x in walk(top):
             if isinstance(x, ast.Name):
                 taken.add(x.id)
                 if fid is not None and x.id in local_at and x.id not in params[fid]:
@@ -1891,7 +1927,7 @@ def polish(src: str) -> str:
                 taken.add(x.arg)
             elif isinstance(x, ast.alias):
                 taken.add(x.asname or x.name)
-            elif want_alias and isinstance(x, ast.Subscript) and isinstance(x.value, ast.Name) \
+            elif want_alias and id(x) not in heads and isinstance(x, ast.Subscript) and isinstance(x.value, ast.Name) \
                     and x.value.id in SCOPES:
                 e = x.slice
                 if isinstance(e, ast.JoinedStr) or isinstance(e, ast.Constant) and isinstance(e.value, str):
@@ -1929,7 +1965,7 @@ def polish(src: str) -> str:
         # Строка внутри вставки f-строки (local['class']) разбиралась бы так же - такое имя остаётся в скобках
         if isinstance(expr, ast.JoinedStr):
             if any(isinstance(x, ast.Constant) and isinstance(x.value, str)
-                   for v in expr.values if isinstance(v, ast.FormattedValue) for x in ast.walk(v)):
+                   for v in expr.values if isinstance(v, ast.FormattedValue) for x in walk(v)):
                 continue
             decl_text = text
         elif text[:1] in "'\"":
@@ -1951,7 +1987,7 @@ def polish(src: str) -> str:
         else:  # вверху файла local-переменной нет: {x} -> {local.x}
             if isinstance(expr, ast.JoinedStr):
                 buf, at0 = text.encode("utf-8"), pos(expr.lineno, expr.col_offset)
-                for p in sorted((pos(x.lineno, x.col_offset) - at0 for x in ast.walk(expr)
+                for p in sorted((pos(x.lineno, x.col_offset) - at0 for x in walk(expr)
                                  if isinstance(x, ast.Name) and x.id in local_at), reverse=True):
                     buf = buf[:p] + b"local." + buf[p:]
                 decl_text = buf.decode("utf-8")
@@ -1996,10 +2032,11 @@ def polish(src: str) -> str:
         edits.append((head_end, at, "\n" + "\n".join(decls) + "\n\n"))
     if not edits:
         return src
-    out = raw
-    for st, en, txt in sorted(edits, key=lambda x: (x[0], x[1]), reverse=True):
-        out = out[:st] + txt.encode("utf-8") + out[en:]
-    text = out.decode("utf-8")
+    out, at = [], 0
+    for st, en, txt in sorted(reversed(edits), key=lambda x: (x[0], x[1])):
+        out += (raw[at:st], txt.encode("utf-8"))
+        at = en
+    text = b"".join([*out, raw[at:]]).decode("utf-8")
     if local_at:  # после переезда объявлений - без лишних пустых строк вверху
         line = re.search(r"^(?:@|def |class )", text, re.M)
         if line:

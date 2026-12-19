@@ -52,6 +52,12 @@ def builds_list(cells) -> bool:
     return any(map(dynamic, cells)) or len(cells) <= room(CREATE_LIST, "values") and _plain(cells)
 
 
+def spreads(arg) -> bool:
+    """Единственный список по позиции - это значения аргумента: send_message(["а", "б"]). Где элементом может быть
+    сам список (append_value([1, 2])), он остаётся одним значением."""
+    return arg.plural and arg.type not in ("any", "array")
+
+
 def builds_map(keys, vals) -> bool:
     return any(map(dynamic, [*keys, *vals])) or len(keys) <= room(MAP_FROM, "keys") and _plain(vals)
 

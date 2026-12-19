@@ -82,6 +82,7 @@ class Optimizer:
         if not isinstance(ops, list):
             return ops
         out = []
+        joined = 0
         for op in ops:
             if not isinstance(op, dict):
                 out.append(op)
@@ -93,24 +94,31 @@ class Optimizer:
                                 else x for x in op["values"]]
             if "operations" in op:
                 op["operations"] = self.ops(op["operations"], in_loop or bool(act and act.is_repeat))
-            if self.useless(op, out):
+            if self.join(op, out):
+                joined += 1
+                continue
+            if self.useless(op):
                 continue
             out.append(op)
             aid = op.get("action")
             if _plain(op, ()) and not _vals(op) and (aid in TERMINATORS or (in_loop and aid in LOOP_TERMINATORS)):
                 break
-        if len(out) < len(ops):
-            dead = len(ops) - len(out)
-            self.st.add("блоков убрано", dead)
+        if len(ops) - len(out) > joined:
+            self.st.add("блоков убрано", len(ops) - len(out) - joined)
         return self.tidy(out)
 
-    def useless(self, op, out) -> bool:
+    @staticmethod
+    def useless(op) -> bool:
+        """x = x"""
+        v = _vals(op)
+        return op.get("action") == "set_variable_value" and _plain(op, ()) and set(v) == {"variable", "value"} \
+            and isinstance(v["variable"], dict) and v["variable"].get("type") == "variable" \
+            and v["value"] == v["variable"] and not _dynamic(v["variable"])
+
+    def join(self, op, out) -> bool:
+        """x += 1; x += 2 -> x += 3"""
         aid = op.get("action")
         v = _vals(op)
-        if aid == "set_variable_value" and _plain(op, ()) and set(v) == {"variable", "value"} \
-                and isinstance(v["variable"], dict) and v["variable"].get("type") == "variable" \
-                and v["value"] == v["variable"] and not _dynamic(v["variable"]):
-            return True
         if aid in ("set_variable_increment", "set_variable_decrement") and _plain(op, ()) \
                 and set(v) == {"variable", "number"}:
             n = _num(v["number"])
@@ -135,29 +143,21 @@ class Optimizer:
 
     def tidy(self, out):
         """Пустые else в конце цепочки и пустые if без else."""
-        res = list(out)
-        # с конца каждой цепочки: пустые else; затем пустой if без else
-        changed = True
-        while changed:
-            changed = False
-            for i in range(len(res) - 1, -1, -1):
-                op = res[i]
-                nxt = res[i + 1] if i + 1 < len(res) else None
-                nxt_else = isinstance(nxt, dict) and nxt.get("action") == "else"
-                if isinstance(op, dict) and op.get("action") == "else" and not op.get("operations") \
-                        and not nxt_else:
-                    del res[i]
+        # с конца: пустой else, перед которым такой же пустой if, убирается вместе с ним
+        res: list = []
+        for op in reversed(out):
+            if isinstance(op, dict) and not op.get("operations") \
+                    and not (res and isinstance(res[-1], dict) and res[-1].get("action") == "else"):
+                if op.get("action") == "else":
                     self.st.add("пустых else убрано")
-                    changed = True
-                    break
-                act = self.m.actions.get(op.get("action")) if isinstance(op, dict) else None
-                if act and act.is_condition and act.is_container and not op.get("operations") and not nxt_else \
+                    continue
+                act = self.m.actions.get(op.get("action"))
+                if act and act.is_condition and act.is_container \
                         and set(op) <= {"action", "values", "operations", "selection", "is_inverted"}:
-                    del res[i]
                     self.st.add("пустых if убрано")
-                    changed = True
-                    break
-        return res
+                    continue
+            res.append(op)
+        return res[::-1]
 
 
 def _dynamic(var) -> bool:

@@ -15,11 +15,13 @@ from dataclasses import dataclass
 
 from .consts import EMPTY_DESC, TEMP
 from .meta import meta
+from .placeholders import parse_text, to_text
 
 WIDEST = 67
 PARAM_SLOTS = 27  # ячейки параметров 0..26, описаний 27..53 (до 9 - как в студии: 0..8 и 9..17)
 LEAVES = {"control_return_function", "control_end_thread", "control_break_label", "control_call_exception"}
 LOOP_LEAVES = {"control_stop_repeat", "control_skip_iteration"}
+BLOCKS = {"controller_measure_time", "controller_isolated_selection", "controller_label"}
 _WORD = re.compile(r"\w+")
 
 
@@ -65,20 +67,37 @@ def _joined(a, b):
     return out
 
 
-def _line_vars(v, out):
+def _line_vars(v, out, texts=False):
     if isinstance(v, list):
         for x in v:
-            _line_vars(x, out)
+            _line_vars(x, out, texts)
     elif isinstance(v, dict):
         if v.get("type") == "variable" and v.get("scope") == "line" and isinstance(v.get("variable"), str):
             out.add(v["variable"])
         for x in v.values():
-            _line_vars(x, out)
+            _line_vars(x, out, texts)
+    elif texts and isinstance(v, str) and "_line(" in v:
+        _named(parse_text(v), out)
+
+
+def _named(segs, out):
+    """Имена строчных переменных из плейсхолдеров текста."""
+    for x in segs:
+        arg = getattr(x, "arg", None)
+        if arg is None:
+            continue
+        if getattr(x, "scope", None) == "line":
+            out.add(to_text(arg))
+        _named(arg, out)
 
 
 EXIT_CODE = {"control_return_function": 1, "control_stop_repeat": 2, "control_skip_iteration": 3,
              "control_end_thread": 4}
 FLAG = TEMP + "exit"  # флаг выхода из скрытой функции (строчная, передаётся ссылкой)
+
+
+def _loop(op) -> bool:
+    return str(op.get("action")).startswith("repeat_")
 
 
 def _exits(op, in_loop, out) -> int:
@@ -87,7 +106,7 @@ def _exits(op, in_loop, out) -> int:
     if a in EXIT_CODE and (a not in LOOP_LEAVES or not in_loop):
         out.add(a)
         return 1
-    loop = in_loop or str(a).startswith("repeat_")
+    loop = in_loop or _loop(op)
     return sum(_exits(c, loop, out) for c in op.get("operations") or [])
 
 
@@ -96,7 +115,7 @@ def _blocking(op, in_loop) -> bool:
     a = op.get("action")
     if a in LEAVES and a not in EXIT_CODE:
         return True
-    loop = in_loop or str(a).startswith("repeat_")
+    loop = in_loop or _loop(op)
     return any(_blocking(c, loop) for c in op.get("operations") or [])
 
 
@@ -104,6 +123,9 @@ def _flag_set(code):
     return {"action": "set_variable_value", "values": [
         {"name": "variable", "value": {"type": "variable", "variable": FLAG, "scope": "line"}},
         {"name": "value", "value": {"type": "number", "number": code}}]}
+
+
+_FLAG_JSON = _jdump(_flag_set(0)["values"][0]["value"])
 
 
 def _replace_exits(ops, in_loop):
@@ -115,22 +137,24 @@ def _replace_exits(ops, in_loop):
             out += [_flag_set(EXIT_CODE[a]), {"action": "control_return_function", "values": []}]
             continue
         if "operations" in op:
-            op = dict(op, operations=_replace_exits(op["operations"], in_loop or str(a).startswith("repeat_")))
+            op = dict(op, operations=_replace_exits(op["operations"], in_loop or _loop(op)))
         out.append(op)
     return out
 
 
-def _leaves(op, in_loop) -> bool:
-    a = op.get("action")
-    if a in LEAVES or (not in_loop and a in LOOP_LEAVES):
-        return True
-    loop = in_loop or str(a).startswith("repeat_")
-    return any(_leaves(c, loop) for c in op.get("operations") or [])
-
-
 def _opens(op) -> bool:
+    """Тело можно делить: условия, циклы и блоки, которые выполняются сразу и на месте."""
     a = str(op.get("action"))
-    return "operations" in op and (a.startswith("repeat_") or a.startswith("if_") or a == "else")
+    return "operations" in op and (a.startswith(("repeat_", "if_")) or a == "else" or a in BLOCKS)
+
+
+def _dynamic(name) -> re.Pattern | None:
+    """Имя с плейсхолдером -> выражение для имён, которыми оно может оказаться."""
+    a = name.find("%")
+    if a < 0:
+        return None
+    b = max(name.rfind("%"), name.rfind(")")) + 1
+    return re.compile(re.escape(name[:a]) + ".*" + re.escape(name[b:] if b > a + 1 else ""), re.S)
 
 
 class Wrap:
@@ -155,7 +179,11 @@ class Wrap:
                         if p.get("value_type") == "variable" and p.get("type_key", "singular") == "singular":
                             self.ref_params.add(p["name"])
         self.line_vars = set(self.params)
-        _line_vars(ops, self.line_vars)
+        _line_vars(ops, self.line_vars, texts=True)
+        # line[f"x{i}"]: какие ещё переменные строки это может быть
+        rx = {d: p for d in self.line_vars if (p := _dynamic(d)) is not None}
+        self.same_as = {d: [v for v in self.line_vars if v != d and (
+            p.fullmatch(v) or v in rx and rx[v].fullmatch(d))] for d, p in rx.items()}
         self.everywhere = None
         return self.fit(ops, WIDEST, False, {})
 
@@ -178,7 +206,7 @@ class Wrap:
             inside = op["operations"]
             before = width(inside)
             after = _joined(later, self.mentions(ops[i + 1:]))
-            self.fit(inside, max(0, before - excess), looped or str(op.get("action")).startswith("repeat_"), after)
+            self.fit(inside, max(0, before - excess), looped or _loop(op), after)
             if width(inside) < before:
                 return True
         return False
@@ -190,6 +218,10 @@ class Wrap:
             j = i + 1
             while j < len(ops) and ops[j].get("action") == "else":
                 j += 1
+            if ops[i] == _flag_set(0):  # сброс флага, вызов и проверки после него - одно целое
+                j = min(j + 1, len(ops))
+                while j < len(ops) and ops[j].get("action") == "if_variable_equals" and _FLAG_JSON in _jdump(ops[j]):
+                    j += 1
             part = ops[i:j]
             writes = set()
             for op in part:
@@ -208,12 +240,9 @@ class Wrap:
         after = [later] * (len(units) + 1)
         for i in range(len(units) - 1, -1, -1):
             after[i] = _joined(after[i + 1], units[i].mentions)
-        best = None
+        found = []
         for first in range(len(units)):
             w = 0
-            inside: dict = {}
-            written: set = set()
-            purges = False
             exits: set = set()
             extra = 0  # выход в скрытой функции - два блока: флаг и return
             for last in range(first, len(units)):
@@ -223,18 +252,23 @@ class Wrap:
                 exits |= u.exits
                 if u.leaves or w + extra > WIDEST:
                     break
-                inside = _joined(inside, u.mentions)
-                written |= u.writes
-                purges |= u.purges
                 gain = w - (1 + (1 + 3 * len(exits) if exits else 0))  # вызов (+ сброс флага и проверки)
-                if gain < 1 or (best is not None and gain <= best.width):
-                    continue
-                if exits and purges:
-                    continue
-                r = self.passed(inside, written, looped, after[last + 1], purges, exits)
-                if r is not None:
-                    best = _Run(units[first].start, u.end, gain, r[0], r[1], set(exits))
-        return best
+                if gain >= 1:
+                    found.append((gain, first, last, frozenset(exits)))
+        found.sort(key=lambda x: -x[0])
+        for gain, first, last, exits in found:  # самый выгодный из тех, что можно вынести
+            part = units[first:last + 1]
+            purges = any(u.purges for u in part)
+            if exits and purges:
+                continue
+            inside: dict = {}
+            for u in part:
+                for k, v in u.mentions.items():
+                    inside[k] = inside.get(k, 0) + v
+            r = self.passed(inside, set().union(*(u.writes for u in part)), looped, after[last + 1], purges, exits)
+            if r is not None:
+                return _Run(part[0].start, part[-1].end, gain, r[0], r[1], set(exits))
+        return None
 
     def used_outside(self, name, inside) -> bool:
         return name in self.params or self.everywhere.get(name, 0) > inside.get(name, 0)
@@ -316,6 +350,8 @@ class Wrap:
                 _line_vars(x.get("value"), out)
         for c in op.get("operations") or []:
             self.writes(c, out)
+        for d in [x for x in out if x in self.same_as]:
+            out.update(self.same_as[d])
 
     def mentions(self, node) -> dict:
         text = _jdump(node)
@@ -337,6 +373,9 @@ class Wrap:
                 at = text.find(spelled, at + 1)
             if cnt:
                 out[name] = cnt
+        for d, n in [(d, out[d]) for d in self.same_as if d in out]:
+            for v in self.same_as[d]:
+                out[v] = out.get(v, 0) + n
         return out
 
 

@@ -29,8 +29,6 @@ def pages():
 
 def examples():
     for p in pages():
-        if p.name == "ROADMAP.md":
-            continue
         text = p.read_text(encoding="utf-8")
         for m in BLOCK.finditer(text):
             line = text.count("\n", 0, m.start()) + 2

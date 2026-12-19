@@ -10,6 +10,7 @@ import ast
 import re
 
 from . import nbt
+from .tree import num_text, walk
 
 ENCHANTMENTS = set("""aqua_affinity bane_of_arthropods binding_curse blast_protection breach channeling density
 depth_strider efficiency feather_falling fire_aspect fire_protection flame fortune frost_walker impaling infinity
@@ -151,7 +152,7 @@ class _Args:
         else:
             s = self.comp.const_value(node)
             if isinstance(s, (int, float)) and not isinstance(s, bool):
-                s = str(s)
+                s = num_text(s)
         if not isinstance(s, str) or "%" in s:
             raise _No
         return s, parsing
@@ -326,14 +327,15 @@ def apply(comp, act, vals, at):
             return None
         comps = dict(tag.get("components", {}))
         f(_Args(comp, act, vals), tag, comps)
-    except (_No, ValueError, OSError, EOFError):  # в том числе item(snbt=...) и чужие данные
+        tag.pop("components", None)
+        if comps:
+            tag["components"] = comps
+        b64 = nbt.encode_item(tag)
+    except (_No, ValueError, TypeError):  # в том числе item(snbt=...) и чужие данные
         return None
-    tag.pop("components", None)
-    if comps:
-        tag["components"] = comps
     out = ast.Call(func=ast.Name(id="item", ctx=ast.Load()), args=[], keywords=[
-        ast.keyword(arg="b64", value=ast.Constant(nbt.encode_item(tag)))])
-    for x in ast.walk(out):
+        ast.keyword(arg="b64", value=ast.Constant(b64))])
+    for x in walk(out):
         ast.copy_location(x, at)
         if hasattr(x, "end_lineno"):
             x.end_lineno = x.end_col_offset = None

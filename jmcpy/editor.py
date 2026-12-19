@@ -54,32 +54,22 @@ SETTINGS_PATH = Path(".vscode") / "settings.json"
 _HEADER = ("// Код jmcpy проверяет `jmcpy compile`. Pylance и Ruff нужны для подсказок и описаний,\n"
            "// а их проверки, которые спорят с jmcpy, здесь выключены.")
 
-def _strip_jsonc(text: str) -> str:
-    """JSON с комментариями и запятыми в конце (как settings.json VS Code) -> обычный JSON."""
-    out, i, n = [], 0, len(text)
-    while i < n:
-        c = text[i]
-        if c == '"':
-            j = i + 1
-            while j < n and text[j] != '"':
-                j += 2 if text[j] == "\\" else 1
-            out.append(text[i:j + 1])
-            i = j + 1
-        elif text.startswith("//", i):
-            while i < n and text[i] != "\n":
-                i += 1
-        elif text.startswith("/*", i):
-            end = text.find("*/", i + 2)
-            i = n if end < 0 else end + 2
-        else:
-            out.append(c)
-            i += 1
-    return re.sub(r",(\s*[}\]])", r"\1", "".join(out))
+
+def _blank(text: str) -> str:
+    """Текст settings.json с пробелами вместо комментариев: позиции остального не меняются."""
+    return re.sub(r'"(?:\\.|[^"\\])*"|//[^\n]*|/\*.*?(?:\*/|\Z)',
+                  lambda m: m[0] if m[0][0] == '"' else " " * len(m[0]), text, flags=re.S)
+
+
+def _parse(text: str):
+    """JSON с комментариями и запятыми в конце, как его пишет VS Code."""
+    return json.loads(re.sub(r'("(?:\\.|[^"\\])*")|,(?=\s*[}\]])', lambda m: m[1] or "", _blank(text), flags=re.S))
 
 
 def read_settings(path: Path) -> dict | None:
     try:
-        data = json.loads(_strip_jsonc(path.read_text(encoding="utf-8")) or "{}")
+        text = path.read_text(encoding="utf-8-sig")
+        data = _parse(text) if _blank(text).strip() else {}
     except (OSError, ValueError):
         return None
     return data if isinstance(data, dict) else None
@@ -94,7 +84,7 @@ def has_config(folder: Path) -> bool:
     """Настройки jmcpy для редактора уже есть в этой папке или в одной из папок выше."""
     for d in [folder.resolve(), *folder.resolve().parents]:
         s = read_settings(d / SETTINGS_PATH) if (d / SETTINGS_PATH).is_file() else None
-        if s and "reportUndefinedVariable" in s.get("python.analysis.diagnosticSeverityOverrides", {}):
+        if s and "reportUndefinedVariable" in (s.get("python.analysis.diagnosticSeverityOverrides") or ()):
             return True
         if (d / "pyrightconfig.json").is_file():  # прежний вид настроек или свои настройки pyright
             return True
@@ -107,9 +97,10 @@ def write_config(folder: Path, inherit: bool = False) -> list[Path]:
     if inherit and has_config(folder):
         return []
     path = folder / SETTINGS_PATH
-    if not path.exists():
+    old = path.read_text(encoding="utf-8-sig") if path.exists() else ""
+    if not _blank(old).strip():  # файла нет, он пустой или в нём только комментарии
         path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_text("{\n    " + _HEADER.replace("\n", "\n    ") + "\n" + _entries(SETTINGS) + "\n}\n",
+        path.write_text((old.rstrip() + "\n" if old.strip() else "") + "{\n    " + _HEADER.replace("\n", "\n    ") + "\n" + _entries(SETTINGS) + "\n}\n",
                         encoding="utf-8")
         return [path]
     current = read_settings(path)
@@ -118,12 +109,14 @@ def write_config(folder: Path, inherit: bool = False) -> list[Path]:
     missing = [k for k in SETTINGS if k not in current]
     if not missing:
         return []
-    text = path.read_text(encoding="utf-8")
-    end = text.rstrip().rfind("}")
-    before = text[:end].rstrip()
-    if not _strip_jsonc(before).rstrip().endswith(("{", ",")):  # запятая после последнего значения,
-        head, _, last = before.rpartition("\n")                 # до комментария в конце строки
-        code = len(_strip_jsonc(last).rstrip()) if "//" in last else len(last)
-        before = f"{head}\n{last[:code]},{last[code:]}" if head else f"{last[:code]},{last[code:]}"
-    path.write_text(f"{before}\n{_entries(missing)}\n{text[end:]}", encoding="utf-8")
+    code = _blank(old)
+    end = code.rindex("}")
+    last = len(code[:end].rstrip())  # после последнего значения - запятая, даже если дальше комментарий
+    comma = "" if code[last - 1] in "{," else ","
+    text = f"{old[:last]}{comma}{old[last:end].rstrip()}\n{_entries(missing)}\n{old[end:]}"
+    try:
+        _parse(text)
+    except ValueError:
+        raise ValueError(f"{path}: не удалось дополнить, настройки jmcpy не добавлены") from None
+    path.write_text(text, encoding="utf-8")
     return [path]
