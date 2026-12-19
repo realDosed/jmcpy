@@ -51,9 +51,13 @@ def test_examples():
 
 
 if __name__ == "__main__":
+    from concurrent.futures import ProcessPoolExecutor
     bad = 0
+    order = sorted(EXAMPLES, key=lambda p: -p.stat().st_size)  # большие миры - первыми
+    with ProcessPoolExecutor(max(1, (os.cpu_count() or 2) // 2)) as pool:
+        done = dict(zip(order, pool.map(roundtrip, order)))
     for p in EXAMPLES:
-        d, stable = roundtrip(p)
+        d, stable = done[p]
         print(f"{p.name}: {'OK' if d is None else d}{'' if stable else '  [нестабильно]'}")
         bad += d is not None or not stable
     sys.exit(1 if bad else 0)

@@ -1,7 +1,7 @@
 from jmcpy import *
 
-START_COINS = 10                  # постоянная: подставляется при сборке
-DEBUG = False                     # if DEBUG: сворачивается при сборке
+START_COINS: const = 10                  # постоянная: подставляется при сборке
+DEBUG: const = False                     # if DEBUG: сворачивается при сборке
 
 coins: save                       # сохранённая переменная
 

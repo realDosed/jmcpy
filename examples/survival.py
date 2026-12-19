@@ -1,10 +1,10 @@
 """Большой пример: выживание с волнами мобов. Нужен как живой тест сборки и разбора всего сразу."""
 from jmcpy import *
 
-WAVE_SIZE = 5
-MAX_WAVES = 10
-ARENA = location(0.5, 64, 0.5)
-REWARDS = ["iron_sword", "bow", "golden_apple"]   # не постоянная-число: список подставляется как значение
+WAVE_SIZE: const = 5
+MAX_WAVES: const = 10
+ARENA: const = location(0.5, 64, 0.5)
+REWARDS: const = ["iron_sword", "bow", "golden_apple"]   # список: подставляется как значение
 
 wave: game
 alive: game

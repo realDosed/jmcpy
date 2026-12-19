@@ -8,8 +8,8 @@ from jmcpy import *
 def ring(r, n):
     return [location(r * math.cos(2 * math.pi * i / n), 64, r * math.sin(2 * math.pi * i / n)) for i in range(n)]
 
-SPAWNS = ring(20, 8)                          # посчитано при сборке
-PRICES = {k: v * 2 for k, v in {"a": 1}.items()}
+SPAWNS: const = ring(20, 8)                          # посчитано при сборке
+PRICES: const = {k: v * 2 for k, v in {"a": 1}.items()}
 ```
 
 Это выполнение Python из файла, поэтому по умолчанию выключено: включается явно
@@ -237,7 +237,8 @@ def run(tree: ast.Module, filename: str, err) -> ast.Module:
     body = []
     for s in tree.body:
         if isinstance(s, (ast.Import, ast.ImportFrom)):
-            execute(s, "импорт")
+            if not getattr(s, "level", 0):  # from .shop import ... - файл проекта, его выполнять нельзя
+                execute(s, "импорт")
             body.append(s)
             continue
         if is_ct_def(s):

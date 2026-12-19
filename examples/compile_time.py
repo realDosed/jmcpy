@@ -23,9 +23,9 @@ def kit(level):
     return [item(swords[min(level, 3)]), item("bread", count=4 + level * 4)]
 
 
-SPAWNS = ring(20, 8)
-PRICES = {name: base * 3 for name, base in {"sword": 10, "bow": 12, "arrow": 1}.items()}
-LEVELS = [n * n * 100 for n in range(1, 6)]     # опыт для уровней: 100, 400, 900, ...
+SPAWNS: const = ring(20, 8)
+PRICES: const = {name: base * 3 for name, base in {"sword": 10, "bow": 12, "arrow": 1}.items()}
+LEVELS: const = [n * n * 100 for n in range(1, 6)]     # опыт для уровней: 100, 400, 900, ...
 
 
 @event.player_join

@@ -8,6 +8,7 @@ sys.path.insert(0, str(ROOT))
 import json  # noqa: E402
 from contextlib import contextmanager  # noqa: E402
 
+from jmcpy import itemfold  # noqa: E402
 from jmcpy.compiler import CompileError, compile_project, compile_source  # noqa: E402
 from jmcpy.decompiler import decompile, decompile_split  # noqa: E402
 from jmcpy.normalize import diff, normalize  # noqa: E402
@@ -160,7 +161,7 @@ def test_conditions_sugar():
     assert o[0]["action"] == "if_variable_in_range"
     o = ops(ev("if 'a' in m.keys():\n    pass\nif v in l:\n    pass"))
     assert acts(o) == ["if_variable_map_has_key", "if_variable_list_contains_value"]
-    o = ops("DEBUG = False\n" + ev("if DEBUG:\n    player.send_message('d')\nplayer.send_message(f'{DEBUG}')"))
+    o = ops("DEBUG: const = False\n" + ev("if DEBUG:\n    player.send_message('d')\nplayer.send_message(f'{DEBUG}')"))
     assert acts(o) == ["player_send_message"]
     o = ops(ev("while x > 0 and y > 0:\n    x -= 1"))
     assert o[0]["action"] == "repeat_forever"
@@ -214,7 +215,7 @@ def test_targets():
 
 
 def test_source_in_world():
-    src = "from jmcpy import *\n\nBONUS = 5  # постоянная\n\n\n@event.player_join\ndef f():\n    # привет\n" \
+    src = "from jmcpy import *\n\nBONUS: const = 5  # постоянная\n\n\n@event.player_join\ndef f():\n    # привет\n" \
           "    player.send_message(f'+{BONUS}')\n"
     d = compile_source(src, "main.py", embed_source=True)
     assert all(len(h["custom_data"]) <= 256 for h in d["handlers"])
@@ -399,10 +400,10 @@ def test_review_fixes():
     assert o[0]["action"] == "if_variable_greater" and len(calls_of(o[:1], "f")) == 1
     assert len(calls_of(o, "f")) == 3
     # постоянные-выражения в f-строке
-    o = ops("NEG = -5\nMUL = 2 * 3\n" + ev("player.send_message(f'{NEG} {MUL}')"))
+    o = ops("NEG: const = -5\nMUL: const = 2 * 3\n" + ev("player.send_message(f'{NEG} {MUL}')"))
     assert o[0]["values"][0]["value"]["values"][0]["text"] == "-5 6"
     with raises(CompileError):
-        ops("MAX = 5\n" + ev("MAX = 6"))
+        ops("MAX: const = 5\n" + ev("MAX = 6"))
     # имя Python у параметра с param(name=...)
     d = compile_source("from jmcpy import *\ndef g(a: number = param(1, name='Amount')):\n    pass\n"
                        "@event.player_join\ndef j():\n    g(a=3)\n    g(Amount=4)\n")
@@ -461,7 +462,7 @@ def test_compile_time():
     import os
     src = ("import math\nfrom jmcpy import *\n@compile_time\ndef ring(n):\n"
            "    return [location(i, 64, round(math.sqrt(i), 2)) for i in range(n)]\n"
-           "PTS = ring(3)\nP = {k: v * 2 for k, v in {'a': 1}.items()}\n@event.player_join\ndef j():\n"
+           "PTS: const = ring(3)\nP: const = {k: v * 2 for k, v in {'a': 1}.items()}\n@event.player_join\ndef j():\n"
            "    player.teleport(PTS[1])\n    x = ring(2)\n    y = P['a']\n"
            "    player.send_message(f'{len(ring(4))}')\n")
     with raises(CompileError):  # по умолчанию выключено
@@ -482,7 +483,7 @@ def test_compile_time():
         compile_source("from jmcpy import *\n@compile_time\ndef f(a):\n    return a\n@event.player_join\n"
                        "def j():\n    y = 1\n    x = f(y)\n", compile_time=True)
     with raises(CompileError):  # значение, которое не записать в мир
-        compile_source("from jmcpy import *\n@compile_time\ndef f():\n    return object()\nX = f()\n",
+        compile_source("from jmcpy import *\n@compile_time\ndef f():\n    return object()\nX: const = f()\n",
                        compile_time=True)
 
 
@@ -496,17 +497,17 @@ def test_compile_time_review():
     o = ct(f"@compile_time\ndef f():\n    return item('stone', {comps})\n@event.player_join\ndef j():\n"
            f"    x = f()\n    y = item('stone', {comps})\n")
     assert o[0]["values"][1]["value"] == o[1]["values"][1]["value"]  # NBT-типы те же
-    o = ops("L = [1, 2, 3]\nD = {'a': 5}\n" + ev("player.send_message(f'{L[0]} {len(L)} {D[\"a\"]}')"))
+    o = ops("L: const = [1, 2, 3]\nD: const = {'a': 5}\n" + ev("player.send_message(f'{L[0]} {len(L)} {D[\"a\"]}')"))
     assert o[0]["values"][0]["value"]["values"][0]["text"] == "1 3 5"
     o = ct("@compile_time\ndef f():\n    a = array([1], name='L')\n    a.append(2)\n    return a\n"
            "@event.player_join\ndef j():\n    x = f()\n")
     assert len(o[0]["values"][1]["value"]["values"]) == 2
-    for bad in ["@compile_time\ndef f():\n    return sqrt(16)\nX = f()\n",       # формула сервера, не Python
-                "N = 4\n@compile_time\ndef f(n):\n    return n\ndef g(N: number):\n    x = f(N)\n"]:
+    for bad in ["@compile_time\ndef f():\n    return sqrt(16)\nX: const = f()\n",       # формула сервера, не Python
+                "N: const = 4\n@compile_time\ndef f(n):\n    return n\ndef g(N: number):\n    x = f(N)\n"]:
         with raises(CompileError):
             compile_source(H + bad, compile_time=True)
     # флаг не ломает файлы без @compile_time
-    compile_source(H + "hp: game\nX = hp\nclass P:\n    a = 0\nY = P()\n@event.player_join\ndef j():\n"
+    compile_source(H + "hp: game\nX: const = hp\nclass P:\n    a = 0\nY: const = P()\n@event.player_join\ndef j():\n"
                    "    y = X\n", compile_time=True)
 
 
@@ -564,14 +565,14 @@ def test_review_fixes_2():
     d = compile_source("from jmcpy import *\ndef f(idx: text):\n    x = variable.get_list_value([1, 2], idx)\n")
     assert diff(normalize(d), normalize(compile_source(decompile(d)))) is None
     # постоянные: текст-выражение и ссылка на себя
-    o = ops("S = 'a' + 'b'\n" + ev("x = S"))
+    o = ops("S: const = 'a' + 'b'\n" + ev("x = S"))
     assert o[0]["values"][1]["value"]["text"] == "ab"
     with raises(CompileError):
-        ops("A = B\nB = A\n" + ev("x = A"))
+        ops("A: const = B\nB: const = A\n" + ev("x = A"))
     # метод класса у переменной без типа
     with raises(CompileError):
         compile_source("from jmcpy import *\nclass C:\n    n = 0\n    def log(self):\n        pass\n"
-                       "@event.player_join\ndef j():\n    for c in [C()]:\n        c.log()\n")
+                       "@event.player_join\ndef j():\n    for c in game['q']:\n        c.log()\n")
 
     def world(*ops_):
         return {"handlers": [{"type": "event", "event": "player_join", "position": 0, "operations": list(ops_)}]}
@@ -722,6 +723,158 @@ def tick():
     for files in (each, group):
         back, _ = compile_project(list(files.items()))
         assert diff(normalize(back), normalize(d)) is None
+
+
+def test_const_enum_inline():
+    H = "from jmcpy import *\n"
+    J = "@event.player_join\ndef j():\n"
+
+    def body(*files):
+        d, w = compile_project([(f"{n}.py", H + s) for n, s in files])
+        return [h for h in d["handlers"] if h["type"] == "event"][0]["operations"], w
+
+    def same(a, b):
+        assert a == b, (a, b)
+
+    # постоянные видны в другом файле через импорт
+    with raises(CompileError):
+        ops("MAX: const[text] = 5\n" + ev("x = MAX"))
+    assert body(("a", "MAX: const = 5\nTWO: const = MAX * 2\n"),
+                ("b", "from .a import MAX, TWO as T\nL: const = [MAX, T]\n" + J + "    x = MAX\n    y = L[1]\n"))[0] \
+        == ops(ev("x = 5\ny = 10"))
+
+    # перечисление простых значений
+    team = "class Team(Enum):\n    RED = 'red'\n    BLUE = 'blue'\n"
+    same(ops(team + ev("t = Team.RED\nif t == Team['BLUE']:\n    x = Team.RED.name\nfor a in Team:\n    y = a")),
+         ops(ev("t = 'red'\nif t == 'blue':\n    x = 'RED'\nfor a in ['red', 'blue']:\n    y = a")))
+    same(ops("class N(Enum):\n    A = auto()\n    B = auto()\n" + ev("x = N.B\ny = len(N)")), ops(ev("x = 2\ny = 2")))
+    assert ops(team + ev("k = 'RED'\nx = Team[k]"))[1]["action"] == "set_variable_get_map_value"
+    for bad in ("x = Team.GREEN", "Team.RED = 1", "x = Team('red')"):
+        with raises(CompileError):
+            ops(team + ev(bad))
+
+    # перечисление объектов класса, в том числе из другого файла
+    gun = ("class Gun:\n    ammo = 10\n    def __init__(self, title, damage):\n        self.title = title\n"
+           "        self.damage = damage\n    def shoot(self, n):\n        return self.damage * n\n"
+           "    def reload(self):\n        self.ammo = 5\n"
+           "class Guns(Enum):\n    PISTOL = Gun('A', 5)\n    RIFLE = Gun('B', damage=7)\n")
+    o, w = body(("a", gun), ("b", J + "    x = Guns.RIFLE.damage\n    g = Guns.PISTOL\n    g.ammo -= 1\n"
+                                      "    y = Guns.PISTOL.shoot(2)\n    Guns.PISTOL.reload()\n"))
+    assert o[:2] == ops(ev("x = 7\ng = {'ammo': 10, 'title': 'A', 'damage': 5}")), o[:2]
+    assert len(w) == 1 and "reload" in w[0]
+    with raises(CompileError):
+        body(("a", gun + J + "    Guns.PISTOL.ammo = 1\n"))
+
+    # @inline: выражение, действия, ранний return, имена не пересекаются, из другого файла
+    same(ops("@inline\ndef fn(x):\n    return x * 2\n" + ev("a = 1\nb = fn(a) + 1\nif fn(a) > 3:\n    c = fn(2)")),
+         ops(ev("a = 1\nb = a * 2 + 1\nif a * 2 > 3:\n    c = 4")))
+    same(ops("@inline\ndef fn(n):\n    t = n + 1\n    player.send_message(f'{t}')\n" + ev("t = 7\nfn(t)")),
+         ops(ev("t = 7\nfn_t = t + 1\nplayer.send_message(f'{fn_t}')")))
+    same(ops("@inline\ndef fn(x):\n    if x > 0:\n        return 1\n    return 2\n" + ev("a = 1\nb = fn(a)\nc = fn(-1)")),
+         ops(ev("a = 1\nif a > 0:\n    fn_result = 1\nelse:\n    fn_result = 2\nb = fn_result\nc = 2")))
+    o, _ = body(("a", "hp: game\nLIM: const = 9\n@inline\ndef low():\n    return hp < LIM\n"),
+                ("b", J + "    hp = 1\n    LIM = 2\n    if low():\n        x = 1\n"))
+    assert o == ops(ev("hp = 1\nLIM = 2\nif game['hp'] < 9:\n    x = 1"))
+    d = compile_source(H + "@inline\ndef fn():\n    code.wait(1)\n" + J + "    fn()\n")
+    assert len(d["handlers"]) == 1
+    for bad in ("@inline\ndef fn():\n    fn()\n", "@inline\ndef fn():\n    for i in range(3):\n        return i\n"):
+        with raises(CompileError):
+            ops(bad + ev("x = 1\nfn()"))
+
+    # метод @inline меняет сам объект
+    same(ops("class P:\n    hp = 5\n    @inline\n    def hurt(self, n):\n        self.hp -= n\n" + ev("p = P()\np.hurt(2)")),
+         ops(ev("p = {'hp': 5}\np['hp'] -= 2")))
+
+
+def test_inline_item():
+    sword = ("@inline\ndef sword(n, lvl=1):\n    s = item('diamond_sword')\n    s.set_item_name(text(f'&bМеч {lvl}', 'legacy'))\n"
+             "    s.set_item_amount(n)\n    s.add_item_enchantment('sharpness', lvl + 1)\n"
+             "    s.set_item_component('food', '{nutrition:3,saturation:1.5f}')\n    return s\n")
+    ready = ("item('diamond_sword', count=2, name='&bМеч 4', enchantments={'sharpness': 5}, "
+             "components={'food': {'nutrition': 3, 'saturation': float32(1.5)}})")
+    assert ops(sword + ev("player.give_items(sword(2, 4))")) == ops(ev(f"player.give_items({ready})"))
+    assert ops(sword + "S: const = sword(2, lvl=4)\n" + ev("x = S")) == ops(ev(f"x = {ready}"))
+    o = ops(sword + ev("n = value.current_health()\nplayer.give_items(sword(n))"))  # количество известно только серверу
+    assert [x["action"] for x in o][1:] == [
+        "set_variable_value", "set_variable_set_item_amount", "set_variable_add_item_enchantment",
+        "set_variable_set_item_component", "player_give_items"], o
+    for bad in ("{a:", "{a:1,b}", "[1,'a']", "{a:1} x"):
+        with raises(ValueError):
+            itemfold.parse_snbt(bad)
+    assert itemfold.parse_snbt("{a:[I;1,2],'b c':\"x\",d:{e:[1b,2b]},f:true,g:-1.5,h:[]}")["g"] == -1.5
+
+
+def test_list_dict_literals():
+    """[] и {} - списки и словари: пустые, вложенные, с переменными, в аргументах и циклах."""
+    o = ops(ev("a = []\nb = {}\nx = 1\nc = [x, 'два', [3, 4], {'k': x}]\nd = {'a': [1, 2], 'b': {'c': 1}, 3: 'x'}"))
+    v = [next(y["value"] for y in z["values"] if y["name"] == "value") for z in o]
+    assert v[0] == {"type": "array", "values": []} and v[1] == {"type": "map", "values": {}}
+    assert [t["type"] for t in v[3]["values"]] == ["variable", "text", "array", "map"]
+    assert [t["type"] for t in v[4]["values"].values()] == ["array", "map", "text"] and len(v[4]["values"]) == 3
+    assert ops(ev("l = []\nl.append_value(5)\nl = l\nfor i in []:\n    x = i"))
+    src = "from jmcpy import *\n@event.player_join\ndef j():\n    a = [[], {}]\n    b = {'x': [], 'y': {}}\n    a[0] = {}\n"
+    d = compile_source(src)
+    assert diff(normalize(d), normalize(compile_source(decompile(d)))) is None
+
+
+def test_python_globals():
+    """kills = 0 вверху файла - игровая переменная; в функции её меняют через global."""
+    H = "from jmcpy import *\n"
+    J = "@event.player_join\ndef j():\n"
+    G = "kills = 0\nlimit: number = 5\na, b = 1, [2]\nstats = {}\n"
+    d = compile_source(H + G + J + "    global kills\n    kills += limit\n    k = kills\n    x = stats[k]\n")
+    same = compile_source(H + "kills: game\nlimit: game\na: game\nb: game\nstats: game[map]\n" + J
+                          + "    kills += limit\n    k = kills\n    x = stats[k]\n"
+                          "@event.world_start\ndef s():\n    kills = 0\n    limit = 5\n    a = 1\n    b = [2]\n    stats = {}\n")
+    assert diff(normalize(d), normalize(same)) is None
+    # свой world_start: начальные значения - перед его кодом, в том числе из других файлов
+    d, _ = compile_project([("a.py", H + "n = 1\n@event.world_start\ndef s():\n    x = n\n"),
+                            ("b.py", H + "m: game = 2\nq: game['имя q'] = 3\n")])
+    assert len(d["handlers"]) == 1 and d["handlers"][0]["operations"] == ops(
+        ev("game.n = 1\ngame.m = 2\ngame['имя q'] = 3\nx = game.n"))
+    # без global присваивание создаёт строчную переменную; параметр и `x: game` в функции - без предупреждения
+    d, w = compile_project([("a.py", H + G + J + "    kills = 5\ndef f(kills):\n    kills += 1\n"
+                                     "def g():\n    kills: game\n    kills = 1\n")])
+    scopes = [h["operations"][0]["values"][0]["value"]["scope"] for h in d["handlers"][:3]]
+    assert scopes == ["line", "line", "game"] and len(w) == 1 and "global kills" in w[0], (scopes, w)
+    # объекты
+    c = "class B:\n    hp = 5\n    def hit(self):\n        self.hp -= 1\nboss = B()\n"
+    compile_source(H + c + J + "    boss.hit()\n    x = boss.hp\n")
+    for bad in (G + J + "    kills += 1\n", "k: save = 0\n", "k: game['%player%_x'] = 0\n", "k = 0\nk = 1\n",
+                "text = 0\n", "f = 0\ndef f():\n    pass\n", "a, b = 1\n"):
+        with raises(CompileError):
+            compile_source(H + bad)
+
+
+def test_local_in_functions():
+    """Декомпиляция: local и имена, зависящие от переменных функции, объявляются внутри функций."""
+    src = """from jmcpy import *
+
+total: save
+score: game[f'%player%_score']
+
+@event.player.join
+def on_player_join():
+    global total, score
+    n: local
+    points: game[f'team{n}$points']
+    n = 1
+    points = 5
+    points += n
+    total += 1
+    score = 1
+
+def f(k: any):
+    global score
+    hp: game[f'a{k}_hp']
+    hp = 1
+    hp += 1
+    score = 2
+"""
+    d = compile_source(src)
+    out = decompile(d)
+    assert out.strip() == src.strip(), out
+    assert diff(normalize(compile_source(out)), normalize(d)) is None
 
 
 if __name__ == "__main__":

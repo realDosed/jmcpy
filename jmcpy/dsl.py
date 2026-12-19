@@ -6,7 +6,7 @@
 """
 from __future__ import annotations
 
-from typing import Final, Any, Generic, Literal, TypeVar, Union
+from typing import Any, Callable, Final, Generic, Iterator, Literal, TypeVar, Union
 
 __all__ = [
     "text", "num", "enum", "location", "vector", "item", "block", "sound", "potion", "particle", "cell", "raw",
@@ -17,6 +17,7 @@ __all__ = [
     # формулы (%math) и плейсхолдеры
     "sqrt", "cbrt", "root", "ceil", "floor", "sin", "cos", "sinr", "cosr", "asin", "acos", "atan2", "atanyx",
     "sign", "log", "ln", "clamp", "wrap", "PI", "E", "placeholder", "compile_time",
+    "const", "Final", "inline", "Enum", "auto",
 ]
 
 _T = TypeVar("_T")
@@ -313,6 +314,46 @@ def compile_time(fn):
     Выполнение Python при сборке выключено по умолчанию: `python -m jmcpy compile --compile-time`.
     """
     return fn
+
+
+_F = TypeVar("_F", bound=Callable)
+
+
+class const(Any, Generic[_T]):
+    """Постоянная: `MAX: const = 5`, с проверкой типа - `MAX: const[number] = 5`. Значение подставляется
+    при сборке, переменной в мире нет. `Final` из typing - то же самое."""
+
+
+def inline(fn: _F) -> _F:
+    """Функция, тело которой подставляется на место вызова: отдельной функции в мире нет.
+
+    Всё, что известно при сборке, считается сразу: предмет, собранный действиями в такой функции,
+    попадает в код готовым. Вызывать саму себя и возвращаться из середины цикла она не может.
+    """
+    return fn
+
+
+class _EnumMeta(type):
+    def __iter__(cls) -> Iterator[Any]: ...
+
+    def __len__(cls) -> int: ...
+
+    def __getitem__(cls, name: Any) -> Any: ...
+
+    def __contains__(cls, value: Any) -> bool: ...
+
+
+class Enum(metaclass=_EnumMeta):
+    """Перечисление: `class Guns(Enum):` и члены `PISTOL = Gun("Пистолет", 5)`.
+
+    Члены подставляются при сборке: `Guns.PISTOL.damage`, `Guns.PISTOL.shoot()`, `Guns["PISTOL"]`,
+    `for gun in Guns`. Значение - число, текст, предмет, объект класса; `auto()` - номер по порядку.
+    """
+
+
+def auto() -> int:
+    """Номер члена перечисления по порядку: 1, 2, 3 ..."""
+    return 0
 
 
 def function(name: Any = None, *, position: int | None = None, hidden: bool = False,

@@ -952,7 +952,7 @@ class Decompiler:
                 and act.method not in ("items", "keys", "values"):
             t = self.meth_base(values.get(act.args[0].id))
             if t is not None:  # variable.append_value(l, 5) -> l.append_value(5)
-                rest = self.args(act, values, None, skip=(act.args[0].id,))
+                rest = self.meth_args(act, values, (act.args[0].id,))
                 return [f"{pad}{t}.{act.method}({', '.join(rest)})"], 1
         if act.returns and select is None and act.cls == "variable" and len(act.returns) == 1 \
                 and act.method not in ("items", "keys", "values"):
@@ -961,7 +961,7 @@ class Decompiler:
             base = self.meth_base(values.get(ins[0].id)) if ins and not ins[0].plural else None
             if base is not None and isinstance(rv, dict) and rv.get("type") == "variable" \
                     and set(rv) == {"type", "variable", "scope"}:
-                rest = self.args(act, values, None, skip=(act.returns[0], ins[0].id))
+                rest = self.meth_args(act, values, (act.returns[0], ins[0].id))
                 if values.get(ins[0].id) == rv:  # x = variable.действие(x, ...) -> x.действие(...)
                     return [f"{pad}{base}.{act.method}({', '.join(rest)})"], 1
                 t = self.target(rv)  # y = variable.действие(x, ...) -> y = x.действие(...)
@@ -980,6 +980,13 @@ class Decompiler:
 
     METH_NOT = {"player", "entity", "world", "variable", "select", "repeat", "controller", "code", "value",
                 "target", "enums", "event", "placeholder", "action", "call", "line", "local", "game", "save"}
+
+    def meth_args(self, act, values, skip) -> list[str]:
+        """Аргументы x.действие(...). Если второго списка нет, первый - по имени: иначе его значения
+        разошлись бы по двум спискам (`m.set_map_value("ключ", значение)`)."""
+        ins = [a for a in act.args if a.id not in act.returns and a.id not in skip]
+        lone = len(ins) > 1 and ins[0].plural and any(a.plural and is_empty(values.get(a.id)) for a in ins[1:])
+        return self.args(act, values, None, skip=skip, positional=not lone)
 
     def meth_base(self, v):
         """Переменная как основа x.действие(...) или None (имя занято функцией и т.п.)."""
@@ -1741,6 +1748,8 @@ def polish(src: str) -> str:
     """Удобства перевода за один разбор файла:
     - game[f"team{n}$score"] или game["%player%_kills"], встреченное в файле не меньше _ALIAS_MIN раз, ->
       объявление вверху файла `score: game[f"team{n}$score"]` и короткое имя в коде;
+    - `x: local` и короткие имена, которые зависят от таких переменных или от параметров, объявляются внутри
+      функций, где они нужны: вверху файла остаётся только общее;
     - `global x, y` в начале функции, которая меняет переменные из объявлений вверху файла: для сборки это
       ничего не меняет, а редактор без неё считает такое имя переменной функции (подсказка "Unbound")."""
     try:
@@ -1753,6 +1762,18 @@ def polish(src: str) -> str:
         return src
     declared = {st.target.id for st in tree.body if isinstance(st, ast.AnnAssign) and st.value is None
                 and isinstance(st.target, ast.Name)}
+    # local-переменные: объявление переезжает в функции, если имя не нужно вне их тел
+    local_at = {st.target.id: st for st in tree.body if isinstance(st, ast.AnnAssign) and st.value is None
+                and isinstance(st.target, ast.Name) and isinstance(st.annotation, ast.Name)
+                and st.annotation.id == "local"}
+    if local_at:
+        outer = [n for n in tree.body if not isinstance(n, ast.FunctionDef) and n not in local_at.values()]
+        for fn in funcs:
+            outer += [fn.args, *fn.decorator_list]
+        for x in (x for n in outer for x in ast.walk(n)):
+            if isinstance(x, ast.Name):
+                local_at.pop(x.id, None)
+    shared = declared - set(local_at) | set(SCOPES) | Decompiler.METH_NOT  # имена, одинаковые для всех функций
     raw = src.encode("utf-8")  # позиции ast - в байтах строки
     offs = [0]
     for ln in raw.splitlines(keepends=True):
@@ -1763,6 +1784,7 @@ def polish(src: str) -> str:
 
     want_alias = len(re.findall(r"\b(?:line|local|game|save)\[", src)) >= _ALIAS_MIN
     uses: dict[tuple, list] = defaultdict(list)  # (область, текст имени) -> [(начало, конец, expr)]
+    inside: dict[int, set] = defaultdict(set)  # функция -> local-переменные, которые в ней встречаются
     stores: dict[int, list] = defaultdict(list)  # функция -> [(позиция, имя или (область, текст имени))]
     params: dict[int, set] = {}
     taken = set(RESERVED) | set(SCOPES)
@@ -1776,7 +1798,9 @@ def polish(src: str) -> str:
         for x in ast.walk(top):
             if isinstance(x, ast.Name):
                 taken.add(x.id)
-                if fid is not None and isinstance(x.ctx, ast.Store) and x.id in declared \
+                if fid is not None and x.id in local_at and x.id not in params[fid]:
+                    inside[fid].add(x.id)
+                elif fid is not None and isinstance(x.ctx, ast.Store) and x.id in declared \
                         and x.id not in params[fid]:
                     stores[fid].append(((x.lineno, x.col_offset), x.id))
             elif isinstance(x, (ast.FunctionDef, ast.ClassDef)):
@@ -1795,12 +1819,14 @@ def polish(src: str) -> str:
                 if isinstance(e, ast.JoinedStr) or isinstance(e, ast.Constant) and isinstance(e.value, str):
                     text = raw[pos(e.lineno, e.col_offset):pos(e.end_lineno, e.end_col_offset)].decode("utf-8")
                     key = (x.value.id, text)
-                    uses[key].append((pos(x.lineno, x.col_offset), pos(x.end_lineno, x.end_col_offset), e))
+                    uses[key].append((pos(x.lineno, x.col_offset), pos(x.end_lineno, x.end_col_offset), e, fid))
                     if fid is not None and isinstance(x.ctx, ast.Store):
                         stores[fid].append(((x.lineno, x.col_offset), key))
     uses = {k: v for k, v in uses.items() if len(v) >= _ALIAS_MIN}
     names: dict[tuple, str] = {}
     decls, spans = [], []
+    own_decls: dict[int, list] = defaultdict(list)  # функция -> короткие имена, объявленные в ней
+    own_keys = set()
     if uses:
         import builtins
         from . import dsl
@@ -1810,6 +1836,14 @@ def polish(src: str) -> str:
         base = _alias_base(expr)
         if base is None:
             continue
+        own = scope in ("line", "local") or any(isinstance(x, ast.Name) and x.id not in shared for x in ast.walk(expr))
+        if own:  # в имени есть переменная функции: объявление - в каждой функции, где имя встречается не раз
+            count = defaultdict(int)
+            for sp in spots:
+                count[sp[3]] += 1
+            spots = [sp for sp in spots if sp[3] is not None and count[sp[3]] >= _ALIAS_MIN]
+            if not spots:
+                continue
         # Pylance читает обычную строку в аннотации как имя типа и разбирает её как код - поэтому f-строка.
         # Строка внутри вставки f-строки (local['class']) разбиралась бы так же - такое имя остаётся в скобках
         if isinstance(expr, ast.JoinedStr):
@@ -1829,8 +1863,13 @@ def polish(src: str) -> str:
             continue
         taken.add(alias)
         names[(scope, text)] = alias
-        decls.append(f"{alias}: {scope}[{decl_text}]")
-        spans += [(st, en, alias) for st, en, _ in spots]
+        if own:
+            own_keys.add((scope, text))
+            for fid in dict.fromkeys(sp[3] for sp in spots):
+                own_decls[fid].append(f"{alias}: {scope}[{decl_text}]")
+        else:
+            decls.append(f"{alias}: {scope}[{decl_text}]")
+        spans += [(sp[0], sp[1], alias) for sp in spots]
     edits = []  # (начало, конец, новый текст) в байтах
     end = -1
     for st, en, alias in sorted(spans, key=lambda x: (x[0], -x[1])):  # вложенное в заменённое - не трогать
@@ -1838,12 +1877,18 @@ def polish(src: str) -> str:
             edits.append((st, en, alias))
             end = en
     for fn in funcs:
-        got = [nm if isinstance(nm, str) else names.get(nm) for _, nm in sorted(stores.get(id(fn), []))]
+        got = [nm if isinstance(nm, str) else names.get(nm) for _, nm in sorted(
+            stores.get(id(fn), []), key=lambda x: x[0]) if nm not in own_keys]
         got = list(dict.fromkeys(g for g in got if g))
-        if got:
+        lines = ["global " + ", ".join(got)] if got else []
+        lines += [f"{nm}: local" for nm in sorted(inside[id(fn)], key=lambda n: (n.lower(), n))]
+        lines += own_decls[id(fn)]
+        if lines:
             b = fn.body[0]
             at = offs[b.lineno - 1]
-            edits.append((at, at, " " * b.col_offset + "global " + ", ".join(got) + "\n"))
+            edits.append((at, at, "".join(" " * b.col_offset + ln + "\n" for ln in lines)))
+    for st in local_at.values():
+        edits.append((offs[st.lineno - 1], offs[st.end_lineno], ""))
     if decls:
         line = (first.decorator_list[0].lineno if first.decorator_list else first.lineno) - 1
         at = offs[line]
@@ -1854,7 +1899,12 @@ def polish(src: str) -> str:
     out = raw
     for st, en, txt in sorted(edits, key=lambda x: (x[0], x[1]), reverse=True):
         out = out[:st] + txt.encode("utf-8") + out[en:]
-    return out.decode("utf-8")
+    text = out.decode("utf-8")
+    if local_at:  # после переезда объявлений - без лишних пустых строк вверху
+        line = re.search(r"^(?:@|def |class )", text, re.M)
+        if line:
+            text = re.sub(r"\n{3,}", "\n\n", text[:line.start()]) + text[line.start():]
+    return text
 
 
 def _same(files: dict[str, str], data: dict) -> bool:

@@ -12,6 +12,8 @@ import re
 
 from . import comptime, dsl, nbt
 from . import placeholders as P
+from .inline import InlineFn, InlineMixin, add_inits, constants, init_types, is_const_ann, link_enums, link_imports, \
+    name as name_node, python_locals, resolve_all
 from .wrap import WIDEST, fit_lines
 from .meta import CLASSES, CONSTRUCTORS, RESERVED_GLOBAL, SCOPES, TYPES, TEXT_PARSINGS, Action, Arg, meta, py_ident
 from .consts import EMPTY_DESC, RESULT, TEMP
@@ -195,7 +197,8 @@ class _Aliases:
         tree.body = self.collect(tree.body, aliases, top=True)
         for st in tree.body:  # короткое имя не должно совпадать с функцией, классом или постоянной
             names = [st.name] if isinstance(st, (ast.FunctionDef, ast.ClassDef)) else \
-                [t.id for t in getattr(st, "targets", []) if isinstance(t, ast.Name)]
+                [t.id for t in getattr(st, "targets", []) if isinstance(t, ast.Name) and hasattr(st, "_const")] or \
+                ([st.target.id] if isinstance(st, ast.AnnAssign) and isinstance(st.target, ast.Name) else [])
             for nm in names:
                 if nm in aliases:
                     raise CompileError(f"{nm}: имя уже объявлено как переменная {ast.unparse(aliases[nm])}", st,
@@ -272,6 +275,18 @@ def _dsl_sig(name):
     return _SIGS[name]
 
 
+def _changes_fields(fn) -> bool:
+    """Метод присваивает полям self."""
+    me = fn.args.args[0].arg
+    for x in ast.walk(fn):
+        if isinstance(x, (ast.Attribute, ast.Subscript)) and isinstance(x.ctx, ast.Store):
+            while isinstance(x, (ast.Attribute, ast.Subscript)):
+                x = x.value
+            if isinstance(x, ast.Name) and x.id == me:
+                return True
+    return False
+
+
 def _returns_value(body) -> bool:
     """Есть `return значение` (обход только инструкций: выражения не нужны)."""
     for st in body:
@@ -303,6 +318,9 @@ class _Objectify(ast.NodeTransformer):
                 r = self.comp.find_method(cls, f.attr)
                 if r is None:
                     raise self.comp.err(f"у {cls} нет метода {f.attr}", n)
+                if self.comp.is_const_name(f.value) and self.comp.mutates(cls, f.attr):
+                    self.comp.warn(f"{ast.unparse(f)}(): метод меняет поля копии, постоянная останется прежней; "
+                                   f"нужен свой объект - x = {ast.unparse(f.value)}", n)
                 n.args = [self.visit(a) for a in n.args]
                 n.keywords = [self.visit(k) for k in n.keywords]
                 args = n.args if r[1] else [f.value] + n.args
@@ -314,7 +332,24 @@ class _Objectify(ast.NodeTransformer):
                 n.keywords = [self.visit(k) for k in n.keywords]
                 ins = [a for a in m.args if a.id not in m.returns]
                 rest = n.args
-                if len(ins) > 1 and ins[1].plural and rest and not any(
+                if ins[0].plural:  # s.set_item_lore(["a", "b"]): сам предмет - не первый вход
+                    if any(isinstance(a, ast.Starred) for a in rest):
+                        raise self.comp.err(f"{f.attr}(*...): не поддерживается", n)
+                    if rest and not (len(rest) == 1 and isinstance(rest[0], (ast.List, ast.Name))):
+                        rest = [ast.copy_location(ast.List(elts=rest, ctx=ast.Load()), n)]
+                    kws = [ast.keyword(arg=ins[0].id, value=x) for x in rest] + n.keywords
+                    call = ast.Call(func=ast.Attribute(value=ast.Name(id="variable", ctx=ast.Load()), attr=f.attr,
+                                                       ctx=ast.Load()), args=[],
+                                    keywords=[ast.keyword(arg="item", value=f.value)] + kws,
+                                    lineno=n.lineno, col_offset=n.col_offset)
+                    call._self = f.value
+                    return call
+                named = {k.arg for k in n.keywords}
+                if len(rest) > 1 and any(a.plural and a.id not in named for a in ins[2:]):
+                    # s.set_item_custom_tag("имя", "значение"): два списка - по одному значению в каждый
+                    rest = [ast.List(elts=[x], ctx=ast.Load()) if i < len(ins) - 1 and ins[i + 1].plural
+                            and not isinstance(x, (ast.List, ast.Starred)) else x for i, x in enumerate(rest)]
+                elif len(ins) > 1 and ins[1].plural and rest and not any(
                         isinstance(a, ast.Starred) for a in rest):
                     rest = [ast.List(elts=rest, ctx=ast.Load())]  # l.append_value(5, 6)
                 call = ast.Call(func=ast.Attribute(value=ast.Name(id="variable", ctx=ast.Load()), attr=f.attr,
@@ -336,9 +371,15 @@ class _Objectify(ast.NodeTransformer):
         cls = self.comp.type_of(n.value)
         if cls is not None:
             if n.attr not in self.comp.class_fields(cls):
+                if n.attr == "name" and self.comp.is_const_name(n.value) and "." in n.value.id:
+                    return ast.copy_location(ast.Constant(n.value.id.split(".")[1]), n)
+                if n.attr == "value" and self.comp.is_const_name(n.value):
+                    return n.value
                 raise self.comp.err(f"у {cls} нет поля {n.attr}", n)
             return ast.Subscript(value=n.value, slice=ast.Constant(n.attr), ctx=n.ctx,
                                  lineno=n.lineno, col_offset=n.col_offset)
+        if self.comp.is_const_name(n.value) and "." in n.value.id and n.attr in ("name", "value"):
+            return ast.copy_location(ast.Constant(n.value.id.split(".")[1]), n) if n.attr == "name" else n.value
         return self.generic_visit(n)
 
 
@@ -351,6 +392,8 @@ class ClassInfo:
         self.fields: dict[str, ast.AST | None] = {}
         self.methods: dict[str, str] = {}
         self.static: set[str] = set()
+        self.init = None                        # __init__ (InlineFn): поля, известные при сборке
+        self.mutating: set[str] = set()         # методы, которые меняют поля self
 
 
 def jdump(o) -> str:
@@ -361,14 +404,15 @@ def text(s, parsing):
     return {"type": "text", "text": s, "parsing": parsing}
 
 
-class Compiler:
+class Compiler(InlineMixin):
     def __init__(self, source: str, filename="<jmcpy>", compile_time=False):
         self.m = meta()
         self.compile_time = comptime.allowed(compile_time)  # выполнять ли Python при сборке
         self.src = source
         self.src_lines = source.splitlines(keepends=True)
         self.filename = filename
-        self.tree = _Aliases(filename).run(_scope_attrs(ast.parse(source, filename), source), source)
+        tree = constants(ast.parse(source, filename), self.err)
+        self.tree = _Aliases(filename).run(_scope_attrs(tree, source), source)
         self.file_aliases = self.tree.jmcpy_aliases
         self.parsing = "plain"
         self.decl: dict[str, str] = {}
@@ -397,6 +441,8 @@ class Compiler:
         self.local_types: dict[str, str] = {}  # x: number = 5 в обработчике
         self.cur_ret: str | None = None        # def f() -> number
         self.fn_ptypes: dict[str, list] = {}   # def -> типы параметров (None - любой)
+        self.used_names: set[str] = set()      # имена переменных обработчика
+        self.init_inline()
 
     def err(self, msg, node=None):
         return CompileError(msg, node, self.filename)
@@ -467,7 +513,7 @@ class Compiler:
             return {}
         if isinstance(node, ast.Name) and node.id in self.consts and node.id not in self.params \
                 and node.id not in self.local_decl:
-            raise self.err(f"{node.id} - постоянная (задана вверху файла), ей нельзя присваивать", node)
+            raise self.err(f"{node.id} - постоянная, ей нельзя присваивать", node)
         if top and isinstance(node, ast.List):
             return {"type": "array", "values": [self.target(x, False) for x in node.elts]}
         v = self.variable(node)
@@ -536,8 +582,17 @@ class Compiler:
             return "array"
         if isinstance(n, ast.Dict):
             return "map"
+        if self.is_const_name(n):
+            return self.expr_type(self.consts[n.id])
+        if isinstance(n, ast.Subscript) and self.const_root(n) is not None:
+            v = self.static(n)
+            return None if v is None else self.expr_type(v)
         if isinstance(n, (ast.Name, ast.Subscript)):
-            return self.var_type(self.key_name(n))
+            t = self.var_type(self.key_name(n))
+            if t is None and isinstance(n, ast.Subscript) and isinstance(n.slice, ast.Constant) \
+                    and isinstance(n.value, ast.Name):
+                t = self.scope_types.get((n.value.id, n.slice.value))
+            return t if t is None or t in VAR_TYPES else None
         if isinstance(n, ast.Call) and isinstance(n.func, ast.Name):
             f = n.func.id
             if f in CTOR_TYPES and f not in self.funcs:
@@ -682,6 +737,8 @@ class Compiler:
         if isinstance(node, ast.Name) and node.id in self.consts and node.id not in self.params \
                 and node.id not in self.local_decl:
             return self.value(self.consts[node.id], arg, elem)
+        if self.is_inline(node):
+            return self.inline_value(node)
         if self.is_fn_value(node):
             return self.call_value(node)
         if self.ctor_class(node) is not None:
@@ -728,7 +785,7 @@ class Compiler:
                 vals[jdump(self.value(k))] = self.value(x)
             return {"type": "map", "values": vals}
         if isinstance(node, ast.Call):
-            return self.ctor(node, arg)
+            return self.ctor(self.static_args(node), arg)
         e = self.enum_const(node)
         if e is not None:
             return {"type": "enum", "enum": e}
@@ -1046,7 +1103,7 @@ class Compiler:
     def ph_atom(self, e):
         """len(x), x[0], x["k"], value.x(), placeholder.random, f() -> плейсхолдер или None."""
         if self.is_fn_value(e):  # функция со значением: вызов до инструкции, здесь - её результат
-            v = self.call_value(e)
+            v = self.inline_value(e, True) if self.is_inline(e) else self.call_value(e)
             return P.Ph("var", v["scope"], [v["variable"]])
         if isinstance(e, ast.Call) and isinstance(e.func, ast.Name) and e.func.id == "len":
             if len(e.args) != 1 or e.keywords:
@@ -1565,6 +1622,10 @@ class Compiler:
             if c is not None:
                 return ast.copy_location(ast.Constant(not c), node)
             return node if x is node.operand else ast.copy_location(ast.UnaryOp(op=ast.Not(), operand=x), node)
+        if isinstance(node, ast.Compare) and any(self.is_const_name(x) or getattr(x, "_known", False)
+                                                     for x in ast.walk(node)):
+            c = self.known_compare(node)  # WAVES > 5; сравнение одних литералов остаётся как написано
+            return node if c is None else ast.copy_location(ast.Constant(c), node)
         if not isinstance(node, ast.BoolOp):
             return node
         is_and = isinstance(node.op, ast.And)
@@ -1675,13 +1736,23 @@ class Compiler:
             if isinstance(s.value, ast.Call):
                 if getattr(s.value, "_self", None) is not None:  # l.append_value(5): результат в саму l
                     return self.assign(s.value._self, s.value, s)
+                if self.is_inline(s.value):
+                    ops, v = self.inline_call(s.value)
+                    if v is not None and any(isinstance(x, ast.Call) and not self.pure(x) for x in ast.walk(v)):
+                        self.pre += ops  # результат не нужен, но вызовы в нём должны выполниться
+                        return self.assign(self.tmp(), v, s)
+                    return ops
                 return [self.call_stmt(s.value)]
+            if isinstance(s.value, ast.Constant) and s.value.value is Ellipsis:
+                return []
             raise self.err("выражение без действия", s)
         if isinstance(s, ast.Assign):
             if len(s.targets) != 1:
                 raise self.err("a = b = c не поддерживается", s)
             return self.assign(s.targets[0], s.value, s)
         if isinstance(s, ast.AnnAssign):
+            if is_const_ann(s.annotation):
+                raise self.err("постоянные объявляются вверху файла, не в функции", s)
             if isinstance(s.target, ast.Name) and isinstance(s.annotation, ast.Name) and s.annotation.id in SCOPES:
                 self.local_decl[s.target.id] = s.annotation.id
                 return self.assign(s.target, s.value, s) if s.value is not None else []
@@ -1803,6 +1874,8 @@ class Compiler:
             if len(it.args) != 1 or not (isinstance(tg, ast.Tuple) and len(tg.elts) == 2):
                 raise self.err("for i, v in enumerate(список)", s)
             act = self.m.actions["repeat_for_each_in_list"]
+            if isinstance(tg.elts[1], ast.Name) and self.items_class(it.args[0]) is not None:
+                self.obj_types[tg.elts[1].id] = self.items_class(it.args[0])
             return op(act.id, [{"name": "index_variable", "value": self.target(tg.elts[0])},
                                {"name": "value_variable", "value": self.target(tg.elts[1])},
                                {"name": "list", "value": self.value(it.args[0], act.arg("list"))}])
@@ -1828,6 +1901,8 @@ class Compiler:
             vals = self.returns_into(act, tg, vals, s)
             return [self.make_op(act.id, vals, sel, operations=self.body(s.body))]
         # for v in список
+        if isinstance(tg, ast.Name) and self.items_class(it) is not None:
+            self.obj_types[tg.id] = self.items_class(it)
         act = self.m.actions["repeat_for_each_in_list"]
         return op(act.id, [{"name": "value_variable", "value": self.target(tg)},
                            {"name": "list", "value": self.value(it, act.arg("list"))}])
@@ -1877,6 +1952,8 @@ class Compiler:
             return True
         if self.expr_type(node) == "text":
             return True
+        if isinstance(base, ast.Name) and base.id in self.soft_maps and self.global_ref(base.id):
+            return True
         return base is not None and self.expr_type(base) == "map"
 
     def get_item(self, node, target):
@@ -1896,6 +1973,9 @@ class Compiler:
                                      {"name": "number", "value": self.value(k, act.arg("number"))}], None)
 
     def set_item(self, node, value):
+        if self.const_root(node.value) is not None:
+            raise self.err(f"{ast.unparse(node.value)} - постоянная, изменить её нельзя; "
+                           f"скопируйте в переменную: x = {ast.unparse(node.value)}", node)
         base = self.variable(node.value)
         if base is None:
             raise self.err("x[i] = ...: слева нужна переменная", node)
@@ -1993,6 +2073,12 @@ class Compiler:
             self.obj_types[tnode.id] = self.fn_returns[vnode.func.id]
         if isinstance(tnode, ast.Name) and self.type_of(vnode) is not None:
             self.obj_types[tnode.id] = self.type_of(vnode)
+        if self.is_inline(vnode):
+            ops, v = self.inline_call(vnode)
+            if v is None:
+                raise self.err(f"{vnode.func.id}(...) ничего не возвращает", vnode)
+            self.pre += ops
+            return self.assign(tnode, v, s)
         if self.is_fn_value(vnode):
             call = self.call_stmt(vnode)
             res = self.result_var(self.funcs.get(vnode.func.id, vnode.func.id))
@@ -2101,7 +2187,7 @@ class Compiler:
                     vals[jdump(text(p, "plain"))] = obj
                 else:
                     self.check_var(pt[i] if i < len(pt) else None, x, f"{node.func.id}({p})")
-                    vals[jdump(text(p, "plain"))] = self.value(x)
+                    vals[jdump(text(p, "plain"))] = self.ref_value(node.func.id, i, x)
         for k in node.keywords:
             if k.arg in skip:
                 continue
@@ -2122,7 +2208,8 @@ class Compiler:
                     pt = self.fn_ptypes.get(fid0) or []
                     i = self.fn_params[fid0].index(name)
                     self.check_var(pt[i] if i < len(pt) else None, k.value, f"{fid0}({name})")
-                vals[jdump(text(name, "plain"))] = self.value(k.value)
+                vals[jdump(text(name, "plain"))] = self.value(k.value) if py is None else \
+                    self.ref_value(fid0, i, k.value)
         fid = node.func.id if isinstance(node.func, ast.Name) else None
         if fid in self.fn_required and fid != "call":
             # сервер ищет функцию по полному набору имён: пропущенные необязательные передаются пустыми
@@ -2138,6 +2225,18 @@ class Compiler:
                 if p not in passed:
                     vals[jdump(text(p, "plain"))] = {}
         return {"type": "map", "values": vals}
+
+    def ref_value(self, fid, i, x):
+        """Аргумент функции; объект-постоянная для параметра-ссылки - через временную переменную."""
+        v = self.value(x)
+        if v.get("type") == "variable" or i not in self.fn_refs.get(fid, ()):
+            return v
+        if self.const_root(x) is None or self.type_of(x) is None:
+            return v
+        t = self.tmp()
+        self.pre.append(self.make_op("set_variable_value", [{"name": "variable", "value": t},
+                                                            {"name": "value", "value": v}], None))
+        return t
 
     def fn_name(self, node: ast.Call, table: dict, what: str):
         """(значение-имя, вызов с аргументами) для f(...) или call(имя, ...)."""
@@ -2232,9 +2331,9 @@ class Compiler:
         if not fn.decorator_list:
             return "function", fn.name, {}
         if len(fn.decorator_list) != 1:
-            raise self.err("один декоратор: @event.<событие> / @function / @process", fn)
+            raise self.err("один декоратор: @event.<событие> / @function / @process / @inline", fn)
         d = fn.decorator_list[0]
-        if isinstance(d, ast.Name) and d.id in ("function", "process"):
+        if isinstance(d, ast.Name) and d.id in ("function", "process", "inline"):
             return d.id, fn.name, {}
         # @event.player_join  /  @event.player_join(position=3)
         target, kw = (d.func, self.call_kwargs(d)) if isinstance(d, ast.Call) else (d, {})
@@ -2264,7 +2363,7 @@ class Compiler:
             if d.args:
                 name = self.literal(d.args[0])
             return d.func.id, name, kw
-        raise self.err("ожидался @event.<событие>, @function или @process", d)
+        raise self.err("ожидался @event.<событие>, @function, @process или @inline", d)
 
     def parameters(self, fn: ast.FunctionDef):
         a = fn.args
@@ -2374,9 +2473,16 @@ class Compiler:
         # тип параметра проверяется при вызове; в теле переменная может получить другое значение
         # (так бывает в рабочих мирах), поэтому строгий тип в теле - только через `x: number`
         self.local_types = {}
+        if self.py_globals:
+            self.local_decl = dict.fromkeys(python_locals(fn, self.py_globals, self.err, self.warn), "line")
         self.cur_ret = self.type_name(fn.returns) if kind == "function" else None
         self.params = set()
         self.ntmp = 0
+        if self.inlines:  # имена локальных переменных прошлых @inline в новой строке свободны
+            for nm in self.taken:
+                self.consts.pop(nm, None)
+            self.taken = set()
+            self.used_names = {x.id for x in ast.walk(fn) if isinstance(x, ast.Name)}
         self.cur_kind, self.cur_name = kind, name
         self.obj_types = {a.arg: a.annotation.id for a in fn.args.args
                           if isinstance(a.annotation, ast.Name) and a.annotation.id in self.classes}
@@ -2419,26 +2525,42 @@ class Compiler:
         h["operations"] = self.body(fn.body)
         return h
 
+    def with_consts(self, v):
+        """Подставить постоянные файла в выражение."""
+        c = self
+
+        class Sub(ast.NodeTransformer):
+            def visit_Name(self, n):
+                if n.id in c.imported:
+                    return name_node(c.imported[n.id], n)
+                return ast.copy_location(copy.deepcopy(c.consts[n.id]), n) if n.id in c.own_consts else n
+        return Sub().visit(copy.deepcopy(v))
+
     def add_const(self, name, v, s):
         """Постоянная: уже заданные постоянные подставляются сразу (как выполнил бы Python сверху вниз)."""
-        consts = self.consts
+        consts, imported = self.consts, self.imported
+
+        if name in consts:
+            raise self.err(f"постоянная {name} задана дважды", s)
 
         class Sub(ast.NodeTransformer):
             def visit_Name(self, n):
                 if isinstance(n.ctx, ast.Load) and n.id in consts:
                     return ast.copy_location(copy.deepcopy(consts[n.id]), n)
+                if n.id in imported:
+                    return name_node(imported[n.id], n)
                 return n
 
         v = Sub().visit(copy.deepcopy(v))
         if any(isinstance(x, ast.Name) and x.id == name for x in ast.walk(v)):
             raise self.err(f"постоянная {name} ссылается на себя", s)
         self.consts[name] = v
+        self.own_consts.add(name)
+        if getattr(s, "_const", None) is not None:
+            self.const_types[name] = s._const
 
-    def collect(self):
-        """Верхний уровень файла: настройки, объявления, обработчики."""
-        self.defs = []
-        self.file_cd = None
-        self.has_file_cd = False
+    def run_comptime(self):
+        """Выполнить @compile_time (если разрешено) - до разбора файла."""
         ct = [s for s in self.tree.body if comptime.is_ct_def(s)]
         if ct and not self.compile_time:
             if comptime.forbidden_by_env():
@@ -2450,6 +2572,12 @@ class Compiler:
         if self.compile_time and comptime.uses(self.tree, comptime.jmcpy_names()):
             self.used_ct = True
             self.tree = comptime.run(self.tree, self.filename, self.err)
+
+    def collect(self):
+        """Верхний уровень файла: настройки, объявления, обработчики."""
+        self.defs = []
+        self.file_cd = None
+        self.has_file_cd = False
         for s in self.tree.body:
             if isinstance(s, (ast.Import, ast.ImportFrom, ast.Pass)):
                 continue
@@ -2467,6 +2595,9 @@ class Compiler:
                         self.has_file_cd = True
                     else:
                         raise self.err(f"config: неизвестная настройка {k}", v)
+                continue
+            s = self.take_init(s)
+            if s is None:
                 continue
             if isinstance(s, ast.AnnAssign) and s.value is None and isinstance(s.target, ast.Name) \
                     and isinstance(s.annotation, ast.Name) and s.annotation.id in SCOPES:
@@ -2499,21 +2630,59 @@ class Compiler:
 
     def add_def(self, s, kind, name, kw, key=None):
         key = key or s.name
-        self.defs.append((s, kind, name, kw))
+        if key in self.inlines or kind == "inline" and (key in self.funcs or key in self.procs):
+            raise self.err(f"{key} определена дважды", s)
+        if kind != "inline":
+            self.defs.append((s, kind, name, kw))
         dflts = [None] * (len(s.args.args) - len(s.args.defaults)) + list(s.args.defaults)
         self.fn_params[key] = [self.param_real_name(p, d) for p, d in zip(s.args.args, dflts)]
         self.fn_pynames[key] = [p.arg for p in s.args.args]
         self.fn_ptypes[key] = [self.param_type(p.annotation) for p in s.args.args]
         self.fn_required[key] = [self.param_real_name(p, d) for p, d in zip(s.args.args, dflts)
                                  if self.param_required(d)]
-        if kind == "function" and _returns_value(s.body):
+        # ссылки: `var` и объекты; класс может быть из другого файла - лишнее уберёт link()
+        self.fn_refs[key] = {k for i, p in enumerate(s.args.args) for k in (i, p.arg)
+                             if isinstance(p.annotation, ast.Name) and p.annotation.id not in VAR_TYPES
+                             and p.annotation.id not in TYPE_ALIASES and p.annotation.id != "enum"}
+        if kind in ("function", "inline") and _returns_value(s.body):
             self.returning.add(key)
-        if kind == "function" and isinstance(s.returns, ast.Name):
+        if kind in ("function", "inline") and isinstance(s.returns, ast.Name):
             self.fn_returns[key] = s.returns.id
+        if kind == "inline":
+            self.inlines[key] = InlineFn(key, s, self)
         if kind == "function":
             self.funcs[key] = name
         elif kind == "process":
             self.procs[key] = name
+
+    def take_init(self, s):
+        """`kills = 0`, `kills: game = 0`, `kills: game["имя"] = 0`: начальное значение - отдельно.
+        -> объявление без значения или None, если объявлять нечего."""
+        if isinstance(s, ast.Assign) and len(s.targets) == 1 and isinstance(s.targets[0], ast.Subscript):
+            t = s.targets[0]  # псевдоним уже раскрыт: game["имя"] = 0
+            scope = t.value.id if isinstance(t.value, ast.Name) else None
+            if isinstance(t.slice, ast.JoinedStr) or isinstance(t.slice, ast.Constant) and "%" in str(t.slice.value):
+                raise self.err("начальное значение задаётся при запуске мира, когда игрока ещё нет: "
+                               "имя с плейсхолдером здесь не подходит", s)
+        elif isinstance(s, ast.AnnAssign) and s.value is not None and isinstance(s.target, ast.Name):
+            t, a = s.target, s.annotation
+            a = a.value if isinstance(a, ast.Subscript) else a
+            scope = a.id if isinstance(a, ast.Name) else None
+        else:
+            return s
+        if scope not in SCOPES:
+            return s
+        if scope != "game":
+            raise self.err(f"начальное значение вверху файла бывает только у game, а не у {scope}: "
+                           "присвойте его в обработчике", s)
+        self.inits.append((t, s.value, s))
+        if isinstance(s, ast.Assign):
+            return None
+        if t.id in self.decl:
+            raise self.err(f"{t.id} объявлена дважды", s)
+        if getattr(s, "_py", False):
+            self.py_globals.add(t.id)
+        return ast.copy_location(ast.AnnAssign(target=t, annotation=s.annotation, value=None, simple=1), s)
 
     def collect_class(self, c: ast.ClassDef):
         """class Точка: поля и методы. Объект - словарь, метод - функция "Точка.метод" с self по ссылке."""
@@ -2528,6 +2697,7 @@ class Compiler:
         if c.name in self.classes or c.name in CLASSES or c.name in RESERVED_GLOBAL:
             raise self.err(f"имя класса {c.name} занято", c)
         self.classes[c.name] = info
+        own_fields: dict = {}
         for s in c.body:
             if isinstance(s, ast.Pass) or (isinstance(s, ast.Expr) and isinstance(s.value, ast.Constant)
                                            and isinstance(s.value.value, str)):
@@ -2539,16 +2709,18 @@ class Compiler:
                 info.fields[s.target.id] = s.value
                 continue
             if isinstance(s, ast.FunctionDef):
-                static = False
+                static, kind = False, "function"
                 kw = {}
                 for d in s.decorator_list:
                     if isinstance(d, ast.Name) and d.id == "staticmethod":
                         static = True
+                    elif isinstance(d, ast.Name) and d.id == "inline" and s.name != "__init__":
+                        kind = "inline"
                     elif isinstance(d, ast.Call) and isinstance(d.func, ast.Name) and d.func.id == "function" \
                             and not d.args:
                         kw = self.call_kwargs(d)
                     else:
-                        raise self.err("у метода: @staticmethod или @function(настройки)", d)
+                        raise self.err("у метода: @staticmethod, @inline или @function(настройки)", d)
                 name = f"{c.name}.{s.name}"
                 fn = ast.FunctionDef(name=name, args=s.args, body=s.body, decorator_list=[], returns=s.returns,
                                      type_params=[], lineno=s.lineno, col_offset=s.col_offset)
@@ -2561,9 +2733,20 @@ class Compiler:
                 else:
                     info.static.add(s.name)
                 info.methods[s.name] = name
-                self.add_def(fn, "function", name, kw, key=name)
+                if s.name == "__init__" and not static:
+                    info.init = InlineFn(name, fn, self)
+                    me = s.args.args[0].arg
+                    for x in ast.walk(s):  # self.title = ... в __init__ - тоже поле
+                        if isinstance(x, ast.Attribute) and isinstance(x.ctx, ast.Store) \
+                                and isinstance(x.value, ast.Name) and x.value.id == me:
+                            own_fields.setdefault(x.attr, None)
+                if not static and _changes_fields(s):
+                    info.mutating.add(s.name)
+                self.add_def(fn, kind, name, kw, key=name)
                 continue
             raise self.err("в классе: поля `x = 0` / `x: number = 0` и методы", s)
+        for k in own_fields:
+            info.fields.setdefault(k, None)
 
     def var_method(self, f):
         """x.действие(...) у переменной: действие variable с результатом и первым входом не списком."""
@@ -2583,7 +2766,7 @@ class Compiler:
         if act is None or act.is_condition or act.is_container:
             return None
         ins = [a for a in act.args if a.id not in act.returns]
-        if not ins or ins[0].plural:
+        if not ins or ins[0].plural and not (act.returns and any(a.id == "item" for a in ins[1:])):
             return None
         if not act.returns and ins[0].type != "variable":
             return None
@@ -2596,7 +2779,7 @@ class Compiler:
             if b not in self.classes:
                 raise CompileError(f"нет класса {b}", None, self.filename)
             out.update(self.class_fields(b))
-        out.update(info.fields)
+        out.update({k: v for k, v in info.fields.items() if v is not None or k not in out})
         return out
 
     def find_method(self, cls, m):
@@ -2609,6 +2792,12 @@ class Compiler:
                 if r:
                     return r
         return None
+
+    def mutates(self, cls, m) -> bool:
+        info = self.classes[cls]
+        if m in info.methods:
+            return m in info.mutating
+        return any(self.mutates(b, m) for b in info.bases if b in self.classes)
 
     def ctor_class(self, node):
         if isinstance(node, ast.Call) and isinstance(node.func, ast.Name) and node.func.id in self.classes:
@@ -2646,15 +2835,33 @@ class Compiler:
         return ops
 
     def type_of(self, node):
+        if self.is_const_name(node):
+            return self.object_class(self.consts[node.id])
         if isinstance(node, ast.Name):
             cls = self.obj_types.get(node.id) or (self.global_obj.get(node.id) if node.id not in self.params
                                                   and node.id not in self.local_decl else None)
             if cls is not None and cls not in self.classes:  # x: game[Foo] без class Foo (в любом файле)
                 raise self.err(f"{node.id}: нет типа или класса {cls}", node)
             return cls
+        if isinstance(node, ast.Subscript) and isinstance(node.value, ast.Name) and isinstance(node.slice, ast.Constant):
+            cls = self.scope_types.get((node.value.id, node.slice.value))
+            if cls in self.classes:
+                return cls
+        if isinstance(node, ast.Subscript) and self.const_root(node) is not None:
+            v = self.static(node)
+            return self.items_class(node.value) if v is None else self.object_class(v)
         return None
 
     def objectify(self, s):
+        """Методы и поля объектов, @inline-вызовы; пока что-то раскрывается - ещё раз."""
+        s = self._objectify(s)
+        for _ in range(50):
+            if not self.inlines or not self.expand_inlines(s):
+                break
+            s = self._objectify(s)
+        return s
+
+    def _objectify(self, s):
         """p.x -> p["x"], p.m(a) -> "Класс.m"(p, a), Класс.m(...) -> "Класс.m"(...) - в выражениях инструкции."""
         lo, hi = getattr(s, "lineno", None), getattr(s, "end_lineno", None)
         if lo is not None and hi is not None and hi - lo < 50 and self.src_lines \
@@ -2681,7 +2888,8 @@ class Compiler:
         base = a.value
         if isinstance(base, ast.Name):
             return base.id not in NOT_VALUES and base.id not in SCOPES
-        return isinstance(base, ast.Subscript) and isinstance(base.value, ast.Name) and base.value.id in SCOPES
+        return isinstance(base, ast.Subscript) and (isinstance(base.value, ast.Name) and base.value.id in SCOPES
+                                                    or self.const_root(base) is not None)
 
     def param_required(self, d):
         if d is None:
@@ -2724,11 +2932,53 @@ class Compiler:
         return handlers, pos
 
     def run(self) -> dict:
-        self.collect()
-        data, failed = fit_lines({"handlers": self.emit()[0]})
+        link([self])
+        handlers, pos = self.emit()
+        add_inits([self], handlers, pos)
+        data, failed = fit_lines({"handlers": handlers})
         for name in failed:
             self.warn(f"строка {name} шире {WIDEST} блоков и не делится: сервер её не примет")
         return data
+
+
+_SHARED = ("funcs", "procs", "inlines", "returning", "fn_params", "fn_required", "fn_pynames", "fn_ptypes",
+           "fn_refs", "classes", "fn_returns", "scope_types")
+
+
+def link(comps: list):
+    """Собрать объявления всех файлов вместе: функции, классы, перечисления, @inline; вычислить постоянные."""
+    for c in comps:
+        c.run_comptime()
+    enums = link_enums(comps)
+    link_imports(comps)
+    where: dict[str, str] = {}
+    for c in comps:
+        c.collect()
+        for d in [*c.funcs, *c.procs, *c.inlines]:
+            if d in where:
+                raise CompileError(f"{d} определена и в {where[d]}", None, c.filename)
+            where[d] = c.filename
+    for attr in _SHARED:
+        whole = type(getattr(comps[0], attr))() if comps else {}
+        for c in comps:
+            part = getattr(c, attr)
+            if attr == "classes":
+                for k in part:
+                    if k in whole:
+                        raise CompileError(f"класс {k} определён дважды", None, c.filename)
+            whole.update(part)
+        for c in comps:
+            setattr(c, attr, whole)
+    if any(c.own_consts for c in comps):
+        for c in comps:  # значения полей - в постоянных своего файла, а объект создают из любого
+            for s in c.tree.body:
+                if isinstance(s, ast.ClassDef):
+                    fields = c.classes[s.name].fields
+                    for k, v in fields.items():
+                        fields[k] = None if v is None else c.with_consts(v)
+    if enums or any(c.own_consts for c in comps):
+        resolve_all(comps, enums)
+    init_types(comps)
 
 
 def compile_project(files: list[tuple[str, str]], embed_source=False, optimize=False,
@@ -2741,34 +2991,13 @@ def compile_project(files: list[tuple[str, str]], embed_source=False, optimize=F
     compile_time: выполнять Python при сборке (@compile_time) - см. comptime.py; по умолчанию выключено.
     """
     comps = [Compiler(src, name, compile_time) for name, src in sorted(files, key=lambda x: x[0].replace("\\", "/"))]
-    funcs, procs, where, returning, fn_params, classes, fn_returns = {}, {}, {}, set(), {}, {}, {}
-    fn_required, fn_pynames, fn_ptypes = {}, {}, {}
-    for c in comps:
-        c.collect()
-        for d in list(c.funcs) + list(c.procs):
-            if d in where:
-                raise CompileError(f"{d} определена и в {where[d]}", None, c.filename)
-            where[d] = c.filename
-        funcs.update(c.funcs)
-        procs.update(c.procs)
-        returning |= c.returning
-        fn_params.update(c.fn_params)
-        fn_required.update(c.fn_required)
-        fn_pynames.update(c.fn_pynames)
-        fn_ptypes.update(c.fn_ptypes)
-        for k in c.classes:
-            if k in classes:
-                raise CompileError(f"класс {k} определён дважды", None, c.filename)
-        classes.update(c.classes)
-        fn_returns.update(c.fn_returns)
+    link(comps)
     handlers, pos, warnings = [], 0, []
     for c in comps:
-        c.funcs, c.procs, c.returning, c.fn_params = funcs, procs, returning, fn_params
-        c.classes, c.fn_returns, c.fn_required, c.fn_pynames = classes, fn_returns, fn_required, fn_pynames
-        c.fn_ptypes = fn_ptypes
         hs, pos = c.emit(pos)
         handlers.extend(hs)
         warnings.extend(c.warnings)
+    add_inits(comps, handlers, pos)
     if optimize:
         from .optimize import optimize as opt
         handlers = opt({"handlers": handlers})[0]["handlers"]

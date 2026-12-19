@@ -1,8 +1,8 @@
 """Магазин: списки и словари, циклы, функции со значением, цели, тернарный оператор и типы переменных."""
 from jmcpy import *
 
-PRICE_SWORD = 50
-PRICE_BOW = 35
+PRICE_SWORD: const = 50
+PRICE_BOW: const = 35
 
 prices: game[map]     # словарь "товар -> цена" (тип проверяется при сборке)
 stock: game[list]     # список товаров
