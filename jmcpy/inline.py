@@ -105,11 +105,11 @@ def constants(tree, err):
 
 def python_locals(fn, names, err, warn) -> set:
     """Имена из names (`kills = 0` вверху файла), которые функция присваивает без global: как в Python,
-    это другая, строчная переменная."""
+    это другая, строчная переменная. Одно только `kills += 1` меняет переменную файла: другого смысла у него нет."""
     names = names - {a.arg for a in fn.args.args}
     if not names:
         return set()
-    plain, aug, skip = {}, {}, set()
+    plain, skip = {}, set()
     for x in walk(fn):
         if isinstance(x, ast.Global):
             skip |= set(x.names)
@@ -117,14 +117,10 @@ def python_locals(fn, names, err, warn) -> set:
             a = x.annotation.value if isinstance(x.annotation, ast.Subscript) else x.annotation
             if isinstance(a, ast.Name) and a.id in SCOPES:  # x: line - область указана явно
                 skip.add(x.target.id)
-        elif isinstance(x, ast.AugAssign) and isinstance(x.target, ast.Name):
-            aug.setdefault(x.target.id, x)
     targets = {id(x.target) for x in walk(fn) if isinstance(x, ast.AugAssign)}
     for x in walk(fn):
         if isinstance(x, ast.Name) and isinstance(x.ctx, ast.Store) and id(x) not in targets:
             plain.setdefault(x.id, x)
-    for nm in sorted((set(aug) - set(plain)) & names - skip):
-        raise err(f"{nm} объявлена вверху файла: чтобы изменить её здесь, нужна строка `global {nm}`", aug[nm])
     out = set(plain) & names - skip
     for nm in sorted(out):
         warn(f"{nm}: без `global {nm}` это новая строчная переменная, игровая останется прежней", plain[nm])
@@ -299,8 +295,30 @@ def link_enums(comps) -> dict:
     return enums
 
 
+def _declares(s) -> bool:
+    """x: game, x: save[number], x = 0 - объявление переменной вверху файла."""
+    if not isinstance(s, ast.AnnAssign) or not isinstance(s.target, ast.Name):
+        return False
+    a = s.annotation.value if isinstance(s.annotation, ast.Subscript) else s.annotation
+    return isinstance(a, ast.Name) and a.id in SCOPES
+
+
+def import_vars(c):
+    """Объявления, полученные импортом: область, тип и класс - как в файле, где переменная объявлена. После collect()."""
+    for to, (d, nm) in c.imported_vars.items():
+        if nm in d.decl:
+            if to != nm:
+                raise c.err(f"{nm} as {to}: переменную можно импортировать только под её именем")
+            c.decl.setdefault(to, d.decl[nm])
+            for table in ("var_types", "global_obj"):
+                if nm in getattr(d, table):
+                    getattr(c, table).setdefault(to, getattr(d, table)[nm])
+            if nm in d.py_globals:
+                c.py_globals.add(to)
+
+
 def link_imports(comps):
-    """from .shop import MAX / *: постоянные другого файла проекта. До collect()."""
+    """from .shop import MAX / *: постоянные и переменные другого файла проекта. До collect()."""
     consts = {c: {s.targets[0].id for s in c.tree.body if hasattr(s, "_const")} for c in comps}
     paths = {c: tuple(re.sub(r"\.py$", "", c.filename.replace("\\", "/")).split("/")) for c in comps}
     exact = {p: c for c, p in paths.items()}
@@ -344,6 +362,20 @@ def link_imports(comps):
     links = {c: list(imports(c)) for c in comps}
     if not any(links.values()):
         return
+    variables = {c: {nm: (c, nm) for nm in [*c.file_aliases, *(s.target.id for s in c.tree.body if _declares(s))]}
+                 for c in comps}
+    var_exports: dict = {}
+
+    def exported_vars(c) -> dict:
+        """Объявления переменных, которые можно взять из файла: имя -> (файл, имя в нём)."""
+        if c not in var_exports:
+            out = var_exports[c] = dict(variables[c])
+            for s, d in links[c]:
+                theirs = exported_vars(d)
+                for a in s.names:
+                    for nm in theirs if a.name == "*" else [a.name] if a.name in theirs else []:
+                        out.setdefault(a.asname or nm, theirs[nm])
+        return var_exports[c]
     names = {c: defined(c) for c in comps}
     exports: dict = {}
 
@@ -374,6 +406,13 @@ def link_imports(comps):
                     if to not in own:
                         c.imported[to] = theirs[nm]
                     elif a.name != "*":
+                        raise c.err(f"{to}: имя уже занято в этом файле", s)
+                theirs_vars = exported_vars(d)
+                for nm in theirs_vars if a.name == "*" else [a.name] if a.name in theirs_vars else []:
+                    to = a.asname or nm
+                    if to not in own and to not in c.imported:
+                        c.imported_vars.setdefault(to, theirs_vars[nm])
+                    elif a.name != "*" and theirs_vars[nm][0] is not c:
                         raise c.err(f"{to}: имя уже занято в этом файле", s)
 
 
@@ -602,6 +641,7 @@ class InlineMixin:
         self.inits: list[tuple] = []             # (переменная, начальное значение, инструкция)
         self.soft_maps: set[str] = set()         # stats = {}: stats[k] - ключ словаря
         self.py_enums: set[str] = set()          # перечисления этого файла
+        self.imported_vars: dict[str, tuple] = {}  # переменные из импорта: имя -> (файл, имя в нём)
         self.imported: dict[str, str] = {}       # from .shop import MAX: MAX -> "MAX@shop.py"
         self.const_types: dict[str, ast.AST] = {}  # MAX: const[number]
         self.scope_types: dict[tuple, str] = {}  # ("game", "x") -> тип или класс, объявленный в файле функции

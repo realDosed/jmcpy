@@ -41,6 +41,8 @@ def _num(v):
 
 def _fold(tree):
     """Значение формулы из целых чисел и + - * или None."""
+    if not tree:  # формула, которую не удалось разобрать: остаётся как есть
+        return None
     k = tree[0]
     if k == "num":
         s = tree[1]

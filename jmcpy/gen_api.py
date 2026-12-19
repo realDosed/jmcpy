@@ -85,7 +85,8 @@ def docstring(lines, indent):
 
 def arg_type(g):
     if g.type == "enum" and g.enum:
-        t = "Literal[" + ", ".join(repr(e) for e in g.enum) + "]"
+        t = "Literal[" + ", ".join([repr(e) for e in g.enum]
+                                   + ["True, False"] * ({"TRUE", "FALSE"} <= set(g.enum))) + "]"
     else:
         t = TYPES.get(g.type, "Any")
     if g.plural:

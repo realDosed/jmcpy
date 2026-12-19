@@ -84,13 +84,13 @@ class enum(_Value, str):
 
 
 class location(_Value):
-    """Местоположение: location(x, y, z, yaw, pitch)."""
-    def __init__(self, x: float, y: float, z: float, yaw: float = 0, pitch: float = 0): ...
+    """Местоположение: location(x, y, z, yaw, pitch). Координаты - числа, переменные или формулы."""
+    def __init__(self, x: number, y: number, z: number, yaw: number = 0, pitch: number = 0): ...
 
 
 class vector(_Value):
-    """Вектор: vector(x, y, z)."""
-    def __init__(self, x: float, y: float, z: float): ...
+    """Вектор: vector(x, y, z). Координаты - числа, переменные или формулы."""
+    def __init__(self, x: number, y: number, z: number): ...
 
 
 class item(_Value):
@@ -177,8 +177,8 @@ class sound(_Value):
 
 
 class potion(_Value):
-    """Эффект зелья: potion("minecraft:speed", amplifier=0, duration=200)."""
-    def __init__(self, potion: str, amplifier: int = 0, duration: int = 0): ...
+    """Эффект зелья: potion("minecraft:speed", amplifier=0, duration=200). Без duration эффект бесконечный."""
+    def __init__(self, potion: str, amplifier: int = 0, duration: int = -1): ...
 
 
 class particle(_Value):

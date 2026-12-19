@@ -6,12 +6,14 @@
     python -m jmcpy optimize world.json [-o out.json]       # оптимизировать готовый JSON
     python -m jmcpy roundtrip world.json [--split]           # JSON -> py -> JSON, сравнение по смыслу
     python -m jmcpy update [--check]                         # свежие данные действий/событий
+    python -m jmcpy find сообщение чат                      # поиск действий, событий и значений
     python -m jmcpy init [папка]                             # настройки редактора для папки с кодом
 
 Коды выхода: 0 - успех, 1 - ошибка или расхождение (update --check: есть обновление),
 2 - неверные аргументы или ошибка update.
 """
 import argparse
+import gc
 import json
 import os
 import sys
@@ -23,7 +25,13 @@ from .decompiler import SPLIT_LEVELS, decompile, decompile_split
 from .normalize import diff, normalize
 
 
+MAX_ERRORS = 15  # сколько ошибок сборки показать за раз
+
+
 def main(argv=None):
+    # разбор создаёт миллионы мелких объектов без циклов: обход их сборщиком мусора - до четверти времени
+    gc_was = gc.isenabled()
+    gc.disable()
     try:
         return _main(argv)
     except (ValueError, OSError, RecursionError) as e:  # плохой JSON, нет файла и т.п.
@@ -32,6 +40,9 @@ def main(argv=None):
     except (AttributeError, TypeError, KeyError) as e:  # JSON читается, но это не мир
         print(f"ошибка: некорректный JSON мира ({type(e).__name__}: {e})", file=sys.stderr)
         return 1
+    finally:
+        if gc_was:
+            gc.enable()
 
 
 def load_world(path) -> dict:
@@ -96,6 +107,8 @@ def _main(argv=None):
                    help="разложить по файлам (папка): handler - каждая строка кода в своём файле (по умолчанию), "
                         "group - файл на префикс имени функции")
     d.add_argument("-f", "--force", action="store_true", help="перезаписывать изменённые .py")
+    d.add_argument("--flat", action="store_true",
+                   help="без категорий: player.send_message вместо player.communication.send_message")
     d.add_argument("--trust-source", action="store_true",
                    help="проверить и исходник с @compile_time из мира (выполнит Python из мира)")
     c = sub.add_parser("compile", help=".py -> JSON")
@@ -120,10 +133,17 @@ def _main(argv=None):
     u.add_argument("--loc", help="локальная копия justmc-localization вместо скачивания")
     i = sub.add_parser("init", help="настройки редактора (Pylance, Ruff) для кода jmcpy")
     i.add_argument("folder", nargs="?", default=".")
+    q = sub.add_parser("find", help="найти действие, событие, игровое значение или цель по словам")
+    q.add_argument("words", nargs="+")
     a = ap.parse_args(argv)
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")
 
+    if a.cmd == "find":
+        from .find import find
+        rows = find(a.words)
+        print("\n".join(rows) or "ничего не найдено: попробуйте одно слово или id")
+        return 0 if rows else 1
     if a.cmd == "update":
         from .update import UpdateError, run
         try:
@@ -145,7 +165,7 @@ def _main(argv=None):
             print(f"{root}: всё уже есть")
         return 0
     if a.cmd == "decompile" and a.split:
-        files = decompile_split(load_world(a.input), a.trust_source, a.split)
+        files = decompile_split(load_world(a.input), a.trust_source, a.split, a.flat)
         inp = Path(a.input)
         root = Path(a.output) if a.output else (inp.with_suffix("") if inp.suffix else inp.with_name(inp.name + "_py"))
         base = root.resolve()
@@ -170,7 +190,7 @@ def _main(argv=None):
                                                  if made else ""))
         return 0
     if a.cmd == "decompile":
-        src = decompile(load_world(a.input), a.trust_source)
+        src = decompile(load_world(a.input), a.trust_source, a.flat)
         out = Path(a.output) if a.output else Path(a.input).with_suffix(".py")
         check_free(out, src, a.force)
         write(out, src)
@@ -187,7 +207,10 @@ def _main(argv=None):
                                                  embed_source=not a.no_source, optimize=a.optimize,
                                                  compile_time=a.compile_time)
         except CompileError as e:
-            print(f"ошибка: {e}", file=sys.stderr)
+            for x in e.errors[:MAX_ERRORS]:
+                print(f"ошибка: {x}", file=sys.stderr)
+            if len(e.errors) > MAX_ERRORS:
+                print(f"и ещё ошибок: {len(e.errors) - MAX_ERRORS}", file=sys.stderr)
             return 1
         except SyntaxError as e:
             print(f"ошибка: {e.filename}:{e.lineno}: {e.msg}", file=sys.stderr)

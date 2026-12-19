@@ -6,6 +6,7 @@
 """
 from __future__ import annotations
 
+import functools
 import json
 
 from . import nbt
@@ -49,6 +50,12 @@ def _json(s):
     return s
 
 
+@functools.lru_cache(4096)
+def _item(b64: str):
+    """Предмет в виде для сравнения; одинаковые предметы (и обе стороны сравнения) разбираются один раз."""
+    return nbt.comparable(nbt.decode_item(b64))
+
+
 def value(v):
     if not isinstance(v, dict) or not v:
         return None if v in ({}, None) else v
@@ -81,8 +88,7 @@ def value(v):
         o = {k: (x if k in ("type", "particle_type", "material") else _num(x)) for k, x in v.items()}
     elif t == "item" and isinstance(v.get("item"), str):
         try:
-            tag = nbt.decode_item(v["item"])
-            o = {"type": "item", "nbt": nbt.comparable(tag)}
+            o = {"type": "item", "nbt": _item(v["item"])}
         except Exception:
             pass
     elif t == "game_value":

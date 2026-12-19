@@ -21,7 +21,7 @@ class _player_appearance:
     """
 
     @staticmethod
-    def disguise_as_block(block: _d.block = None, visible_to_self: Literal['TRUE', 'FALSE'] = None, *, select: _d._Selection | None = None) -> None:
+    def disguise_as_block(block: _d.block = None, visible_to_self: Literal['TRUE', 'FALSE', True, False] = None, *, select: _d._Selection | None = None) -> None:
         """
         Замаскировать игрока под блок
 
@@ -37,7 +37,7 @@ class _player_appearance:
         ...
 
     @staticmethod
-    def disguise_as_entity(entity_type: _d.item = None, visible_to_self: Literal['TRUE', 'FALSE'] = None, *, select: _d._Selection | None = None) -> None:
+    def disguise_as_entity(entity_type: _d.item = None, visible_to_self: Literal['TRUE', 'FALSE', True, False] = None, *, select: _d._Selection | None = None) -> None:
         """
         Замаскировать игрока под сущность
 
@@ -53,7 +53,7 @@ class _player_appearance:
         ...
 
     @staticmethod
-    def disguise_as_item(item: _d.item = None, visible_to_self: Literal['TRUE', 'FALSE'] = None, *, select: _d._Selection | None = None) -> None:
+    def disguise_as_item(item: _d.item = None, visible_to_self: Literal['TRUE', 'FALSE', True, False] = None, *, select: _d._Selection | None = None) -> None:
         """
         Замаскировать игрока под предмет
 
@@ -69,7 +69,7 @@ class _player_appearance:
         ...
 
     @staticmethod
-    def mimic_disguise_from_entity(name_or_uuid: str = None, include_disguise: Literal['TRUE', 'FALSE'] = None, disguise: Literal['ALL', 'EVERYONE_BUT_NOT_SELF', 'ONLY_SELF'] = None, remove_original_entity: Literal['TRUE', 'FALSE'] = None, *, select: _d._Selection | None = None) -> None:
+    def mimic_disguise_from_entity(name_or_uuid: str = None, include_disguise: Literal['TRUE', 'FALSE', True, False] = None, disguise: Literal['ALL', 'EVERYONE_BUT_NOT_SELF', 'ONLY_SELF'] = None, remove_original_entity: Literal['TRUE', 'FALSE', True, False] = None, *, select: _d._Selection | None = None) -> None:
         """
         Замаскировать игрока под сущность из мира
 
@@ -236,7 +236,7 @@ class _player_appearance:
         ...
 
     @staticmethod
-    def set_pose(pose: Literal['STANDING', 'FALL_FLYING', 'SLEEPING', 'SWIMMING', 'SPIN_ATTACK', 'CROUCHING', 'LONG_JUMPING', 'DYING', 'CROAKING', 'USING_TONGUE', 'SITTING', 'ROARING', 'SNIFFING', 'EMERGING', 'DIGGING', 'SLIDING', 'SHOOTING', 'INHALING'] = None, locked: Literal['TRUE', 'FALSE'] = None, *, select: _d._Selection | None = None) -> None:
+    def set_pose(pose: Literal['STANDING', 'FALL_FLYING', 'SLEEPING', 'SWIMMING', 'SPIN_ATTACK', 'CROUCHING', 'LONG_JUMPING', 'DYING', 'CROAKING', 'USING_TONGUE', 'SITTING', 'ROARING', 'SNIFFING', 'EMERGING', 'DIGGING', 'SLIDING', 'SHOOTING', 'INHALING'] = None, locked: Literal['TRUE', 'FALSE', True, False] = None, *, select: _d._Selection | None = None) -> None:
         """
         Установить позу игроку
 
@@ -268,7 +268,7 @@ class _player_appearance:
         ...
 
     @staticmethod
-    def set_visual_fire(visual_fire: Literal['NOT_SET', 'FALSE', 'TRUE'] = None, *, select: _d._Selection | None = None) -> None:
+    def set_visual_fire(visual_fire: Literal['NOT_SET', 'FALSE', 'TRUE', True, False] = None, *, select: _d._Selection | None = None) -> None:
         """
         Установить визуальный огонь
 
@@ -308,7 +308,7 @@ class _player_communication:
     """
 
     @staticmethod
-    def add_advancement(id: str = None, parent: str = None, name: str = None, description: str = None, icon: _d.item = None, background: str = None, x: _d.number = None, y: _d.number = None, frame: Literal['TASK', 'CHALLENGE', 'GOAL'] = None, granted: Literal['TRUE', 'FALSE'] = None, hidden: Literal['TRUE', 'FALSE'] = None, *, select: _d._Selection | None = None) -> None:
+    def add_advancement(id: str = None, parent: str = None, name: str = None, description: str = None, icon: _d.item = None, background: str = None, x: _d.number = None, y: _d.number = None, frame: Literal['TASK', 'CHALLENGE', 'GOAL'] = None, granted: Literal['TRUE', 'FALSE', True, False] = None, hidden: Literal['TRUE', 'FALSE', True, False] = None, *, select: _d._Selection | None = None) -> None:
         """
         Добавить достижение
 
@@ -548,7 +548,7 @@ class _player_communication:
         ...
 
     @staticmethod
-    def set_advancement_granted(id: str = None, granted: Literal['TRUE', 'FALSE'] = None, *, select: _d._Selection | None = None) -> None:
+    def set_advancement_granted(id: str = None, granted: Literal['TRUE', 'FALSE', True, False] = None, *, select: _d._Selection | None = None) -> None:
         """
         Установить получение достижения
 
@@ -949,7 +949,7 @@ class _player_if_location:
         ...
 
     @staticmethod
-    def in_area(location_1: _d.location = None, location_2: _d.location = None, ignore_y_axis: Literal['TRUE', 'FALSE'] = None, intersect_type: Literal['POINT', 'HITBOX'] = None, check_type: Literal['OVERLAPS', 'CONTAINS'] = None, *, select: _d._Selection | None = None) -> bool:
+    def in_area(location_1: _d.location = None, location_2: _d.location = None, ignore_y_axis: Literal['TRUE', 'FALSE', True, False] = None, intersect_type: Literal['POINT', 'HITBOX'] = None, check_type: Literal['OVERLAPS', 'CONTAINS'] = None, *, select: _d._Selection | None = None) -> bool:
         """
         Внутри региона
 
@@ -986,7 +986,7 @@ class _player_if_location:
         ...
 
     @staticmethod
-    def is_near(ignore_y_axis: Literal['TRUE', 'FALSE'] = None, location: _d.location = None, range: _d.number = None, *, select: _d._Selection | None = None) -> bool:
+    def is_near(ignore_y_axis: Literal['TRUE', 'FALSE', True, False] = None, location: _d.location = None, range: _d.number = None, *, select: _d._Selection | None = None) -> bool:
         """
         Рядом с местоположением
 
@@ -1003,7 +1003,7 @@ class _player_if_location:
         ...
 
     @staticmethod
-    def is_standing_on_block(*blocks: _d.block, locations: list[_d.location] | _d.location = None, only_solid: Literal['TRUE', 'FALSE'] = None, select: _d._Selection | None = None) -> bool:
+    def is_standing_on_block(*blocks: _d.block, locations: list[_d.location] | _d.location = None, only_solid: Literal['TRUE', 'FALSE', True, False] = None, select: _d._Selection | None = None) -> bool:
         """
         Стоит на блоке
 
@@ -1030,7 +1030,7 @@ class _player_if_misc:
     """
 
     @staticmethod
-    def chat_message_equals(*chat_messages: str, ignore_case: Literal['TRUE', 'FALSE'] = None, select: _d._Selection | None = None) -> bool:
+    def chat_message_equals(*chat_messages: str, ignore_case: Literal['TRUE', 'FALSE', True, False] = None, select: _d._Selection | None = None) -> bool:
         """
         Сообщение в чате равно
 
@@ -1061,7 +1061,7 @@ class _player_if_misc:
         ...
 
     @staticmethod
-    def has_custom_recipe_discovered(*names: str, is_vanilla_recipe: Literal['TRUE', 'FALSE'] = None, compare_type: Literal['ANY', 'ALL'] = None, select: _d._Selection | None = None) -> bool:
+    def has_custom_recipe_discovered(*names: str, is_vanilla_recipe: Literal['TRUE', 'FALSE', True, False] = None, compare_type: Literal['ANY', 'ALL'] = None, select: _d._Selection | None = None) -> bool:
         """
         Имеет отображаемый кастомный рецепт
 
@@ -1109,7 +1109,7 @@ class _player_if_misc:
         ...
 
     @staticmethod
-    def has_privilege(privilege: Literal['BUILDER', 'DEVELOPER', 'BUILDER_AND_DEVELOPER', 'WHITELISTED', 'OWNER'] = None, exact: Literal['TRUE', 'FALSE'] = None, *, select: _d._Selection | None = None) -> bool:
+    def has_privilege(privilege: Literal['BUILDER', 'DEVELOPER', 'BUILDER_AND_DEVELOPER', 'WHITELISTED', 'OWNER'] = None, exact: Literal['TRUE', 'FALSE', True, False] = None, *, select: _d._Selection | None = None) -> bool:
         """
         Имеет права
 
@@ -1881,7 +1881,7 @@ class _player_miscellaneous:
         ...
 
     @staticmethod
-    def hide_custom_recipe(*names: str, is_vanilla_recipe: Literal['TRUE', 'FALSE'] = None, select: _d._Selection | None = None) -> None:
+    def hide_custom_recipe(*names: str, is_vanilla_recipe: Literal['TRUE', 'FALSE', True, False] = None, select: _d._Selection | None = None) -> None:
         """
         Скрыть кастомный рецепт
 
@@ -1951,7 +1951,7 @@ class _player_miscellaneous:
         ...
 
     @staticmethod
-    def show_custom_recipe(*names: str, is_vanilla_recipe: Literal['TRUE', 'FALSE'] = None, select: _d._Selection | None = None) -> None:
+    def show_custom_recipe(*names: str, is_vanilla_recipe: Literal['TRUE', 'FALSE', True, False] = None, select: _d._Selection | None = None) -> None:
         """
         Показать кастомный рецепт
 
@@ -2038,7 +2038,7 @@ class _player_movement:
         ...
 
     @staticmethod
-    def launch_forward(power: _d.number = None, increment: Literal['TRUE', 'FALSE'] = None, launch_axis: Literal['YAW_AND_PITCH', 'YAW'] = None, *, select: _d._Selection | None = None) -> None:
+    def launch_forward(power: _d.number = None, increment: Literal['TRUE', 'FALSE', True, False] = None, launch_axis: Literal['YAW_AND_PITCH', 'YAW'] = None, *, select: _d._Selection | None = None) -> None:
         """
         Запустить вперёд
 
@@ -2055,7 +2055,7 @@ class _player_movement:
         ...
 
     @staticmethod
-    def launch_to_location(location: _d.location = None, power: _d.number = None, increment: Literal['TRUE', 'FALSE'] = None, *, select: _d._Selection | None = None) -> None:
+    def launch_to_location(location: _d.location = None, power: _d.number = None, increment: Literal['TRUE', 'FALSE', True, False] = None, *, select: _d._Selection | None = None) -> None:
         """
         Запустить к местоположению
 
@@ -2072,7 +2072,7 @@ class _player_movement:
         ...
 
     @staticmethod
-    def launch_up(power: _d.number = None, increment: Literal['TRUE', 'FALSE'] = None, *, select: _d._Selection | None = None) -> None:
+    def launch_up(power: _d.number = None, increment: Literal['TRUE', 'FALSE', True, False] = None, *, select: _d._Selection | None = None) -> None:
         """
         Подбросить вверх
 
@@ -2099,7 +2099,7 @@ class _player_movement:
         ...
 
     @staticmethod
-    def randomized_teleport(*locations: _d.location, keep_rotation: Literal['TRUE', 'FALSE'] = None, keep_velocity: Literal['TRUE', 'FALSE'] = None, dismount: Literal['TRUE', 'FALSE'] = None, select: _d._Selection | None = None) -> None:
+    def randomized_teleport(*locations: _d.location, keep_rotation: Literal['TRUE', 'FALSE', True, False] = None, keep_velocity: Literal['TRUE', 'FALSE', True, False] = None, dismount: Literal['TRUE', 'FALSE', True, False] = None, select: _d._Selection | None = None) -> None:
         """
         Случайная телепортация
 
@@ -2132,7 +2132,7 @@ class _player_movement:
         ...
 
     @staticmethod
-    def set_flying(is_flying: Literal['TRUE', 'FALSE'] = None, *, select: _d._Selection | None = None) -> None:
+    def set_flying(is_flying: Literal['TRUE', 'FALSE', True, False] = None, *, select: _d._Selection | None = None) -> None:
         """
         Установить полёт
 
@@ -2147,7 +2147,7 @@ class _player_movement:
         ...
 
     @staticmethod
-    def set_gliding(is_gliding: Literal['TRUE', 'FALSE'] = None, *, select: _d._Selection | None = None) -> None:
+    def set_gliding(is_gliding: Literal['TRUE', 'FALSE', True, False] = None, *, select: _d._Selection | None = None) -> None:
         """
         Установить полёт на элитрах
 
@@ -2193,7 +2193,7 @@ class _player_movement:
         ...
 
     @staticmethod
-    def set_velocity(velocity: _d.vector = None, increment: Literal['TRUE', 'FALSE'] = None, *, select: _d._Selection | None = None) -> None:
+    def set_velocity(velocity: _d.vector = None, increment: Literal['TRUE', 'FALSE', True, False] = None, *, select: _d._Selection | None = None) -> None:
         """
         Запустить по вектору
 
@@ -2224,7 +2224,7 @@ class _player_movement:
         ...
 
     @staticmethod
-    def teleport(location: _d.location = None, keep_rotation: Literal['TRUE', 'FALSE'] = None, keep_velocity: Literal['TRUE', 'FALSE'] = None, dismount: Literal['TRUE', 'FALSE'] = None, *, select: _d._Selection | None = None) -> None:
+    def teleport(location: _d.location = None, keep_rotation: Literal['TRUE', 'FALSE', True, False] = None, keep_velocity: Literal['TRUE', 'FALSE', True, False] = None, dismount: Literal['TRUE', 'FALSE', True, False] = None, *, select: _d._Selection | None = None) -> None:
         """
         Телепортация
 
@@ -2369,7 +2369,7 @@ class _player_parameters:
         ...
 
     @staticmethod
-    def give_potion_effect(*potions: _d.potion, overwrite: Literal['TRUE', 'FALSE'] = None, show_icon: Literal['TRUE', 'FALSE'] = None, particle_mode: Literal['REGULAR', 'AMBIENT', 'NONE'] = None, select: _d._Selection | None = None) -> None:
+    def give_potion_effect(*potions: _d.potion, overwrite: Literal['TRUE', 'FALSE', True, False] = None, show_icon: Literal['TRUE', 'FALSE', True, False] = None, particle_mode: Literal['REGULAR', 'AMBIENT', 'NONE'] = None, select: _d._Selection | None = None) -> None:
         """
         Выдать эффект
 
@@ -2586,7 +2586,7 @@ class _player_parameters:
         ...
 
     @staticmethod
-    def set_freeze_ticks(ticks: _d.number = None, ticking_locked: Literal['TRUE', 'FALSE'] = None, *, select: _d._Selection | None = None) -> None:
+    def set_freeze_ticks(ticks: _d.number = None, ticking_locked: Literal['TRUE', 'FALSE', True, False] = None, *, select: _d._Selection | None = None) -> None:
         """
         Установить время заморозки
 
@@ -2647,7 +2647,7 @@ class _player_parameters:
         ...
 
     @staticmethod
-    def set_max_health(health: _d.number = None, heal: Literal['TRUE', 'FALSE'] = None, *, select: _d._Selection | None = None) -> None:
+    def set_max_health(health: _d.number = None, heal: Literal['TRUE', 'FALSE', True, False] = None, *, select: _d._Selection | None = None) -> None:
         """
         Установить максимальное здоровье
 
@@ -2941,7 +2941,7 @@ class _player_settings:
     """
 
     @staticmethod
-    def allow_placing_breaking_blocks(allow: Literal['TRUE', 'FALSE'] = None, blocks: list[_d.block] | _d.block = None, *, select: _d._Selection | None = None) -> None:
+    def allow_placing_breaking_blocks(allow: Literal['TRUE', 'FALSE', True, False] = None, blocks: list[_d.block] | _d.block = None, *, select: _d._Selection | None = None) -> None:
         """
         Разрешить ставить и ломать блоки
 
@@ -2968,7 +2968,7 @@ class _player_settings:
         ...
 
     @staticmethod
-    def set_allow_flying(allow_flying: Literal['TRUE', 'FALSE'] = None, *, select: _d._Selection | None = None) -> None:
+    def set_allow_flying(allow_flying: Literal['TRUE', 'FALSE', True, False] = None, *, select: _d._Selection | None = None) -> None:
         """
         Установить разрешение полёта
 
@@ -2983,7 +2983,7 @@ class _player_settings:
         ...
 
     @staticmethod
-    def set_collidable(collidable: Literal['TRUE', 'FALSE'] = None, *, select: _d._Selection | None = None) -> None:
+    def set_collidable(collidable: Literal['TRUE', 'FALSE', True, False] = None, *, select: _d._Selection | None = None) -> None:
         """
         Установить режим столкновения
 
@@ -2998,7 +2998,7 @@ class _player_settings:
         ...
 
     @staticmethod
-    def set_death_drops(death_drops: Literal['TRUE', 'FALSE'] = None, *, select: _d._Selection | None = None) -> None:
+    def set_death_drops(death_drops: Literal['TRUE', 'FALSE', True, False] = None, *, select: _d._Selection | None = None) -> None:
         """
         Установить выпадение предметов
 
@@ -3013,7 +3013,7 @@ class _player_settings:
         ...
 
     @staticmethod
-    def set_default_visible(default_visible: Literal['TRUE', 'FALSE'] = None, *, select: _d._Selection | None = None) -> None:
+    def set_default_visible(default_visible: Literal['TRUE', 'FALSE', True, False] = None, *, select: _d._Selection | None = None) -> None:
         """
         Установить видимость
 
@@ -3044,7 +3044,7 @@ class _player_settings:
         ...
 
     @staticmethod
-    def set_instant_respawn(instant_respawn: Literal['TRUE', 'FALSE'] = None, *, select: _d._Selection | None = None) -> None:
+    def set_instant_respawn(instant_respawn: Literal['TRUE', 'FALSE', True, False] = None, *, select: _d._Selection | None = None) -> None:
         """
         Установить мгновенное возрождение
 
@@ -3059,7 +3059,7 @@ class _player_settings:
         ...
 
     @staticmethod
-    def set_inventory_kept(kept: Literal['TRUE', 'FALSE'] = None, *, select: _d._Selection | None = None) -> None:
+    def set_inventory_kept(kept: Literal['TRUE', 'FALSE', True, False] = None, *, select: _d._Selection | None = None) -> None:
         """
         Установить сохранение инвентаря
 
@@ -3074,7 +3074,7 @@ class _player_settings:
         ...
 
     @staticmethod
-    def set_nametag_visible(visible: Literal['TRUE', 'FALSE'] = None, *, select: _d._Selection | None = None) -> None:
+    def set_nametag_visible(visible: Literal['TRUE', 'FALSE', True, False] = None, *, select: _d._Selection | None = None) -> None:
         """
         Отображение ника игрока
 
@@ -3089,7 +3089,7 @@ class _player_settings:
         ...
 
     @staticmethod
-    def set_pvp(pvp: Literal['TRUE', 'FALSE'] = None, *, select: _d._Selection | None = None) -> None:
+    def set_pvp(pvp: Literal['TRUE', 'FALSE', True, False] = None, *, select: _d._Selection | None = None) -> None:
         """
         Установить разрешение атаковать игроков
 
@@ -3273,7 +3273,7 @@ class _player_world:
         ...
 
     @staticmethod
-    def hide_entity(*name_or_uuid: str, hide: Literal['TRUE', 'FALSE'] = None, select: _d._Selection | None = None) -> None:
+    def hide_entity(*name_or_uuid: str, hide: Literal['TRUE', 'FALSE', True, False] = None, select: _d._Selection | None = None) -> None:
         """
         Скрыть сущность от игрока
 
@@ -3363,7 +3363,7 @@ class _player_world:
         ...
 
     @staticmethod
-    def set_block_opened_state(location: _d.location = None, is_opened: Literal['TRUE', 'FALSE'] = None, *, select: _d._Selection | None = None) -> None:
+    def set_block_opened_state(location: _d.location = None, is_opened: Literal['TRUE', 'FALSE', True, False] = None, *, select: _d._Selection | None = None) -> None:
         """
         Открыть/закрыть блок
 
@@ -3394,7 +3394,7 @@ class _player_world:
         ...
 
     @staticmethod
-    def set_entity_glowing(*name_or_uuid: str, color: Literal['WHITE', 'GRAY', 'DARK_GRAY', 'BLACK', 'DARK_RED', 'RED', 'GOLD', 'YELLOW', 'GREEN', 'DARK_GREEN', 'DARK_AQUA', 'AQUA', 'BLUE', 'DARK_BLUE', 'DARK_PURPLE', 'PURPLE'] = None, glow: Literal['TRUE', 'FALSE'] = None, select: _d._Selection | None = None) -> None:
+    def set_entity_glowing(*name_or_uuid: str, color: Literal['WHITE', 'GRAY', 'DARK_GRAY', 'BLACK', 'DARK_RED', 'RED', 'GOLD', 'YELLOW', 'GREEN', 'DARK_GREEN', 'DARK_AQUA', 'AQUA', 'BLUE', 'DARK_BLUE', 'DARK_PURPLE', 'PURPLE'] = None, glow: Literal['TRUE', 'FALSE', True, False] = None, select: _d._Selection | None = None) -> None:
         """
         Установить свечение сущности
 
@@ -3952,7 +3952,7 @@ class _entity_appearance:
         ...
 
     @staticmethod
-    def mimic_disguise_from_entity(name_or_uuid: str = None, include_disguise: Literal['TRUE', 'FALSE'] = None, remove_original_entity: Literal['TRUE', 'FALSE'] = None, *, select: _d._Selection | None = None) -> None:
+    def mimic_disguise_from_entity(name_or_uuid: str = None, include_disguise: Literal['TRUE', 'FALSE', True, False] = None, remove_original_entity: Literal['TRUE', 'FALSE', True, False] = None, *, select: _d._Selection | None = None) -> None:
         """
         Замаскировать сущность под сущность из мира
 
@@ -4070,7 +4070,7 @@ class _entity_appearance:
         ...
 
     @staticmethod
-    def set_bee_nectar(nectar: Literal['TRUE', 'FALSE'] = None, *, select: _d._Selection | None = None) -> None:
+    def set_bee_nectar(nectar: Literal['TRUE', 'FALSE', True, False] = None, *, select: _d._Selection | None = None) -> None:
         """
         Установить пыльцу пчеле
 
@@ -4085,7 +4085,7 @@ class _entity_appearance:
         ...
 
     @staticmethod
-    def set_cat_lying_down(lying_down: Literal['TRUE', 'FALSE'] = None, *, select: _d._Selection | None = None) -> None:
+    def set_cat_lying_down(lying_down: Literal['TRUE', 'FALSE', True, False] = None, *, select: _d._Selection | None = None) -> None:
         """
         Установить режим лежания кошке
 
@@ -4175,7 +4175,7 @@ class _entity_appearance:
         ...
 
     @staticmethod
-    def set_fox_leaping(leaping: Literal['TRUE', 'FALSE'] = None, *, select: _d._Selection | None = None) -> None:
+    def set_fox_leaping(leaping: Literal['TRUE', 'FALSE', True, False] = None, *, select: _d._Selection | None = None) -> None:
         """
         Установить анимацию прыжка лисе
 
@@ -4235,7 +4235,7 @@ class _entity_appearance:
         ...
 
     @staticmethod
-    def set_glowing(glowing: Literal['TRUE', 'FALSE'] = None, *, select: _d._Selection | None = None) -> None:
+    def set_glowing(glowing: Literal['TRUE', 'FALSE', True, False] = None, *, select: _d._Selection | None = None) -> None:
         """
         Установить свечение сущности
 
@@ -4266,7 +4266,7 @@ class _entity_appearance:
         ...
 
     @staticmethod
-    def set_item_in_frame(item: _d.item = None, play_sound: Literal['TRUE', 'FALSE'] = None, *, select: _d._Selection | None = None) -> None:
+    def set_item_in_frame(item: _d.item = None, play_sound: Literal['TRUE', 'FALSE', True, False] = None, *, select: _d._Selection | None = None) -> None:
         """
         Установить предмет в рамку
 
@@ -4358,7 +4358,7 @@ class _entity_appearance:
         ...
 
     @staticmethod
-    def set_mannequin_skin_parts(hat: Literal['NOT_SET', 'FALSE', 'TRUE'] = None, jacket: Literal['NOT_SET', 'FALSE', 'TRUE'] = None, left_sleeve: Literal['NOT_SET', 'FALSE', 'TRUE'] = None, right_sleeve: Literal['NOT_SET', 'FALSE', 'TRUE'] = None, left_pants: Literal['NOT_SET', 'FALSE', 'TRUE'] = None, right_pants: Literal['NOT_SET', 'FALSE', 'TRUE'] = None, cape: Literal['NOT_SET', 'FALSE', 'TRUE'] = None, *, select: _d._Selection | None = None) -> None:
+    def set_mannequin_skin_parts(hat: Literal['NOT_SET', 'FALSE', 'TRUE', True, False] = None, jacket: Literal['NOT_SET', 'FALSE', 'TRUE', True, False] = None, left_sleeve: Literal['NOT_SET', 'FALSE', 'TRUE', True, False] = None, right_sleeve: Literal['NOT_SET', 'FALSE', 'TRUE', True, False] = None, left_pants: Literal['NOT_SET', 'FALSE', 'TRUE', True, False] = None, right_pants: Literal['NOT_SET', 'FALSE', 'TRUE', True, False] = None, cape: Literal['NOT_SET', 'FALSE', 'TRUE', True, False] = None, *, select: _d._Selection | None = None) -> None:
         """
         Установить слои скина манекена
 
@@ -4411,7 +4411,7 @@ class _entity_appearance:
         ...
 
     @staticmethod
-    def set_mob_aggressive(aggressive: Literal['TRUE', 'FALSE'] = None, *, select: _d._Selection | None = None) -> None:
+    def set_mob_aggressive(aggressive: Literal['TRUE', 'FALSE', True, False] = None, *, select: _d._Selection | None = None) -> None:
         """
         Установить агрессивность
 
@@ -4531,7 +4531,7 @@ class _entity_appearance:
         ...
 
     @staticmethod
-    def set_shulker_peek(rolling: _d.number = None, silent: Literal['TRUE', 'FALSE'] = None, *, select: _d._Selection | None = None) -> None:
+    def set_shulker_peek(rolling: _d.number = None, silent: Literal['TRUE', 'FALSE', True, False] = None, *, select: _d._Selection | None = None) -> None:
         """
         Установить процент открытия шалкера
 
@@ -4547,7 +4547,7 @@ class _entity_appearance:
         ...
 
     @staticmethod
-    def set_snowman_pumpkin(pumpkin: Literal['TRUE', 'FALSE'] = None, *, select: _d._Selection | None = None) -> None:
+    def set_snowman_pumpkin(pumpkin: Literal['TRUE', 'FALSE', True, False] = None, *, select: _d._Selection | None = None) -> None:
         """
         Установить тыкву снеговику
 
@@ -4594,7 +4594,7 @@ class _entity_appearance:
         ...
 
     @staticmethod
-    def set_visual_fire(visual_fire: Literal['NOT_SET', 'FALSE', 'TRUE'] = None, *, select: _d._Selection | None = None) -> None:
+    def set_visual_fire(visual_fire: Literal['NOT_SET', 'FALSE', 'TRUE', True, False] = None, *, select: _d._Selection | None = None) -> None:
         """
         Отображать огонь
 
@@ -4764,7 +4764,7 @@ class _entity_conditions:
         ...
 
     @staticmethod
-    def in_area(location_1: _d.location = None, location_2: _d.location = None, ignore_y_axis: Literal['TRUE', 'FALSE'] = None, intersect_type: Literal['POINT', 'HITBOX'] = None, check_type: Literal['OVERLAPS', 'CONTAINS'] = None, *, select: _d._Selection | None = None) -> bool:
+    def in_area(location_1: _d.location = None, location_2: _d.location = None, ignore_y_axis: Literal['TRUE', 'FALSE', True, False] = None, intersect_type: Literal['POINT', 'HITBOX'] = None, check_type: Literal['OVERLAPS', 'CONTAINS'] = None, *, select: _d._Selection | None = None) -> bool:
         """
         Внутри региона
 
@@ -4842,7 +4842,7 @@ class _entity_conditions:
         ...
 
     @staticmethod
-    def is_near_location(ignore_y_axis: Literal['TRUE', 'FALSE'] = None, location: _d.location = None, range: _d.number = None, *, select: _d._Selection | None = None) -> bool:
+    def is_near_location(ignore_y_axis: Literal['TRUE', 'FALSE', True, False] = None, location: _d.location = None, range: _d.number = None, *, select: _d._Selection | None = None) -> bool:
         """
         Рядом с местоположением
 
@@ -4886,7 +4886,7 @@ class _entity_conditions:
         ...
 
     @staticmethod
-    def is_standing_on_block(*blocks: _d.block, locations: list[_d.location] | _d.location = None, only_solid: Literal['TRUE', 'FALSE'] = None, select: _d._Selection | None = None) -> bool:
+    def is_standing_on_block(*blocks: _d.block, locations: list[_d.location] | _d.location = None, only_solid: Literal['TRUE', 'FALSE', True, False] = None, select: _d._Selection | None = None) -> bool:
         """
         Стоит на блоке
 
@@ -5346,7 +5346,7 @@ class _entity_display_entity:
         ...
 
     @staticmethod
-    def set_text_display_see_through(enable_see_through: Literal['TRUE', 'FALSE'] = None, *, select: _d._Selection | None = None) -> None:
+    def set_text_display_see_through(enable_see_through: Literal['TRUE', 'FALSE', True, False] = None, *, select: _d._Selection | None = None) -> None:
         """
         Установить видимость через блоки
 
@@ -5377,7 +5377,7 @@ class _entity_display_entity:
         ...
 
     @staticmethod
-    def set_text_display_text_shadow(enable_text_shadow: Literal['TRUE', 'FALSE'] = None, *, select: _d._Selection | None = None) -> None:
+    def set_text_display_text_shadow(enable_text_shadow: Literal['TRUE', 'FALSE', True, False] = None, *, select: _d._Selection | None = None) -> None:
         """
         Установить тень текста
 
@@ -5472,7 +5472,7 @@ class _entity_goals:
         ...
 
     @staticmethod
-    def move_to_location(*location: _d.location, navigation_mode: Literal['PATHFINDING', 'WAYPOINTS'] = None, stop_on_arrival: Literal['TRUE', 'FALSE'] = None, speed: _d.number = None, select: _d._Selection | None = None) -> None:
+    def move_to_location(*location: _d.location, navigation_mode: Literal['PATHFINDING', 'WAYPOINTS'] = None, stop_on_arrival: Literal['TRUE', 'FALSE', True, False] = None, speed: _d.number = None, select: _d._Selection | None = None) -> None:
         """
         Установить движение к местоположению
 
@@ -5546,7 +5546,7 @@ class _entity_goals:
         ...
 
     @staticmethod
-    def set_ai(ai: Literal['TRUE', 'FALSE'] = None, *, select: _d._Selection | None = None) -> None:
+    def set_ai(ai: Literal['TRUE', 'FALSE', True, False] = None, *, select: _d._Selection | None = None) -> None:
         """
         Установить интеллект сущности
 
@@ -5561,7 +5561,7 @@ class _entity_goals:
         ...
 
     @staticmethod
-    def set_allay_dancing(dance: Literal['TRUE', 'FALSE'] = None, *, select: _d._Selection | None = None) -> None:
+    def set_allay_dancing(dance: Literal['TRUE', 'FALSE', True, False] = None, *, select: _d._Selection | None = None) -> None:
         """
         Сделать Тихоню танцующим
 
@@ -5576,7 +5576,7 @@ class _entity_goals:
         ...
 
     @staticmethod
-    def set_aware(aware: Literal['TRUE', 'FALSE'] = None, *, select: _d._Selection | None = None) -> None:
+    def set_aware(aware: Literal['TRUE', 'FALSE', True, False] = None, *, select: _d._Selection | None = None) -> None:
         """
         Установить осведомлённость моба
 
@@ -5591,7 +5591,7 @@ class _entity_goals:
         ...
 
     @staticmethod
-    def set_celebrating(celebrating: Literal['TRUE', 'FALSE'] = None, *, select: _d._Selection | None = None) -> None:
+    def set_celebrating(celebrating: Literal['TRUE', 'FALSE', True, False] = None, *, select: _d._Selection | None = None) -> None:
         """
         Установить режим празднования
 
@@ -5621,7 +5621,7 @@ class _entity_goals:
         ...
 
     @staticmethod
-    def set_panda_rolling(rolling: Literal['TRUE', 'FALSE'] = None, *, select: _d._Selection | None = None) -> None:
+    def set_panda_rolling(rolling: Literal['TRUE', 'FALSE', True, False] = None, *, select: _d._Selection | None = None) -> None:
         """
         Установить панде состояние переката
 
@@ -5636,7 +5636,7 @@ class _entity_goals:
         ...
 
     @staticmethod
-    def set_pathfinder_settings(navigation_type: Literal['DEFAULT', 'GROUND', 'FLYING', 'WATER_BOUND', 'AMPHIBIOUS', 'SPIDER', 'CLIMBER'] = None, can_float: Literal['NOT_SET', 'FALSE', 'TRUE'] = None, can_open_door: Literal['NOT_SET', 'FALSE', 'TRUE'] = None, can_pass_door: Literal['NOT_SET', 'FALSE', 'TRUE'] = None, *, select: _d._Selection | None = None) -> None:
+    def set_pathfinder_settings(navigation_type: Literal['DEFAULT', 'GROUND', 'FLYING', 'WATER_BOUND', 'AMPHIBIOUS', 'SPIDER', 'CLIMBER'] = None, can_float: Literal['NOT_SET', 'FALSE', 'TRUE', True, False] = None, can_open_door: Literal['NOT_SET', 'FALSE', 'TRUE', True, False] = None, can_pass_door: Literal['NOT_SET', 'FALSE', 'TRUE', True, False] = None, *, select: _d._Selection | None = None) -> None:
         """
         Настроить поиск пути
 
@@ -5654,7 +5654,7 @@ class _entity_goals:
         ...
 
     @staticmethod
-    def set_piglin_able_to_hunt(able: Literal['TRUE', 'FALSE'] = None, *, select: _d._Selection | None = None) -> None:
+    def set_piglin_able_to_hunt(able: Literal['TRUE', 'FALSE', True, False] = None, *, select: _d._Selection | None = None) -> None:
         """
         Установить состояние охоты
 
@@ -5669,7 +5669,7 @@ class _entity_goals:
         ...
 
     @staticmethod
-    def set_piglin_charging_crossbow(charging: Literal['TRUE', 'FALSE'] = None, *, select: _d._Selection | None = None) -> None:
+    def set_piglin_charging_crossbow(charging: Literal['TRUE', 'FALSE', True, False] = None, *, select: _d._Selection | None = None) -> None:
         """
         Установить состояние зарядки арбалета
 
@@ -5729,7 +5729,7 @@ class _entity_goals:
         ...
 
     @staticmethod
-    def set_vex_charging(charging: Literal['TRUE', 'FALSE'] = None, *, select: _d._Selection | None = None) -> None:
+    def set_vex_charging(charging: Literal['TRUE', 'FALSE', True, False] = None, *, select: _d._Selection | None = None) -> None:
         """
         Установить вредине злость
 
@@ -5744,7 +5744,7 @@ class _entity_goals:
         ...
 
     @staticmethod
-    def sleep(sleep: Literal['TRUE', 'FALSE'] = None, *, select: _d._Selection | None = None) -> None:
+    def sleep(sleep: Literal['TRUE', 'FALSE', True, False] = None, *, select: _d._Selection | None = None) -> None:
         """
         Установить анимацию сна
 
@@ -5759,7 +5759,7 @@ class _entity_goals:
         ...
 
     @staticmethod
-    def use_item(hand: Literal['MAIN_HAND', 'OFF_HAND'] = None, enable: Literal['TRUE', 'FALSE'] = None, *, select: _d._Selection | None = None) -> None:
+    def use_item(hand: Literal['MAIN_HAND', 'OFF_HAND'] = None, enable: Literal['TRUE', 'FALSE', True, False] = None, *, select: _d._Selection | None = None) -> None:
         """
         Использовать предмет
 
@@ -5915,7 +5915,7 @@ class _entity_miscellaneous:
         ...
 
     @staticmethod
-    def set_armor_items(helmet: _d.item = None, chestplate: _d.item = None, leggings: _d.item = None, boots: _d.item = None, silent: Literal['TRUE', 'FALSE'] = None, *, select: _d._Selection | None = None) -> None:
+    def set_armor_items(helmet: _d.item = None, chestplate: _d.item = None, leggings: _d.item = None, boots: _d.item = None, silent: Literal['TRUE', 'FALSE', True, False] = None, *, select: _d._Selection | None = None) -> None:
         """
         Установить броню
 
@@ -6026,7 +6026,7 @@ class _entity_miscellaneous:
         ...
 
     @staticmethod
-    def set_painting_art(art: str = None, force: Literal['TRUE', 'FALSE'] = None, *, select: _d._Selection | None = None) -> None:
+    def set_painting_art(art: str = None, force: Literal['TRUE', 'FALSE', True, False] = None, *, select: _d._Selection | None = None) -> None:
         """
         Установить рисунок картины
 
@@ -6109,7 +6109,7 @@ class _entity_movement:
         ...
 
     @staticmethod
-    def launch_forward(power: _d.number = None, increment: Literal['TRUE', 'FALSE'] = None, launch_axis: Literal['YAW_AND_PITCH', 'YAW'] = None, *, select: _d._Selection | None = None) -> None:
+    def launch_forward(power: _d.number = None, increment: Literal['TRUE', 'FALSE', True, False] = None, launch_axis: Literal['YAW_AND_PITCH', 'YAW'] = None, *, select: _d._Selection | None = None) -> None:
         """
         Запустить вперёд
 
@@ -6126,7 +6126,7 @@ class _entity_movement:
         ...
 
     @staticmethod
-    def launch_to_location(location: _d.location = None, power: _d.number = None, increment: Literal['TRUE', 'FALSE'] = None, *, select: _d._Selection | None = None) -> None:
+    def launch_to_location(location: _d.location = None, power: _d.number = None, increment: Literal['TRUE', 'FALSE', True, False] = None, *, select: _d._Selection | None = None) -> None:
         """
         Запустить к местоположению
 
@@ -6143,7 +6143,7 @@ class _entity_movement:
         ...
 
     @staticmethod
-    def launch_up(power: _d.number = None, increment: Literal['TRUE', 'FALSE'] = None, *, select: _d._Selection | None = None) -> None:
+    def launch_up(power: _d.number = None, increment: Literal['TRUE', 'FALSE', True, False] = None, *, select: _d._Selection | None = None) -> None:
         """
         Подбросить вверх
 
@@ -6185,7 +6185,7 @@ class _entity_movement:
         ...
 
     @staticmethod
-    def set_friction(friction: Literal['NOT_SET', 'FALSE', 'TRUE'] = None, *, select: _d._Selection | None = None) -> None:
+    def set_friction(friction: Literal['NOT_SET', 'FALSE', 'TRUE', True, False] = None, *, select: _d._Selection | None = None) -> None:
         """
         Установить трение
 
@@ -6200,7 +6200,7 @@ class _entity_movement:
         ...
 
     @staticmethod
-    def set_gliding(is_gliding: Literal['TRUE', 'FALSE'] = None, *, select: _d._Selection | None = None) -> None:
+    def set_gliding(is_gliding: Literal['TRUE', 'FALSE', True, False] = None, *, select: _d._Selection | None = None) -> None:
         """
         Установить полёт на элитрах
 
@@ -6215,7 +6215,7 @@ class _entity_movement:
         ...
 
     @staticmethod
-    def set_gravity(gravity: Literal['TRUE', 'FALSE'] = None, *, select: _d._Selection | None = None) -> None:
+    def set_gravity(gravity: Literal['TRUE', 'FALSE', True, False] = None, *, select: _d._Selection | None = None) -> None:
         """
         Установить гравитацию
 
@@ -6230,7 +6230,7 @@ class _entity_movement:
         ...
 
     @staticmethod
-    def set_location(velocity: _d.vector = None, increment: Literal['TRUE', 'FALSE'] = None, *, select: _d._Selection | None = None) -> None:
+    def set_location(velocity: _d.vector = None, increment: Literal['TRUE', 'FALSE', True, False] = None, *, select: _d._Selection | None = None) -> None:
         """
         Запустить по вектору
 
@@ -6277,7 +6277,7 @@ class _entity_movement:
         ...
 
     @staticmethod
-    def teleport(location: _d.location = None, keep_rotation: Literal['TRUE', 'FALSE'] = None, *, select: _d._Selection | None = None) -> None:
+    def teleport(location: _d.location = None, keep_rotation: Literal['TRUE', 'FALSE', True, False] = None, *, select: _d._Selection | None = None) -> None:
         """
         Телепортация
 
@@ -6316,7 +6316,7 @@ class _entity_other:
         ...
 
     @staticmethod
-    def set_sheep_sheared(sheared: Literal['TRUE', 'FALSE'] = None, *, select: _d._Selection | None = None) -> None:
+    def set_sheep_sheared(sheared: Literal['TRUE', 'FALSE', True, False] = None, *, select: _d._Selection | None = None) -> None:
         """
         Установить шерсть овце
 
@@ -6331,7 +6331,7 @@ class _entity_other:
         ...
 
     @staticmethod
-    def set_zombie_arms_raised(arms_raised: Literal['TRUE', 'FALSE'] = None, *, select: _d._Selection | None = None) -> None:
+    def set_zombie_arms_raised(arms_raised: Literal['TRUE', 'FALSE', True, False] = None, *, select: _d._Selection | None = None) -> None:
         """
         Установить поднятие рук зомби
 
@@ -6413,7 +6413,7 @@ class _entity_parameters:
         ...
 
     @staticmethod
-    def give_potion_effects(*potions: _d.potion, overwrite: Literal['TRUE', 'FALSE'] = None, show_icon: Literal['TRUE', 'FALSE'] = None, particle_mode: Literal['REGULAR', 'AMBIENT', 'NONE'] = None, select: _d._Selection | None = None) -> None:
+    def give_potion_effects(*potions: _d.potion, overwrite: Literal['TRUE', 'FALSE', True, False] = None, show_icon: Literal['TRUE', 'FALSE', True, False] = None, particle_mode: Literal['REGULAR', 'AMBIENT', 'NONE'] = None, select: _d._Selection | None = None) -> None:
         """
         Выдать эффекты
 
@@ -6644,7 +6644,7 @@ class _entity_parameters:
         ...
 
     @staticmethod
-    def set_freeze_ticks(ticks: _d.number = None, ticking_locked: Literal['TRUE', 'FALSE'] = None, *, select: _d._Selection | None = None) -> None:
+    def set_freeze_ticks(ticks: _d.number = None, ticking_locked: Literal['TRUE', 'FALSE', True, False] = None, *, select: _d._Selection | None = None) -> None:
         """
         Установить время заморозки
 
@@ -6705,7 +6705,7 @@ class _entity_parameters:
         ...
 
     @staticmethod
-    def set_max_health(max_health: _d.number = None, heal_to_max: Literal['TRUE', 'FALSE'] = None, *, select: _d._Selection | None = None) -> None:
+    def set_max_health(max_health: _d.number = None, heal_to_max: Literal['TRUE', 'FALSE', True, False] = None, *, select: _d._Selection | None = None) -> None:
         """
         Установить максимальное здоровье сущности
 
@@ -6937,7 +6937,7 @@ class _entity_settings:
         ...
 
     @staticmethod
-    def set_age_lock(age_lock: Literal['TRUE', 'FALSE'] = None, *, select: _d._Selection | None = None) -> None:
+    def set_age_lock(age_lock: Literal['TRUE', 'FALSE', True, False] = None, *, select: _d._Selection | None = None) -> None:
         """
         Установить блокировку роста
 
@@ -6952,7 +6952,7 @@ class _entity_settings:
         ...
 
     @staticmethod
-    def set_angry(angry: Literal['TRUE', 'FALSE'] = None, target: str = None, *, select: _d._Selection | None = None) -> None:
+    def set_angry(angry: Literal['TRUE', 'FALSE', True, False] = None, target: str = None, *, select: _d._Selection | None = None) -> None:
         """
         Установить режим гнева
 
@@ -6968,7 +6968,7 @@ class _entity_settings:
         ...
 
     @staticmethod
-    def set_baby(baby: Literal['TRUE', 'FALSE'] = None, *, select: _d._Selection | None = None) -> None:
+    def set_baby(baby: Literal['TRUE', 'FALSE', True, False] = None, *, select: _d._Selection | None = None) -> None:
         """
         Установить режим детёныша
 
@@ -6983,7 +6983,7 @@ class _entity_settings:
         ...
 
     @staticmethod
-    def set_bee_has_stinger(stinger: Literal['TRUE', 'FALSE'] = None, *, select: _d._Selection | None = None) -> None:
+    def set_bee_has_stinger(stinger: Literal['TRUE', 'FALSE', True, False] = None, *, select: _d._Selection | None = None) -> None:
         """
         Установить Пчеле жало
 
@@ -6998,7 +6998,7 @@ class _entity_settings:
         ...
 
     @staticmethod
-    def set_camel_dashing(dashing: Literal['TRUE', 'FALSE'] = None, *, select: _d._Selection | None = None) -> None:
+    def set_camel_dashing(dashing: Literal['TRUE', 'FALSE', True, False] = None, *, select: _d._Selection | None = None) -> None:
         """
         Установить анимацию рывка верблюду
 
@@ -7013,7 +7013,7 @@ class _entity_settings:
         ...
 
     @staticmethod
-    def set_carrying_chest(carrying: Literal['TRUE', 'FALSE'] = None, *, select: _d._Selection | None = None) -> None:
+    def set_carrying_chest(carrying: Literal['TRUE', 'FALSE', True, False] = None, *, select: _d._Selection | None = None) -> None:
         """
         Установить видимость сундука
 
@@ -7028,7 +7028,7 @@ class _entity_settings:
         ...
 
     @staticmethod
-    def set_collidable(collidable: Literal['TRUE', 'FALSE'] = None, *, select: _d._Selection | None = None) -> None:
+    def set_collidable(collidable: Literal['TRUE', 'FALSE', True, False] = None, *, select: _d._Selection | None = None) -> None:
         """
         Установить режим столкновения
 
@@ -7088,7 +7088,7 @@ class _entity_settings:
         ...
 
     @staticmethod
-    def set_creeper_charge(charged: Literal['TRUE', 'FALSE'] = None, *, select: _d._Selection | None = None) -> None:
+    def set_creeper_charge(charged: Literal['TRUE', 'FALSE', True, False] = None, *, select: _d._Selection | None = None) -> None:
         """
         Установить заряженность криперу
 
@@ -7118,7 +7118,7 @@ class _entity_settings:
         ...
 
     @staticmethod
-    def set_custom_name_visibility(visibility: Literal['TRUE', 'FALSE'] = None, *, select: _d._Selection | None = None) -> None:
+    def set_custom_name_visibility(visibility: Literal['TRUE', 'FALSE', True, False] = None, *, select: _d._Selection | None = None) -> None:
         """
         Установить видимость имени
 
@@ -7133,7 +7133,7 @@ class _entity_settings:
         ...
 
     @staticmethod
-    def set_death_drops(drops: Literal['TRUE', 'FALSE'] = None, *, select: _d._Selection | None = None) -> None:
+    def set_death_drops(drops: Literal['TRUE', 'FALSE', True, False] = None, *, select: _d._Selection | None = None) -> None:
         """
         Установить выпадение предметов
 
@@ -7148,7 +7148,7 @@ class _entity_settings:
         ...
 
     @staticmethod
-    def set_default_visible(default_visible: Literal['TRUE', 'FALSE'] = None, *, select: _d._Selection | None = None) -> None:
+    def set_default_visible(default_visible: Literal['TRUE', 'FALSE', True, False] = None, *, select: _d._Selection | None = None) -> None:
         """
         Установить видимость
 
@@ -7163,7 +7163,7 @@ class _entity_settings:
         ...
 
     @staticmethod
-    def set_despawning(despawning: Literal['TRUE', 'FALSE'] = None, *, select: _d._Selection | None = None) -> None:
+    def set_despawning(despawning: Literal['TRUE', 'FALSE', True, False] = None, *, select: _d._Selection | None = None) -> None:
         """
         Установить пропадание существа
 
@@ -7193,7 +7193,7 @@ class _entity_settings:
         ...
 
     @staticmethod
-    def set_goat_screaming(screams: Literal['TRUE', 'FALSE'] = None, *, select: _d._Selection | None = None) -> None:
+    def set_goat_screaming(screams: Literal['TRUE', 'FALSE', True, False] = None, *, select: _d._Selection | None = None) -> None:
         """
         Установить козла кричащим
 
@@ -7208,7 +7208,7 @@ class _entity_settings:
         ...
 
     @staticmethod
-    def set_hanging_facing_location(facing: Literal['NORTH', 'EAST', 'SOUTH', 'WEST', 'UP', 'DOWN'] = None, force: Literal['TRUE', 'FALSE'] = None, *, select: _d._Selection | None = None) -> None:
+    def set_hanging_facing_location(facing: Literal['NORTH', 'EAST', 'SOUTH', 'WEST', 'UP', 'DOWN'] = None, force: Literal['TRUE', 'FALSE', True, False] = None, *, select: _d._Selection | None = None) -> None:
         """
         Установить сторону блока для висящей сущности
 
@@ -7224,7 +7224,7 @@ class _entity_settings:
         ...
 
     @staticmethod
-    def set_immune_to_zombification(is_immune: Literal['TRUE', 'FALSE'] = None, *, select: _d._Selection | None = None) -> None:
+    def set_immune_to_zombification(is_immune: Literal['TRUE', 'FALSE', True, False] = None, *, select: _d._Selection | None = None) -> None:
         """
         Установить иммунитет к зомбификации
 
@@ -7239,7 +7239,7 @@ class _entity_settings:
         ...
 
     @staticmethod
-    def set_interaction_responsive(responsive: Literal['TRUE', 'FALSE'] = None, *, select: _d._Selection | None = None) -> None:
+    def set_interaction_responsive(responsive: Literal['TRUE', 'FALSE', True, False] = None, *, select: _d._Selection | None = None) -> None:
         """
         Установить отзывчивость сущности взаимодействия
 
@@ -7270,7 +7270,7 @@ class _entity_settings:
         ...
 
     @staticmethod
-    def set_invisible(invisible: Literal['TRUE', 'FALSE'] = None, *, select: _d._Selection | None = None) -> None:
+    def set_invisible(invisible: Literal['TRUE', 'FALSE', True, False] = None, *, select: _d._Selection | None = None) -> None:
         """
         Установить режим невидимости
 
@@ -7285,7 +7285,7 @@ class _entity_settings:
         ...
 
     @staticmethod
-    def set_invulnerable(invulnerable: Literal['TRUE', 'FALSE'] = None, *, select: _d._Selection | None = None) -> None:
+    def set_invulnerable(invulnerable: Literal['TRUE', 'FALSE', True, False] = None, *, select: _d._Selection | None = None) -> None:
         """
         Установить неуязвимость сущности
 
@@ -7315,7 +7315,7 @@ class _entity_settings:
         ...
 
     @staticmethod
-    def set_mannequin_immovable(immovable: Literal['TRUE', 'FALSE'] = None, *, select: _d._Selection | None = None) -> None:
+    def set_mannequin_immovable(immovable: Literal['TRUE', 'FALSE', True, False] = None, *, select: _d._Selection | None = None) -> None:
         """
         Установить неподвижность манекена
 
@@ -7330,7 +7330,7 @@ class _entity_settings:
         ...
 
     @staticmethod
-    def set_marker(marker: Literal['TRUE', 'FALSE'] = None, *, select: _d._Selection | None = None) -> None:
+    def set_marker(marker: Literal['TRUE', 'FALSE', True, False] = None, *, select: _d._Selection | None = None) -> None:
         """
         Установить режим маркера
 
@@ -7345,7 +7345,7 @@ class _entity_settings:
         ...
 
     @staticmethod
-    def set_merchant_recipe(result: _d.item = None, ingredient_one: _d.item = None, ingredient_two: _d.item = None, index: _d.number = None, mode: Literal['MERGE', 'APPEND'] = None, uses: _d.number = None, max_uses: _d.number = None, villager_experience: _d.number = None, price_multiplifier: _d.number = None, demand: _d.number = None, special_price: _d.number = None, ignore_discounts: Literal['TRUE', 'FALSE'] = None, experience_reward: Literal['TRUE', 'FALSE'] = None, *, select: _d._Selection | None = None) -> None:
+    def set_merchant_recipe(result: _d.item = None, ingredient_one: _d.item = None, ingredient_two: _d.item = None, index: _d.number = None, mode: Literal['MERGE', 'APPEND'] = None, uses: _d.number = None, max_uses: _d.number = None, villager_experience: _d.number = None, price_multiplifier: _d.number = None, demand: _d.number = None, special_price: _d.number = None, ignore_discounts: Literal['TRUE', 'FALSE', True, False] = None, experience_reward: Literal['TRUE', 'FALSE', True, False] = None, *, select: _d._Selection | None = None) -> None:
         """
         Установить товар Жителю
 
@@ -7372,7 +7372,7 @@ class _entity_settings:
         ...
 
     @staticmethod
-    def set_no_physics(no_physics: Literal['TRUE', 'FALSE'] = None, *, select: _d._Selection | None = None) -> None:
+    def set_no_physics(no_physics: Literal['TRUE', 'FALSE', True, False] = None, *, select: _d._Selection | None = None) -> None:
         """
         Установить физику для сущности
 
@@ -7403,7 +7403,7 @@ class _entity_settings:
         ...
 
     @staticmethod
-    def set_panda_on_back(on_back: Literal['TRUE', 'FALSE'] = None, *, select: _d._Selection | None = None) -> None:
+    def set_panda_on_back(on_back: Literal['TRUE', 'FALSE', True, False] = None, *, select: _d._Selection | None = None) -> None:
         """
         Положить панду на спину
 
@@ -7418,7 +7418,7 @@ class _entity_settings:
         ...
 
     @staticmethod
-    def set_persistence(persistence: Literal['TRUE', 'FALSE'] = None, *, select: _d._Selection | None = None) -> None:
+    def set_persistence(persistence: Literal['TRUE', 'FALSE', True, False] = None, *, select: _d._Selection | None = None) -> None:
         """
         Установить исчезновение существа
 
@@ -7433,7 +7433,7 @@ class _entity_settings:
         ...
 
     @staticmethod
-    def set_persistent(persistent: Literal['TRUE', 'FALSE'] = None, *, select: _d._Selection | None = None) -> None:
+    def set_persistent(persistent: Literal['TRUE', 'FALSE', True, False] = None, *, select: _d._Selection | None = None) -> None:
         """
         Установить сущности сохранение
 
@@ -7448,7 +7448,7 @@ class _entity_settings:
         ...
 
     @staticmethod
-    def set_pickup(can_mob_pickup: Literal['TRUE', 'FALSE'] = None, can_player_pickup: Literal['TRUE', 'FALSE'] = None, *, select: _d._Selection | None = None) -> None:
+    def set_pickup(can_mob_pickup: Literal['TRUE', 'FALSE', True, False] = None, can_player_pickup: Literal['TRUE', 'FALSE', True, False] = None, *, select: _d._Selection | None = None) -> None:
         """
         Установить возможность подбора
 
@@ -7479,7 +7479,7 @@ class _entity_settings:
         ...
 
     @staticmethod
-    def set_rearing(rearing: Literal['TRUE', 'FALSE'] = None, *, select: _d._Selection | None = None) -> None:
+    def set_rearing(rearing: Literal['TRUE', 'FALSE', True, False] = None, *, select: _d._Selection | None = None) -> None:
         """
         Установить позу лошади
 
@@ -7494,7 +7494,7 @@ class _entity_settings:
         ...
 
     @staticmethod
-    def set_riptiding(riptiding: Literal['TRUE', 'FALSE'] = None, *, select: _d._Selection | None = None) -> None:
+    def set_riptiding(riptiding: Literal['TRUE', 'FALSE', True, False] = None, *, select: _d._Selection | None = None) -> None:
         """
         Установить анимацию "Тягун"
 
@@ -7509,7 +7509,7 @@ class _entity_settings:
         ...
 
     @staticmethod
-    def set_should_burn_in_day(should_burn: Literal['TRUE', 'FALSE'] = None, *, select: _d._Selection | None = None) -> None:
+    def set_should_burn_in_day(should_burn: Literal['TRUE', 'FALSE', True, False] = None, *, select: _d._Selection | None = None) -> None:
         """
         Установить горение сущности днём
 
@@ -7524,7 +7524,7 @@ class _entity_settings:
         ...
 
     @staticmethod
-    def set_silenced(silenced: Literal['TRUE', 'FALSE'] = None, *, select: _d._Selection | None = None) -> None:
+    def set_silenced(silenced: Literal['TRUE', 'FALSE', True, False] = None, *, select: _d._Selection | None = None) -> None:
         """
         Заглушить сущность
 
@@ -7539,7 +7539,7 @@ class _entity_settings:
         ...
 
     @staticmethod
-    def set_sitting(sitting: Literal['TRUE', 'FALSE'] = None, *, select: _d._Selection | None = None) -> None:
+    def set_sitting(sitting: Literal['TRUE', 'FALSE', True, False] = None, *, select: _d._Selection | None = None) -> None:
         """
         Установить режим сидения
 
@@ -7646,7 +7646,7 @@ class _entity_settings:
         ...
 
     @staticmethod
-    def set_wearing_saddle(wearing: Literal['TRUE', 'FALSE'] = None, *, select: _d._Selection | None = None) -> None:
+    def set_wearing_saddle(wearing: Literal['TRUE', 'FALSE', True, False] = None, *, select: _d._Selection | None = None) -> None:
         """
         Установить видимость седла
 
@@ -8037,7 +8037,7 @@ class _world_block:
         ...
 
     @staticmethod
-    def break_block(*locations: _d.location, tool: _d.item = None, drop_exp: Literal['TRUE', 'FALSE'] = None, select: _d._Selection | None = None) -> None:
+    def break_block(*locations: _d.location, tool: _d.item = None, drop_exp: Literal['TRUE', 'FALSE', True, False] = None, select: _d._Selection | None = None) -> None:
         """
         Сломать блок
 
@@ -8187,7 +8187,7 @@ class _world_block:
         ...
 
     @staticmethod
-    def clone_region(pos_1: _d.location = None, pos_2: _d.location = None, target_pos: _d.location = None, paste_pos: _d.location = None, ignore_air: Literal['TRUE', 'FALSE'] = None, copy_entity: Literal['TRUE', 'FALSE'] = None, *, select: _d._Selection | None = None) -> None:
+    def clone_region(pos_1: _d.location = None, pos_2: _d.location = None, target_pos: _d.location = None, paste_pos: _d.location = None, ignore_air: Literal['TRUE', 'FALSE', True, False] = None, copy_entity: Literal['TRUE', 'FALSE', True, False] = None, *, select: _d._Selection | None = None) -> None:
         """
         Клонировать блоки региона
 
@@ -8372,7 +8372,7 @@ class _world_block:
         ...
 
     @staticmethod
-    def set_block(block: _d.block = None, locations: list[_d.location] | _d.location = None, update_blocks: Literal['TRUE', 'FALSE'] = None, *, select: _d._Selection | None = None) -> None:
+    def set_block(block: _d.block = None, locations: list[_d.location] | _d.location = None, update_blocks: Literal['TRUE', 'FALSE', True, False] = None, *, select: _d._Selection | None = None) -> None:
         """
         Установить блок
 
@@ -8422,7 +8422,7 @@ class _world_block:
         ...
 
     @staticmethod
-    def set_block_powered(location: _d.location = None, powered: Literal['TRUE', 'FALSE'] = None, *, select: _d._Selection | None = None) -> None:
+    def set_block_powered(location: _d.location = None, powered: Literal['TRUE', 'FALSE', True, False] = None, *, select: _d._Selection | None = None) -> None:
         """
         Активировать блок
 
@@ -8553,7 +8553,7 @@ class _world_block:
         ...
 
     @staticmethod
-    def set_creaking_heart_natural(location: _d.location = None, natural: Literal['TRUE', 'FALSE'] = None, *, select: _d._Selection | None = None) -> None:
+    def set_creaking_heart_natural(location: _d.location = None, natural: Literal['TRUE', 'FALSE', True, False] = None, *, select: _d._Selection | None = None) -> None:
         """
         Установить натуральность скрипцевины
 
@@ -8718,7 +8718,7 @@ class _world_block:
         ...
 
     @staticmethod
-    def set_sculk_shrieker_can_summon(location: _d.location = None, can_summon: Literal['TRUE', 'FALSE'] = None, *, select: _d._Selection | None = None) -> None:
+    def set_sculk_shrieker_can_summon(location: _d.location = None, can_summon: Literal['TRUE', 'FALSE', True, False] = None, *, select: _d._Selection | None = None) -> None:
         """
         Установить скалк-крикуну возможность призыва
 
@@ -8734,7 +8734,7 @@ class _world_block:
         ...
 
     @staticmethod
-    def set_sculk_shrieker_shrieking(location: _d.location = None, shrieking: Literal['TRUE', 'FALSE'] = None, *, select: _d._Selection | None = None) -> None:
+    def set_sculk_shrieker_shrieking(location: _d.location = None, shrieking: Literal['TRUE', 'FALSE', True, False] = None, *, select: _d._Selection | None = None) -> None:
         """
         Установить состояние скалк-крикуну
 
@@ -8784,7 +8784,7 @@ class _world_block:
         ...
 
     @staticmethod
-    def set_sign_text_color(location: _d.location = None, side: Literal['FRONT', 'BACK', 'ALL'] = None, sign_text_color: Literal['WHITE', 'ORANGE', 'MAGENTA', 'LIGHT_BLUE', 'YELLOW', 'LIME', 'PINK', 'GRAY', 'LIGHT_GRAY', 'CYAN', 'PURPLE', 'BLUE', 'BROWN', 'GREEN', 'RED', 'BLACK'] = None, glowing: Literal['TRUE', 'FALSE'] = None, *, select: _d._Selection | None = None) -> None:
+    def set_sign_text_color(location: _d.location = None, side: Literal['FRONT', 'BACK', 'ALL'] = None, sign_text_color: Literal['WHITE', 'ORANGE', 'MAGENTA', 'LIGHT_BLUE', 'YELLOW', 'LIME', 'PINK', 'GRAY', 'LIGHT_GRAY', 'CYAN', 'PURPLE', 'BLUE', 'BROWN', 'GREEN', 'RED', 'BLACK'] = None, glowing: Literal['TRUE', 'FALSE', True, False] = None, *, select: _d._Selection | None = None) -> None:
         """
         Установить цвет текста таблички
 
@@ -8802,7 +8802,7 @@ class _world_block:
         ...
 
     @staticmethod
-    def set_sign_waxed(location: _d.location = None, waxed: Literal['TRUE', 'FALSE'] = None, *, select: _d._Selection | None = None) -> None:
+    def set_sign_waxed(location: _d.location = None, waxed: Literal['TRUE', 'FALSE', True, False] = None, *, select: _d._Selection | None = None) -> None:
         """
         Установить вощённость таблички
 
@@ -9132,7 +9132,7 @@ class _world_conditions:
         ...
 
     @staticmethod
-    def has_custom_recipe(*names: str, is_vanilla_recipe: Literal['TRUE', 'FALSE'] = None, compare_type: Literal['ANY', 'ALL'] = None, select: _d._Selection | None = None) -> bool:
+    def has_custom_recipe(*names: str, is_vanilla_recipe: Literal['TRUE', 'FALSE', True, False] = None, compare_type: Literal['ANY', 'ALL'] = None, select: _d._Selection | None = None) -> bool:
         """
         Рецепт существует
 
@@ -9288,7 +9288,7 @@ class _world_dialog:
     """
 
     @staticmethod
-    def add_boolean_option_dialog_input(dialog_id: str = None, input_id: str = None, label: str = None, initial_value: Literal['TRUE', 'FALSE'] = None, *, select: _d._Selection | None = None) -> None:
+    def add_boolean_option_dialog_input(dialog_id: str = None, input_id: str = None, label: str = None, initial_value: Literal['TRUE', 'FALSE', True, False] = None, *, select: _d._Selection | None = None) -> None:
         """
         Добавить переключатель
 
@@ -9326,7 +9326,7 @@ class _world_dialog:
         ...
 
     @staticmethod
-    def add_item_dialog_body(dialog_id: str = None, item: _d.item = None, item_width: _d.number = None, item_height: _d.number = None, label: str = None, label_width: _d.number = None, show_decorations: Literal['TRUE', 'FALSE'] = None, show_tooltip: Literal['TRUE', 'FALSE'] = None, *, select: _d._Selection | None = None) -> None:
+    def add_item_dialog_body(dialog_id: str = None, item: _d.item = None, item_width: _d.number = None, item_height: _d.number = None, label: str = None, label_width: _d.number = None, show_decorations: Literal['TRUE', 'FALSE', True, False] = None, show_tooltip: Literal['TRUE', 'FALSE', True, False] = None, *, select: _d._Selection | None = None) -> None:
         """
         Добавить предмет
 
@@ -9371,7 +9371,7 @@ class _world_dialog:
         ...
 
     @staticmethod
-    def add_single_option_dialog_input(dialog_id: str = None, input_id: str = None, label: str = None, element_width: _d.number = None, default_option: str = None, option_ids: list[str] | str = None, option_labels: list[str] | str = None, show_label: Literal['TRUE', 'FALSE'] = None, *, select: _d._Selection | None = None) -> None:
+    def add_single_option_dialog_input(dialog_id: str = None, input_id: str = None, label: str = None, element_width: _d.number = None, default_option: str = None, option_ids: list[str] | str = None, option_labels: list[str] | str = None, show_label: Literal['TRUE', 'FALSE', True, False] = None, *, select: _d._Selection | None = None) -> None:
         """
         Добавить выбор варианта
 
@@ -9393,7 +9393,7 @@ class _world_dialog:
         ...
 
     @staticmethod
-    def add_text_box_dialog_input(dialog_id: str = None, input_id: str = None, label: str = None, initial_content: str = None, element_width: _d.number = None, max_chars: _d.number = None, max_lines: _d.number = None, element_height: _d.number = None, show_label: Literal['TRUE', 'FALSE'] = None, *, select: _d._Selection | None = None) -> None:
+    def add_text_box_dialog_input(dialog_id: str = None, input_id: str = None, label: str = None, initial_content: str = None, element_width: _d.number = None, max_chars: _d.number = None, max_lines: _d.number = None, element_height: _d.number = None, show_label: Literal['TRUE', 'FALSE', True, False] = None, *, select: _d._Selection | None = None) -> None:
         """
         Добавить поле ввода текста
 
@@ -9433,7 +9433,7 @@ class _world_dialog:
         ...
 
     @staticmethod
-    def create_dialog(dialog_id: str = None, title: str = None, close_with_escape: Literal['TRUE', 'FALSE'] = None, after_action: Literal['CLOSE', 'NONE', 'WAIT_FOR_RESPONSE'] = None, type: Literal['MULTI_ACTION', 'MULTI_ACTION_WITH_EXIT', 'CONFIRMATION', 'NOTICE'] = None, *, select: _d._Selection | None = None) -> None:
+    def create_dialog(dialog_id: str = None, title: str = None, close_with_escape: Literal['TRUE', 'FALSE', True, False] = None, after_action: Literal['CLOSE', 'NONE', 'WAIT_FOR_RESPONSE'] = None, type: Literal['MULTI_ACTION', 'MULTI_ACTION_WITH_EXIT', 'CONFIRMATION', 'NOTICE'] = None, *, select: _d._Selection | None = None) -> None:
         """
         Создать диалоговое окно
 
@@ -9526,7 +9526,7 @@ class _world_entity:
     """
 
     @staticmethod
-    def create_explosion(location: _d.location = None, power: _d.number = None, name_or_uuid: str = None, fire: Literal['TRUE', 'FALSE'] = None, break_blocks: Literal['TRUE', 'FALSE'] = None, *, select: _d._Selection | None = None) -> None:
+    def create_explosion(location: _d.location = None, power: _d.number = None, name_or_uuid: str = None, fire: Literal['TRUE', 'FALSE', True, False] = None, break_blocks: Literal['TRUE', 'FALSE', True, False] = None, *, select: _d._Selection | None = None) -> None:
         """
         Создать взрыв
 
@@ -9545,7 +9545,7 @@ class _world_entity:
         ...
 
     @staticmethod
-    def launch_firework(firework: _d.item = None, location: _d.location = None, movement: Literal['UPWARDS', 'DIRECTIONAL'] = None, instant: Literal['TRUE', 'FALSE'] = None, *, select: _d._Selection | None = None) -> None:
+    def launch_firework(firework: _d.item = None, location: _d.location = None, movement: Literal['UPWARDS', 'DIRECTIONAL'] = None, instant: Literal['TRUE', 'FALSE', True, False] = None, *, select: _d._Selection | None = None) -> None:
         """
         Создать фейерверк
 
@@ -9583,7 +9583,7 @@ class _world_entity:
         ...
 
     @staticmethod
-    def spawn_armor_stand(helmet: _d.item = None, chestplate: _d.item = None, leggings: _d.item = None, boots: _d.item = None, right_hand: _d.item = None, left_hand: _d.item = None, gravity: Literal['TRUE', 'FALSE'] = None, marker: Literal['TRUE', 'FALSE'] = None, small: Literal['TRUE', 'FALSE'] = None, show_arms: Literal['TRUE', 'FALSE'] = None, base_plate: Literal['TRUE', 'FALSE'] = None, invisible: Literal['TRUE', 'FALSE'] = None, location: _d.location = None, custom_name: str = None, *, select: _d._Selection | None = None) -> None:
+    def spawn_armor_stand(helmet: _d.item = None, chestplate: _d.item = None, leggings: _d.item = None, boots: _d.item = None, right_hand: _d.item = None, left_hand: _d.item = None, gravity: Literal['TRUE', 'FALSE', True, False] = None, marker: Literal['TRUE', 'FALSE', True, False] = None, small: Literal['TRUE', 'FALSE', True, False] = None, show_arms: Literal['TRUE', 'FALSE', True, False] = None, base_plate: Literal['TRUE', 'FALSE', True, False] = None, invisible: Literal['TRUE', 'FALSE', True, False] = None, location: _d.location = None, custom_name: str = None, *, select: _d._Selection | None = None) -> None:
         """
         Создать стойку для брони
 
@@ -9648,7 +9648,7 @@ class _world_entity:
         ...
 
     @staticmethod
-    def spawn_end_crystal(location: _d.location = None, custom_name: str = None, show_bottom: Literal['TRUE', 'FALSE'] = None, *, select: _d._Selection | None = None) -> None:
+    def spawn_end_crystal(location: _d.location = None, custom_name: str = None, show_bottom: Literal['TRUE', 'FALSE', True, False] = None, *, select: _d._Selection | None = None) -> None:
         """
         Создать кристалл Энда
 
@@ -9717,7 +9717,7 @@ class _world_entity:
         ...
 
     @staticmethod
-    def spawn_falling_block(block: _d.block = None, location: _d.location = None, name: str = None, should_expire: Literal['TRUE', 'FALSE'] = None, *, select: _d._Selection | None = None) -> None:
+    def spawn_falling_block(block: _d.block = None, location: _d.location = None, name: str = None, should_expire: Literal['TRUE', 'FALSE', True, False] = None, *, select: _d._Selection | None = None) -> None:
         """
         Создать падающий блок
 
@@ -9735,7 +9735,7 @@ class _world_entity:
         ...
 
     @staticmethod
-    def spawn_interaction_entity(location: _d.location = None, custom_name: str = None, width: _d.number = None, height: _d.number = None, responsive: Literal['TRUE', 'FALSE'] = None, *, select: _d._Selection | None = None) -> None:
+    def spawn_interaction_entity(location: _d.location = None, custom_name: str = None, width: _d.number = None, height: _d.number = None, responsive: Literal['TRUE', 'FALSE', True, False] = None, *, select: _d._Selection | None = None) -> None:
         """
         Создать сущность взаимодействия
 
@@ -9754,7 +9754,7 @@ class _world_entity:
         ...
 
     @staticmethod
-    def spawn_item(item: _d.item = None, location: _d.location = None, custom_name: str = None, apply_motion: Literal['TRUE', 'FALSE'] = None, can_mob_pickup: Literal['TRUE', 'FALSE'] = None, can_player_pickup: Literal['TRUE', 'FALSE'] = None, *, select: _d._Selection | None = None) -> None:
+    def spawn_item(item: _d.item = None, location: _d.location = None, custom_name: str = None, apply_motion: Literal['TRUE', 'FALSE', True, False] = None, can_mob_pickup: Literal['TRUE', 'FALSE', True, False] = None, can_player_pickup: Literal['TRUE', 'FALSE', True, False] = None, *, select: _d._Selection | None = None) -> None:
         """
         Создать предмет
 
@@ -9791,7 +9791,7 @@ class _world_entity:
         ...
 
     @staticmethod
-    def spawn_item_frame(spawn_location: _d.location = None, item: _d.item = None, rotation: Literal['NONE', 'CLOCKWISE_45', 'CLOCKWISE', 'CLOCKWISE_135', 'FLIPPED', 'FLIPPED_45', 'COUNTER_CLOCKWISE', 'COUNTER_CLOCKWISE_45'] = None, block_face: Literal['NORTH', 'EAST', 'SOUTH', 'WEST', 'UP', 'DOWN'] = None, glowing: Literal['TRUE', 'FALSE'] = None, visible: Literal['TRUE', 'FALSE'] = None, fixed: Literal['TRUE', 'FALSE'] = None, *, select: _d._Selection | None = None) -> None:
+    def spawn_item_frame(spawn_location: _d.location = None, item: _d.item = None, rotation: Literal['NONE', 'CLOCKWISE_45', 'CLOCKWISE', 'CLOCKWISE_135', 'FLIPPED', 'FLIPPED_45', 'COUNTER_CLOCKWISE', 'COUNTER_CLOCKWISE_45'] = None, block_face: Literal['NORTH', 'EAST', 'SOUTH', 'WEST', 'UP', 'DOWN'] = None, glowing: Literal['TRUE', 'FALSE', True, False] = None, visible: Literal['TRUE', 'FALSE', True, False] = None, fixed: Literal['TRUE', 'FALSE', True, False] = None, *, select: _d._Selection | None = None) -> None:
         """
         Создать рамку
 
@@ -9827,7 +9827,7 @@ class _world_entity:
         ...
 
     @staticmethod
-    def spawn_mob(mob: _d.item = None, location: _d.location = None, health: _d.number = None, custom_name: str = None, potion_effects: list[_d.potion] | _d.potion = None, main_hand: _d.item = None, helmet: _d.item = None, chestplate: _d.item = None, leggings: _d.item = None, boots: _d.item = None, off_hand: _d.item = None, natural_equipment: Literal['TRUE', 'FALSE'] = None, *, select: _d._Selection | None = None) -> None:
+    def spawn_mob(mob: _d.item = None, location: _d.location = None, health: _d.number = None, custom_name: str = None, potion_effects: list[_d.potion] | _d.potion = None, main_hand: _d.item = None, helmet: _d.item = None, chestplate: _d.item = None, leggings: _d.item = None, boots: _d.item = None, off_hand: _d.item = None, natural_equipment: Literal['TRUE', 'FALSE', True, False] = None, *, select: _d._Selection | None = None) -> None:
         """
         Создать моба
 
@@ -9976,7 +9976,7 @@ class _world_event:
         ...
 
     @staticmethod
-    def hide_event_message(hide: Literal['TRUE', 'FALSE'] = None, *, select: _d._Selection | None = None) -> None:
+    def hide_event_message(hide: Literal['TRUE', 'FALSE', True, False] = None, *, select: _d._Selection | None = None) -> None:
         """
         Убрать сообщение события
 
@@ -10006,7 +10006,7 @@ class _world_event:
         ...
 
     @staticmethod
-    def set_event_anvil_repair_cost(repair_cost: _d.number = None, repair_cost_type: Literal['REPAIR_COST', 'REPAIR_ITEM_COUNT_COST', 'MAXIMUM_REPAIR_COST'] = None, bypass_cost: Literal['TRUE', 'FALSE'] = None, *, select: _d._Selection | None = None) -> None:
+    def set_event_anvil_repair_cost(repair_cost: _d.number = None, repair_cost_type: Literal['REPAIR_COST', 'REPAIR_ITEM_COUNT_COST', 'MAXIMUM_REPAIR_COST'] = None, bypass_cost: Literal['TRUE', 'FALSE', True, False] = None, *, select: _d._Selection | None = None) -> None:
         """
         Установить стоимость действия наковальни
 
@@ -10205,7 +10205,7 @@ class _world_event:
         ...
 
     @staticmethod
-    def set_event_move_allowed(allowed: Literal['TRUE', 'FALSE'] = None, *, select: _d._Selection | None = None) -> None:
+    def set_event_move_allowed(allowed: Literal['TRUE', 'FALSE', True, False] = None, *, select: _d._Selection | None = None) -> None:
         """
         Разрешить передвижение
 
@@ -10236,7 +10236,7 @@ class _world_event:
         ...
 
     @staticmethod
-    def set_event_should_drop_leash(should_drop_leash: Literal['TRUE', 'FALSE'] = None, *, select: _d._Selection | None = None) -> None:
+    def set_event_should_drop_leash(should_drop_leash: Literal['TRUE', 'FALSE', True, False] = None, *, select: _d._Selection | None = None) -> None:
         """
         Установить выпадение поводка
 
@@ -10251,7 +10251,7 @@ class _world_event:
         ...
 
     @staticmethod
-    def set_event_should_play_effect(should_play_effect: Literal['TRUE', 'FALSE'] = None, *, select: _d._Selection | None = None) -> None:
+    def set_event_should_play_effect(should_play_effect: Literal['TRUE', 'FALSE', True, False] = None, *, select: _d._Selection | None = None) -> None:
         """
         Установить создание частиц события
 
@@ -10376,7 +10376,7 @@ class _world_other:
         ...
 
     @staticmethod
-    def set_hardcore(hardcore: Literal['TRUE', 'FALSE'] = None, *, select: _d._Selection | None = None) -> None:
+    def set_hardcore(hardcore: Literal['TRUE', 'FALSE', True, False] = None, *, select: _d._Selection | None = None) -> None:
         """
         Аргументы:
 
@@ -10397,7 +10397,7 @@ class _world_recipe:
     """
 
     @staticmethod
-    def add_custom_cooking_recipe(name: str = None, input: _d.item = None, result: _d.item = None, experience: _d.number = None, cooking_time: _d.number = None, replace_vanilla: Literal['TRUE', 'FALSE'] = None, input_match: Literal['EXACT', 'IGNORE_NAME_DURABILITY', 'IGNORE_NAME_DURABILITY_ENCHANTMENTS', 'CUSTOM_TAGS_CONTAINS', 'MINECRAFT_TAG', 'ITEM_TYPE'] = None, recipe_type: Literal['FURNACE', 'BLASTING', 'SMOKING', 'CAMPFIRE'] = None, category: Literal['FOOD', 'BLOCKS', 'MISC'] = None, *, select: _d._Selection | None = None) -> None:
+    def add_custom_cooking_recipe(name: str = None, input: _d.item = None, result: _d.item = None, experience: _d.number = None, cooking_time: _d.number = None, replace_vanilla: Literal['TRUE', 'FALSE', True, False] = None, input_match: Literal['EXACT', 'IGNORE_NAME_DURABILITY', 'IGNORE_NAME_DURABILITY_ENCHANTMENTS', 'CUSTOM_TAGS_CONTAINS', 'MINECRAFT_TAG', 'ITEM_TYPE'] = None, recipe_type: Literal['FURNACE', 'BLASTING', 'SMOKING', 'CAMPFIRE'] = None, category: Literal['FOOD', 'BLOCKS', 'MISC'] = None, *, select: _d._Selection | None = None) -> None:
         """
         Добавить рецепт выплавки
 
@@ -10420,7 +10420,7 @@ class _world_recipe:
         ...
 
     @staticmethod
-    def add_custom_crafting_recipe(name: str = None, items: list[_d.item] | _d.item = None, result: _d.item = None, replace_vanilla: Literal['TRUE', 'FALSE'] = None, recipe_match_slot_1: Literal['EXACT', 'IGNORE_NAME_DURABILITY', 'IGNORE_NAME_DURABILITY_ENCHANTMENTS', 'CUSTOM_TAGS_CONTAINS', 'MINECRAFT_TAG', 'ITEM_TYPE'] = None, recipe_match_slot_2: Literal['EXACT', 'IGNORE_NAME_DURABILITY', 'IGNORE_NAME_DURABILITY_ENCHANTMENTS', 'CUSTOM_TAGS_CONTAINS', 'MINECRAFT_TAG', 'ITEM_TYPE'] = None, recipe_match_slot_3: Literal['EXACT', 'IGNORE_NAME_DURABILITY', 'IGNORE_NAME_DURABILITY_ENCHANTMENTS', 'CUSTOM_TAGS_CONTAINS', 'MINECRAFT_TAG', 'ITEM_TYPE'] = None, recipe_match_slot_4: Literal['EXACT', 'IGNORE_NAME_DURABILITY', 'IGNORE_NAME_DURABILITY_ENCHANTMENTS', 'CUSTOM_TAGS_CONTAINS', 'MINECRAFT_TAG', 'ITEM_TYPE'] = None, recipe_match_slot_5: Literal['EXACT', 'IGNORE_NAME_DURABILITY', 'IGNORE_NAME_DURABILITY_ENCHANTMENTS', 'CUSTOM_TAGS_CONTAINS', 'MINECRAFT_TAG', 'ITEM_TYPE'] = None, recipe_match_slot_6: Literal['EXACT', 'IGNORE_NAME_DURABILITY', 'IGNORE_NAME_DURABILITY_ENCHANTMENTS', 'CUSTOM_TAGS_CONTAINS', 'MINECRAFT_TAG', 'ITEM_TYPE'] = None, recipe_match_slot_7: Literal['EXACT', 'IGNORE_NAME_DURABILITY', 'IGNORE_NAME_DURABILITY_ENCHANTMENTS', 'CUSTOM_TAGS_CONTAINS', 'MINECRAFT_TAG', 'ITEM_TYPE'] = None, recipe_match_slot_8: Literal['EXACT', 'IGNORE_NAME_DURABILITY', 'IGNORE_NAME_DURABILITY_ENCHANTMENTS', 'CUSTOM_TAGS_CONTAINS', 'MINECRAFT_TAG', 'ITEM_TYPE'] = None, recipe_match_slot_9: Literal['EXACT', 'IGNORE_NAME_DURABILITY', 'IGNORE_NAME_DURABILITY_ENCHANTMENTS', 'CUSTOM_TAGS_CONTAINS', 'MINECRAFT_TAG', 'ITEM_TYPE'] = None, recipe_type: Literal['SHAPED', 'SHAPELESS'] = None, category: Literal['BUILDING', 'REDSTONE', 'EQUIPMENT', 'MISC'] = None, *, select: _d._Selection | None = None) -> None:
+    def add_custom_crafting_recipe(name: str = None, items: list[_d.item] | _d.item = None, result: _d.item = None, replace_vanilla: Literal['TRUE', 'FALSE', True, False] = None, recipe_match_slot_1: Literal['EXACT', 'IGNORE_NAME_DURABILITY', 'IGNORE_NAME_DURABILITY_ENCHANTMENTS', 'CUSTOM_TAGS_CONTAINS', 'MINECRAFT_TAG', 'ITEM_TYPE'] = None, recipe_match_slot_2: Literal['EXACT', 'IGNORE_NAME_DURABILITY', 'IGNORE_NAME_DURABILITY_ENCHANTMENTS', 'CUSTOM_TAGS_CONTAINS', 'MINECRAFT_TAG', 'ITEM_TYPE'] = None, recipe_match_slot_3: Literal['EXACT', 'IGNORE_NAME_DURABILITY', 'IGNORE_NAME_DURABILITY_ENCHANTMENTS', 'CUSTOM_TAGS_CONTAINS', 'MINECRAFT_TAG', 'ITEM_TYPE'] = None, recipe_match_slot_4: Literal['EXACT', 'IGNORE_NAME_DURABILITY', 'IGNORE_NAME_DURABILITY_ENCHANTMENTS', 'CUSTOM_TAGS_CONTAINS', 'MINECRAFT_TAG', 'ITEM_TYPE'] = None, recipe_match_slot_5: Literal['EXACT', 'IGNORE_NAME_DURABILITY', 'IGNORE_NAME_DURABILITY_ENCHANTMENTS', 'CUSTOM_TAGS_CONTAINS', 'MINECRAFT_TAG', 'ITEM_TYPE'] = None, recipe_match_slot_6: Literal['EXACT', 'IGNORE_NAME_DURABILITY', 'IGNORE_NAME_DURABILITY_ENCHANTMENTS', 'CUSTOM_TAGS_CONTAINS', 'MINECRAFT_TAG', 'ITEM_TYPE'] = None, recipe_match_slot_7: Literal['EXACT', 'IGNORE_NAME_DURABILITY', 'IGNORE_NAME_DURABILITY_ENCHANTMENTS', 'CUSTOM_TAGS_CONTAINS', 'MINECRAFT_TAG', 'ITEM_TYPE'] = None, recipe_match_slot_8: Literal['EXACT', 'IGNORE_NAME_DURABILITY', 'IGNORE_NAME_DURABILITY_ENCHANTMENTS', 'CUSTOM_TAGS_CONTAINS', 'MINECRAFT_TAG', 'ITEM_TYPE'] = None, recipe_match_slot_9: Literal['EXACT', 'IGNORE_NAME_DURABILITY', 'IGNORE_NAME_DURABILITY_ENCHANTMENTS', 'CUSTOM_TAGS_CONTAINS', 'MINECRAFT_TAG', 'ITEM_TYPE'] = None, recipe_type: Literal['SHAPED', 'SHAPELESS'] = None, category: Literal['BUILDING', 'REDSTONE', 'EQUIPMENT', 'MISC'] = None, *, select: _d._Selection | None = None) -> None:
         """
         Добавить рецепт крафта
 
@@ -10449,7 +10449,7 @@ class _world_recipe:
         ...
 
     @staticmethod
-    def add_custom_smithing_transform_recipe(name: str = None, template: _d.item = None, base: _d.item = None, addition: _d.item = None, result: _d.item = None, replace_vanilla: Literal['TRUE', 'FALSE'] = None, template_match: Literal['EXACT', 'IGNORE_NAME_DURABILITY', 'IGNORE_NAME_DURABILITY_ENCHANTMENTS', 'CUSTOM_TAGS_CONTAINS', 'MINECRAFT_TAG', 'ITEM_TYPE'] = None, base_match: Literal['EXACT', 'IGNORE_NAME_DURABILITY', 'IGNORE_NAME_DURABILITY_ENCHANTMENTS', 'CUSTOM_TAGS_CONTAINS', 'MINECRAFT_TAG', 'ITEM_TYPE'] = None, recipe_match: Literal['EXACT', 'IGNORE_NAME_DURABILITY', 'IGNORE_NAME_DURABILITY_ENCHANTMENTS', 'CUSTOM_TAGS_CONTAINS', 'MINECRAFT_TAG', 'ITEM_TYPE'] = None, copy_data_components: Literal['TRUE', 'FALSE'] = None, *, select: _d._Selection | None = None) -> None:
+    def add_custom_smithing_transform_recipe(name: str = None, template: _d.item = None, base: _d.item = None, addition: _d.item = None, result: _d.item = None, replace_vanilla: Literal['TRUE', 'FALSE', True, False] = None, template_match: Literal['EXACT', 'IGNORE_NAME_DURABILITY', 'IGNORE_NAME_DURABILITY_ENCHANTMENTS', 'CUSTOM_TAGS_CONTAINS', 'MINECRAFT_TAG', 'ITEM_TYPE'] = None, base_match: Literal['EXACT', 'IGNORE_NAME_DURABILITY', 'IGNORE_NAME_DURABILITY_ENCHANTMENTS', 'CUSTOM_TAGS_CONTAINS', 'MINECRAFT_TAG', 'ITEM_TYPE'] = None, recipe_match: Literal['EXACT', 'IGNORE_NAME_DURABILITY', 'IGNORE_NAME_DURABILITY_ENCHANTMENTS', 'CUSTOM_TAGS_CONTAINS', 'MINECRAFT_TAG', 'ITEM_TYPE'] = None, copy_data_components: Literal['TRUE', 'FALSE', True, False] = None, *, select: _d._Selection | None = None) -> None:
         """
         Добавить кузнечный рецепт улучшения
 
@@ -10473,7 +10473,7 @@ class _world_recipe:
         ...
 
     @staticmethod
-    def add_custom_smithing_trim_recipe(name: str = None, template: _d.item = None, base: _d.item = None, addition: _d.item = None, trim: _d.item = None, replace_vanilla: Literal['TRUE', 'FALSE'] = None, template_match: Literal['EXACT', 'IGNORE_NAME_DURABILITY', 'IGNORE_NAME_DURABILITY_ENCHANTMENTS', 'CUSTOM_TAGS_CONTAINS', 'MINECRAFT_TAG', 'ITEM_TYPE'] = None, base_match: Literal['EXACT', 'IGNORE_NAME_DURABILITY', 'IGNORE_NAME_DURABILITY_ENCHANTMENTS', 'CUSTOM_TAGS_CONTAINS', 'MINECRAFT_TAG', 'ITEM_TYPE'] = None, addition_match: Literal['EXACT', 'IGNORE_NAME_DURABILITY', 'IGNORE_NAME_DURABILITY_ENCHANTMENTS', 'CUSTOM_TAGS_CONTAINS', 'MINECRAFT_TAG', 'ITEM_TYPE'] = None, copy_data_components: Literal['TRUE', 'FALSE'] = None, *, select: _d._Selection | None = None) -> None:
+    def add_custom_smithing_trim_recipe(name: str = None, template: _d.item = None, base: _d.item = None, addition: _d.item = None, trim: _d.item = None, replace_vanilla: Literal['TRUE', 'FALSE', True, False] = None, template_match: Literal['EXACT', 'IGNORE_NAME_DURABILITY', 'IGNORE_NAME_DURABILITY_ENCHANTMENTS', 'CUSTOM_TAGS_CONTAINS', 'MINECRAFT_TAG', 'ITEM_TYPE'] = None, base_match: Literal['EXACT', 'IGNORE_NAME_DURABILITY', 'IGNORE_NAME_DURABILITY_ENCHANTMENTS', 'CUSTOM_TAGS_CONTAINS', 'MINECRAFT_TAG', 'ITEM_TYPE'] = None, addition_match: Literal['EXACT', 'IGNORE_NAME_DURABILITY', 'IGNORE_NAME_DURABILITY_ENCHANTMENTS', 'CUSTOM_TAGS_CONTAINS', 'MINECRAFT_TAG', 'ITEM_TYPE'] = None, copy_data_components: Literal['TRUE', 'FALSE', True, False] = None, *, select: _d._Selection | None = None) -> None:
         """
         Добавить кузнечный рецепт отделки
 
@@ -10497,7 +10497,7 @@ class _world_recipe:
         ...
 
     @staticmethod
-    def add_custom_stonecutting_recipe(name: str = None, input: _d.item = None, result: _d.item = None, replace_vanilla: Literal['TRUE', 'FALSE'] = None, input_match: Literal['EXACT', 'IGNORE_NAME_DURABILITY', 'IGNORE_NAME_DURABILITY_ENCHANTMENTS', 'CUSTOM_TAGS_CONTAINS', 'MINECRAFT_TAG', 'ITEM_TYPE'] = None, *, select: _d._Selection | None = None) -> None:
+    def add_custom_stonecutting_recipe(name: str = None, input: _d.item = None, result: _d.item = None, replace_vanilla: Literal['TRUE', 'FALSE', True, False] = None, input_match: Literal['EXACT', 'IGNORE_NAME_DURABILITY', 'IGNORE_NAME_DURABILITY_ENCHANTMENTS', 'CUSTOM_TAGS_CONTAINS', 'MINECRAFT_TAG', 'ITEM_TYPE'] = None, *, select: _d._Selection | None = None) -> None:
         """
         Добавить рецепт камнереза
 
@@ -10516,7 +10516,7 @@ class _world_recipe:
         ...
 
     @staticmethod
-    def add_custom_transmute_recipe(name: str = None, input: _d.item = None, material: _d.item = None, result: _d.item = None, replace_vanilla: Literal['TRUE', 'FALSE'] = None, input_match: Literal['EXACT', 'IGNORE_NAME_DURABILITY', 'IGNORE_NAME_DURABILITY_ENCHANTMENTS', 'CUSTOM_TAGS_CONTAINS', 'MINECRAFT_TAG', 'ITEM_TYPE'] = None, material_match: Literal['EXACT', 'IGNORE_NAME_DURABILITY', 'IGNORE_NAME_DURABILITY_ENCHANTMENTS', 'CUSTOM_TAGS_CONTAINS', 'MINECRAFT_TAG', 'ITEM_TYPE'] = None, category: Literal['BUILDING', 'REDSTONE', 'EQUIPMENT', 'MISC'] = None, *, select: _d._Selection | None = None) -> None:
+    def add_custom_transmute_recipe(name: str = None, input: _d.item = None, material: _d.item = None, result: _d.item = None, replace_vanilla: Literal['TRUE', 'FALSE', True, False] = None, input_match: Literal['EXACT', 'IGNORE_NAME_DURABILITY', 'IGNORE_NAME_DURABILITY_ENCHANTMENTS', 'CUSTOM_TAGS_CONTAINS', 'MINECRAFT_TAG', 'ITEM_TYPE'] = None, material_match: Literal['EXACT', 'IGNORE_NAME_DURABILITY', 'IGNORE_NAME_DURABILITY_ENCHANTMENTS', 'CUSTOM_TAGS_CONTAINS', 'MINECRAFT_TAG', 'ITEM_TYPE'] = None, category: Literal['BUILDING', 'REDSTONE', 'EQUIPMENT', 'MISC'] = None, *, select: _d._Selection | None = None) -> None:
         """
         Добавить рецепт трансмутации
 
@@ -10549,7 +10549,7 @@ class _world_recipe:
         ...
 
     @staticmethod
-    def remove_custom_recipe(*names: str, remove_vanilla: Literal['TRUE', 'FALSE'] = None, select: _d._Selection | None = None) -> None:
+    def remove_custom_recipe(*names: str, remove_vanilla: Literal['TRUE', 'FALSE', True, False] = None, select: _d._Selection | None = None) -> None:
         """
         Удалить кастомный рецепт
 
@@ -10768,7 +10768,7 @@ class _world_settings:
     """
 
     @staticmethod
-    def set_block_drops_enabled(enable: Literal['TRUE', 'FALSE'] = None, *, select: _d._Selection | None = None) -> None:
+    def set_block_drops_enabled(enable: Literal['TRUE', 'FALSE', True, False] = None, *, select: _d._Selection | None = None) -> None:
         """
         Установить выпадение блоков
 
@@ -11211,7 +11211,7 @@ class _variable_cell:
         ...
 
     @staticmethod
-    def cell_load(cell: _d.cell = None, lock: Literal['TRUE', 'FALSE'] = None, *, select: _d._Selection | None = None) -> tuple[str, list[Any]]:
+    def cell_load(cell: _d.cell = None, lock: Literal['TRUE', 'FALSE', True, False] = None, *, select: _d._Selection | None = None) -> tuple[str, list[Any]]:
         """
         Загрузить ячейку
 
@@ -11231,7 +11231,7 @@ class _variable_cell:
         ...
 
     @staticmethod
-    def cell_load_all(cell: _d.cell = None, scope: Literal['GAME', 'SAVE', 'LOCAL', 'LINE'] = None, lock: Literal['TRUE', 'FALSE'] = None, *, select: _d._Selection | None = None) -> str:
+    def cell_load_all(cell: _d.cell = None, scope: Literal['GAME', 'SAVE', 'LOCAL', 'LINE'] = None, lock: Literal['TRUE', 'FALSE', True, False] = None, *, select: _d._Selection | None = None) -> str:
         """
         Загрузить все переменные ячейки
 
@@ -11390,7 +11390,7 @@ class _variable_component:
         ...
 
     @staticmethod
-    def create_head_object_component(name_or_uuid: str = None, hat: Literal['TRUE', 'FALSE'] = None, *, select: _d._Selection | None = None) -> str:
+    def create_head_object_component(name_or_uuid: str = None, hat: Literal['TRUE', 'FALSE', True, False] = None, *, select: _d._Selection | None = None) -> str:
         """
         Создать стилизуемый текст с головой
 
@@ -11615,7 +11615,7 @@ class _variable_component:
         ...
 
     @staticmethod
-    def set_component_decorations(component: str = None, bold: Literal['NOT_SET', 'FALSE', 'TRUE'] = None, italic: Literal['NOT_SET', 'FALSE', 'TRUE'] = None, underlined: Literal['NOT_SET', 'FALSE', 'TRUE'] = None, strikethrough: Literal['NOT_SET', 'FALSE', 'TRUE'] = None, obfuscated: Literal['NOT_SET', 'FALSE', 'TRUE'] = None, *, select: _d._Selection | None = None) -> str:
+    def set_component_decorations(component: str = None, bold: Literal['NOT_SET', 'FALSE', 'TRUE', True, False] = None, italic: Literal['NOT_SET', 'FALSE', 'TRUE', True, False] = None, underlined: Literal['NOT_SET', 'FALSE', 'TRUE', True, False] = None, strikethrough: Literal['NOT_SET', 'FALSE', 'TRUE', True, False] = None, obfuscated: Literal['NOT_SET', 'FALSE', 'TRUE', True, False] = None, *, select: _d._Selection | None = None) -> str:
         """
         Установить декорации стилизуемого текста
 
@@ -12280,7 +12280,7 @@ class _variable_conditions:
         ...
 
     @staticmethod
-    def text_contains(value: str = None, compare: list[str] | str = None, ignore_case: Literal['TRUE', 'FALSE'] = None, *, select: _d._Selection | None = None) -> bool:
+    def text_contains(value: str = None, compare: list[str] | str = None, ignore_case: Literal['TRUE', 'FALSE', True, False] = None, *, select: _d._Selection | None = None) -> bool:
         """
         Текст содержит
 
@@ -12297,7 +12297,7 @@ class _variable_conditions:
         ...
 
     @staticmethod
-    def text_ends_with(value: str = None, compare: list[str] | str = None, ignore_case: Literal['TRUE', 'FALSE'] = None, *, select: _d._Selection | None = None) -> bool:
+    def text_ends_with(value: str = None, compare: list[str] | str = None, ignore_case: Literal['TRUE', 'FALSE', True, False] = None, *, select: _d._Selection | None = None) -> bool:
         """
         Текст заканчивается на
 
@@ -12314,7 +12314,7 @@ class _variable_conditions:
         ...
 
     @staticmethod
-    def text_matches(match: str = None, values: list[str] | str = None, ignore_case: Literal['TRUE', 'FALSE'] = None, regular_expressions: Literal['TRUE', 'FALSE'] = None, *, select: _d._Selection | None = None) -> bool:
+    def text_matches(match: str = None, values: list[str] | str = None, ignore_case: Literal['TRUE', 'FALSE', True, False] = None, regular_expressions: Literal['TRUE', 'FALSE', True, False] = None, *, select: _d._Selection | None = None) -> bool:
         """
         Текст совпадает
 
@@ -12332,7 +12332,7 @@ class _variable_conditions:
         ...
 
     @staticmethod
-    def text_starts_with(value: str = None, compare: list[str] | str = None, ignore_case: Literal['TRUE', 'FALSE'] = None, *, select: _d._Selection | None = None) -> bool:
+    def text_starts_with(value: str = None, compare: list[str] | str = None, ignore_case: Literal['TRUE', 'FALSE', True, False] = None, *, select: _d._Selection | None = None) -> bool:
         """
         Текст начинается с
 
@@ -12380,7 +12380,7 @@ class _variable_item:
         ...
 
     @staticmethod
-    def add_item_potion_effects(item: _d.item = None, potions: list[_d.potion] | _d.potion = None, overwrite: Literal['TRUE', 'FALSE'] = None, show_icon: Literal['TRUE', 'FALSE'] = None, particle_mode: Literal['REGULAR', 'AMBIENT', 'NONE'] = None, *, select: _d._Selection | None = None) -> _d.item:
+    def add_item_potion_effects(item: _d.item = None, potions: list[_d.potion] | _d.potion = None, overwrite: Literal['TRUE', 'FALSE', True, False] = None, show_icon: Literal['TRUE', 'FALSE', True, False] = None, particle_mode: Literal['REGULAR', 'AMBIENT', 'NONE'] = None, *, select: _d._Selection | None = None) -> _d.item:
         """
         Добавить эффекты зелий предмету
 
@@ -13400,7 +13400,7 @@ class _variable_item:
         ...
 
     @staticmethod
-    def set_compass_lodestone(item: _d.item = None, location: _d.location = None, tracked: Literal['TRUE', 'FALSE'] = None, *, select: _d._Selection | None = None) -> _d.item:
+    def set_compass_lodestone(item: _d.item = None, location: _d.location = None, tracked: Literal['TRUE', 'FALSE', True, False] = None, *, select: _d._Selection | None = None) -> _d.item:
         """
         Установить местоположение магнетита
 
@@ -13643,7 +13643,7 @@ class _variable_item:
         ...
 
     @staticmethod
-    def set_item_food_properties(item: _d.item = None, nutrition: _d.number = None, saturation: _d.number = None, can_always_eat: Literal['TRUE', 'FALSE'] = None, *, select: _d._Selection | None = None) -> _d.item:
+    def set_item_food_properties(item: _d.item = None, nutrition: _d.number = None, saturation: _d.number = None, can_always_eat: Literal['TRUE', 'FALSE', True, False] = None, *, select: _d._Selection | None = None) -> _d.item:
         """
         Установить предмету данные компонента еды
 
@@ -13664,7 +13664,7 @@ class _variable_item:
         ...
 
     @staticmethod
-    def set_item_glider(item: _d.item = None, glider: Literal['TRUE', 'FALSE'] = None, *, select: _d._Selection | None = None) -> _d.item:
+    def set_item_glider(item: _d.item = None, glider: Literal['TRUE', 'FALSE', True, False] = None, *, select: _d._Selection | None = None) -> _d.item:
         """
         Установить предмету скольжение
 
@@ -13683,7 +13683,7 @@ class _variable_item:
         ...
 
     @staticmethod
-    def set_item_glint_override(item: _d.item = None, glowing: Literal['NOT_SET', 'FALSE', 'TRUE'] = None, *, select: _d._Selection | None = None) -> _d.item:
+    def set_item_glint_override(item: _d.item = None, glowing: Literal['NOT_SET', 'FALSE', 'TRUE', True, False] = None, *, select: _d._Selection | None = None) -> _d.item:
         """
         Переопределить свечение предмета
 
@@ -13702,7 +13702,7 @@ class _variable_item:
         ...
 
     @staticmethod
-    def set_item_hidden_tooltip(item: _d.item = None, tooltip_hidden: Literal['TRUE', 'FALSE'] = None, *, select: _d._Selection | None = None) -> _d.item:
+    def set_item_hidden_tooltip(item: _d.item = None, tooltip_hidden: Literal['TRUE', 'FALSE', True, False] = None, *, select: _d._Selection | None = None) -> _d.item:
         """
         Скрыть всплывающую подсказку предмета
 
@@ -13837,7 +13837,7 @@ class _variable_item:
         ...
 
     @staticmethod
-    def set_item_piercing_weapon(item: _d.item = None, deals_knockback: Literal['TRUE', 'FALSE'] = None, dismounts: Literal['TRUE', 'FALSE'] = None, sound: _d.sound = None, hit_sound: _d.sound = None, *, select: _d._Selection | None = None) -> _d.item:
+    def set_item_piercing_weapon(item: _d.item = None, deals_knockback: Literal['TRUE', 'FALSE', True, False] = None, dismounts: Literal['TRUE', 'FALSE', True, False] = None, sound: _d.sound = None, hit_sound: _d.sound = None, *, select: _d._Selection | None = None) -> _d.item:
         """
         Установить пробитие
 
@@ -13955,7 +13955,7 @@ class _variable_item:
         ...
 
     @staticmethod
-    def set_item_unbreakable(item: _d.item = None, unbreakable: Literal['TRUE', 'FALSE'] = None, *, select: _d._Selection | None = None) -> _d.item:
+    def set_item_unbreakable(item: _d.item = None, unbreakable: Literal['TRUE', 'FALSE', True, False] = None, *, select: _d._Selection | None = None) -> _d.item:
         """
         Установить неломаемость предмета
 
@@ -13974,7 +13974,7 @@ class _variable_item:
         ...
 
     @staticmethod
-    def set_item_use_effects(item: _d.item = None, can_sprint: Literal['TRUE', 'FALSE'] = None, interact_vibrations: Literal['TRUE', 'FALSE'] = None, speed_multiplier: _d.number = None, *, select: _d._Selection | None = None) -> _d.item:
+    def set_item_use_effects(item: _d.item = None, can_sprint: Literal['TRUE', 'FALSE', True, False] = None, interact_vibrations: Literal['TRUE', 'FALSE', True, False] = None, speed_multiplier: _d.number = None, *, select: _d._Selection | None = None) -> _d.item:
         """
         Установить эффекты использования
 
@@ -14197,7 +14197,7 @@ class _variable_list:
         ...
 
     @staticmethod
-    def flatten_list(list: list = None, deep: Literal['TRUE', 'FALSE'] = None, *, select: _d._Selection | None = None) -> Any:
+    def flatten_list(list: list = None, deep: Literal['TRUE', 'FALSE', True, False] = None, *, select: _d._Selection | None = None) -> Any:
         """
         Сгладить список
 
@@ -14694,7 +14694,7 @@ class _variable_location:
         ...
 
     @staticmethod
-    def random_location(location_1: _d.location = None, location_2: _d.location = None, integer: Literal['TRUE', 'FALSE'] = None, *, select: _d._Selection | None = None) -> _d.location:
+    def random_location(location_1: _d.location = None, location_2: _d.location = None, integer: Literal['TRUE', 'FALSE', True, False] = None, *, select: _d._Selection | None = None) -> _d.location:
         """
         Получить случайное местоположение
 
@@ -16164,7 +16164,7 @@ class _variable_numerical:
         ...
 
     @staticmethod
-    def perlin_noise_3d(location: _d.location = None, seed: _d.number = None, loc_frequency: _d.number = None, octaves: _d.number = None, frequency: _d.number = None, amplitude: _d.number = None, range_mode: Literal['ZERO_TO_ONE', 'FULL_RANGE'] = None, normalized: Literal['TRUE', 'FALSE'] = None, *, select: _d._Selection | None = None) -> float:
+    def perlin_noise_3d(location: _d.location = None, seed: _d.number = None, loc_frequency: _d.number = None, octaves: _d.number = None, frequency: _d.number = None, amplitude: _d.number = None, range_mode: Literal['ZERO_TO_ONE', 'FULL_RANGE'] = None, normalized: Literal['TRUE', 'FALSE', True, False] = None, *, select: _d._Selection | None = None) -> float:
         """
         Шум Перлина
 
@@ -16208,7 +16208,7 @@ class _variable_numerical:
         ...
 
     @staticmethod
-    def random_number(min: _d.number = None, max: _d.number = None, integer: Literal['TRUE', 'FALSE'] = None, *, select: _d._Selection | None = None) -> float:
+    def random_number(min: _d.number = None, max: _d.number = None, integer: Literal['TRUE', 'FALSE', True, False] = None, *, select: _d._Selection | None = None) -> float:
         """
         Случайное число
 
@@ -16287,7 +16287,7 @@ class _variable_numerical:
         ...
 
     @staticmethod
-    def simplex_noise_3d(location: _d.location = None, seed: _d.number = None, loc_frequency: _d.number = None, octaves: _d.number = None, frequency: _d.number = None, amplitude: _d.number = None, range_mode: Literal['ZERO_TO_ONE', 'FULL_RANGE'] = None, normalized: Literal['TRUE', 'FALSE'] = None, *, select: _d._Selection | None = None) -> float:
+    def simplex_noise_3d(location: _d.location = None, seed: _d.number = None, loc_frequency: _d.number = None, octaves: _d.number = None, frequency: _d.number = None, amplitude: _d.number = None, range_mode: Literal['ZERO_TO_ONE', 'FULL_RANGE'] = None, normalized: Literal['TRUE', 'FALSE', True, False] = None, *, select: _d._Selection | None = None) -> float:
         """
         Шум Симплекс
 
@@ -16370,7 +16370,7 @@ class _variable_numerical:
         ...
 
     @staticmethod
-    def voronoi_noise_3d(location: _d.location = None, seed: _d.number = None, frequency: _d.number = None, displacement: _d.number = None, range_mode: Literal['ZERO_TO_ONE', 'FULL_RANGE'] = None, enable_distance: Literal['TRUE', 'FALSE'] = None, *, select: _d._Selection | None = None) -> float:
+    def voronoi_noise_3d(location: _d.location = None, seed: _d.number = None, frequency: _d.number = None, displacement: _d.number = None, range_mode: Literal['ZERO_TO_ONE', 'FULL_RANGE'] = None, enable_distance: Literal['TRUE', 'FALSE', True, False] = None, *, select: _d._Selection | None = None) -> float:
         """
         Шум Вороного
 
@@ -16572,7 +16572,7 @@ class _variable_other:
         ...
 
     @staticmethod
-    def ray_trace_result(start: _d.location = None, ray_size: _d.number = None, max_distance: _d.number = None, ray_collision_mode: Literal['ONLY_BLOCKS', 'BLOCKS_AND_ENTITIES', 'ONLY_ENTITIES'] = None, ignore_passable_blocks: Literal['TRUE', 'FALSE'] = None, fluid_collision_mode: Literal['NEVER', 'SOURCE_ONLY', 'ALWAYS'] = None, entities: list = None, blocks: list[_d.block] | _d.block = None, *, select: _d._Selection | None = None) -> tuple[_d.location, _d.location, str, str]:
+    def ray_trace_result(start: _d.location = None, ray_size: _d.number = None, max_distance: _d.number = None, ray_collision_mode: Literal['ONLY_BLOCKS', 'BLOCKS_AND_ENTITIES', 'ONLY_ENTITIES'] = None, ignore_passable_blocks: Literal['TRUE', 'FALSE', True, False] = None, fluid_collision_mode: Literal['NEVER', 'SOURCE_ONLY', 'ALWAYS'] = None, entities: list = None, blocks: list[_d.block] | _d.block = None, *, select: _d._Selection | None = None) -> tuple[_d.location, _d.location, str, str]:
         """
         Получить результат рейкаста
 
@@ -16939,7 +16939,7 @@ class _variable_setting:
     """
 
     @staticmethod
-    def get_list_variables(*names: str, scope: Literal['GAME', 'SAVE', 'LOCAL', 'LINE'] = None, match: Literal['EQUALS', 'NAME_CONTAINS', 'PART_CONTAINS', 'STARTS_WITH', 'ENDS_WITH'] = None, ignore_case: Literal['TRUE', 'FALSE'] = None, select: _d._Selection | None = None) -> list:
+    def get_list_variables(*names: str, scope: Literal['GAME', 'SAVE', 'LOCAL', 'LINE'] = None, match: Literal['EQUALS', 'NAME_CONTAINS', 'PART_CONTAINS', 'STARTS_WITH', 'ENDS_WITH'] = None, ignore_case: Literal['TRUE', 'FALSE', True, False] = None, select: _d._Selection | None = None) -> list:
         """
         Получить имена переменных
 
@@ -16978,7 +16978,7 @@ class _variable_setting:
         ...
 
     @staticmethod
-    def purge(*names: str, scope: Literal['GAME', 'SAVE', 'LOCAL', 'LINE'] = None, match: Literal['EQUALS', 'NAME_CONTAINS', 'PART_CONTAINS', 'STARTS_WITH', 'ENDS_WITH'] = None, ignore_case: Literal['TRUE', 'FALSE'] = None, select: _d._Selection | None = None) -> None:
+    def purge(*names: str, scope: Literal['GAME', 'SAVE', 'LOCAL', 'LINE'] = None, match: Literal['EQUALS', 'NAME_CONTAINS', 'PART_CONTAINS', 'STARTS_WITH', 'ENDS_WITH'] = None, ignore_case: Literal['TRUE', 'FALSE', True, False] = None, select: _d._Selection | None = None) -> None:
         """
         Очистить переменные по имени
 
@@ -17231,7 +17231,7 @@ class _variable_text_group:
         ...
 
     @staticmethod
-    def get_text_regex_groups(text: str = None, regex: str = None, group: str = None, match_mode: Literal['ALL', 'FIRST'] = None, get_group_by: Literal['INDEX', 'NAME'] = None, ignore_case: Literal['TRUE', 'FALSE'] = None, multiline: Literal['TRUE', 'FALSE'] = None, literal: Literal['TRUE', 'FALSE'] = None, unix_lines: Literal['TRUE', 'FALSE'] = None, comments: Literal['TRUE', 'FALSE'] = None, dot_matches_all: Literal['TRUE', 'FALSE'] = None, cannon_eq: Literal['TRUE', 'FALSE'] = None, *, select: _d._Selection | None = None) -> Any:
+    def get_text_regex_groups(text: str = None, regex: str = None, group: str = None, match_mode: Literal['ALL', 'FIRST'] = None, get_group_by: Literal['INDEX', 'NAME'] = None, ignore_case: Literal['TRUE', 'FALSE', True, False] = None, multiline: Literal['TRUE', 'FALSE', True, False] = None, literal: Literal['TRUE', 'FALSE', True, False] = None, unix_lines: Literal['TRUE', 'FALSE', True, False] = None, comments: Literal['TRUE', 'FALSE', True, False] = None, dot_matches_all: Literal['TRUE', 'FALSE', True, False] = None, cannon_eq: Literal['TRUE', 'FALSE', True, False] = None, *, select: _d._Selection | None = None) -> Any:
         """
         Разобрать по регулярному выражению
 
@@ -17358,7 +17358,7 @@ class _variable_text_group:
         ...
 
     @staticmethod
-    def regex_replace_text(text: str = None, regex: str = None, replacement: str = None, first: Literal['ANY', 'FIRST'] = None, ignore_case: Literal['TRUE', 'FALSE'] = None, multiline: Literal['TRUE', 'FALSE'] = None, literal: Literal['TRUE', 'FALSE'] = None, unix_lines: Literal['TRUE', 'FALSE'] = None, comments: Literal['TRUE', 'FALSE'] = None, dot_matches_all: Literal['TRUE', 'FALSE'] = None, cannon_eq: Literal['TRUE', 'FALSE'] = None, *, select: _d._Selection | None = None) -> str:
+    def regex_replace_text(text: str = None, regex: str = None, replacement: str = None, first: Literal['ANY', 'FIRST'] = None, ignore_case: Literal['TRUE', 'FALSE', True, False] = None, multiline: Literal['TRUE', 'FALSE', True, False] = None, literal: Literal['TRUE', 'FALSE', True, False] = None, unix_lines: Literal['TRUE', 'FALSE', True, False] = None, comments: Literal['TRUE', 'FALSE', True, False] = None, dot_matches_all: Literal['TRUE', 'FALSE', True, False] = None, cannon_eq: Literal['TRUE', 'FALSE', True, False] = None, *, select: _d._Selection | None = None) -> str:
         """
         Заменить совпадение с регулярным выражением
 
@@ -17386,7 +17386,7 @@ class _variable_text_group:
         ...
 
     @staticmethod
-    def remove_text(text: str = None, remove: list[str] | str = None, regex: Literal['TRUE', 'FALSE'] = None, *, select: _d._Selection | None = None) -> str:
+    def remove_text(text: str = None, remove: list[str] | str = None, regex: Literal['TRUE', 'FALSE', True, False] = None, *, select: _d._Selection | None = None) -> str:
         """
         Удалить текст
 
@@ -17425,7 +17425,7 @@ class _variable_text_group:
         ...
 
     @staticmethod
-    def replace_text(text: str = None, replace: str = None, replacement: str = None, first: Literal['ANY', 'FIRST'] = None, ignore_case: Literal['TRUE', 'FALSE'] = None, *, select: _d._Selection | None = None) -> str:
+    def replace_text(text: str = None, replace: str = None, replacement: str = None, first: Literal['ANY', 'FIRST'] = None, ignore_case: Literal['TRUE', 'FALSE', True, False] = None, *, select: _d._Selection | None = None) -> str:
         """
         Заменить текст
 
@@ -17616,7 +17616,7 @@ class _variable_text_group:
         ...
 
     @staticmethod
-    def to_json(value: Any = None, pretty_print: Literal['TRUE', 'FALSE'] = None, *, select: _d._Selection | None = None) -> str:
+    def to_json(value: Any = None, pretty_print: Literal['TRUE', 'FALSE', True, False] = None, *, select: _d._Selection | None = None) -> str:
         """
         Преобразовать в JSON
 
@@ -17683,7 +17683,7 @@ class _variable_vector_group:
         ...
 
     @staticmethod
-    def align_to_axis_vector(vector: _d.vector = None, normalize: Literal['TRUE', 'FALSE'] = None, *, select: _d._Selection | None = None) -> _d.vector:
+    def align_to_axis_vector(vector: _d.vector = None, normalize: Literal['TRUE', 'FALSE', True, False] = None, *, select: _d._Selection | None = None) -> _d.vector:
         """
         Выровнять вектор
 
@@ -17760,7 +17760,7 @@ class _variable_vector_group:
         ...
 
     @staticmethod
-    def get_random_vector(normalize: Literal['TRUE', 'FALSE'] = None, *, select: _d._Selection | None = None) -> _d.vector:
+    def get_random_vector(normalize: Literal['TRUE', 'FALSE', True, False] = None, *, select: _d._Selection | None = None) -> _d.vector:
         """
         Создать случайный вектор
 
@@ -18116,7 +18116,7 @@ class _variable_world:
     """
 
     @staticmethod
-    def get_all_block_data(location: _d.location = None, hide_unspecified: Literal['TRUE', 'FALSE'] = None, *, select: _d._Selection | None = None) -> str:
+    def get_all_block_data(location: _d.location = None, hide_unspecified: Literal['TRUE', 'FALSE', True, False] = None, *, select: _d._Selection | None = None) -> str:
         """
         Получить все данные блока
 
@@ -18228,7 +18228,7 @@ class _variable_world:
         ...
 
     @staticmethod
-    def get_container_contents(location: _d.location = None, ignore_empty_slots: Literal['TRUE', 'FALSE'] = None, *, select: _d._Selection | None = None) -> list:
+    def get_container_contents(location: _d.location = None, ignore_empty_slots: Literal['TRUE', 'FALSE', True, False] = None, *, select: _d._Selection | None = None) -> list:
         """
         Получить содержимое контейнера
 
@@ -18283,7 +18283,7 @@ class _variable_world:
         ...
 
     @staticmethod
-    def get_custom_recipes(is_vanilla_recipes: Literal['TRUE', 'FALSE'] = None, *, select: _d._Selection | None = None) -> list:
+    def get_custom_recipes(is_vanilla_recipes: Literal['TRUE', 'FALSE', True, False] = None, *, select: _d._Selection | None = None) -> list:
         """
         Получить рецепты мира
 
@@ -18468,7 +18468,7 @@ class _variable_world:
         ...
 
     @staticmethod
-    def raycast_result(start: _d.location = None, distance: _d.number = None, size: _d.number = None, block_filter: list[_d.block] | _d.block = None, entity_filter: list[str] | str = None, collision_mode: Literal['ONLY_BLOCKS', 'BLOCKS_AND_ENTITIES', 'ONLY_ENTITIES'] = None, ignore_passable_blocks: Literal['TRUE', 'FALSE'] = None, fluid_collision_mode: Literal['NEVER', 'SOURCE_ONLY', 'ALWAYS'] = None, invert_block_filter: Literal['TRUE', 'FALSE'] = None, invert_entity_filter: Literal['TRUE', 'FALSE'] = None, *, select: _d._Selection | None = None) -> tuple[_d.location, _d.location, str, str]:
+    def raycast_result(start: _d.location = None, distance: _d.number = None, size: _d.number = None, block_filter: list[_d.block] | _d.block = None, entity_filter: list[str] | str = None, collision_mode: Literal['ONLY_BLOCKS', 'BLOCKS_AND_ENTITIES', 'ONLY_ENTITIES'] = None, ignore_passable_blocks: Literal['TRUE', 'FALSE', True, False] = None, fluid_collision_mode: Literal['NEVER', 'SOURCE_ONLY', 'ALWAYS'] = None, invert_block_filter: Literal['TRUE', 'FALSE', True, False] = None, invert_entity_filter: Literal['TRUE', 'FALSE', True, False] = None, *, select: _d._Selection | None = None) -> tuple[_d.location, _d.location, str, str]:
         """
         Получить результат рейкаста
 
@@ -19364,7 +19364,7 @@ class _select_filter:
         ...
 
     @staticmethod
-    def filter_by_distance(location: _d.location = None, selection_size: _d.number = None, ignore_y_axis: Literal['TRUE', 'FALSE'] = None, compare_mode: Literal['NEAREST', 'FARTHEST'] = None, *, select: _d._Selection | None = None) -> None:
+    def filter_by_distance(location: _d.location = None, selection_size: _d.number = None, ignore_y_axis: Literal['TRUE', 'FALSE', True, False] = None, compare_mode: Literal['NEAREST', 'FARTHEST'] = None, *, select: _d._Selection | None = None) -> None:
         """
         Отфильтровать выборку по расстоянию
 
@@ -19382,7 +19382,7 @@ class _select_filter:
         ...
 
     @staticmethod
-    def filter_by_raycast(origin: _d.location = None, max_distance: _d.number = None, ray_size: _d.number = None, selection_size: _d.number = None, consider_blocks: Literal['TRUE', 'FALSE'] = None, ignore_passable_blocks: Literal['TRUE', 'FALSE'] = None, fluid_collision_mode: Literal['NEVER', 'SOURCE_ONLY', 'ALWAYS'] = None, *, select: _d._Selection | None = None) -> _d.location:
+    def filter_by_raycast(origin: _d.location = None, max_distance: _d.number = None, ray_size: _d.number = None, selection_size: _d.number = None, consider_blocks: Literal['TRUE', 'FALSE', True, False] = None, ignore_passable_blocks: Literal['TRUE', 'FALSE', True, False] = None, fluid_collision_mode: Literal['NEVER', 'SOURCE_ONLY', 'ALWAYS'] = None, *, select: _d._Selection | None = None) -> _d.location:
         """
         Фильтр рейкастом
 
@@ -19487,7 +19487,7 @@ class repeat:
 
 
     @staticmethod
-    def adjacently(origin: _d.location = None, change_rotation: Literal['TRUE', 'FALSE'] = None, include_self: Literal['TRUE', 'FALSE'] = None, pattern: Literal['CARDINAL', 'SQUARE', 'ADJACENT', 'CUBE'] = None, *, select: _d._Selection | None = None) -> _d.location:
+    def adjacently(origin: _d.location = None, change_rotation: Literal['TRUE', 'FALSE', True, False] = None, include_self: Literal['TRUE', 'FALSE', True, False] = None, pattern: Literal['CARDINAL', 'SQUARE', 'ADJACENT', 'CUBE'] = None, *, select: _d._Selection | None = None) -> _d.location:
         """
         Проход по смежным блокам
 
@@ -19617,7 +19617,7 @@ class repeat:
         ...
 
     @staticmethod
-    def on_path(*locations: _d.location, step: _d.number = None, rotation: Literal['TRUE', 'FALSE'] = None, select: _d._Selection | None = None) -> _d.location:
+    def on_path(*locations: _d.location, step: _d.number = None, rotation: Literal['TRUE', 'FALSE', True, False] = None, select: _d._Selection | None = None) -> _d.location:
         """
         Проход по пути
 

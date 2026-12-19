@@ -133,15 +133,17 @@ def is_empty(v) -> bool:
 
 
 class Decompiler:
-    def __init__(self, data: dict, return_types=True, split="handler"):
+    def __init__(self, data: dict, return_types=True, split="handler", flat=False):
         if split not in SPLIT_LEVELS:
             raise ValueError(f"уровень разделения: {', '.join(SPLIT_LEVELS)}")
         self.as_is = False  # печатается содержимое готового списка
         self.split = split  # handler: каждая строка кода - свой файл; group: по префиксу имени
         self.return_types = return_types  # -> number у функций, где тип результата ясен из мира
-        self.event_path = {eid: f"{cat}.{py}" for cat, g in meta().event_groups.items() for py, eid in g.items()}
+        self.map_names: set = set()  # переменные обработчика, которые сборка сочтёт словарями
+        self.flat = flat  # без категорий: player.send_message, а не player.communication.send_message
+        self.event_path = {} if flat else {eid: f"{cat}.{py}" for cat, g in meta().event_groups.items() for py, eid in g.items()}
         # по категориям, как в меню: player.communication.send_message, value.statistic.current_health
-        self.value_path = {vid: f"{g}.{py}" for g, vs in meta().value_groups.items() for py, vid in vs.items()}
+        self.value_path = {} if flat else {vid: f"{g}.{py}" for g, vs in meta().value_groups.items() for py, vid in vs.items()}
         self.inferred = False
         self.m = meta()
         self.data = data
@@ -614,12 +616,12 @@ class Decompiler:
             if not isinstance(v.get("potion"), str):
                 raise Unrepresentable("potion")
             parts = [repr(v["potion"])]
-            for k in ("amplifier", "duration"):
-                if k in v:
-                    if isinstance(v[k], str) or as_num(v[k]) is None:
-                        raise Unrepresentable("potion")
-                    if float(v[k]) != 0:
-                        parts.append(f"{k}={fmt_num(v[k])}")
+            for k, usual in (("amplifier", 0), ("duration", -1)):
+                x = v.get(k, 0)
+                if isinstance(x, str) or as_num(x) is None:
+                    raise Unrepresentable("potion")
+                if float(x) != usual:
+                    parts.append(f"{k}={fmt_num(x)}")
             return f"potion({', '.join(parts)})"
         if t == "particle":
             if not isinstance(v.get("particle_type"), str):
@@ -779,10 +781,9 @@ class Decompiler:
     def call_text(self, act: Action, values, select=None, skip=()):
         return f"{self.act_path(act)}({', '.join(self.args(act, values, select, skip))})"
 
-    @staticmethod
-    def act_path(act: Action) -> str:
+    def act_path(self, act: Action) -> str:
         """player.communication.send_message - действие с группой, как в меню."""
-        return f"{act.cls}.{act.group}.{act.method}" if getattr(act, "group", None) else f"{act.cls}.{act.method}"
+        return f"{act.cls}.{act.group}.{act.method}" if getattr(act, "group", None) and not self.flat else f"{act.cls}.{act.method}"
 
     # ---------- условия ----------
 
@@ -1042,6 +1043,9 @@ class Decompiler:
             if t is not None:  # variable.append_value(l, 5) -> l.append_value(5)
                 rest = self.meth_args(act, values, (act.args[0].id,))
                 return [f"{pad}{t}.{act.method}({', '.join(rest)})"], 1
+        made = self.computed_ctor(act, values) if select is None else None
+        if made is not None:
+            return [f"{pad}{self.target(values['variable'])} = {made}"], 1
         if act.returns and select is None and act.cls == "variable" and len(act.returns) == 1 \
                 and act.method not in ("items", "keys", "values"):
             ins = [a for a in act.args if a.id not in act.returns]
@@ -1061,13 +1065,36 @@ class Decompiler:
                 return [pad + call], 1
             while len(rets) > 2 and rets[-1] == "_":  # хвостовые результаты не пишем
                 rets.pop()
-            if len(rets) == 2 and rets[-1] == "_":
-                rets.pop()
+            if len(rets) == 2 and rets[-1] == "_" and not (
+                    act.returns[1] == "variable" and values[act.returns[0]] in (values.get("map"), values.get("list"))):
+                rets.pop()  # m = m.remove_map_entry("k") - это сам словарь, удалённое значение - m, _ = ...
             return [f"{pad}{', '.join(rets)} = {call}"], 1
         return [pad + self.call_text(act, values, select)], 1
 
     METH_NOT = {"player", "entity", "world", "variable", "select", "repeat", "controller", "code", "value",
                 "target", "enums", "event", "placeholder", "action", "call", "line", "local", "game", "save"}
+
+    def computed_ctor(self, act, values) -> str | None:
+        """set_all_coordinates и vector с переменными -> location(x, 64, z) и vector(x, 1, 0)."""
+        name = {"set_variable_set_all_coordinates": "location", "set_variable_vector": "vector"}.get(act.id)
+        if name is None or not {"variable", "x", "y", "z"} <= set(values) or not isinstance(values["variable"], dict):
+            return None
+        out, moving = [], False
+        for k in ("x", "y", "z", "yaw", "pitch"):
+            if k not in values:
+                continue
+            v = values[k]
+            if not isinstance(v, dict) or v.get("type") not in ("number", "variable", "game_value"):
+                return None
+            s = self.value(v, act.arg(k))
+            try:
+                tree = ast.parse(s, mode="eval")
+            except SyntaxError:
+                return None
+            if v["type"] != "number" or any(isinstance(x, ast.Name) and x.id not in P.MATH_FUNCS for x in ast.walk(tree)):
+                moving = True  # одни готовые числа собрались бы в значение, а не в действие
+            out.append(s if k in "xyz" else f"{k}={s}")
+        return f"{name}({', '.join(out)})" if moving and values["variable"].get("type") == "variable" else None
 
     def meth_args(self, act, values, skip) -> list[str]:
         """Аргументы x.действие(...). Если второго списка нет, первый - по имени: иначе его значения
@@ -1149,6 +1176,9 @@ class Decompiler:
             return (f"for {self.target(values['value_variable'])} in {m}.values()",)
         if has_ops:
             return None
+        if aid in ("set_variable_get_list_value", "set_variable_set_list_value", "set_variable_get_list_value_multiple") \
+                and isinstance(values.get("list"), dict) and values["list"].get("variable") in self.map_names:
+            return None  # x[k] у словаря собралось бы в действие со словарём
         if aid == "set_variable_get_list_value" and keys == {"variable", "list", "number"} \
                 and values["number"].get("type") != "text" and values["list"].get("type") != "map":
             t = self.target(values["variable"])
@@ -1158,6 +1188,9 @@ class Decompiler:
                 and self._is_var(values["variable"]) and values["list"] == values["variable"] \
                 and values["number"].get("type") != "text":
             return f"{self.target(values['variable'])}[{V('number')}] = {V('value')}"
+        py = self.py_method(aid, act, values, keys)
+        if py is not None:
+            return py
         if aid == "set_variable_set_map_value" and keys == {"variable", "map", "key", "value"} \
                 and self._is_var(values["variable"]) and values["map"] == values["variable"]:
             k, x = self._arr(values["key"], 1), self._arr(values["value"], 1)
@@ -1192,6 +1225,27 @@ class Decompiler:
                 and self._is_var(values["variable"]) and values["dividend"] == values["variable"] \
                 and self._numeric(values["divisor"]):
             return f"{self.target(values['variable'])} %= {V('divisor')}"
+        return None
+
+    def py_method(self, aid, act, values, keys) -> str | None:
+        """Действия, у которых есть привычный метод Python: l.append(x), m.get(k, 0), l.remove(x), m.keys()."""
+        def arg(name, v=None):
+            return self.value(values[name] if v is None else v, act.arg(name), True)
+        if aid == "set_variable_append_value" and keys == {"variable", "values"}:
+            x, base = self._arr(values["values"], 1), self.meth_base(values["variable"])
+            return f"{base}.append({arg('values', x[0])})" if x and base else None
+        if aid == "set_variable_get_map_value" and keys == {"variable", "map", "key", "default_value"}:
+            v, k, base = self._arr(values["variable"], 1), self._arr(values["key"], 1), self.meth_base(values["map"])
+            if v and k and base and self._is_var(v[0]):
+                return f"{self.target(v[0])} = {base}.get({arg('key', k[0])}, {arg('default_value')})"
+        if aid == "set_variable_remove_list_value" and keys == {"variable", "list", "value"} \
+                and values["variable"] == values["list"]:
+            base = self.meth_base(values["list"])
+            return f"{base}.remove({arg('value')})" if base else None
+        if aid in ("set_variable_get_map_keys", "set_variable_get_map_values") and keys == {"variable", "map"} \
+                and self._is_var(values["variable"]):
+            base = self.meth_base(values["map"])
+            return f"{self.target(values['variable'])} = {base}.{aid.rsplit('_', 1)[1]}()" if base else None
         return None
 
     @staticmethod
@@ -1532,6 +1586,7 @@ class Decompiler:
 
     def handler(self, h, expected_pos, file_cd=None) -> list[str]:
         t = h.get("type")
+        self.map_names = _map_names(h)
         pos = h.get("position")
         dec = []
         if pos != expected_pos:
@@ -1793,22 +1848,45 @@ class Decompiler:
         return "\n".join(out).rstrip() + "\n"
 
 
-def decompile(data: dict, trust_source=False) -> str:
+def _map_names(h) -> set:
+    """Имена переменных, которые сборка сочтёт словарём: параметр-словарь и x = {...}."""
+    out = set()
+    for v in h.get("values") or []:
+        if isinstance(v, dict) and v.get("name") == "parameters" and isinstance(v.get("value"), dict):
+            for p in v["value"].get("values") or []:
+                if isinstance(p, dict) and p.get("type_key") == "map":
+                    out.add(p.get("name"))
+    todo = list(h.get("operations") or [])
+    while todo:
+        o = todo.pop()
+        if not isinstance(o, dict):
+            continue
+        todo.extend(o.get("operations") or [])
+        vals = {v.get("name"): v.get("value") for v in o.get("values") or [] if isinstance(v, dict)}
+        made = o.get("action") in ("set_variable_create_map", "set_variable_create_map_from_values") or \
+            isinstance(vals.get("value"), dict) and vals["value"].get("type") == "map"
+        if made and isinstance(vals.get("variable"), dict):
+            out.add(vals["variable"].get("variable"))
+    return out
+
+
+def decompile(data: dict, trust_source=False, flat=False) -> str:
     """Код мира одним файлом. Если в мире лежит свой исходник (один файл) и он совпадает со строками - он.
-    trust_source: проверять и исходник с @compile_time (это выполнит Python из мира)."""
+    trust_source: проверять и исходник с @compile_time (это выполнит Python из мира).
+    flat: действия, события и значения без категорий - короче примерно на 2%, удобно для ИИ."""
     if not isinstance(data, dict):
         raise ValueError("код мира: ожидался JSON-объект с handlers")
     from .embed import source_of
     files, data = source_of(data, trust_source)
     if files and len(files) == 1:
         return next(iter(files.values()))
-    return _best(data, lambda d: {"main.py": d.run()})["main.py"]
+    return _best(data, lambda d: {"main.py": d.run()}, flat=flat)["main.py"]
 
 
 SPLIT_LEVELS = ("handler", "group")
 
 
-def decompile_split(data: dict, trust_source=False, split="handler") -> dict[str, str]:
+def decompile_split(data: dict, trust_source=False, split="handler", flat=False) -> dict[str, str]:
     """Код мира по файлам: {"путь/файл.py": исходник}. Исходник из мира, если он совпадает со строками.
     split: "handler" - каждая строка кода в своём файле (events/player_join.py, functions/имя.py),
     "group" - файл на префикс имени функции (action$a, action$b -> action.py) и общий events.py."""
@@ -1820,13 +1898,13 @@ def decompile_split(data: dict, trust_source=False, split="handler") -> dict[str
         return files
     if split not in SPLIT_LEVELS:
         raise ValueError(f"уровень разделения: {', '.join(SPLIT_LEVELS)}")
-    return _best(data, lambda d: d.run_split(), split)
+    return _best(data, lambda d: d.run_split(), split, flat)
 
 
-def _best(data, run, split="handler") -> dict[str, str]:
+def _best(data, run, split="handler", flat=False) -> dict[str, str]:
     """Перевод с удобствами (тип результата функций, короткие имена переменных), если он собирается в тот же
     мир; иначе - без них. Удобства проверяются сборкой: оба зависят от разбора всего файла."""
-    d = Decompiler(data, split=split)
+    d = Decompiler(data, split=split, flat=flat)
     plain = run(d)
     nice = {k: polish(v) for k, v in plain.items()}
     if nice == plain and not d.inferred:
@@ -1835,7 +1913,7 @@ def _best(data, run, split="handler") -> dict[str, str]:
         return nice
     if nice != plain and (not d.inferred or _same(plain, data)):
         return plain
-    return run(Decompiler(data, return_types=False, split=split))
+    return run(Decompiler(data, return_types=False, split=split, flat=flat))
 
 
 _ALIAS_MIN = 2  # имя в скобках, которое встречается в файле столько раз, получает объявление
