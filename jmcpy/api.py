@@ -27146,7 +27146,7 @@ class _enum_able:
     """
     Состояние охоты
 
-    `able=enums.able.<ВАРИАНТ>` или строкой
+    `able="<ВАРИАНТ>"` или `able=enums.able.<ВАРИАНТ>`
 
     Используется в: `entity_set_piglin_able_to_hunt`
     """
@@ -27164,7 +27164,7 @@ class _enum_addition_match:
     """
     Режим сравнения материала отделки
 
-    `addition_match=enums.addition_match.<ВАРИАНТ>` или строкой
+    `addition_match="<ВАРИАНТ>"` или `addition_match=enums.addition_match.<ВАРИАНТ>`
 
     Используется в: `game_add_custom_smithing_trim_recipe`
     """
@@ -27198,7 +27198,7 @@ class _enum_after_action:
     """
     После нажатия кнопки
 
-    `after_action=enums.after_action.<ВАРИАНТ>` или строкой
+    `after_action="<ВАРИАНТ>"` или `after_action=enums.after_action.<ВАРИАНТ>`
 
     Используется в: `game_create_dialog`
     """
@@ -27220,7 +27220,7 @@ class _enum_age_lock:
     """
     Блокировка роста
 
-    `age_lock=enums.age_lock.<ВАРИАНТ>` или строкой
+    `age_lock="<ВАРИАНТ>"` или `age_lock=enums.age_lock.<ВАРИАНТ>`
 
     Используется в: `entity_set_age_lock`
     """
@@ -27238,7 +27238,7 @@ class _enum_aggressive:
     """
     Агрессивность
 
-    `aggressive=enums.aggressive.<ВАРИАНТ>` или строкой
+    `aggressive="<ВАРИАНТ>"` или `aggressive=enums.aggressive.<ВАРИАНТ>`
 
     Используется в: `entity_set_mob_aggressive`
     """
@@ -27256,7 +27256,7 @@ class _enum_ai:
     """
     Интеллект
 
-    `ai=enums.ai.<ВАРИАНТ>` или строкой
+    `ai="<ВАРИАНТ>"` или `ai=enums.ai.<ВАРИАНТ>`
 
     Используется в: `entity_set_ai`
     """
@@ -27274,7 +27274,7 @@ class _enum_algorithm:
     """
     Алгоритм
 
-    `algorithm=enums.algorithm.<ВАРИАНТ>` или строкой
+    `algorithm="<ВАРИАНТ>"` или `algorithm=enums.algorithm.<ВАРИАНТ>`
 
     Используется в: `set_variable_hash`
     """
@@ -27296,7 +27296,7 @@ class _enum_align_mode:
     """
     Режим округления
 
-    `align_mode=enums.align_mode.<ВАРИАНТ>` или строкой
+    `align_mode="<ВАРИАНТ>"` или `align_mode=enums.align_mode.<ВАРИАНТ>`
 
     Используется в: `set_variable_align_location`
     """
@@ -27314,7 +27314,7 @@ class _enum_allow:
     """
     Разрешить
 
-    `allow=enums.allow.<ВАРИАНТ>` или строкой
+    `allow="<ВАРИАНТ>"` или `allow=enums.allow.<ВАРИАНТ>`
 
     Используется в: `player_allow_placing_breaking_blocks`
     """
@@ -27332,7 +27332,7 @@ class _enum_allow_flying:
     """
     Может летать
 
-    `allow_flying=enums.allow_flying.<ВАРИАНТ>` или строкой
+    `allow_flying="<ВАРИАНТ>"` или `allow_flying=enums.allow_flying.<ВАРИАНТ>`
 
     Используется в: `player_set_allow_flying`
     """
@@ -27350,7 +27350,7 @@ class _enum_allowed:
     """
     Разрешить передвижение
 
-    `allowed=enums.allowed.<ВАРИАНТ>` или строкой
+    `allowed="<ВАРИАНТ>"` или `allowed=enums.allowed.<ВАРИАНТ>`
 
     Используется в: `game_set_event_move_allowed`
     """
@@ -27368,7 +27368,7 @@ class _enum_angle_unit:
     """
     Тип угла
 
-    `angle_unit=enums.angle_unit.<ВАРИАНТ>` или строкой
+    `angle_unit="<ВАРИАНТ>"` или `angle_unit=enums.angle_unit.<ВАРИАНТ>`
 
     Используется в: `player_display_particle_circle`, `player_display_particle_spiral`, `repeat_on_circle`
     """
@@ -27386,7 +27386,7 @@ class _enum_angle_units:
     """
     Тип угла
 
-    `angle_units=enums.angle_units.<ВАРИАНТ>` или строкой
+    `angle_units="<ВАРИАНТ>"` или `angle_units=enums.angle_units.<ВАРИАНТ>`
 
     Используется в: `set_variable_get_angle_between_vectors`, `set_variable_rotate_vector_around_axis`, `set_variable_rotate_vector_around_vector`
     """
@@ -27404,7 +27404,7 @@ class _enum_angry:
     """
     Режим гнева
 
-    `angry=enums.angry.<ВАРИАНТ>` или строкой
+    `angry="<ВАРИАНТ>"` или `angry=enums.angry.<ВАРИАНТ>`
 
     Используется в: `entity_set_angry`
     """
@@ -27422,7 +27422,7 @@ class _enum_animation:
     """
     Тип анимации
 
-    `animation=enums.animation.<ВАРИАНТ>` или строкой
+    `animation="<ВАРИАНТ>"` или `animation=enums.animation.<ВАРИАНТ>`
 
     Используется в: `player_play_animation_action`, `set_variable_set_item_swing_animation`
     """
@@ -27460,7 +27460,7 @@ class _enum_apply_motion:
     """
     Задать движение предмета при создании
 
-    `apply_motion=enums.apply_motion.<ВАРИАНТ>` или строкой
+    `apply_motion="<ВАРИАНТ>"` или `apply_motion=enums.apply_motion.<ВАРИАНТ>`
 
     Используется в: `game_spawn_item`
     """
@@ -27478,7 +27478,7 @@ class _enum_arms:
     """
     Видимость рук
 
-    `arms=enums.arms.<ВАРИАНТ>` или строкой
+    `arms="<ВАРИАНТ>"` или `arms=enums.arms.<ВАРИАНТ>`
 
     Используется в: `entity_set_armor_stand_parts`
     """
@@ -27500,7 +27500,7 @@ class _enum_arms_raised:
     """
     Поднятие рук
 
-    `arms_raised=enums.arms_raised.<ВАРИАНТ>` или строкой
+    `arms_raised="<ВАРИАНТ>"` или `arms_raised=enums.arms_raised.<ВАРИАНТ>`
 
     Используется в: `entity_set_zombie_arms_raised`
     """
@@ -27518,7 +27518,7 @@ class _enum_attribute:
     """
     Тип атрибута
 
-    `attribute=enums.attribute.<ВАРИАНТ>` или строкой
+    `attribute="<ВАРИАНТ>"` или `attribute=enums.attribute.<ВАРИАНТ>`
 
     Используется в: `set_variable_get_item_attribute`, `set_variable_remove_item_attribute`, `set_variable_set_item_attribute`
     """
@@ -27688,7 +27688,7 @@ class _enum_attribute_type:
     """
     Тип атрибута
 
-    `attribute_type=enums.attribute_type.<ВАРИАНТ>` или строкой
+    `attribute_type="<ВАРИАНТ>"` или `attribute_type=enums.attribute_type.<ВАРИАНТ>`
 
     Используется в: `entity_get_attribute`, `entity_set_attribute`, `player_get_attribute`, `player_set_attribute`
     """
@@ -27858,7 +27858,7 @@ class _enum_aware:
     """
     Осведомлённость
 
-    `aware=enums.aware.<ВАРИАНТ>` или строкой
+    `aware="<ВАРИАНТ>"` или `aware=enums.aware.<ВАРИАНТ>`
 
     Используется в: `entity_set_aware`
     """
@@ -27876,7 +27876,7 @@ class _enum_axis:
     """
     Тип координаты
 
-    `axis=enums.axis.<ВАРИАНТ>` или строкой
+    `axis="<ВАРИАНТ>"` или `axis=enums.axis.<ВАРИАНТ>`
 
     Используется в: `set_variable_rotate_vector_around_axis`
     """
@@ -27898,7 +27898,7 @@ class _enum_axolotl_type:
     """
     Тип аксолотля
 
-    `axolotl_type=enums.axolotl_type.<ВАРИАНТ>` или строкой
+    `axolotl_type="<ВАРИАНТ>"` или `axolotl_type=enums.axolotl_type.<ВАРИАНТ>`
 
     Используется в: `entity_set_axolotl_type`
     """
@@ -27928,7 +27928,7 @@ class _enum_baby:
     """
     Режим ребёнка
 
-    `baby=enums.baby.<ВАРИАНТ>` или строкой
+    `baby="<ВАРИАНТ>"` или `baby=enums.baby.<ВАРИАНТ>`
 
     Используется в: `entity_set_baby`
     """
@@ -27946,7 +27946,7 @@ class _enum_base_match:
     """
     Режим сравнения основы
 
-    `base_match=enums.base_match.<ВАРИАНТ>` или строкой
+    `base_match="<ВАРИАНТ>"` или `base_match=enums.base_match.<ВАРИАНТ>`
 
     Используется в: `game_add_custom_smithing_transform_recipe`, `game_add_custom_smithing_trim_recipe`
     """
@@ -27980,7 +27980,7 @@ class _enum_base_plate:
     """
     Видимость плиты
 
-    `base_plate=enums.base_plate.<ВАРИАНТ>` или строкой
+    `base_plate="<ВАРИАНТ>"` или `base_plate=enums.base_plate.<ВАРИАНТ>`
 
     Используется в: `entity_set_armor_stand_parts`, `game_spawn_armor_stand`
     """
@@ -28010,7 +28010,7 @@ class _enum_billboard_type:
     """
     Режим отображения
 
-    `billboard_type=enums.billboard_type.<ВАРИАНТ>` или строкой
+    `billboard_type="<ВАРИАНТ>"` или `billboard_type=enums.billboard_type.<ВАРИАНТ>`
 
     Используется в: `entity_set_display_billboard`
     """
@@ -28036,7 +28036,7 @@ class _enum_biome:
     """
     Биом
 
-    `biome=enums.biome.<ВАРИАНТ>` или строкой
+    `biome="<ВАРИАНТ>"` или `biome=enums.biome.<ВАРИАНТ>`
 
     Используется в: `entity_set_villager_biome`
     """
@@ -28074,7 +28074,7 @@ class _enum_block_face:
     """
     Сторона блока
 
-    `block_face=enums.block_face.<ВАРИАНТ>` или строкой
+    `block_face="<ВАРИАНТ>"` или `block_face=enums.block_face.<ВАРИАНТ>`
 
     Используется в: `game_spawn_item_frame`, `game_spawn_painting`, `set_variable_location_relative`
     """
@@ -28124,7 +28124,7 @@ class _enum_body_color:
     """
     Цвет тела
 
-    `body_color=enums.body_color.<ВАРИАНТ>` или строкой
+    `body_color="<ВАРИАНТ>"` или `body_color=enums.body_color.<ВАРИАНТ>`
 
     Используется в: `entity_set_tropical_fish_pattern`
     """
@@ -28202,7 +28202,7 @@ class _enum_body_part:
     """
     Часть стойки для изменения
 
-    `body_part=enums.body_part.<ВАРИАНТ>` или строкой
+    `body_part="<ВАРИАНТ>"` или `body_part=enums.body_part.<ВАРИАНТ>`
 
     Используется в: `entity_set_armor_stand_pose`
     """
@@ -28236,7 +28236,7 @@ class _enum_bold:
     """
     Жирный текст
 
-    `bold=enums.bold.<ВАРИАНТ>` или строкой
+    `bold="<ВАРИАНТ>"` или `bold=enums.bold.<ВАРИАНТ>`
 
     Используется в: `set_variable_set_component_decorations`
     """
@@ -28258,7 +28258,7 @@ class _enum_border_handling:
     """
     Режим проверки
 
-    `border_handling=enums.border_handling.<ВАРИАНТ>` или строкой
+    `border_handling="<ВАРИАНТ>"` или `border_handling=enums.border_handling.<ВАРИАНТ>`
 
     Используется в: `if_variable_location_in_range`
     """
@@ -28280,7 +28280,7 @@ class _enum_break_blocks:
     """
     Разрушение блоков
 
-    `break_blocks=enums.break_blocks.<ВАРИАНТ>` или строкой
+    `break_blocks="<ВАРИАНТ>"` или `break_blocks=enums.break_blocks.<ВАРИАНТ>`
 
     Используется в: `game_create_explosion`
     """
@@ -28298,7 +28298,7 @@ class _enum_button_type:
     """
     Действие кнопки
 
-    `button_type=enums.button_type.<ВАРИАНТ>` или строкой
+    `button_type="<ВАРИАНТ>"` или `button_type=enums.button_type.<ВАРИАНТ>`
 
     Используется в: `game_add_dialog_button`
     """
@@ -28328,7 +28328,7 @@ class _enum_bypass_cost:
     """
     Игнорирование стоимости
 
-    `bypass_cost=enums.bypass_cost.<ВАРИАНТ>` или строкой
+    `bypass_cost="<ВАРИАНТ>"` или `bypass_cost=enums.bypass_cost.<ВАРИАНТ>`
 
     Используется в: `game_set_event_anvil_repair_cost`
     """
@@ -28346,7 +28346,7 @@ class _enum_can_always_eat:
     """
     Можно съесть без голода
 
-    `can_always_eat=enums.can_always_eat.<ВАРИАНТ>` или строкой
+    `can_always_eat="<ВАРИАНТ>"` или `can_always_eat=enums.can_always_eat.<ВАРИАНТ>`
 
     Используется в: `set_variable_set_item_food_properties`
     """
@@ -28364,7 +28364,7 @@ class _enum_can_float:
     """
     Может плавать
 
-    `can_float=enums.can_float.<ВАРИАНТ>` или строкой
+    `can_float="<ВАРИАНТ>"` или `can_float=enums.can_float.<ВАРИАНТ>`
 
     Используется в: `entity_set_pathfinder_settings`
     """
@@ -28386,7 +28386,7 @@ class _enum_can_mob_pickup:
     """
     Подбор мобами
 
-    `can_mob_pickup=enums.can_mob_pickup.<ВАРИАНТ>` или строкой
+    `can_mob_pickup="<ВАРИАНТ>"` или `can_mob_pickup=enums.can_mob_pickup.<ВАРИАНТ>`
 
     Используется в: `entity_set_pickup`, `game_spawn_item`
     """
@@ -28404,7 +28404,7 @@ class _enum_can_open_door:
     """
     Может открывать двери
 
-    `can_open_door=enums.can_open_door.<ВАРИАНТ>` или строкой
+    `can_open_door="<ВАРИАНТ>"` или `can_open_door=enums.can_open_door.<ВАРИАНТ>`
 
     Используется в: `entity_set_pathfinder_settings`
     """
@@ -28426,7 +28426,7 @@ class _enum_can_pass_door:
     """
     Может проходить через двери
 
-    `can_pass_door=enums.can_pass_door.<ВАРИАНТ>` или строкой
+    `can_pass_door="<ВАРИАНТ>"` или `can_pass_door=enums.can_pass_door.<ВАРИАНТ>`
 
     Используется в: `entity_set_pathfinder_settings`
     """
@@ -28448,7 +28448,7 @@ class _enum_can_player_pickup:
     """
     Подбор игроками
 
-    `can_player_pickup=enums.can_player_pickup.<ВАРИАНТ>` или строкой
+    `can_player_pickup="<ВАРИАНТ>"` или `can_player_pickup=enums.can_player_pickup.<ВАРИАНТ>`
 
     Используется в: `entity_set_pickup`, `game_spawn_item`
     """
@@ -28466,7 +28466,7 @@ class _enum_can_sprint:
     """
     Возможность бегать
 
-    `can_sprint=enums.can_sprint.<ВАРИАНТ>` или строкой
+    `can_sprint="<ВАРИАНТ>"` или `can_sprint=enums.can_sprint.<ВАРИАНТ>`
 
     Используется в: `set_variable_set_item_use_effects`
     """
@@ -28484,7 +28484,7 @@ class _enum_can_summon:
     """
     Возможность призыва
 
-    `can_summon=enums.can_summon.<ВАРИАНТ>` или строкой
+    `can_summon="<ВАРИАНТ>"` или `can_summon=enums.can_summon.<ВАРИАНТ>`
 
     Используется в: `game_set_sculk_shrieker_can_summon`
     """
@@ -28502,7 +28502,7 @@ class _enum_cannon_eq:
     """
     Каноническая эквивалентность (флаг cannon_eq)
 
-    `cannon_eq=enums.cannon_eq.<ВАРИАНТ>` или строкой
+    `cannon_eq="<ВАРИАНТ>"` или `cannon_eq=enums.cannon_eq.<ВАРИАНТ>`
 
     Используется в: `set_variable_get_text_regex_groups`, `set_variable_regex_replace_text`
     """
@@ -28520,7 +28520,7 @@ class _enum_cape:
     """
     Плащ
 
-    `cape=enums.cape.<ВАРИАНТ>` или строкой
+    `cape="<ВАРИАНТ>"` или `cape=enums.cape.<ВАРИАНТ>`
 
     Используется в: `entity_set_mannequin_skin_parts`
     """
@@ -28542,7 +28542,7 @@ class _enum_carrying:
     """
     Наличие сундука
 
-    `carrying=enums.carrying.<ВАРИАНТ>` или строкой
+    `carrying="<ВАРИАНТ>"` или `carrying=enums.carrying.<ВАРИАНТ>`
 
     Используется в: `entity_set_carrying_chest`
     """
@@ -28560,7 +28560,7 @@ class _enum_case_type:
     """
     Тип регистра
 
-    `case_type=enums.case_type.<ВАРИАНТ>` или строкой
+    `case_type="<ВАРИАНТ>"` или `case_type=enums.case_type.<ВАРИАНТ>`
 
     Используется в: `set_variable_text_case`
     """
@@ -28590,7 +28590,7 @@ class _enum_cat_type:
     """
     Тип кошки
 
-    `cat_type=enums.cat_type.<ВАРИАНТ>` или строкой
+    `cat_type="<ВАРИАНТ>"` или `cat_type=enums.cat_type.<ВАРИАНТ>`
 
     Используется в: `entity_set_cat_type`
     """
@@ -28644,7 +28644,7 @@ class _enum_category:
     """
     Категория рецепта
 
-    `category=enums.category.<ВАРИАНТ>` или строкой
+    `category="<ВАРИАНТ>"` или `category=enums.category.<ВАРИАНТ>`
 
     Используется в: `game_add_custom_cooking_recipe`, `game_add_custom_crafting_recipe`, `game_add_custom_transmute_recipe`
     """
@@ -28678,7 +28678,7 @@ class _enum_cause:
     """
     Источник урона
 
-    `cause=enums.cause.<ВАРИАНТ>` или строкой
+    `cause="<ВАРИАНТ>"` или `cause=enums.cause.<ВАРИАНТ>`
 
     Используется в: `if_game_damage_cause_equals`, `if_game_ignite_cause_equals`
     """
@@ -28844,7 +28844,7 @@ class _enum_celebrating:
     """
     Режим празднования
 
-    `celebrating=enums.celebrating.<ВАРИАНТ>` или строкой
+    `celebrating="<ВАРИАНТ>"` или `celebrating=enums.celebrating.<ВАРИАНТ>`
 
     Используется в: `entity_set_celebrating`
     """
@@ -28862,7 +28862,7 @@ class _enum_change_rotation:
     """
     Поворачивать направление взгляда элемента относительно местоположения
 
-    `change_rotation=enums.change_rotation.<ВАРИАНТ>` или строкой
+    `change_rotation="<ВАРИАНТ>"` или `change_rotation=enums.change_rotation.<ВАРИАНТ>`
 
     Используется в: `repeat_adjacently`
     """
@@ -28880,7 +28880,7 @@ class _enum_charged:
     """
     Заряженность крипера
 
-    `charged=enums.charged.<ВАРИАНТ>` или строкой
+    `charged="<ВАРИАНТ>"` или `charged=enums.charged.<ВАРИАНТ>`
 
     Используется в: `entity_set_creeper_charge`
     """
@@ -28898,7 +28898,7 @@ class _enum_charging:
     """
     Состояние зарядки
 
-    `charging=enums.charging.<ВАРИАНТ>` или строкой
+    `charging="<ВАРИАНТ>"` или `charging=enums.charging.<ВАРИАНТ>`
 
     Используется в: `entity_set_piglin_charging_crossbow`, `entity_set_vex_charging`
     """
@@ -28916,7 +28916,7 @@ class _enum_chars_type:
     """
     Тип символов
 
-    `chars_type=enums.chars_type.<ВАРИАНТ>` или строкой
+    `chars_type="<ВАРИАНТ>"` или `chars_type=enums.chars_type.<ВАРИАНТ>`
 
     Используется в: `set_variable_text_to_chars`
     """
@@ -28942,7 +28942,7 @@ class _enum_charset:
     """
     Кодировка
 
-    `charset=enums.charset.<ВАРИАНТ>` или строкой
+    `charset="<ВАРИАНТ>"` или `charset=enums.charset.<ВАРИАНТ>`
 
     Используется в: `set_variable_bytes_to_text`, `set_variable_text_to_bytes`
     """
@@ -28964,7 +28964,7 @@ class _enum_check_mode:
     """
     Режим проверки
 
-    `check_mode=enums.check_mode.<ВАРИАНТ>` или строкой
+    `check_mode="<ВАРИАНТ>"` или `check_mode=enums.check_mode.<ВАРИАНТ>`
 
     Используется в: `if_entity_has_potion_effect`, `if_game_container_has`, `if_game_container_has_room_for_item`, `if_game_has_entity`, `if_game_has_player`, `if_game_sign_contains`, `if_player_has_item`, `if_player_has_room_for_item`, `if_player_item_group_is_not_on_cooldown`, `if_player_item_is_not_on_cooldown`, `if_player_is_wearing_item`, `if_player_has_potion_effect` и других
     """
@@ -28990,7 +28990,7 @@ class _enum_check_side:
     """
     Сторона таблички
 
-    `check_side=enums.check_side.<ВАРИАНТ>` или строкой
+    `check_side="<ВАРИАНТ>"` или `check_side=enums.check_side.<ВАРИАНТ>`
 
     Используется в: `if_game_sign_contains`, `set_variable_get_sign_text`
     """
@@ -29016,7 +29016,7 @@ class _enum_check_type:
     """
     Тип проверки столкновения
 
-    `check_type=enums.check_type.<ВАРИАНТ>` или строкой
+    `check_type="<ВАРИАНТ>"` или `check_type=enums.check_type.<ВАРИАНТ>`
 
     Используется в: `if_entity_collides_with_entity`, `if_entity_in_area`, `if_player_collides_with_entity`, `if_player_in_area`, `if_variable_range_intersects_range`
     """
@@ -29034,7 +29034,7 @@ class _enum_checked_slots:
     """
     Режим проверки слотов
 
-    `checked_slots=enums.checked_slots.<ВАРИАНТ>` или строкой
+    `checked_slots="<ВАРИАНТ>"` или `checked_slots=enums.checked_slots.<ВАРИАНТ>`
 
     Используется в: `if_player_has_room_for_item`
     """
@@ -29064,7 +29064,7 @@ class _enum_clear_mode:
     """
     Режим очистки
 
-    `clear_mode=enums.clear_mode.<ВАРИАНТ>` или строкой
+    `clear_mode="<ВАРИАНТ>"` или `clear_mode=enums.clear_mode.<ВАРИАНТ>`
 
     Используется в: `player_clear_inventory`
     """
@@ -29094,7 +29094,7 @@ class _enum_click_action:
     """
     Действие при нажатии
 
-    `click_action=enums.click_action.<ВАРИАНТ>` или строкой
+    `click_action="<ВАРИАНТ>"` или `click_action=enums.click_action.<ВАРИАНТ>`
 
     Используется в: `set_variable_set_component_click`
     """
@@ -29120,7 +29120,7 @@ class _enum_close_with_escape:
     """
     Закрывать по Esc
 
-    `close_with_escape=enums.close_with_escape.<ВАРИАНТ>` или строкой
+    `close_with_escape="<ВАРИАНТ>"` или `close_with_escape=enums.close_with_escape.<ВАРИАНТ>`
 
     Используется в: `game_create_dialog`
     """
@@ -29138,7 +29138,7 @@ class _enum_codec:
     """
     Метод
 
-    `codec=enums.codec.<ВАРИАНТ>` или строкой
+    `codec="<ВАРИАНТ>"` или `codec=enums.codec.<ВАРИАНТ>`
 
     Используется в: `set_variable_code_bytes`
     """
@@ -29164,7 +29164,7 @@ class _enum_collidable:
     """
     Режим столкновения
 
-    `collidable=enums.collidable.<ВАРИАНТ>` или строкой
+    `collidable="<ВАРИАНТ>"` или `collidable=enums.collidable.<ВАРИАНТ>`
 
     Используется в: `entity_set_collidable`, `player_set_collidable`
     """
@@ -29182,7 +29182,7 @@ class _enum_collision_mode:
     """
     Столкновение с объектами
 
-    `collision_mode=enums.collision_mode.<ВАРИАНТ>` или строкой
+    `collision_mode="<ВАРИАНТ>"` или `collision_mode=enums.collision_mode.<ВАРИАНТ>`
 
     Используется в: `set_variable_raycast_result`
     """
@@ -29204,7 +29204,7 @@ class _enum_color:
     """
     Цвет сущности
 
-    `color=enums.color.<ВАРИАНТ>` или строкой
+    `color="<ВАРИАНТ>"` или `color=enums.color.<ВАРИАНТ>`
 
     Используется в: `entity_set_dye_color`, `player_set_boss_bar`, `player_display_end_gateway_beam`, `player_set_entity_glowing`
     """
@@ -29314,7 +29314,7 @@ class _enum_color_channels:
     """
     Цветовой канал
 
-    `color_channels=enums.color_channels.<ВАРИАНТ>` или строкой
+    `color_channels="<ВАРИАНТ>"` или `color_channels=enums.color_channels.<ВАРИАНТ>`
 
     Используется в: `set_variable_get_color_channels`
     """
@@ -29336,7 +29336,7 @@ class _enum_color_type:
     """
     Тип цвета
 
-    `color_type=enums.color_type.<ВАРИАНТ>` или строкой
+    `color_type="<ВАРИАНТ>"` или `color_type=enums.color_type.<ВАРИАНТ>`
 
     Используется в: `set_variable_get_particle_color`, `set_variable_set_particle_color`
     """
@@ -29354,7 +29354,7 @@ class _enum_comments:
     """
     Разрешить комментарии и игнорирование пробелов (флаг comments)
 
-    `comments=enums.comments.<ВАРИАНТ>` или строкой
+    `comments="<ВАРИАНТ>"` или `comments=enums.comments.<ВАРИАНТ>`
 
     Используется в: `set_variable_get_text_regex_groups`, `set_variable_regex_replace_text`
     """
@@ -29372,7 +29372,7 @@ class _enum_compare_mode:
     """
     Режим проверки
 
-    `compare_mode=enums.compare_mode.<ВАРИАНТ>` или строкой
+    `compare_mode="<ВАРИАНТ>"` или `compare_mode=enums.compare_mode.<ВАРИАНТ>`
 
     Используется в: `if_entity_is_riding_entity`, `if_player_is_riding_entity`, `select_filter_by_distance`, `set_variable_find_nearest_location`
     """
@@ -29398,7 +29398,7 @@ class _enum_compare_type:
     """
     Тип сравнения
 
-    `compare_type=enums.compare_type.<ВАРИАНТ>` или строкой
+    `compare_type="<ВАРИАНТ>"` или `compare_type=enums.compare_type.<ВАРИАНТ>`
 
     Используется в: `if_entity_has_custom_tag`, `if_game_chunk_has_custom_tag`, `if_game_has_custom_recipe`, `if_game_tile_block_has_custom_tag`, `if_player_has_custom_recipe_discovered`, `if_variable_equals`, `if_variable_exists`, `if_variable_is_type`, `if_variable_item_has_tag`, `if_variable_multiple_equals`, `if_variable_not_equals`, `if_variable_list_is_empty`
     """
@@ -29432,7 +29432,7 @@ class _enum_comparison_mode:
     """
     Режим сравнения
 
-    `comparison_mode=enums.comparison_mode.<ВАРИАНТ>` или строкой
+    `comparison_mode="<ВАРИАНТ>"` или `comparison_mode=enums.comparison_mode.<ВАРИАНТ>`
 
     Используется в: `if_game_container_has`, `if_game_event_item_equals`, `if_player_cursor_item_equals`, `if_player_has_item`, `if_player_has_item_at_least`, `if_player_has_item_in_slot`, `if_player_inventory_menu_slot_equals`, `if_player_is_holding`, `if_player_is_using_item`, `if_player_is_wearing_item`, `if_variable_item_equals`
     """
@@ -29458,7 +29458,7 @@ class _enum_consider_blocks:
     """
     Учитывать блоки
 
-    `consider_blocks=enums.consider_blocks.<ВАРИАНТ>` или строкой
+    `consider_blocks="<ВАРИАНТ>"` или `consider_blocks=enums.consider_blocks.<ВАРИАНТ>`
 
     Используется в: `select_filter_by_raycast`
     """
@@ -29476,7 +29476,7 @@ class _enum_content_type:
     """
     Медиа-тип запроса
 
-    `content_type=enums.content_type.<ВАРИАНТ>` или строкой
+    `content_type="<ВАРИАНТ>"` или `content_type=enums.content_type.<ВАРИАНТ>`
 
     Используется в: `game_send_web_request`
     """
@@ -29494,7 +29494,7 @@ class _enum_coordinates_mode:
     """
     Тип координаты
 
-    `coordinates_mode=enums.coordinates_mode.<ВАРИАНТ>` или строкой
+    `coordinates_mode="<ВАРИАНТ>"` или `coordinates_mode=enums.coordinates_mode.<ВАРИАНТ>`
 
     Используется в: `set_variable_align_location`, `set_variable_clamp_location`
     """
@@ -29524,7 +29524,7 @@ class _enum_copy_data_components:
     """
     Копировать компоненты основы в результат
 
-    `copy_data_components=enums.copy_data_components.<ВАРИАНТ>` или строкой
+    `copy_data_components="<ВАРИАНТ>"` или `copy_data_components=enums.copy_data_components.<ВАРИАНТ>`
 
     Используется в: `game_add_custom_smithing_transform_recipe`, `game_add_custom_smithing_trim_recipe`
     """
@@ -29542,7 +29542,7 @@ class _enum_copy_entity:
     """
     Клонировать сущностей
 
-    `copy_entity=enums.copy_entity.<ВАРИАНТ>` или строкой
+    `copy_entity="<ВАРИАНТ>"` или `copy_entity=enums.copy_entity.<ВАРИАНТ>`
 
     Используется в: `game_clone_region`
     """
@@ -29560,7 +29560,7 @@ class _enum_cow_type:
     """
     Тип грибной коровы
 
-    `cow_type=enums.cow_type.<ВАРИАНТ>` или строкой
+    `cow_type="<ВАРИАНТ>"` или `cow_type=enums.cow_type.<ВАРИАНТ>`
 
     Используется в: `entity_set_mushroom_cow_type`
     """
@@ -29578,7 +29578,7 @@ class _enum_damage_state:
     """
     Состояние поломки
 
-    `damage_state=enums.damage_state.<ВАРИАНТ>` или строкой
+    `damage_state="<ВАРИАНТ>"` или `damage_state=enums.damage_state.<ВАРИАНТ>`
 
     Используется в: `game_set_event_anvil_damage_state`
     """
@@ -29604,7 +29604,7 @@ class _enum_damage_type:
     """
     Тип урона
 
-    `damage_type=enums.damage_type.<ВАРИАНТ>` или строкой
+    `damage_type="<ВАРИАНТ>"` или `damage_type=enums.damage_type.<ВАРИАНТ>`
 
     Используется в: `entity_play_damage_animation`
     """
@@ -29626,7 +29626,7 @@ class _enum_dance:
     """
     Анимация танца
 
-    `dance=enums.dance.<ВАРИАНТ>` или строкой
+    `dance="<ВАРИАНТ>"` или `dance=enums.dance.<ВАРИАНТ>`
 
     Используется в: `entity_set_allay_dancing`
     """
@@ -29644,7 +29644,7 @@ class _enum_dashing:
     """
     Анимация рывка
 
-    `dashing=enums.dashing.<ВАРИАНТ>` или строкой
+    `dashing="<ВАРИАНТ>"` или `dashing=enums.dashing.<ВАРИАНТ>`
 
     Используется в: `entity_set_camel_dashing`
     """
@@ -29662,7 +29662,7 @@ class _enum_deals_knockback:
     """
     Отталкивание
 
-    `deals_knockback=enums.deals_knockback.<ВАРИАНТ>` или строкой
+    `deals_knockback="<ВАРИАНТ>"` или `deals_knockback=enums.deals_knockback.<ВАРИАНТ>`
 
     Используется в: `set_variable_set_item_piercing_weapon`
     """
@@ -29680,7 +29680,7 @@ class _enum_death_drops:
     """
     Выпадение предметов
 
-    `death_drops=enums.death_drops.<ВАРИАНТ>` или строкой
+    `death_drops="<ВАРИАНТ>"` или `death_drops=enums.death_drops.<ВАРИАНТ>`
 
     Используется в: `player_set_death_drops`
     """
@@ -29698,7 +29698,7 @@ class _enum_deep:
     """
     Глубокое сглаживание
 
-    `deep=enums.deep.<ВАРИАНТ>` или строкой
+    `deep="<ВАРИАНТ>"` или `deep=enums.deep.<ВАРИАНТ>`
 
     Используется в: `set_variable_flatten_list`
     """
@@ -29716,7 +29716,7 @@ class _enum_default_visible:
     """
     Видимость
 
-    `default_visible=enums.default_visible.<ВАРИАНТ>` или строкой
+    `default_visible="<ВАРИАНТ>"` или `default_visible=enums.default_visible.<ВАРИАНТ>`
 
     Используется в: `entity_set_default_visible`, `player_set_default_visible`
     """
@@ -29734,7 +29734,7 @@ class _enum_despawning:
     """
     Пропадание существа
 
-    `despawning=enums.despawning.<ВАРИАНТ>` или строкой
+    `despawning="<ВАРИАНТ>"` или `despawning=enums.despawning.<ВАРИАНТ>`
 
     Используется в: `entity_set_despawning`
     """
@@ -29752,7 +29752,7 @@ class _enum_difficulty:
     """
     Сложность
 
-    `difficulty=enums.difficulty.<ВАРИАНТ>` или строкой
+    `difficulty="<ВАРИАНТ>"` или `difficulty=enums.difficulty.<ВАРИАНТ>`
 
     Используется в: `game_set_world_difficulty`
     """
@@ -29778,7 +29778,7 @@ class _enum_digging:
     """
     Состояние копания
 
-    `digging=enums.digging.<ВАРИАНТ>` или строкой
+    `digging="<ВАРИАНТ>"` или `digging=enums.digging.<ВАРИАНТ>`
 
     Используется в: `entity_set_warden_digging`
     """
@@ -29796,7 +29796,7 @@ class _enum_direction:
     """
     Направление удара
 
-    `direction=enums.direction.<ВАРИАНТ>` или строкой
+    `direction="<ВАРИАНТ>"` или `direction=enums.direction.<ВАРИАНТ>`
 
     Используется в: `player_display_bell_ring`, `set_variable_shift_location_in_direction`
     """
@@ -29838,7 +29838,7 @@ class _enum_disguise:
     """
     Видимость
 
-    `disguise=enums.disguise.<ВАРИАНТ>` или строкой
+    `disguise="<ВАРИАНТ>"` или `disguise=enums.disguise.<ВАРИАНТ>`
 
     Используется в: `player_mimic_disguise_from_entity`
     """
@@ -29860,7 +29860,7 @@ class _enum_dismount:
     """
     Спешиться после телепортации
 
-    `dismount=enums.dismount.<ВАРИАНТ>` или строкой
+    `dismount="<ВАРИАНТ>"` или `dismount=enums.dismount.<ВАРИАНТ>`
 
     Используется в: `player_randomized_teleport`, `player_teleport`
     """
@@ -29878,7 +29878,7 @@ class _enum_dismounts:
     """
     Спешивание
 
-    `dismounts=enums.dismounts.<ВАРИАНТ>` или строкой
+    `dismounts="<ВАРИАНТ>"` или `dismounts=enums.dismounts.<ВАРИАНТ>`
 
     Используется в: `set_variable_set_item_piercing_weapon`
     """
@@ -29896,7 +29896,7 @@ class _enum_display_model_type:
     """
     Тип модели
 
-    `display_model_type=enums.display_model_type.<ВАРИАНТ>` или строкой
+    `display_model_type="<ВАРИАНТ>"` или `display_model_type=enums.display_model_type.<ВАРИАНТ>`
 
     Используется в: `entity_set_item_display_model_type`
     """
@@ -29942,7 +29942,7 @@ class _enum_distance_type:
     """
     Тип расстояния
 
-    `distance_type=enums.distance_type.<ВАРИАНТ>` или строкой
+    `distance_type="<ВАРИАНТ>"` или `distance_type=enums.distance_type.<ВАРИАНТ>`
 
     Используется в: `set_variable_find_nearest_location`
     """
@@ -29964,7 +29964,7 @@ class _enum_distribution:
     """
     Тип σ отклонения
 
-    `distribution=enums.distribution.<ВАРИАНТ>` или строкой
+    `distribution="<ВАРИАНТ>"` или `distribution=enums.distribution.<ВАРИАНТ>`
 
     Используется в: `set_variable_gaussian_distribution`
     """
@@ -29982,7 +29982,7 @@ class _enum_division_mode:
     """
     Режим деления
 
-    `division_mode=enums.division_mode.<ВАРИАНТ>` или строкой
+    `division_mode="<ВАРИАНТ>"` или `division_mode=enums.division_mode.<ВАРИАНТ>`
 
     Используется в: `set_variable_divide`
     """
@@ -30008,7 +30008,7 @@ class _enum_dot_matches_all:
     """
     Режим dotall (флаг dotall)
 
-    `dot_matches_all=enums.dot_matches_all.<ВАРИАНТ>` или строкой
+    `dot_matches_all="<ВАРИАНТ>"` или `dot_matches_all=enums.dot_matches_all.<ВАРИАНТ>`
 
     Используется в: `set_variable_get_text_regex_groups`, `set_variable_regex_replace_text`
     """
@@ -30026,7 +30026,7 @@ class _enum_drop_exp:
     """
     Выпадение опыта
 
-    `drop_exp=enums.drop_exp.<ВАРИАНТ>` или строкой
+    `drop_exp="<ВАРИАНТ>"` или `drop_exp=enums.drop_exp.<ВАРИАНТ>`
 
     Используется в: `game_break_block`
     """
@@ -30044,7 +30044,7 @@ class _enum_drops:
     """
     Выпадение предметов
 
-    `drops=enums.drops.<ВАРИАНТ>` или строкой
+    `drops="<ВАРИАНТ>"` или `drops=enums.drops.<ВАРИАНТ>`
 
     Используется в: `entity_set_death_drops`
     """
@@ -30062,7 +30062,7 @@ class _enum_durability_type:
     """
     Тип прочности
 
-    `durability_type=enums.durability_type.<ВАРИАНТ>` или строкой
+    `durability_type="<ВАРИАНТ>"` или `durability_type=enums.durability_type.<ВАРИАНТ>`
 
     Используется в: `set_variable_get_item_durability`, `set_variable_set_item_durability`
     """
@@ -30096,7 +30096,7 @@ class _enum_duration:
     """
     Формат времени
 
-    `duration=enums.duration.<ВАРИАНТ>` или строкой
+    `duration="<ВАРИАНТ>"` или `duration=enums.duration.<ВАРИАНТ>`
 
     Используется в: `controller_measure_time`
     """
@@ -30118,7 +30118,7 @@ class _enum_easing:
     """
     Тип плавности
 
-    `easing=enums.easing.<ВАРИАНТ>` или строкой
+    `easing="<ВАРИАНТ>"` или `easing=enums.easing.<ВАРИАНТ>`
 
     Используется в: `set_variable_lerp_number`
     """
@@ -30228,7 +30228,7 @@ class _enum_enable:
     """
     Использование
 
-    `enable=enums.enable.<ВАРИАНТ>` или строкой
+    `enable="<ВАРИАНТ>"` или `enable=enums.enable.<ВАРИАНТ>`
 
     Используется в: `entity_use_item`, `game_set_block_drops_enabled`
     """
@@ -30246,7 +30246,7 @@ class _enum_enable_distance:
     """
     Режим расстояния
 
-    `enable_distance=enums.enable_distance.<ВАРИАНТ>` или строкой
+    `enable_distance="<ВАРИАНТ>"` или `enable_distance=enums.enable_distance.<ВАРИАНТ>`
 
     Используется в: `set_variable_voronoi_noise_3d`
     """
@@ -30264,7 +30264,7 @@ class _enum_enable_see_through:
     """
     Видимость через блоки
 
-    `enable_see_through=enums.enable_see_through.<ВАРИАНТ>` или строкой
+    `enable_see_through="<ВАРИАНТ>"` или `enable_see_through=enums.enable_see_through.<ВАРИАНТ>`
 
     Используется в: `entity_set_text_display_see_through`
     """
@@ -30282,7 +30282,7 @@ class _enum_enable_text_shadow:
     """
     Тень текста
 
-    `enable_text_shadow=enums.enable_text_shadow.<ВАРИАНТ>` или строкой
+    `enable_text_shadow="<ВАРИАНТ>"` или `enable_text_shadow=enums.enable_text_shadow.<ВАРИАНТ>`
 
     Используется в: `entity_set_text_display_text_shadow`
     """
@@ -30300,7 +30300,7 @@ class _enum_enchantment_type:
     """
     Тип зачарования
 
-    `enchantment_type=enums.enchantment_type.<ВАРИАНТ>` или строкой
+    `enchantment_type="<ВАРИАНТ>"` или `enchantment_type=enums.enchantment_type.<ВАРИАНТ>`
 
     Используется в: `if_variable_item_has_enchantment`, `set_variable_add_item_enchantment`, `set_variable_get_item_enchantment`, `set_variable_get_item_enchantments`, `set_variable_remove_enchantment`, `set_variable_set_item_enchantments`
     """
@@ -30322,7 +30322,7 @@ class _enum_end_of_lifespan:
     """
     По окончании
 
-    `end_of_lifespan=enums.end_of_lifespan.<ВАРИАНТ>` или строкой
+    `end_of_lifespan="<ВАРИАНТ>"` или `end_of_lifespan=enums.end_of_lifespan.<ВАРИАНТ>`
 
     Используется в: `game_spawn_eye_of_ender`
     """
@@ -30344,7 +30344,7 @@ class _enum_equipment:
     """
     Тип руки
 
-    `equipment=enums.equipment.<ВАРИАНТ>` или строкой
+    `equipment="<ВАРИАНТ>"` или `equipment=enums.equipment.<ВАРИАНТ>`
 
     Используется в: `player_start_using_item`
     """
@@ -30362,7 +30362,7 @@ class _enum_exact:
     """
     Точность проверки
 
-    `exact=enums.exact.<ВАРИАНТ>` или строкой
+    `exact="<ВАРИАНТ>"` или `exact=enums.exact.<ВАРИАНТ>`
 
     Используется в: `if_player_has_privilege`
     """
@@ -30380,7 +30380,7 @@ class _enum_experience_reward:
     """
     Награда опытом
 
-    `experience_reward=enums.experience_reward.<ВАРИАНТ>` или строкой
+    `experience_reward="<ВАРИАНТ>"` или `experience_reward=enums.experience_reward.<ВАРИАНТ>`
 
     Используется в: `entity_set_merchant_recipe`
     """
@@ -30398,7 +30398,7 @@ class _enum_facing:
     """
     Сторона блока
 
-    `facing=enums.facing.<ВАРИАНТ>` или строкой
+    `facing="<ВАРИАНТ>"` или `facing=enums.facing.<ВАРИАНТ>`
 
     Используется в: `entity_set_hanging_facing_location`
     """
@@ -30432,7 +30432,7 @@ class _enum_fetch_mode:
     """
     Тип данных
 
-    `fetch_mode=enums.fetch_mode.<ВАРИАНТ>` или строкой
+    `fetch_mode="<ВАРИАНТ>"` или `fetch_mode=enums.fetch_mode.<ВАРИАНТ>`
 
     Используется в: `set_variable_get_item_nbt_tags`
     """
@@ -30450,7 +30450,7 @@ class _enum_find_mode:
     """
     Режим поиска
 
-    `find_mode=enums.find_mode.<ВАРИАНТ>` или строкой
+    `find_mode="<ВАРИАНТ>"` или `find_mode=enums.find_mode.<ВАРИАНТ>`
 
     Используется в: `set_variable_get_map_keys_by_value`
     """
@@ -30472,7 +30472,7 @@ class _enum_fire:
     """
     Появление огня
 
-    `fire=enums.fire.<ВАРИАНТ>` или строкой
+    `fire="<ВАРИАНТ>"` или `fire=enums.fire.<ВАРИАНТ>`
 
     Используется в: `game_create_explosion`
     """
@@ -30490,7 +30490,7 @@ class _enum_first:
     """
     Количество замен
 
-    `first=enums.first.<ВАРИАНТ>` или строкой
+    `first="<ВАРИАНТ>"` или `first=enums.first.<ВАРИАНТ>`
 
     Используется в: `set_variable_regex_replace_text`, `set_variable_replace_text`
     """
@@ -30508,7 +30508,7 @@ class _enum_fixed:
     """
     Защита содержимого
 
-    `fixed=enums.fixed.<ВАРИАНТ>` или строкой
+    `fixed="<ВАРИАНТ>"` или `fixed=enums.fixed.<ВАРИАНТ>`
 
     Используется в: `game_spawn_item_frame`
     """
@@ -30526,7 +30526,7 @@ class _enum_flight_mode:
     """
     Режим полёта
 
-    `flight_mode=enums.flight_mode.<ВАРИАНТ>` или строкой
+    `flight_mode="<ВАРИАНТ>"` или `flight_mode=enums.flight_mode.<ВАРИАНТ>`
 
     Используется в: `player_set_gamemode`
     """
@@ -30544,7 +30544,7 @@ class _enum_fluid_collision_mode:
     """
     Игнорировать жидкость
 
-    `fluid_collision_mode=enums.fluid_collision_mode.<ВАРИАНТ>` или строкой
+    `fluid_collision_mode="<ВАРИАНТ>"` или `fluid_collision_mode=enums.fluid_collision_mode.<ВАРИАНТ>`
 
     Используется в: `select_filter_by_raycast`, `set_variable_raycast_result`, `set_variable_ray_trace_result`
     """
@@ -30566,7 +30566,7 @@ class _enum_fluid_mode:
     """
     Режим жидкостей
 
-    `fluid_mode=enums.fluid_mode.<ВАРИАНТ>` или строкой
+    `fluid_mode="<ВАРИАНТ>"` или `fluid_mode=enums.fluid_mode.<ВАРИАНТ>`
 
     Используется в: `if_player_is_looking_at_block`
     """
@@ -30588,7 +30588,7 @@ class _enum_force:
     """
     Игнорировать доступность размещения
 
-    `force=enums.force.<ВАРИАНТ>` или строкой
+    `force="<ВАРИАНТ>"` или `force=enums.force.<ВАРИАНТ>`
 
     Используется в: `entity_set_painting_art`, `entity_set_hanging_facing_location`
     """
@@ -30606,7 +30606,7 @@ class _enum_format:
     """
     Тип формата
 
-    `format=enums.format.<ВАРИАНТ>` или строкой
+    `format="<ВАРИАНТ>"` или `format=enums.format.<ВАРИАНТ>`
 
     Используется в: `game_set_scoreboard_line`, `game_set_scoreboard_line_format`, `game_set_scoreboard_number_format`, `set_variable_format_timestamp`
     """
@@ -30680,7 +30680,7 @@ class _enum_fox_type:
     """
     Тип лисы
 
-    `fox_type=enums.fox_type.<ВАРИАНТ>` или строкой
+    `fox_type="<ВАРИАНТ>"` или `fox_type=enums.fox_type.<ВАРИАНТ>`
 
     Используется в: `entity_set_fox_type`
     """
@@ -30698,7 +30698,7 @@ class _enum_frame:
     """
     Тип достижения
 
-    `frame=enums.frame.<ВАРИАНТ>` или строкой
+    `frame="<ВАРИАНТ>"` или `frame=enums.frame.<ВАРИАНТ>`
 
     Используется в: `player_add_advancement`, `player_send_advancement`
     """
@@ -30720,7 +30720,7 @@ class _enum_friction:
     """
     Испытывать трение
 
-    `friction=enums.friction.<ВАРИАНТ>` или строкой
+    `friction="<ВАРИАНТ>"` или `friction=enums.friction.<ВАРИАНТ>`
 
     Используется в: `entity_set_friction`
     """
@@ -30742,7 +30742,7 @@ class _enum_frog_variant:
     """
     Тип жабы
 
-    `frog_variant=enums.frog_variant.<ВАРИАНТ>` или строкой
+    `frog_variant="<ВАРИАНТ>"` или `frog_variant=enums.frog_variant.<ВАРИАНТ>`
 
     Используется в: `entity_set_frog_type`
     """
@@ -30764,7 +30764,7 @@ class _enum_gamemode:
     """
     Режим игры
 
-    `gamemode=enums.gamemode.<ВАРИАНТ>` или строкой
+    `gamemode="<ВАРИАНТ>"` или `gamemode=enums.gamemode.<ВАРИАНТ>`
 
     Используется в: `game_set_event_gamemode`, `if_player_gamemode_equals`, `player_set_gamemode`
     """
@@ -30790,7 +30790,7 @@ class _enum_gamerule:
     """
     Игровое правило
 
-    `gamerule=enums.gamerule.<ВАРИАНТ>` или строкой
+    `gamerule="<ВАРИАНТ>"` или `gamerule=enums.gamerule.<ВАРИАНТ>`
 
     Используется в: `game_set_world_gamerule`
     """
@@ -30980,7 +30980,7 @@ class _enum_gene:
     """
     Ген
 
-    `gene=enums.gene.<ВАРИАНТ>` или строкой
+    `gene="<ВАРИАНТ>"` или `gene=enums.gene.<ВАРИАНТ>`
 
     Используется в: `entity_set_panda_gene`
     """
@@ -31002,7 +31002,7 @@ class _enum_gene_type:
     """
     Тип гена
 
-    `gene_type=enums.gene_type.<ВАРИАНТ>` или строкой
+    `gene_type="<ВАРИАНТ>"` или `gene_type=enums.gene_type.<ВАРИАНТ>`
 
     Используется в: `entity_set_panda_gene`
     """
@@ -31040,7 +31040,7 @@ class _enum_get_group_by:
     """
     Получить группу по
 
-    `get_group_by=enums.get_group_by.<ВАРИАНТ>` или строкой
+    `get_group_by="<ВАРИАНТ>"` или `get_group_by=enums.get_group_by.<ВАРИАНТ>`
 
     Используется в: `set_variable_get_text_regex_groups`
     """
@@ -31058,7 +31058,7 @@ class _enum_glider:
     """
     Скольжение
 
-    `glider=enums.glider.<ВАРИАНТ>` или строкой
+    `glider="<ВАРИАНТ>"` или `glider=enums.glider.<ВАРИАНТ>`
 
     Используется в: `set_variable_set_item_glider`
     """
@@ -31076,7 +31076,7 @@ class _enum_glow:
     """
     Свечение
 
-    `glow=enums.glow.<ВАРИАНТ>` или строкой
+    `glow="<ВАРИАНТ>"` или `glow=enums.glow.<ВАРИАНТ>`
 
     Используется в: `player_set_entity_glowing`
     """
@@ -31094,7 +31094,7 @@ class _enum_glowing:
     """
     Свечение
 
-    `glowing=enums.glowing.<ВАРИАНТ>` или строкой
+    `glowing="<ВАРИАНТ>"` или `glowing=enums.glowing.<ВАРИАНТ>`
 
     Используется в: `entity_set_glowing`, `game_set_sign_text_color`, `game_spawn_item_frame`, `set_variable_set_item_glint_override`
     """
@@ -31116,7 +31116,7 @@ class _enum_granted:
     """
     Получено сразу
 
-    `granted=enums.granted.<ВАРИАНТ>` или строкой
+    `granted="<ВАРИАНТ>"` или `granted=enums.granted.<ВАРИАНТ>`
 
     Используется в: `player_add_advancement`, `player_set_advancement_granted`
     """
@@ -31134,7 +31134,7 @@ class _enum_gravity:
     """
     Гравитация
 
-    `gravity=enums.gravity.<ВАРИАНТ>` или строкой
+    `gravity="<ВАРИАНТ>"` или `gravity=enums.gravity.<ВАРИАНТ>`
 
     Используется в: `entity_set_gravity`, `game_spawn_armor_stand`
     """
@@ -31152,7 +31152,7 @@ class _enum_growth_type:
     """
     Тип роста
 
-    `growth_type=enums.growth_type.<ВАРИАНТ>` или строкой
+    `growth_type="<ВАРИАНТ>"` или `growth_type=enums.growth_type.<ВАРИАНТ>`
 
     Используется в: `game_block_growth`
     """
@@ -31170,7 +31170,7 @@ class _enum_growth_unit:
     """
     Единица измерения
 
-    `growth_unit=enums.growth_unit.<ВАРИАНТ>` или строкой
+    `growth_unit="<ВАРИАНТ>"` или `growth_unit=enums.growth_unit.<ВАРИАНТ>`
 
     Используется в: `set_variable_get_block_growth`
     """
@@ -31188,7 +31188,7 @@ class _enum_hand:
     """
     Рука
 
-    `hand=enums.hand.<ВАРИАНТ>` или строкой
+    `hand="<ВАРИАНТ>"` или `hand=enums.hand.<ВАРИАНТ>`
 
     Используется в: `entity_set_mannequin_main_hand`, `entity_use_item`
     """
@@ -31214,7 +31214,7 @@ class _enum_hand_slot:
     """
     Рука
 
-    `hand_slot=enums.hand_slot.<ВАРИАНТ>` или строкой
+    `hand_slot="<ВАРИАНТ>"` или `hand_slot=enums.hand_slot.<ВАРИАНТ>`
 
     Используется в: `if_player_is_holding`
     """
@@ -31236,7 +31236,7 @@ class _enum_hand_type:
     """
     Тип руки
 
-    `hand_type=enums.hand_type.<ВАРИАНТ>` или строкой
+    `hand_type="<ВАРИАНТ>"` или `hand_type=enums.hand_type.<ВАРИАНТ>`
 
     Используется в: `entity_swing_hand`, `player_swing_hand`
     """
@@ -31252,7 +31252,7 @@ class _enum_hand_type:
 
 class _enum_hardcore:
     """
-    `hardcore=enums.hardcore.<ВАРИАНТ>` или строкой
+    `hardcore="<ВАРИАНТ>"` или `hardcore=enums.hardcore.<ВАРИАНТ>`
 
     Используется в: `game_set_hardcore`
     """
@@ -31264,7 +31264,7 @@ class _enum_hat:
     """
     Голова
 
-    `hat=enums.hat.<ВАРИАНТ>` или строкой
+    `hat="<ВАРИАНТ>"` или `hat=enums.hat.<ВАРИАНТ>`
 
     Используется в: `entity_set_mannequin_skin_parts`, `set_variable_create_head_object_component`
     """
@@ -31286,7 +31286,7 @@ class _enum_heal:
     """
     Исцелить игрока
 
-    `heal=enums.heal.<ВАРИАНТ>` или строкой
+    `heal="<ВАРИАНТ>"` или `heal=enums.heal.<ВАРИАНТ>`
 
     Используется в: `player_set_max_health`
     """
@@ -31304,7 +31304,7 @@ class _enum_heal_cause:
     """
     Источник исцеления
 
-    `heal_cause=enums.heal_cause.<ВАРИАНТ>` или строкой
+    `heal_cause="<ВАРИАНТ>"` или `heal_cause=enums.heal_cause.<ВАРИАНТ>`
 
     Используется в: `if_game_heal_cause_equals`
     """
@@ -31350,7 +31350,7 @@ class _enum_heal_to_max:
     """
     Исцелить сущность
 
-    `heal_to_max=enums.heal_to_max.<ВАРИАНТ>` или строкой
+    `heal_to_max="<ВАРИАНТ>"` или `heal_to_max=enums.heal_to_max.<ВАРИАНТ>`
 
     Используется в: `entity_set_max_health`
     """
@@ -31368,7 +31368,7 @@ class _enum_heart_state:
     """
     Состояние
 
-    `heart_state=enums.heart_state.<ВАРИАНТ>` или строкой
+    `heart_state="<ВАРИАНТ>"` или `heart_state=enums.heart_state.<ВАРИАНТ>`
 
     Используется в: `game_set_creaking_heart_state`
     """
@@ -31390,7 +31390,7 @@ class _enum_hidden:
     """
     Скрыто до получения
 
-    `hidden=enums.hidden.<ВАРИАНТ>` или строкой
+    `hidden="<ВАРИАНТ>"` или `hidden=enums.hidden.<ВАРИАНТ>`
 
     Используется в: `player_add_advancement`
     """
@@ -31408,7 +31408,7 @@ class _enum_hide:
     """
     Убрать сообщение
 
-    `hide=enums.hide.<ВАРИАНТ>` или строкой
+    `hide="<ВАРИАНТ>"` или `hide=enums.hide.<ВАРИАНТ>`
 
     Используется в: `game_hide_event_message`, `player_hide_entity`
     """
@@ -31426,7 +31426,7 @@ class _enum_hide_armor_trim:
     """
     Скрытие отделки брони
 
-    `hide_armor_trim=enums.hide_armor_trim.<ВАРИАНТ>` или строкой
+    `hide_armor_trim="<ВАРИАНТ>"` или `hide_armor_trim=enums.hide_armor_trim.<ВАРИАНТ>`
 
     Используется в: `set_variable_set_item_visibility_flags`
     """
@@ -31448,7 +31448,7 @@ class _enum_hide_attributes:
     """
     Скрытие атрибутов
 
-    `hide_attributes=enums.hide_attributes.<ВАРИАНТ>` или строкой
+    `hide_attributes="<ВАРИАНТ>"` или `hide_attributes=enums.hide_attributes.<ВАРИАНТ>`
 
     Используется в: `set_variable_set_item_visibility_flags`
     """
@@ -31470,7 +31470,7 @@ class _enum_hide_destroys:
     """
     Скрытие "Может ломать"
 
-    `hide_destroys=enums.hide_destroys.<ВАРИАНТ>` или строкой
+    `hide_destroys="<ВАРИАНТ>"` или `hide_destroys=enums.hide_destroys.<ВАРИАНТ>`
 
     Используется в: `set_variable_set_item_visibility_flags`
     """
@@ -31492,7 +31492,7 @@ class _enum_hide_dye:
     """
     Скрытие цвета
 
-    `hide_dye=enums.hide_dye.<ВАРИАНТ>` или строкой
+    `hide_dye="<ВАРИАНТ>"` или `hide_dye=enums.hide_dye.<ВАРИАНТ>`
 
     Используется в: `set_variable_set_item_visibility_flags`
     """
@@ -31514,7 +31514,7 @@ class _enum_hide_enchantments:
     """
     Скрытие зачарований
 
-    `hide_enchantments=enums.hide_enchantments.<ВАРИАНТ>` или строкой
+    `hide_enchantments="<ВАРИАНТ>"` или `hide_enchantments=enums.hide_enchantments.<ВАРИАНТ>`
 
     Используется в: `set_variable_set_item_visibility_flags`
     """
@@ -31536,7 +31536,7 @@ class _enum_hide_place_on:
     """
     Скрытие "Можно ставить на"
 
-    `hide_place_on=enums.hide_place_on.<ВАРИАНТ>` или строкой
+    `hide_place_on="<ВАРИАНТ>"` или `hide_place_on=enums.hide_place_on.<ВАРИАНТ>`
 
     Используется в: `set_variable_set_item_visibility_flags`
     """
@@ -31558,7 +31558,7 @@ class _enum_hide_potion_effects:
     """
     Скрытие характеристик
 
-    `hide_potion_effects=enums.hide_potion_effects.<ВАРИАНТ>` или строкой
+    `hide_potion_effects="<ВАРИАНТ>"` или `hide_potion_effects=enums.hide_potion_effects.<ВАРИАНТ>`
 
     Используется в: `set_variable_set_item_visibility_flags`
     """
@@ -31580,7 +31580,7 @@ class _enum_hide_unbreakable:
     """
     Скрытие неразрушимости
 
-    `hide_unbreakable=enums.hide_unbreakable.<ВАРИАНТ>` или строкой
+    `hide_unbreakable="<ВАРИАНТ>"` или `hide_unbreakable=enums.hide_unbreakable.<ВАРИАНТ>`
 
     Используется в: `set_variable_set_item_visibility_flags`
     """
@@ -31602,7 +31602,7 @@ class _enum_hide_unspecified:
     """
     Скрытие неустановленных значений
 
-    `hide_unspecified=enums.hide_unspecified.<ВАРИАНТ>` или строкой
+    `hide_unspecified="<ВАРИАНТ>"` или `hide_unspecified=enums.hide_unspecified.<ВАРИАНТ>`
 
     Используется в: `set_variable_get_all_block_data`
     """
@@ -31620,7 +31620,7 @@ class _enum_horse_color:
     """
     Цвет лошади
 
-    `horse_color=enums.horse_color.<ВАРИАНТ>` или строкой
+    `horse_color="<ВАРИАНТ>"` или `horse_color=enums.horse_color.<ВАРИАНТ>`
 
     Используется в: `entity_set_horse_pattern`
     """
@@ -31662,7 +31662,7 @@ class _enum_horse_style:
     """
     Узор лошади
 
-    `horse_style=enums.horse_style.<ВАРИАНТ>` или строкой
+    `horse_style="<ВАРИАНТ>"` или `horse_style=enums.horse_style.<ВАРИАНТ>`
 
     Используется в: `entity_set_horse_pattern`
     """
@@ -31696,7 +31696,7 @@ class _enum_ignore_air:
     """
     Игнорировать воздух
 
-    `ignore_air=enums.ignore_air.<ВАРИАНТ>` или строкой
+    `ignore_air="<ВАРИАНТ>"` или `ignore_air=enums.ignore_air.<ВАРИАНТ>`
 
     Используется в: `game_clone_region`
     """
@@ -31714,7 +31714,7 @@ class _enum_ignore_case:
     """
     Игнорировать регистр
 
-    `ignore_case=enums.ignore_case.<ВАРИАНТ>` или строкой
+    `ignore_case="<ВАРИАНТ>"` или `ignore_case=enums.ignore_case.<ВАРИАНТ>`
 
     Используется в: `if_player_chat_message_equals`, `if_variable_text_contains`, `if_variable_text_ends_with`, `if_variable_text_matches`, `if_variable_text_starts_with`, `set_variable_get_list_variables`, `set_variable_purge`, `set_variable_get_text_regex_groups`, `set_variable_regex_replace_text`, `set_variable_replace_text`
     """
@@ -31732,7 +31732,7 @@ class _enum_ignore_discounts:
     """
     Игнорирование скидок
 
-    `ignore_discounts=enums.ignore_discounts.<ВАРИАНТ>` или строкой
+    `ignore_discounts="<ВАРИАНТ>"` или `ignore_discounts=enums.ignore_discounts.<ВАРИАНТ>`
 
     Используется в: `entity_set_merchant_recipe`
     """
@@ -31750,7 +31750,7 @@ class _enum_ignore_empty_slots:
     """
     Игнорировать пустые слоты
 
-    `ignore_empty_slots=enums.ignore_empty_slots.<ВАРИАНТ>` или строкой
+    `ignore_empty_slots="<ВАРИАНТ>"` или `ignore_empty_slots=enums.ignore_empty_slots.<ВАРИАНТ>`
 
     Используется в: `set_variable_get_container_contents`
     """
@@ -31768,7 +31768,7 @@ class _enum_ignore_passable_blocks:
     """
     Игнорировать проходимые блоки
 
-    `ignore_passable_blocks=enums.ignore_passable_blocks.<ВАРИАНТ>` или строкой
+    `ignore_passable_blocks="<ВАРИАНТ>"` или `ignore_passable_blocks=enums.ignore_passable_blocks.<ВАРИАНТ>`
 
     Используется в: `select_filter_by_raycast`, `set_variable_raycast_result`, `set_variable_ray_trace_result`
     """
@@ -31786,7 +31786,7 @@ class _enum_ignore_y_axis:
     """
     Игнорировать ось Y
 
-    `ignore_y_axis=enums.ignore_y_axis.<ВАРИАНТ>` или строкой
+    `ignore_y_axis="<ВАРИАНТ>"` или `ignore_y_axis=enums.ignore_y_axis.<ВАРИАНТ>`
 
     Используется в: `if_entity_in_area`, `if_entity_is_near_location`, `if_player_in_area`, `if_player_is_near`, `select_filter_by_distance`
     """
@@ -31804,7 +31804,7 @@ class _enum_immovable:
     """
     Неподвижность
 
-    `immovable=enums.immovable.<ВАРИАНТ>` или строкой
+    `immovable="<ВАРИАНТ>"` или `immovable=enums.immovable.<ВАРИАНТ>`
 
     Используется в: `entity_set_mannequin_immovable`
     """
@@ -31822,7 +31822,7 @@ class _enum_include_disguise:
     """
     Учитывать маскировку сущности
 
-    `include_disguise=enums.include_disguise.<ВАРИАНТ>` или строкой
+    `include_disguise="<ВАРИАНТ>"` или `include_disguise=enums.include_disguise.<ВАРИАНТ>`
 
     Используется в: `entity_mimic_disguise_from_entity`, `player_mimic_disguise_from_entity`
     """
@@ -31840,7 +31840,7 @@ class _enum_include_self:
     """
     Учитывать центральный блок
 
-    `include_self=enums.include_self.<ВАРИАНТ>` или строкой
+    `include_self="<ВАРИАНТ>"` или `include_self=enums.include_self.<ВАРИАНТ>`
 
     Используется в: `repeat_adjacently`
     """
@@ -31858,7 +31858,7 @@ class _enum_including:
     """
     Тип границ диапазона
 
-    `including=enums.including.<ВАРИАНТ>` или строкой
+    `including="<ВАРИАНТ>"` или `including=enums.including.<ВАРИАНТ>`
 
     Используется в: `if_variable_number_in_range`
     """
@@ -31884,7 +31884,7 @@ class _enum_increment:
     """
     Учитывать текущую инерцию
 
-    `increment=enums.increment.<ВАРИАНТ>` или строкой
+    `increment="<ВАРИАНТ>"` или `increment=enums.increment.<ВАРИАНТ>`
 
     Используется в: `entity_launch_forward`, `entity_launch_to_location`, `entity_launch_up`, `entity_set_location`, `player_launch_forward`, `player_launch_to_location`, `player_launch_up`, `player_set_velocity`
     """
@@ -31902,7 +31902,7 @@ class _enum_initial_value:
     """
     Начальное значение
 
-    `initial_value=enums.initial_value.<ВАРИАНТ>` или строкой
+    `initial_value="<ВАРИАНТ>"` или `initial_value=enums.initial_value.<ВАРИАНТ>`
 
     Используется в: `game_add_boolean_option_dialog_input`
     """
@@ -31920,7 +31920,7 @@ class _enum_input:
     """
     Тип угла
 
-    `input=enums.input.<ВАРИАНТ>` или строкой
+    `input="<ВАРИАНТ>"` или `input=enums.input.<ВАРИАНТ>`
 
     Используется в: `entity_set_display_rotation_from_axis_angle`, `entity_set_display_rotation_from_euler_angles`, `set_variable_cosine`, `set_variable_cotangent`, `set_variable_sine`, `set_variable_tangent`
     """
@@ -31938,7 +31938,7 @@ class _enum_input_match:
     """
     Режим сравнения ингредиента
 
-    `input_match=enums.input_match.<ВАРИАНТ>` или строкой
+    `input_match="<ВАРИАНТ>"` или `input_match=enums.input_match.<ВАРИАНТ>`
 
     Используется в: `game_add_custom_cooking_recipe`, `game_add_custom_stonecutting_recipe`, `game_add_custom_transmute_recipe`
     """
@@ -31972,7 +31972,7 @@ class _enum_input_type:
     """
     Клавиша передвижения
 
-    `input_type=enums.input_type.<ВАРИАНТ>` или строкой
+    `input_type="<ВАРИАНТ>"` или `input_type=enums.input_type.<ВАРИАНТ>`
 
     Используется в: `if_game_event_has_input`, `if_player_has_input`
     """
@@ -32010,7 +32010,7 @@ class _enum_instant:
     """
     Мгновенный взрыв
 
-    `instant=enums.instant.<ВАРИАНТ>` или строкой
+    `instant="<ВАРИАНТ>"` или `instant=enums.instant.<ВАРИАНТ>`
 
     Используется в: `game_launch_firework`
     """
@@ -32028,7 +32028,7 @@ class _enum_instant_respawn:
     """
     Мгновенное возрождение
 
-    `instant_respawn=enums.instant_respawn.<ВАРИАНТ>` или строкой
+    `instant_respawn="<ВАРИАНТ>"` или `instant_respawn=enums.instant_respawn.<ВАРИАНТ>`
 
     Используется в: `player_set_instant_respawn`
     """
@@ -32046,7 +32046,7 @@ class _enum_instrument:
     """
     Инструмент
 
-    `instrument=enums.instrument.<ВАРИАНТ>` или строкой
+    `instrument="<ВАРИАНТ>"` или `instrument=enums.instrument.<ВАРИАНТ>`
 
     Используется в: `if_game_instrument_equals`
     """
@@ -32164,7 +32164,7 @@ class _enum_integer:
     """
     Округление до целых координат
 
-    `integer=enums.integer.<ВАРИАНТ>` или строкой
+    `integer="<ВАРИАНТ>"` или `integer=enums.integer.<ВАРИАНТ>`
 
     Используется в: `set_variable_random_location`, `set_variable_random_number`
     """
@@ -32182,7 +32182,7 @@ class _enum_interact_vibrations:
     """
     Вызов вибраций
 
-    `interact_vibrations=enums.interact_vibrations.<ВАРИАНТ>` или строкой
+    `interact_vibrations="<ВАРИАНТ>"` или `interact_vibrations=enums.interact_vibrations.<ВАРИАНТ>`
 
     Используется в: `set_variable_set_item_use_effects`
     """
@@ -32200,7 +32200,7 @@ class _enum_intersect_type:
     """
     Тип пересечения
 
-    `intersect_type=enums.intersect_type.<ВАРИАНТ>` или строкой
+    `intersect_type="<ВАРИАНТ>"` или `intersect_type=enums.intersect_type.<ВАРИАНТ>`
 
     Используется в: `if_entity_in_area`, `if_player_in_area`
     """
@@ -32218,7 +32218,7 @@ class _enum_inventory_type:
     """
     Тип инвентаря
 
-    `inventory_type=enums.inventory_type.<ВАРИАНТ>` или строкой
+    `inventory_type="<ВАРИАНТ>"` или `inventory_type=enums.inventory_type.<ВАРИАНТ>`
 
     Используется в: `if_player_inventory_type_open`, `player_show_inventory_menu`
     """
@@ -32356,7 +32356,7 @@ class _enum_invert_block_filter:
     """
     Инвертировать фильтр блоков
 
-    `invert_block_filter=enums.invert_block_filter.<ВАРИАНТ>` или строкой
+    `invert_block_filter="<ВАРИАНТ>"` или `invert_block_filter=enums.invert_block_filter.<ВАРИАНТ>`
 
     Используется в: `set_variable_raycast_result`
     """
@@ -32374,7 +32374,7 @@ class _enum_invert_entity_filter:
     """
     Инвертировать фильтр сущностей
 
-    `invert_entity_filter=enums.invert_entity_filter.<ВАРИАНТ>` или строкой
+    `invert_entity_filter="<ВАРИАНТ>"` или `invert_entity_filter=enums.invert_entity_filter.<ВАРИАНТ>`
 
     Используется в: `set_variable_raycast_result`
     """
@@ -32392,7 +32392,7 @@ class _enum_invisible:
     """
     Режим невидимости
 
-    `invisible=enums.invisible.<ВАРИАНТ>` или строкой
+    `invisible="<ВАРИАНТ>"` или `invisible=enums.invisible.<ВАРИАНТ>`
 
     Используется в: `entity_set_invisible`, `game_spawn_armor_stand`
     """
@@ -32410,7 +32410,7 @@ class _enum_invulnerable:
     """
     Неуязвимость
 
-    `invulnerable=enums.invulnerable.<ВАРИАНТ>` или строкой
+    `invulnerable="<ВАРИАНТ>"` или `invulnerable=enums.invulnerable.<ВАРИАНТ>`
 
     Используется в: `entity_set_invulnerable`
     """
@@ -32428,7 +32428,7 @@ class _enum_is_flying:
     """
     Полёт
 
-    `is_flying=enums.is_flying.<ВАРИАНТ>` или строкой
+    `is_flying="<ВАРИАНТ>"` или `is_flying=enums.is_flying.<ВАРИАНТ>`
 
     Используется в: `player_set_flying`
     """
@@ -32446,7 +32446,7 @@ class _enum_is_gliding:
     """
     Полёт на элитрах
 
-    `is_gliding=enums.is_gliding.<ВАРИАНТ>` или строкой
+    `is_gliding="<ВАРИАНТ>"` или `is_gliding=enums.is_gliding.<ВАРИАНТ>`
 
     Используется в: `entity_set_gliding`, `player_set_gliding`
     """
@@ -32464,7 +32464,7 @@ class _enum_is_immune:
     """
     Иммунитет к зомбификации
 
-    `is_immune=enums.is_immune.<ВАРИАНТ>` или строкой
+    `is_immune="<ВАРИАНТ>"` или `is_immune=enums.is_immune.<ВАРИАНТ>`
 
     Используется в: `entity_set_immune_to_zombification`
     """
@@ -32482,7 +32482,7 @@ class _enum_is_opened:
     """
     Состояние
 
-    `is_opened=enums.is_opened.<ВАРИАНТ>` или строкой
+    `is_opened="<ВАРИАНТ>"` или `is_opened=enums.is_opened.<ВАРИАНТ>`
 
     Используется в: `player_set_block_opened_state`
     """
@@ -32500,7 +32500,7 @@ class _enum_is_vanilla_recipe:
     """
     Учитывать ванильные рецепты
 
-    `is_vanilla_recipe=enums.is_vanilla_recipe.<ВАРИАНТ>` или строкой
+    `is_vanilla_recipe="<ВАРИАНТ>"` или `is_vanilla_recipe=enums.is_vanilla_recipe.<ВАРИАНТ>`
 
     Используется в: `if_game_has_custom_recipe`, `if_player_has_custom_recipe_discovered`, `player_hide_custom_recipe`, `player_show_custom_recipe`
     """
@@ -32518,7 +32518,7 @@ class _enum_is_vanilla_recipes:
     """
     Тип рецептов
 
-    `is_vanilla_recipes=enums.is_vanilla_recipes.<ВАРИАНТ>` или строкой
+    `is_vanilla_recipes="<ВАРИАНТ>"` или `is_vanilla_recipes=enums.is_vanilla_recipes.<ВАРИАНТ>`
 
     Используется в: `set_variable_get_custom_recipes`
     """
@@ -32536,7 +32536,7 @@ class _enum_italic:
     """
     Наклонённый текст
 
-    `italic=enums.italic.<ВАРИАНТ>` или строкой
+    `italic="<ВАРИАНТ>"` или `italic=enums.italic.<ВАРИАНТ>`
 
     Используется в: `set_variable_set_component_decorations`
     """
@@ -32558,7 +32558,7 @@ class _enum_jacket:
     """
     Туловище
 
-    `jacket=enums.jacket.<ВАРИАНТ>` или строкой
+    `jacket="<ВАРИАНТ>"` или `jacket=enums.jacket.<ВАРИАНТ>`
 
     Используется в: `entity_set_mannequin_skin_parts`
     """
@@ -32580,7 +32580,7 @@ class _enum_keep_rotation:
     """
     Оставить текущий поворот
 
-    `keep_rotation=enums.keep_rotation.<ВАРИАНТ>` или строкой
+    `keep_rotation="<ВАРИАНТ>"` или `keep_rotation=enums.keep_rotation.<ВАРИАНТ>`
 
     Используется в: `entity_teleport`, `player_randomized_teleport`, `player_teleport`
     """
@@ -32598,7 +32598,7 @@ class _enum_keep_velocity:
     """
     Сохранение инерции
 
-    `keep_velocity=enums.keep_velocity.<ВАРИАНТ>` или строкой
+    `keep_velocity="<ВАРИАНТ>"` или `keep_velocity=enums.keep_velocity.<ВАРИАНТ>`
 
     Используется в: `player_randomized_teleport`, `player_teleport`
     """
@@ -32616,7 +32616,7 @@ class _enum_kept:
     """
     Сохранение инвентаря
 
-    `kept=enums.kept.<ВАРИАНТ>` или строкой
+    `kept="<ВАРИАНТ>"` или `kept=enums.kept.<ВАРИАНТ>`
 
     Используется в: `player_set_inventory_kept`
     """
@@ -32634,7 +32634,7 @@ class _enum_launch_axis:
     """
     Ось запуска
 
-    `launch_axis=enums.launch_axis.<ВАРИАНТ>` или строкой
+    `launch_axis="<ВАРИАНТ>"` или `launch_axis=enums.launch_axis.<ВАРИАНТ>`
 
     Используется в: `entity_launch_forward`, `player_launch_forward`
     """
@@ -32652,7 +32652,7 @@ class _enum_leaping:
     """
     Анимация прыжка
 
-    `leaping=enums.leaping.<ВАРИАНТ>` или строкой
+    `leaping="<ВАРИАНТ>"` или `leaping=enums.leaping.<ВАРИАНТ>`
 
     Используется в: `entity_set_fox_leaping`
     """
@@ -32670,7 +32670,7 @@ class _enum_left_pants:
     """
     Левая нога
 
-    `left_pants=enums.left_pants.<ВАРИАНТ>` или строкой
+    `left_pants="<ВАРИАНТ>"` или `left_pants=enums.left_pants.<ВАРИАНТ>`
 
     Используется в: `entity_set_mannequin_skin_parts`
     """
@@ -32692,7 +32692,7 @@ class _enum_left_sleeve:
     """
     Левая рука
 
-    `left_sleeve=enums.left_sleeve.<ВАРИАНТ>` или строкой
+    `left_sleeve="<ВАРИАНТ>"` или `left_sleeve=enums.left_sleeve.<ВАРИАНТ>`
 
     Используется в: `entity_set_mannequin_skin_parts`
     """
@@ -32714,7 +32714,7 @@ class _enum_length_type:
     """
     Тип значения
 
-    `length_type=enums.length_type.<ВАРИАНТ>` или строкой
+    `length_type="<ВАРИАНТ>"` или `length_type=enums.length_type.<ВАРИАНТ>`
 
     Используется в: `set_variable_get_vector_length`
     """
@@ -32732,7 +32732,7 @@ class _enum_lines:
     """
     Строки для сравнения
 
-    `lines=enums.lines.<ВАРИАНТ>` или строкой
+    `lines="<ВАРИАНТ>"` или `lines=enums.lines.<ВАРИАНТ>`
 
     Используется в: `if_game_sign_contains`
     """
@@ -32762,7 +32762,7 @@ class _enum_literal:
     """
     Воспринимать шаблон дословно (флаг literal)
 
-    `literal=enums.literal.<ВАРИАНТ>` или строкой
+    `literal="<ВАРИАНТ>"` или `literal=enums.literal.<ВАРИАНТ>`
 
     Используется в: `set_variable_get_text_regex_groups`, `set_variable_regex_replace_text`
     """
@@ -32780,7 +32780,7 @@ class _enum_local_variables_mode:
     """
     Режим переменных
 
-    `local_variables_mode=enums.local_variables_mode.<ВАРИАНТ>` или строкой
+    `local_variables_mode="<ВАРИАНТ>"` или `local_variables_mode=enums.local_variables_mode.<ВАРИАНТ>`
 
     Используется в: `start_process`
     """
@@ -32802,7 +32802,7 @@ class _enum_lock:
     """
     Остановить взросление
 
-    `lock=enums.lock.<ВАРИАНТ>` или строкой
+    `lock="<ВАРИАНТ>"` или `lock=enums.lock.<ВАРИАНТ>`
 
     Используется в: `entity_set_animal_age`, `set_variable_cell_load`, `set_variable_cell_load_all`
     """
@@ -32832,7 +32832,7 @@ class _enum_locked:
     """
     Блокировка позы
 
-    `locked=enums.locked.<ВАРИАНТ>` или строкой
+    `locked="<ВАРИАНТ>"` или `locked=enums.locked.<ВАРИАНТ>`
 
     Используется в: `player_set_pose`
     """
@@ -32850,7 +32850,7 @@ class _enum_lying_down:
     """
     Режим лежания
 
-    `lying_down=enums.lying_down.<ВАРИАНТ>` или строкой
+    `lying_down="<ВАРИАНТ>"` или `lying_down=enums.lying_down.<ВАРИАНТ>`
 
     Используется в: `entity_set_cat_lying_down`
     """
@@ -32868,7 +32868,7 @@ class _enum_marker:
     """
     Режим маркера
 
-    `marker=enums.marker.<ВАРИАНТ>` или строкой
+    `marker="<ВАРИАНТ>"` или `marker=enums.marker.<ВАРИАНТ>`
 
     Используется в: `entity_set_marker`, `game_spawn_armor_stand`
     """
@@ -32886,7 +32886,7 @@ class _enum_match:
     """
     Вид сравнения
 
-    `match=enums.match.<ВАРИАНТ>` или строкой
+    `match="<ВАРИАНТ>"` или `match=enums.match.<ВАРИАНТ>`
 
     Используется в: `set_variable_get_list_variables`, `set_variable_purge`
     """
@@ -32916,7 +32916,7 @@ class _enum_match_mode:
     """
     Количество совпадений
 
-    `match_mode=enums.match_mode.<ВАРИАНТ>` или строкой
+    `match_mode="<ВАРИАНТ>"` или `match_mode=enums.match_mode.<ВАРИАНТ>`
 
     Используется в: `set_variable_get_text_regex_groups`
     """
@@ -32934,7 +32934,7 @@ class _enum_material_match:
     """
     Режим сравнения материала
 
-    `material_match=enums.material_match.<ВАРИАНТ>` или строкой
+    `material_match="<ВАРИАНТ>"` или `material_match=enums.material_match.<ВАРИАНТ>`
 
     Используется в: `game_add_custom_transmute_recipe`
     """
@@ -32968,7 +32968,7 @@ class _enum_menu_type:
     """
     Тип функционала
 
-    `menu_type=enums.menu_type.<ВАРИАНТ>` или строкой
+    `menu_type="<ВАРИАНТ>"` или `menu_type=enums.menu_type.<ВАРИАНТ>`
 
     Используется в: `player_open_working_menu`
     """
@@ -33010,7 +33010,7 @@ class _enum_merging:
     """
     Объединение текста
 
-    `merging=enums.merging.<ВАРИАНТ>` или строкой
+    `merging="<ВАРИАНТ>"` или `merging=enums.merging.<ВАРИАНТ>`
 
     Используется в: `player_send_action_bar`, `player_send_message`, `player_set_player_list_info`, `set_variable_append_component`, `set_variable_text`
     """
@@ -33032,7 +33032,7 @@ class _enum_merging_mode:
     """
     Объединение текста
 
-    `merging_mode=enums.merging_mode.<ВАРИАНТ>` или строкой
+    `merging_mode="<ВАРИАНТ>"` или `merging_mode=enums.merging_mode.<ВАРИАНТ>`
 
     Используется в: `entity_set_text_display_text`, `game_spawn_text_display`
     """
@@ -33054,7 +33054,7 @@ class _enum_mode:
     """
     Режим установки
 
-    `mode=enums.mode.<ВАРИАНТ>` или строкой
+    `mode="<ВАРИАНТ>"` или `mode=enums.mode.<ВАРИАНТ>`
 
     Используется в: `entity_set_display_rotation_from_axis_angle`, `entity_set_display_rotation_from_euler_angles`, `entity_set_display_scale`, `entity_set_display_translation`, `entity_set_merchant_recipe`, `player_give_experience`, `player_set_exhaustion`, `player_set_experience`, `player_set_food`, `player_set_saturation`, `set_variable_cell_save`, `set_variable_cell_unload` и других
     """
@@ -33104,7 +33104,7 @@ class _enum_model:
     """
     Тип модели
 
-    `model=enums.model.<ВАРИАНТ>` или строкой
+    `model="<ВАРИАНТ>"` или `model=enums.model.<ВАРИАНТ>`
 
     Используется в: `entity_set_mannequin_skin_model`
     """
@@ -33126,7 +33126,7 @@ class _enum_modification_mode:
     """
     Режим изменения
 
-    `modification_mode=enums.modification_mode.<ВАРИАНТ>` или строкой
+    `modification_mode="<ВАРИАНТ>"` или `modification_mode=enums.modification_mode.<ВАРИАНТ>`
 
     Используется в: `entity_modify_piglin_barter_materials`, `entity_modify_piglin_interested_materials`
     """
@@ -33144,7 +33144,7 @@ class _enum_movement:
     """
     Движение
 
-    `movement=enums.movement.<ВАРИАНТ>` или строкой
+    `movement="<ВАРИАНТ>"` или `movement=enums.movement.<ВАРИАНТ>`
 
     Используется в: `game_launch_firework`
     """
@@ -33162,7 +33162,7 @@ class _enum_movement_type:
     """
     Тип передвижения
 
-    `movement_type=enums.movement_type.<ВАРИАНТ>` или строкой
+    `movement_type="<ВАРИАНТ>"` или `movement_type=enums.movement_type.<ВАРИАНТ>`
 
     Используется в: `player_set_movement_speed`
     """
@@ -33180,7 +33180,7 @@ class _enum_multiline:
     """
     Многострочный режим (флаг multiline)
 
-    `multiline=enums.multiline.<ВАРИАНТ>` или строкой
+    `multiline="<ВАРИАНТ>"` или `multiline=enums.multiline.<ВАРИАНТ>`
 
     Используется в: `set_variable_get_text_regex_groups`, `set_variable_regex_replace_text`
     """
@@ -33198,7 +33198,7 @@ class _enum_natural:
     """
     Натуральность
 
-    `natural=enums.natural.<ВАРИАНТ>` или строкой
+    `natural="<ВАРИАНТ>"` или `natural=enums.natural.<ВАРИАНТ>`
 
     Используется в: `game_set_creaking_heart_natural`
     """
@@ -33216,7 +33216,7 @@ class _enum_natural_equipment:
     """
     Стандартное снаряжение
 
-    `natural_equipment=enums.natural_equipment.<ВАРИАНТ>` или строкой
+    `natural_equipment="<ВАРИАНТ>"` или `natural_equipment=enums.natural_equipment.<ВАРИАНТ>`
 
     Используется в: `game_spawn_mob`
     """
@@ -33234,7 +33234,7 @@ class _enum_navigation_mode:
     """
     Режим навигации
 
-    `navigation_mode=enums.navigation_mode.<ВАРИАНТ>` или строкой
+    `navigation_mode="<ВАРИАНТ>"` или `navigation_mode=enums.navigation_mode.<ВАРИАНТ>`
 
     Используется в: `entity_move_to_location`
     """
@@ -33252,7 +33252,7 @@ class _enum_navigation_type:
     """
     Тип навигации
 
-    `navigation_type=enums.navigation_type.<ВАРИАНТ>` или строкой
+    `navigation_type="<ВАРИАНТ>"` или `navigation_type=enums.navigation_type.<ВАРИАНТ>`
 
     Используется в: `entity_set_pathfinder_settings`
     """
@@ -33290,7 +33290,7 @@ class _enum_nectar:
     """
     Видимость пыльцы
 
-    `nectar=enums.nectar.<ВАРИАНТ>` или строкой
+    `nectar="<ВАРИАНТ>"` или `nectar=enums.nectar.<ВАРИАНТ>`
 
     Используется в: `entity_set_bee_nectar`
     """
@@ -33308,7 +33308,7 @@ class _enum_no_physics:
     """
     Физика
 
-    `no_physics=enums.no_physics.<ВАРИАНТ>` или строкой
+    `no_physics="<ВАРИАНТ>"` или `no_physics=enums.no_physics.<ВАРИАНТ>`
 
     Используется в: `entity_set_no_physics`
     """
@@ -33326,7 +33326,7 @@ class _enum_normalize:
     """
     Тип выдаваемого вектора
 
-    `normalize=enums.normalize.<ВАРИАНТ>` или строкой
+    `normalize="<ВАРИАНТ>"` или `normalize=enums.normalize.<ВАРИАНТ>`
 
     Используется в: `set_variable_align_to_axis_vector`, `set_variable_get_random_vector`
     """
@@ -33344,7 +33344,7 @@ class _enum_normalized:
     """
     Нормализация значений
 
-    `normalized=enums.normalized.<ВАРИАНТ>` или строкой
+    `normalized="<ВАРИАНТ>"` или `normalized=enums.normalized.<ВАРИАНТ>`
 
     Используется в: `set_variable_perlin_noise_3d`, `set_variable_simplex_noise_3d`
     """
@@ -33362,7 +33362,7 @@ class _enum_obfuscated:
     """
     Зашифрованный текст
 
-    `obfuscated=enums.obfuscated.<ВАРИАНТ>` или строкой
+    `obfuscated="<ВАРИАНТ>"` или `obfuscated=enums.obfuscated.<ВАРИАНТ>`
 
     Используется в: `set_variable_set_component_decorations`
     """
@@ -33384,7 +33384,7 @@ class _enum_on_back:
     """
     Лежит на спине
 
-    `on_back=enums.on_back.<ВАРИАНТ>` или строкой
+    `on_back="<ВАРИАНТ>"` или `on_back=enums.on_back.<ВАРИАНТ>`
 
     Используется в: `entity_set_panda_on_back`
     """
@@ -33402,7 +33402,7 @@ class _enum_only_solid:
     """
     Учитывать проходимые блоки
 
-    `only_solid=enums.only_solid.<ВАРИАНТ>` или строкой
+    `only_solid="<ВАРИАНТ>"` или `only_solid=enums.only_solid.<ВАРИАНТ>`
 
     Используется в: `if_entity_is_standing_on_block`, `if_player_is_standing_on_block`
     """
@@ -33420,7 +33420,7 @@ class _enum_operation:
     """
     Операция атрибута
 
-    `operation=enums.operation.<ВАРИАНТ>` или строкой
+    `operation="<ВАРИАНТ>"` или `operation=enums.operation.<ВАРИАНТ>`
 
     Используется в: `set_variable_set_item_attribute`
     """
@@ -33442,7 +33442,7 @@ class _enum_operator:
     """
     Тип операции
 
-    `operator=enums.operator.<ВАРИАНТ>` или строкой
+    `operator="<ВАРИАНТ>"` или `operator=enums.operator.<ВАРИАНТ>`
 
     Используется в: `set_variable_bitwise_operation`
     """
@@ -33488,7 +33488,7 @@ class _enum_overwrite:
     """
     Перезаписывать существующие эффекты
 
-    `overwrite=enums.overwrite.<ВАРИАНТ>` или строкой
+    `overwrite="<ВАРИАНТ>"` или `overwrite=enums.overwrite.<ВАРИАНТ>`
 
     Используется в: `entity_give_potion_effects`, `player_give_potion_effect`, `set_variable_add_item_potion_effects`
     """
@@ -33506,7 +33506,7 @@ class _enum_oxidizing_state:
     """
     Вощённость
 
-    `oxidizing_state=enums.oxidizing_state.<ВАРИАНТ>` или строкой
+    `oxidizing_state="<ВАРИАНТ>"` или `oxidizing_state=enums.oxidizing_state.<ВАРИАНТ>`
 
     Используется в: `entity_set_copper_golem_oxidizing`
     """
@@ -33524,7 +33524,7 @@ class _enum_parrot_type:
     """
     Тип попугая
 
-    `parrot_type=enums.parrot_type.<ВАРИАНТ>` или строкой
+    `parrot_type="<ВАРИАНТ>"` или `parrot_type=enums.parrot_type.<ВАРИАНТ>`
 
     Используется в: `entity_set_parrot_type`
     """
@@ -33554,7 +33554,7 @@ class _enum_parsing:
     """
     Тип стилизуемого текста
 
-    `parsing=enums.parsing.<ВАРИАНТ>` или строкой
+    `parsing="<ВАРИАНТ>"` или `parsing=enums.parsing.<ВАРИАНТ>`
 
     Используется в: `set_variable_change_component_parsing`, `set_variable_parse_to_component`
     """
@@ -33580,7 +33580,7 @@ class _enum_particle_mode:
     """
     Показывать частицы
 
-    `particle_mode=enums.particle_mode.<ВАРИАНТ>` или строкой
+    `particle_mode="<ВАРИАНТ>"` или `particle_mode=enums.particle_mode.<ВАРИАНТ>`
 
     Используется в: `entity_give_potion_effects`, `player_give_potion_effect`, `set_variable_add_item_potion_effects`
     """
@@ -33602,7 +33602,7 @@ class _enum_patch_target:
     """
     Часть манекена
 
-    `patch_target=enums.patch_target.<ВАРИАНТ>` или строкой
+    `patch_target="<ВАРИАНТ>"` или `patch_target=enums.patch_target.<ВАРИАНТ>`
 
     Используется в: `entity_set_mannequin_skin_patch`
     """
@@ -33624,7 +33624,7 @@ class _enum_pattern:
     """
     Узор
 
-    `pattern=enums.pattern.<ВАРИАНТ>` или строкой
+    `pattern="<ВАРИАНТ>"` или `pattern=enums.pattern.<ВАРИАНТ>`
 
     Используется в: `entity_set_tropical_fish_pattern`, `repeat_adjacently`
     """
@@ -33702,7 +33702,7 @@ class _enum_pattern_color:
     """
     Цвет узора
 
-    `pattern_color=enums.pattern_color.<ВАРИАНТ>` или строкой
+    `pattern_color="<ВАРИАНТ>"` или `pattern_color=enums.pattern_color.<ВАРИАНТ>`
 
     Используется в: `entity_set_tropical_fish_pattern`
     """
@@ -33780,7 +33780,7 @@ class _enum_persistence:
     """
     Исчезновение существа
 
-    `persistence=enums.persistence.<ВАРИАНТ>` или строкой
+    `persistence="<ВАРИАНТ>"` или `persistence=enums.persistence.<ВАРИАНТ>`
 
     Используется в: `entity_set_persistence`
     """
@@ -33798,7 +33798,7 @@ class _enum_persistent:
     """
     Сохранение сущности
 
-    `persistent=enums.persistent.<ВАРИАНТ>` или строкой
+    `persistent="<ВАРИАНТ>"` или `persistent=enums.persistent.<ВАРИАНТ>`
 
     Используется в: `entity_set_persistent`
     """
@@ -33816,7 +33816,7 @@ class _enum_phase:
     """
     Фаза эндер-дракона
 
-    `phase=enums.phase.<ВАРИАНТ>` или строкой
+    `phase="<ВАРИАНТ>"` или `phase=enums.phase.<ВАРИАНТ>`
 
     Используется в: `entity_set_dragon_phase`
     """
@@ -33870,7 +33870,7 @@ class _enum_play_sound:
     """
     Проиграть звук
 
-    `play_sound=enums.play_sound.<ВАРИАНТ>` или строкой
+    `play_sound="<ВАРИАНТ>"` или `play_sound=enums.play_sound.<ВАРИАНТ>`
 
     Используется в: `entity_set_item_in_frame`
     """
@@ -33888,7 +33888,7 @@ class _enum_pose:
     """
     Отображаемая поза
 
-    `pose=enums.pose.<ВАРИАНТ>` или строкой
+    `pose="<ВАРИАНТ>"` или `pose=enums.pose.<ВАРИАНТ>`
 
     Используется в: `entity_set_pose`, `game_set_copper_golem_statue_pose`, `player_set_pose`
     """
@@ -33978,7 +33978,7 @@ class _enum_position:
     """
     Позиция строки
 
-    `position=enums.position.<ВАРИАНТ>` или строкой
+    `position="<ВАРИАНТ>"` или `position=enums.position.<ВАРИАНТ>`
 
     Используется в: `player_set_player_list_info`, `player_add_inventory_menu_row`, `player_remove_inventory_menu_row`
     """
@@ -34004,7 +34004,7 @@ class _enum_power_mode:
     """
     Вид запитывания редстоуном
 
-    `power_mode=enums.power_mode.<ВАРИАНТ>` или строкой
+    `power_mode="<ВАРИАНТ>"` или `power_mode=enums.power_mode.<ВАРИАНТ>`
 
     Используется в: `if_game_block_powered`
     """
@@ -34022,7 +34022,7 @@ class _enum_powered:
     """
     Активация
 
-    `powered=enums.powered.<ВАРИАНТ>` или строкой
+    `powered="<ВАРИАНТ>"` или `powered=enums.powered.<ВАРИАНТ>`
 
     Используется в: `game_set_block_powered`
     """
@@ -34040,7 +34040,7 @@ class _enum_pretty_print:
     """
     Форматирование Pretty Print
 
-    `pretty_print=enums.pretty_print.<ВАРИАНТ>` или строкой
+    `pretty_print="<ВАРИАНТ>"` или `pretty_print=enums.pretty_print.<ВАРИАНТ>`
 
     Используется в: `set_variable_to_json`
     """
@@ -34058,7 +34058,7 @@ class _enum_privilege:
     """
     Права
 
-    `privilege=enums.privilege.<ВАРИАНТ>` или строкой
+    `privilege="<ВАРИАНТ>"` или `privilege=enums.privilege.<ВАРИАНТ>`
 
     Используется в: `if_player_has_privilege`
     """
@@ -34088,7 +34088,7 @@ class _enum_profession:
     """
     Профессия жителя
 
-    `profession=enums.profession.<ВАРИАНТ>` или строкой
+    `profession="<ВАРИАНТ>"` или `profession=enums.profession.<ВАРИАНТ>`
 
     Используется в: `entity_set_villager_profession`
     """
@@ -34158,7 +34158,7 @@ class _enum_property:
     """
     Свойство
 
-    `property=enums.property.<ВАРИАНТ>` или строкой
+    `property="<ВАРИАНТ>"` или `property=enums.property.<ВАРИАНТ>`
 
     Используется в: `set_variable_get_block_material_property`, `set_variable_get_item_attack_range`, `set_variable_get_item_food_properties`, `set_variable_get_item_swing_animation`, `set_variable_get_item_weapon`
     """
@@ -34228,7 +34228,7 @@ class _enum_pumpkin:
     """
     Видимость тыквы
 
-    `pumpkin=enums.pumpkin.<ВАРИАНТ>` или строкой
+    `pumpkin="<ВАРИАНТ>"` или `pumpkin=enums.pumpkin.<ВАРИАНТ>`
 
     Используется в: `entity_set_snowman_pumpkin`
     """
@@ -34246,7 +34246,7 @@ class _enum_pvp:
     """
     Может атаковать
 
-    `pvp=enums.pvp.<ВАРИАНТ>` или строкой
+    `pvp="<ВАРИАНТ>"` или `pvp=enums.pvp.<ВАРИАНТ>`
 
     Используется в: `player_set_pvp`
     """
@@ -34264,7 +34264,7 @@ class _enum_rabbit_type:
     """
     Тип кролика
 
-    `rabbit_type=enums.rabbit_type.<ВАРИАНТ>` или строкой
+    `rabbit_type="<ВАРИАНТ>"` или `rabbit_type=enums.rabbit_type.<ВАРИАНТ>`
 
     Используется в: `entity_set_rabbit_type`
     """
@@ -34302,7 +34302,7 @@ class _enum_range_mode:
     """
     Диапазон значений
 
-    `range_mode=enums.range_mode.<ВАРИАНТ>` или строкой
+    `range_mode="<ВАРИАНТ>"` или `range_mode=enums.range_mode.<ВАРИАНТ>`
 
     Используется в: `set_variable_perlin_noise_3d`, `set_variable_simplex_noise_3d`, `set_variable_voronoi_noise_3d`
     """
@@ -34320,7 +34320,7 @@ class _enum_rarity:
     """
     Редкость
 
-    `rarity=enums.rarity.<ВАРИАНТ>` или строкой
+    `rarity="<ВАРИАНТ>"` или `rarity=enums.rarity.<ВАРИАНТ>`
 
     Используется в: `set_variable_set_item_rarity`
     """
@@ -34350,7 +34350,7 @@ class _enum_ray_collision_mode:
     """
     Столкновение с объектами
 
-    `ray_collision_mode=enums.ray_collision_mode.<ВАРИАНТ>` или строкой
+    `ray_collision_mode="<ВАРИАНТ>"` или `ray_collision_mode=enums.ray_collision_mode.<ВАРИАНТ>`
 
     Используется в: `set_variable_ray_trace_result`
     """
@@ -34372,7 +34372,7 @@ class _enum_rearing:
     """
     Поза лошади
 
-    `rearing=enums.rearing.<ВАРИАНТ>` или строкой
+    `rearing="<ВАРИАНТ>"` или `rearing=enums.rearing.<ВАРИАНТ>`
 
     Используется в: `entity_set_rearing`
     """
@@ -34390,7 +34390,7 @@ class _enum_reason:
     """
     Причина спавна
 
-    `reason=enums.reason.<ВАРИАНТ>` или строкой
+    `reason="<ВАРИАНТ>"` или `reason=enums.reason.<ВАРИАНТ>`
 
     Используется в: `if_entity_spawn_reason_equals`
     """
@@ -34540,7 +34540,7 @@ class _enum_receive_type:
     """
     Тип значения
 
-    `receive_type=enums.receive_type.<ВАРИАНТ>` или строкой
+    `receive_type="<ВАРИАНТ>"` или `receive_type=enums.receive_type.<ВАРИАНТ>`
 
     Используется в: `game_set_player_head`, `set_variable_get_player_head`
     """
@@ -34558,7 +34558,7 @@ class _enum_recipe_match:
     """
     Режим сравнения материала улучшения
 
-    `recipe_match=enums.recipe_match.<ВАРИАНТ>` или строкой
+    `recipe_match="<ВАРИАНТ>"` или `recipe_match=enums.recipe_match.<ВАРИАНТ>`
 
     Используется в: `game_add_custom_smithing_transform_recipe`
     """
@@ -34592,7 +34592,7 @@ class _enum_recipe_match_slot_1:
     """
     Режим сравнения (слот 1)
 
-    `recipe_match_slot_1=enums.recipe_match_slot_1.<ВАРИАНТ>` или строкой
+    `recipe_match_slot_1="<ВАРИАНТ>"` или `recipe_match_slot_1=enums.recipe_match_slot_1.<ВАРИАНТ>`
 
     Используется в: `game_add_custom_crafting_recipe`
     """
@@ -34626,7 +34626,7 @@ class _enum_recipe_match_slot_2:
     """
     Режим сравнения (слот 2)
 
-    `recipe_match_slot_2=enums.recipe_match_slot_2.<ВАРИАНТ>` или строкой
+    `recipe_match_slot_2="<ВАРИАНТ>"` или `recipe_match_slot_2=enums.recipe_match_slot_2.<ВАРИАНТ>`
 
     Используется в: `game_add_custom_crafting_recipe`
     """
@@ -34660,7 +34660,7 @@ class _enum_recipe_match_slot_3:
     """
     Режим сравнения (слот 3)
 
-    `recipe_match_slot_3=enums.recipe_match_slot_3.<ВАРИАНТ>` или строкой
+    `recipe_match_slot_3="<ВАРИАНТ>"` или `recipe_match_slot_3=enums.recipe_match_slot_3.<ВАРИАНТ>`
 
     Используется в: `game_add_custom_crafting_recipe`
     """
@@ -34694,7 +34694,7 @@ class _enum_recipe_match_slot_4:
     """
     Режим сравнения (слот 4)
 
-    `recipe_match_slot_4=enums.recipe_match_slot_4.<ВАРИАНТ>` или строкой
+    `recipe_match_slot_4="<ВАРИАНТ>"` или `recipe_match_slot_4=enums.recipe_match_slot_4.<ВАРИАНТ>`
 
     Используется в: `game_add_custom_crafting_recipe`
     """
@@ -34728,7 +34728,7 @@ class _enum_recipe_match_slot_5:
     """
     Режим сравнения (слот 5)
 
-    `recipe_match_slot_5=enums.recipe_match_slot_5.<ВАРИАНТ>` или строкой
+    `recipe_match_slot_5="<ВАРИАНТ>"` или `recipe_match_slot_5=enums.recipe_match_slot_5.<ВАРИАНТ>`
 
     Используется в: `game_add_custom_crafting_recipe`
     """
@@ -34762,7 +34762,7 @@ class _enum_recipe_match_slot_6:
     """
     Режим сравнения (слот 6)
 
-    `recipe_match_slot_6=enums.recipe_match_slot_6.<ВАРИАНТ>` или строкой
+    `recipe_match_slot_6="<ВАРИАНТ>"` или `recipe_match_slot_6=enums.recipe_match_slot_6.<ВАРИАНТ>`
 
     Используется в: `game_add_custom_crafting_recipe`
     """
@@ -34796,7 +34796,7 @@ class _enum_recipe_match_slot_7:
     """
     Режим сравнения (слот 7)
 
-    `recipe_match_slot_7=enums.recipe_match_slot_7.<ВАРИАНТ>` или строкой
+    `recipe_match_slot_7="<ВАРИАНТ>"` или `recipe_match_slot_7=enums.recipe_match_slot_7.<ВАРИАНТ>`
 
     Используется в: `game_add_custom_crafting_recipe`
     """
@@ -34830,7 +34830,7 @@ class _enum_recipe_match_slot_8:
     """
     Режим сравнения (слот 8)
 
-    `recipe_match_slot_8=enums.recipe_match_slot_8.<ВАРИАНТ>` или строкой
+    `recipe_match_slot_8="<ВАРИАНТ>"` или `recipe_match_slot_8=enums.recipe_match_slot_8.<ВАРИАНТ>`
 
     Используется в: `game_add_custom_crafting_recipe`
     """
@@ -34864,7 +34864,7 @@ class _enum_recipe_match_slot_9:
     """
     Режим сравнения (слот 9)
 
-    `recipe_match_slot_9=enums.recipe_match_slot_9.<ВАРИАНТ>` или строкой
+    `recipe_match_slot_9="<ВАРИАНТ>"` или `recipe_match_slot_9=enums.recipe_match_slot_9.<ВАРИАНТ>`
 
     Используется в: `game_add_custom_crafting_recipe`
     """
@@ -34898,7 +34898,7 @@ class _enum_recipe_type:
     """
     Тип печи
 
-    `recipe_type=enums.recipe_type.<ВАРИАНТ>` или строкой
+    `recipe_type="<ВАРИАНТ>"` или `recipe_type=enums.recipe_type.<ВАРИАНТ>`
 
     Используется в: `game_add_custom_cooking_recipe`, `game_add_custom_crafting_recipe`
     """
@@ -34932,7 +34932,7 @@ class _enum_regex:
     """
     Регулярные выражения
 
-    `regex=enums.regex.<ВАРИАНТ>` или строкой
+    `regex="<ВАРИАНТ>"` или `regex=enums.regex.<ВАРИАНТ>`
 
     Используется в: `set_variable_remove_text`
     """
@@ -34950,7 +34950,7 @@ class _enum_regular_expressions:
     """
     Способ проверки
 
-    `regular_expressions=enums.regular_expressions.<ВАРИАНТ>` или строкой
+    `regular_expressions="<ВАРИАНТ>"` или `regular_expressions=enums.regular_expressions.<ВАРИАНТ>`
 
     Используется в: `if_variable_text_matches`
     """
@@ -34968,7 +34968,7 @@ class _enum_remainder_mode:
     """
     Режим работы
 
-    `remainder_mode=enums.remainder_mode.<ВАРИАНТ>` или строкой
+    `remainder_mode="<ВАРИАНТ>"` или `remainder_mode=enums.remainder_mode.<ВАРИАНТ>`
 
     Используется в: `set_variable_remainder`
     """
@@ -34986,7 +34986,7 @@ class _enum_remove_mode:
     """
     Режим удаления
 
-    `remove_mode=enums.remove_mode.<ВАРИАНТ>` или строкой
+    `remove_mode="<ВАРИАНТ>"` или `remove_mode=enums.remove_mode.<ВАРИАНТ>`
 
     Используется в: `set_variable_remove_list_value`
     """
@@ -35008,7 +35008,7 @@ class _enum_remove_original_entity:
     """
     Удалить настоящую сущность
 
-    `remove_original_entity=enums.remove_original_entity.<ВАРИАНТ>` или строкой
+    `remove_original_entity="<ВАРИАНТ>"` или `remove_original_entity=enums.remove_original_entity.<ВАРИАНТ>`
 
     Используется в: `entity_mimic_disguise_from_entity`, `player_mimic_disguise_from_entity`
     """
@@ -35026,7 +35026,7 @@ class _enum_remove_vanilla:
     """
     Тип рецепта
 
-    `remove_vanilla=enums.remove_vanilla.<ВАРИАНТ>` или строкой
+    `remove_vanilla="<ВАРИАНТ>"` или `remove_vanilla=enums.remove_vanilla.<ВАРИАНТ>`
 
     Используется в: `game_remove_custom_recipe`
     """
@@ -35044,7 +35044,7 @@ class _enum_repair_cost_type:
     """
     Тип стоимости
 
-    `repair_cost_type=enums.repair_cost_type.<ВАРИАНТ>` или строкой
+    `repair_cost_type="<ВАРИАНТ>"` или `repair_cost_type=enums.repair_cost_type.<ВАРИАНТ>`
 
     Используется в: `game_set_event_anvil_repair_cost`
     """
@@ -35066,7 +35066,7 @@ class _enum_replace_vanilla:
     """
     Заменить ванильный рецепт
 
-    `replace_vanilla=enums.replace_vanilla.<ВАРИАНТ>` или строкой
+    `replace_vanilla="<ВАРИАНТ>"` или `replace_vanilla=enums.replace_vanilla.<ВАРИАНТ>`
 
     Используется в: `game_add_custom_cooking_recipe`, `game_add_custom_crafting_recipe`, `game_add_custom_smithing_transform_recipe`, `game_add_custom_smithing_trim_recipe`, `game_add_custom_stonecutting_recipe`, `game_add_custom_transmute_recipe`
     """
@@ -35084,7 +35084,7 @@ class _enum_request_type:
     """
     Тип запроса
 
-    `request_type=enums.request_type.<ВАРИАНТ>` или строкой
+    `request_type="<ВАРИАНТ>"` или `request_type=enums.request_type.<ВАРИАНТ>`
 
     Используется в: `game_send_web_request`
     """
@@ -35118,7 +35118,7 @@ class _enum_responsive:
     """
     Отзывчивость
 
-    `responsive=enums.responsive.<ВАРИАНТ>` или строкой
+    `responsive="<ВАРИАНТ>"` или `responsive=enums.responsive.<ВАРИАНТ>`
 
     Используется в: `entity_set_interaction_responsive`, `game_spawn_interaction_entity`
     """
@@ -35136,7 +35136,7 @@ class _enum_result_type:
     """
     Тип результата
 
-    `result_type=enums.result_type.<ВАРИАНТ>` или строкой
+    `result_type="<ВАРИАНТ>"` или `result_type=enums.result_type.<ВАРИАНТ>`
 
     Используется в: `set_variable_get_blocks_by_tag`, `set_variable_get_items_by_tag`, `set_variable_get_entity_types_by_tag`
     """
@@ -35158,7 +35158,7 @@ class _enum_return_type:
     """
     Возвращаемое значение
 
-    `return_type=enums.return_type.<ВАРИАНТ>` или строкой
+    `return_type="<ВАРИАНТ>"` или `return_type=enums.return_type.<ВАРИАНТ>`
 
     Используется в: `set_variable_get_template_code`
     """
@@ -35176,7 +35176,7 @@ class _enum_return_value:
     """
     Тип значения
 
-    `return_value=enums.return_value.<ВАРИАНТ>` или строкой
+    `return_value="<ВАРИАНТ>"` или `return_value=enums.return_value.<ВАРИАНТ>`
 
     Используется в: `entity_get_attribute`, `player_get_attribute`, `set_variable_get_player_head_owner`, `set_variable_get_player_head_value`
     """
@@ -35206,7 +35206,7 @@ class _enum_right_pants:
     """
     Правая нога
 
-    `right_pants=enums.right_pants.<ВАРИАНТ>` или строкой
+    `right_pants="<ВАРИАНТ>"` или `right_pants=enums.right_pants.<ВАРИАНТ>`
 
     Используется в: `entity_set_mannequin_skin_parts`
     """
@@ -35228,7 +35228,7 @@ class _enum_right_sleeve:
     """
     Правая рука
 
-    `right_sleeve=enums.right_sleeve.<ВАРИАНТ>` или строкой
+    `right_sleeve="<ВАРИАНТ>"` или `right_sleeve=enums.right_sleeve.<ВАРИАНТ>`
 
     Используется в: `entity_set_mannequin_skin_parts`
     """
@@ -35250,7 +35250,7 @@ class _enum_riptiding:
     """
     Анимация "Тягун"
 
-    `riptiding=enums.riptiding.<ВАРИАНТ>` или строкой
+    `riptiding="<ВАРИАНТ>"` или `riptiding=enums.riptiding.<ВАРИАНТ>`
 
     Используется в: `entity_set_riptiding`
     """
@@ -35268,7 +35268,7 @@ class _enum_roll:
     """
     Состояние защиты
 
-    `roll=enums.roll.<ВАРИАНТ>` или строкой
+    `roll="<ВАРИАНТ>"` или `roll=enums.roll.<ВАРИАНТ>`
 
     Используется в: `entity_roll_armadillo`
     """
@@ -35286,7 +35286,7 @@ class _enum_rolling:
     """
     Состояние переката
 
-    `rolling=enums.rolling.<ВАРИАНТ>` или строкой
+    `rolling="<ВАРИАНТ>"` или `rolling=enums.rolling.<ВАРИАНТ>`
 
     Используется в: `entity_set_panda_rolling`
     """
@@ -35304,7 +35304,7 @@ class _enum_rotate_location:
     """
     Направление местоположения у точек
 
-    `rotate_location=enums.rotate_location.<ВАРИАНТ>` или строкой
+    `rotate_location="<ВАРИАНТ>"` или `rotate_location=enums.rotate_location.<ВАРИАНТ>`
 
     Используется в: `repeat_on_sphere`
     """
@@ -35326,7 +35326,7 @@ class _enum_rotation:
     """
     Порядок применения поворота
 
-    `rotation=enums.rotation.<ВАРИАНТ>` или строкой
+    `rotation="<ВАРИАНТ>"` или `rotation=enums.rotation.<ВАРИАНТ>`
 
     Используется в: `entity_set_display_rotation_from_axis_angle`, `entity_set_display_rotation_from_euler_angles`, `entity_set_display_rotation_from_vector`, `game_spawn_item_frame`, `repeat_on_path`
     """
@@ -35384,7 +35384,7 @@ class _enum_rotation_mode:
     """
     Сохранение поворота
 
-    `rotation_mode=enums.rotation_mode.<ВАРИАНТ>` или строкой
+    `rotation_mode="<ВАРИАНТ>"` или `rotation_mode=enums.rotation_mode.<ВАРИАНТ>`
 
     Используется в: `set_variable_align_location`
     """
@@ -35402,7 +35402,7 @@ class _enum_round_type:
     """
     Способ округления
 
-    `round_type=enums.round_type.<ВАРИАНТ>` или строкой
+    `round_type="<ВАРИАНТ>"` или `round_type=enums.round_type.<ВАРИАНТ>`
 
     Используется в: `set_variable_round`
     """
@@ -35424,7 +35424,7 @@ class _enum_scope:
     """
     Тип переменных
 
-    `scope=enums.scope.<ВАРИАНТ>` или строкой
+    `scope="<ВАРИАНТ>"` или `scope=enums.scope.<ВАРИАНТ>`
 
     Используется в: `set_variable_cell_load_all`, `set_variable_get_list_variables`, `set_variable_purge`
     """
@@ -35450,7 +35450,7 @@ class _enum_screams:
     """
     Тег "Кричащий"
 
-    `screams=enums.screams.<ВАРИАНТ>` или строкой
+    `screams="<ВАРИАНТ>"` или `screams=enums.screams.<ВАРИАНТ>`
 
     Используется в: `entity_set_goat_screaming`
     """
@@ -35468,7 +35468,7 @@ class _enum_search_mode:
     """
     Режим поиска
 
-    `search_mode=enums.search_mode.<ВАРИАНТ>` или строкой
+    `search_mode="<ВАРИАНТ>"` или `search_mode=enums.search_mode.<ВАРИАНТ>`
 
     Используется в: `set_variable_get_list_index_of_value`, `set_variable_get_index_of_subtext`
     """
@@ -35486,7 +35486,7 @@ class _enum_selection_mode:
     """
     Начальная выборка
 
-    `selection_mode=enums.selection_mode.<ВАРИАНТ>` или строкой
+    `selection_mode="<ВАРИАНТ>"` или `selection_mode=enums.selection_mode.<ВАРИАНТ>`
 
     Используется в: `controller_isolated_selection`
     """
@@ -35512,7 +35512,7 @@ class _enum_selection_type:
     """
     Тип цели выборки
 
-    `selection_type=enums.selection_type.<ВАРИАНТ>` или строкой
+    `selection_type="<ВАРИАНТ>"` или `selection_type=enums.selection_type.<ВАРИАНТ>`
 
     Используется в: `select_add_event_target`, `select_event_target`
     """
@@ -35546,7 +35546,7 @@ class _enum_server_type:
     """
     Тип сервера скинов
 
-    `server_type=enums.server_type.<ВАРИАНТ>` или строкой
+    `server_type="<ВАРИАНТ>"` или `server_type=enums.server_type.<ВАРИАНТ>`
 
     Используется в: `entity_disguise_as_player`, `entity_set_mannequin_skin`, `player_set_skin`
     """
@@ -35568,7 +35568,7 @@ class _enum_setting_mode:
     """
     Тип обновления
 
-    `setting_mode=enums.setting_mode.<ВАРИАНТ>` или строкой
+    `setting_mode="<ВАРИАНТ>"` или `setting_mode=enums.setting_mode.<ВАРИАНТ>`
 
     Используется в: `player_set_chat_completions`, `set_variable_set_bundle_items`, `set_variable_set_item_contents`
     """
@@ -35590,7 +35590,7 @@ class _enum_setup_mode:
     """
     Действие
 
-    `setup_mode=enums.setup_mode.<ВАРИАНТ>` или строкой
+    `setup_mode="<ВАРИАНТ>"` или `setup_mode=enums.setup_mode.<ВАРИАНТ>`
 
     Используется в: `set_variable_edit_item_custom_model_data`
     """
@@ -35620,7 +35620,7 @@ class _enum_shape:
     """
     Фигура
 
-    `shape=enums.shape.<ВАРИАНТ>` или строкой
+    `shape="<ВАРИАНТ>"` или `shape=enums.shape.<ВАРИАНТ>`
 
     Используется в: `if_variable_location_is_near`
     """
@@ -35646,7 +35646,7 @@ class _enum_sheared:
     """
     Овца острижена
 
-    `sheared=enums.sheared.<ВАРИАНТ>` или строкой
+    `sheared="<ВАРИАНТ>"` или `sheared=enums.sheared.<ВАРИАНТ>`
 
     Используется в: `entity_set_sheep_sheared`
     """
@@ -35664,7 +35664,7 @@ class _enum_should_burn:
     """
     Горение днём
 
-    `should_burn=enums.should_burn.<ВАРИАНТ>` или строкой
+    `should_burn="<ВАРИАНТ>"` или `should_burn=enums.should_burn.<ВАРИАНТ>`
 
     Используется в: `entity_set_should_burn_in_day`
     """
@@ -35682,7 +35682,7 @@ class _enum_should_drop_leash:
     """
     Выпадение поводка
 
-    `should_drop_leash=enums.should_drop_leash.<ВАРИАНТ>` или строкой
+    `should_drop_leash="<ВАРИАНТ>"` или `should_drop_leash=enums.should_drop_leash.<ВАРИАНТ>`
 
     Используется в: `game_set_event_should_drop_leash`
     """
@@ -35700,7 +35700,7 @@ class _enum_should_expire:
     """
     Должен исчезать
 
-    `should_expire=enums.should_expire.<ВАРИАНТ>` или строкой
+    `should_expire="<ВАРИАНТ>"` или `should_expire=enums.should_expire.<ВАРИАНТ>`
 
     Используется в: `game_spawn_falling_block`
     """
@@ -35718,7 +35718,7 @@ class _enum_should_play_effect:
     """
     Создание частиц
 
-    `should_play_effect=enums.should_play_effect.<ВАРИАНТ>` или строкой
+    `should_play_effect="<ВАРИАНТ>"` или `should_play_effect=enums.should_play_effect.<ВАРИАНТ>`
 
     Используется в: `game_set_event_should_play_effect`
     """
@@ -35736,7 +35736,7 @@ class _enum_show_arms:
     """
     Отображение рук
 
-    `show_arms=enums.show_arms.<ВАРИАНТ>` или строкой
+    `show_arms="<ВАРИАНТ>"` или `show_arms=enums.show_arms.<ВАРИАНТ>`
 
     Используется в: `game_spawn_armor_stand`
     """
@@ -35754,7 +35754,7 @@ class _enum_show_bottom:
     """
     Создание фундамента
 
-    `show_bottom=enums.show_bottom.<ВАРИАНТ>` или строкой
+    `show_bottom="<ВАРИАНТ>"` или `show_bottom=enums.show_bottom.<ВАРИАНТ>`
 
     Используется в: `game_spawn_end_crystal`
     """
@@ -35772,7 +35772,7 @@ class _enum_show_decorations:
     """
     Показывать количество и прочность
 
-    `show_decorations=enums.show_decorations.<ВАРИАНТ>` или строкой
+    `show_decorations="<ВАРИАНТ>"` или `show_decorations=enums.show_decorations.<ВАРИАНТ>`
 
     Используется в: `game_add_item_dialog_body`
     """
@@ -35790,7 +35790,7 @@ class _enum_show_icon:
     """
     Показывать иконку эффекта
 
-    `show_icon=enums.show_icon.<ВАРИАНТ>` или строкой
+    `show_icon="<ВАРИАНТ>"` или `show_icon=enums.show_icon.<ВАРИАНТ>`
 
     Используется в: `entity_give_potion_effects`, `player_give_potion_effect`, `set_variable_add_item_potion_effects`
     """
@@ -35808,7 +35808,7 @@ class _enum_show_label:
     """
     Показывать подпись
 
-    `show_label=enums.show_label.<ВАРИАНТ>` или строкой
+    `show_label="<ВАРИАНТ>"` или `show_label=enums.show_label.<ВАРИАНТ>`
 
     Используется в: `game_add_single_option_dialog_input`, `game_add_text_box_dialog_input`
     """
@@ -35826,7 +35826,7 @@ class _enum_show_tooltip:
     """
     Показывать описание при наведении
 
-    `show_tooltip=enums.show_tooltip.<ВАРИАНТ>` или строкой
+    `show_tooltip="<ВАРИАНТ>"` или `show_tooltip=enums.show_tooltip.<ВАРИАНТ>`
 
     Используется в: `game_add_item_dialog_body`
     """
@@ -35844,7 +35844,7 @@ class _enum_shrieking:
     """
     Состояние
 
-    `shrieking=enums.shrieking.<ВАРИАНТ>` или строкой
+    `shrieking="<ВАРИАНТ>"` или `shrieking=enums.shrieking.<ВАРИАНТ>`
 
     Используется в: `game_set_sculk_shrieker_shrieking`
     """
@@ -35862,7 +35862,7 @@ class _enum_side:
     """
     Сторона вазы
 
-    `side=enums.side.<ВАРИАНТ>` или строкой
+    `side="<ВАРИАНТ>"` или `side=enums.side.<ВАРИАНТ>`
 
     Используется в: `game_set_decorate_pot_sherd`, `game_set_sign_text`, `game_set_sign_text_color`, `player_display_sign_text`, `set_variable_get_decorate_pot_sherd`
     """
@@ -35892,7 +35892,7 @@ class _enum_sign_line:
     """
     Номер строки
 
-    `sign_line=enums.sign_line.<ВАРИАНТ>` или строкой
+    `sign_line="<ВАРИАНТ>"` или `sign_line=enums.sign_line.<ВАРИАНТ>`
 
     Используется в: `set_variable_get_sign_text`
     """
@@ -35922,7 +35922,7 @@ class _enum_sign_text_color:
     """
     Цвет текста
 
-    `sign_text_color=enums.sign_text_color.<ВАРИАНТ>` или строкой
+    `sign_text_color="<ВАРИАНТ>"` или `sign_text_color=enums.sign_text_color.<ВАРИАНТ>`
 
     Используется в: `game_set_sign_text_color`
     """
@@ -35996,7 +35996,7 @@ class _enum_silenced:
     """
     Заглушение
 
-    `silenced=enums.silenced.<ВАРИАНТ>` или строкой
+    `silenced="<ВАРИАНТ>"` или `silenced=enums.silenced.<ВАРИАНТ>`
 
     Используется в: `entity_set_silenced`
     """
@@ -36014,7 +36014,7 @@ class _enum_silent:
     """
     Звук от изменения открытости
 
-    `silent=enums.silent.<ВАРИАНТ>` или строкой
+    `silent="<ВАРИАНТ>"` или `silent=enums.silent.<ВАРИАНТ>`
 
     Используется в: `entity_set_shulker_peek`, `entity_set_armor_items`
     """
@@ -36032,7 +36032,7 @@ class _enum_sitting:
     """
     Режим сидения
 
-    `sitting=enums.sitting.<ВАРИАНТ>` или строкой
+    `sitting="<ВАРИАНТ>"` или `sitting=enums.sitting.<ВАРИАНТ>`
 
     Используется в: `entity_set_sitting`
     """
@@ -36050,7 +36050,7 @@ class _enum_sky_effect:
     """
     Эффект неба
 
-    `sky_effect=enums.sky_effect.<ВАРИАНТ>` или строкой
+    `sky_effect="<ВАРИАНТ>"` или `sky_effect=enums.sky_effect.<ВАРИАНТ>`
 
     Используется в: `player_set_boss_bar`
     """
@@ -36076,7 +36076,7 @@ class _enum_sleep:
     """
     Режим сна
 
-    `sleep=enums.sleep.<ВАРИАНТ>` или строкой
+    `sleep="<ВАРИАНТ>"` или `sleep=enums.sleep.<ВАРИАНТ>`
 
     Используется в: `entity_sleep`
     """
@@ -36094,7 +36094,7 @@ class _enum_slot:
     """
     Слот снаряжения
 
-    `slot=enums.slot.<ВАРИАНТ>` или строкой
+    `slot="<ВАРИАНТ>"` или `slot=enums.slot.<ВАРИАНТ>`
 
     Используется в: `entity_retrieve_fishing_hook`, `entity_get_equipment_item`, `entity_set_equipment_item`, `game_set_campfire_item`, `player_set_equipment`, `set_variable_get_item_attribute`, `set_variable_set_item_attribute`
     """
@@ -36172,7 +36172,7 @@ class _enum_small:
     """
     Сделать маленьким
 
-    `small=enums.small.<ВАРИАНТ>` или строкой
+    `small="<ВАРИАНТ>"` или `small=enums.small.<ВАРИАНТ>`
 
     Используется в: `game_spawn_armor_stand`
     """
@@ -36190,7 +36190,7 @@ class _enum_sort_mode:
     """
     Способ сортировки
 
-    `sort_mode=enums.sort_mode.<ВАРИАНТ>` или строкой
+    `sort_mode="<ВАРИАНТ>"` или `sort_mode=enums.sort_mode.<ВАРИАНТ>`
 
     Используется в: `set_variable_sort_any_list`
     """
@@ -36208,7 +36208,7 @@ class _enum_sort_order:
     """
     Порядок сортировки
 
-    `sort_order=enums.sort_order.<ВАРИАНТ>` или строкой
+    `sort_order="<ВАРИАНТ>"` или `sort_order=enums.sort_order.<ВАРИАНТ>`
 
     Используется в: `set_variable_sort_any_map`
     """
@@ -36226,7 +36226,7 @@ class _enum_sort_type:
     """
     Тип сортировки
 
-    `sort_type=enums.sort_type.<ВАРИАНТ>` или строкой
+    `sort_type="<ВАРИАНТ>"` или `sort_type=enums.sort_type.<ВАРИАНТ>`
 
     Используется в: `set_variable_sort_any_map`
     """
@@ -36244,7 +36244,7 @@ class _enum_sound_variant:
     """
     Тип издаваемых звуков
 
-    `sound_variant=enums.sound_variant.<ВАРИАНТ>` или строкой
+    `sound_variant="<ВАРИАНТ>"` или `sound_variant=enums.sound_variant.<ВАРИАНТ>`
 
     Используется в: `entity_set_wolf_sound_variant`
     """
@@ -36282,7 +36282,7 @@ class _enum_source:
     """
     Источник звука
 
-    `source=enums.source.<ВАРИАНТ>` или строкой
+    `source="<ВАРИАНТ>"` или `source=enums.source.<ВАРИАНТ>`
 
     Используется в: `player_stop_sounds_by_source`, `set_variable_get_block_sound`, `set_variable_set_sound_source`
     """
@@ -36356,7 +36356,7 @@ class _enum_state:
     """
     Состояние нюхача
 
-    `state=enums.state.<ВАРИАНТ>` или строкой
+    `state="<ВАРИАНТ>"` или `state=enums.state.<ВАРИАНТ>`
 
     Используется в: `entity_set_sniffer_state`, `game_set_potent_sulfur_state`
     """
@@ -36414,7 +36414,7 @@ class _enum_stinger:
     """
     Состояние жала
 
-    `stinger=enums.stinger.<ВАРИАНТ>` или строкой
+    `stinger="<ВАРИАНТ>"` или `stinger=enums.stinger.<ВАРИАНТ>`
 
     Используется в: `entity_set_bee_has_stinger`
     """
@@ -36432,7 +36432,7 @@ class _enum_stop_on_arrival:
     """
     Остановка при прибытии
 
-    `stop_on_arrival=enums.stop_on_arrival.<ВАРИАНТ>` или строкой
+    `stop_on_arrival="<ВАРИАНТ>"` или `stop_on_arrival=enums.stop_on_arrival.<ВАРИАНТ>`
 
     Используется в: `entity_move_to_location`
     """
@@ -36450,7 +36450,7 @@ class _enum_strikethrough:
     """
     Перечёркнутый текст
 
-    `strikethrough=enums.strikethrough.<ВАРИАНТ>` или строкой
+    `strikethrough="<ВАРИАНТ>"` или `strikethrough=enums.strikethrough.<ВАРИАНТ>`
 
     Используется в: `set_variable_set_component_decorations`
     """
@@ -36472,7 +36472,7 @@ class _enum_strip_type:
     """
     Тип удаления
 
-    `strip_type=enums.strip_type.<ВАРИАНТ>` или строкой
+    `strip_type="<ВАРИАНТ>"` или `strip_type=enums.strip_type.<ВАРИАНТ>`
 
     Используется в: `set_variable_strip_text`
     """
@@ -36498,7 +36498,7 @@ class _enum_style:
     """
     Тип качания
 
-    `style=enums.style.<ВАРИАНТ>` или строкой
+    `style="<ВАРИАНТ>"` или `style=enums.style.<ВАРИАНТ>`
 
     Используется в: `game_wobble_decorated_pot`, `player_set_boss_bar`
     """
@@ -36536,7 +36536,7 @@ class _enum_target_mode:
     """
     Цель процесса
 
-    `target_mode=enums.target_mode.<ВАРИАНТ>` или строкой
+    `target_mode="<ВАРИАНТ>"` или `target_mode=enums.target_mode.<ВАРИАНТ>`
 
     Используется в: `start_process`
     """
@@ -36562,7 +36562,7 @@ class _enum_template_match:
     """
     Режим сравнения шаблона
 
-    `template_match=enums.template_match.<ВАРИАНТ>` или строкой
+    `template_match="<ВАРИАНТ>"` или `template_match=enums.template_match.<ВАРИАНТ>`
 
     Используется в: `game_add_custom_smithing_transform_recipe`, `game_add_custom_smithing_trim_recipe`
     """
@@ -36596,7 +36596,7 @@ class _enum_text_alignment:
     """
     Выравнивание текста
 
-    `text_alignment=enums.text_alignment.<ВАРИАНТ>` или строкой
+    `text_alignment="<ВАРИАНТ>"` или `text_alignment=enums.text_alignment.<ВАРИАНТ>`
 
     Используется в: `entity_set_text_display_alignment`
     """
@@ -36618,7 +36618,7 @@ class _enum_ticking_locked:
     """
     Блокировка состояния (время не будет изменяться)
 
-    `ticking_locked=enums.ticking_locked.<ВАРИАНТ>` или строкой
+    `ticking_locked="<ВАРИАНТ>"` или `ticking_locked=enums.ticking_locked.<ВАРИАНТ>`
 
     Используется в: `entity_set_freeze_ticks`, `player_set_freeze_ticks`
     """
@@ -36636,7 +36636,7 @@ class _enum_time_unit:
     """
     Единица времени
 
-    `time_unit=enums.time_unit.<ВАРИАНТ>` или строкой
+    `time_unit="<ВАРИАНТ>"` или `time_unit=enums.time_unit.<ВАРИАНТ>`
 
     Используется в: `control_wait`
     """
@@ -36658,7 +36658,7 @@ class _enum_tooltip_hidden:
     """
     Скрытие всплывающей подсказки
 
-    `tooltip_hidden=enums.tooltip_hidden.<ВАРИАНТ>` или строкой
+    `tooltip_hidden="<ВАРИАНТ>"` или `tooltip_hidden=enums.tooltip_hidden.<ВАРИАНТ>`
 
     Используется в: `set_variable_set_item_hidden_tooltip`
     """
@@ -36676,7 +36676,7 @@ class _enum_tracked:
     """
     Наличие магнетита на местоположении
 
-    `tracked=enums.tracked.<ВАРИАНТ>` или строкой
+    `tracked="<ВАРИАНТ>"` или `tracked=enums.tracked.<ВАРИАНТ>`
 
     Используется в: `set_variable_set_compass_lodestone`
     """
@@ -36694,7 +36694,7 @@ class _enum_tree_type:
     """
     Тип дерева
 
-    `tree_type=enums.tree_type.<ВАРИАНТ>` или строкой
+    `tree_type="<ВАРИАНТ>"` или `tree_type=enums.tree_type.<ВАРИАНТ>`
 
     Используется в: `game_generate_tree`
     """
@@ -36808,7 +36808,7 @@ class _enum_type:
     """
     Тип ошибки
 
-    `type=enums.type.<ВАРИАНТ>` или строкой
+    `type="<ВАРИАНТ>"` или `type=enums.type.<ВАРИАНТ>`
 
     Используется в: `control_call_exception`, `entity_set_llama_type`, `game_create_dialog`, `game_set_dialog_type`, `player_display_particle_cube`, `set_variable_get_coordinate`, `set_variable_locations_distance`, `set_variable_set_coordinate`, `set_variable_shift_coordinate`, `set_variable_average`, `set_variable_get_particle_spread`
     """
@@ -36938,7 +36938,7 @@ class _enum_unbreakable:
     """
     Неломаемость
 
-    `unbreakable=enums.unbreakable.<ВАРИАНТ>` или строкой
+    `unbreakable="<ВАРИАНТ>"` или `unbreakable=enums.unbreakable.<ВАРИАНТ>`
 
     Используется в: `set_variable_set_item_unbreakable`
     """
@@ -36956,7 +36956,7 @@ class _enum_underlined:
     """
     Подчёркнутый текст
 
-    `underlined=enums.underlined.<ВАРИАНТ>` или строкой
+    `underlined="<ВАРИАНТ>"` или `underlined=enums.underlined.<ВАРИАНТ>`
 
     Используется в: `set_variable_set_component_decorations`
     """
@@ -36978,7 +36978,7 @@ class _enum_unit_of_measurement:
     """
     Тип отображения частиц
 
-    `unit_of_measurement=enums.unit_of_measurement.<ВАРИАНТ>` или строкой
+    `unit_of_measurement="<ВАРИАНТ>"` или `unit_of_measurement=enums.unit_of_measurement.<ВАРИАНТ>`
 
     Используется в: `player_display_particle_line`, `player_display_particle_ray`
     """
@@ -36996,7 +36996,7 @@ class _enum_unix_lines:
     """
     Режим UNIX строк (флаг unix_lines)
 
-    `unix_lines=enums.unix_lines.<ВАРИАНТ>` или строкой
+    `unix_lines="<ВАРИАНТ>"` или `unix_lines=enums.unix_lines.<ВАРИАНТ>`
 
     Используется в: `set_variable_get_text_regex_groups`, `set_variable_regex_replace_text`
     """
@@ -37014,7 +37014,7 @@ class _enum_update_blocks:
     """
     Обновлять блоки вокруг
 
-    `update_blocks=enums.update_blocks.<ВАРИАНТ>` или строкой
+    `update_blocks="<ВАРИАНТ>"` или `update_blocks=enums.update_blocks.<ВАРИАНТ>`
 
     Используется в: `game_set_block`
     """
@@ -37032,7 +37032,7 @@ class _enum_value:
     """
     Вид результата
 
-    `value=enums.value.<ВАРИАНТ>` или строкой
+    `value="<ВАРИАНТ>"` или `value=enums.value.<ВАРИАНТ>`
 
     Используется в: `set_variable_get_item_type`
     """
@@ -37054,7 +37054,7 @@ class _enum_value_type:
     """
     Тип данных
 
-    `value_type=enums.value_type.<ВАРИАНТ>` или строкой
+    `value_type="<ВАРИАНТ>"` или `value_type=enums.value_type.<ВАРИАНТ>`
 
     Используется в: `entity_get_nbt`, `set_variable_get_tile_block_nbt`, `player_get_nbt`, `set_variable_edit_item_custom_model_data`, `set_variable_obtain_item_custom_model_data`, `set_variable_get_text_similarity`, `set_variable_get_block_material`, `set_variable_get_light_level`
     """
@@ -37124,7 +37124,7 @@ class _enum_variable_type:
     """
     Тип переменной
 
-    `variable_type=enums.variable_type.<ВАРИАНТ>` или строкой
+    `variable_type="<ВАРИАНТ>"` или `variable_type=enums.variable_type.<ВАРИАНТ>`
 
     Используется в: `if_variable_is_type`
     """
@@ -37174,7 +37174,7 @@ class _enum_variant:
     """
     Тип окраски
 
-    `variant=enums.variant.<ВАРИАНТ>` или строкой
+    `variant="<ВАРИАНТ>"` или `variant=enums.variant.<ВАРИАНТ>`
 
     Используется в: `entity_set_chicken_type`, `entity_set_cow_type`, `entity_set_pig_type`, `entity_set_zombie_nautilus_variant`, `set_variable_cosine`, `set_variable_cotangent`, `set_variable_sine`, `set_variable_tangent`
     """
@@ -37260,7 +37260,7 @@ class _enum_vector_component:
     """
     Тип координаты
 
-    `vector_component=enums.vector_component.<ВАРИАНТ>` или строкой
+    `vector_component="<ВАРИАНТ>"` или `vector_component=enums.vector_component.<ВАРИАНТ>`
 
     Используется в: `set_variable_get_vector_component`, `set_variable_set_vector_component`
     """
@@ -37282,7 +37282,7 @@ class _enum_visibility:
     """
     Видимость имени
 
-    `visibility=enums.visibility.<ВАРИАНТ>` или строкой
+    `visibility="<ВАРИАНТ>"` или `visibility=enums.visibility.<ВАРИАНТ>`
 
     Используется в: `entity_set_custom_name_visibility`
     """
@@ -37300,7 +37300,7 @@ class _enum_visible:
     """
     Видимость
 
-    `visible=enums.visible.<ВАРИАНТ>` или строкой
+    `visible="<ВАРИАНТ>"` или `visible=enums.visible.<ВАРИАНТ>`
 
     Используется в: `game_spawn_item_frame`, `player_set_nametag_visible`
     """
@@ -37318,7 +37318,7 @@ class _enum_visible_to_self:
     """
     Видимость для игрока
 
-    `visible_to_self=enums.visible_to_self.<ВАРИАНТ>` или строкой
+    `visible_to_self="<ВАРИАНТ>"` или `visible_to_self=enums.visible_to_self.<ВАРИАНТ>`
 
     Используется в: `player_disguise_as_block`, `player_disguise_as_entity`, `player_disguise_as_item`
     """
@@ -37336,7 +37336,7 @@ class _enum_visual_fire:
     """
     Отображение огня
 
-    `visual_fire=enums.visual_fire.<ВАРИАНТ>` или строкой
+    `visual_fire="<ВАРИАНТ>"` или `visual_fire=enums.visual_fire.<ВАРИАНТ>`
 
     Используется в: `entity_set_visual_fire`, `player_set_visual_fire`
     """
@@ -37358,7 +37358,7 @@ class _enum_wait_type:
     """
     Тип задержки
 
-    `wait_type=enums.wait_type.<ВАРИАНТ>` или строкой
+    `wait_type="<ВАРИАНТ>"` или `wait_type=enums.wait_type.<ВАРИАНТ>`
 
     Используется в: `entity_set_fishing_wait`
     """
@@ -37384,7 +37384,7 @@ class _enum_waxed:
     """
     Вощённость
 
-    `waxed=enums.waxed.<ВАРИАНТ>` или строкой
+    `waxed="<ВАРИАНТ>"` или `waxed=enums.waxed.<ВАРИАНТ>`
 
     Используется в: `game_set_sign_waxed`
     """
@@ -37402,7 +37402,7 @@ class _enum_wearing:
     """
     Наличие седла
 
-    `wearing=enums.wearing.<ВАРИАНТ>` или строкой
+    `wearing="<ВАРИАНТ>"` или `wearing=enums.wearing.<ВАРИАНТ>`
 
     Используется в: `entity_set_wearing_saddle`
     """
@@ -37420,7 +37420,7 @@ class _enum_weather_type:
     """
     Тип погоды
 
-    `weather_type=enums.weather_type.<ВАРИАНТ>` или строкой
+    `weather_type="<ВАРИАНТ>"` или `weather_type=enums.weather_type.<ВАРИАНТ>`
 
     Используется в: `game_set_world_weather`, `player_set_weather`
     """
@@ -37446,7 +37446,7 @@ class _enum_weathering_state:
     """
     Степень окисления
 
-    `weathering_state=enums.weathering_state.<ВАРИАНТ>` или строкой
+    `weathering_state="<ВАРИАНТ>"` или `weathering_state=enums.weathering_state.<ВАРИАНТ>`
 
     Используется в: `entity_set_copper_golem_weathering`
     """
@@ -37472,7 +37472,7 @@ class _enum_wolf_type:
     """
     Тип волка
 
-    `wolf_type=enums.wolf_type.<ВАРИАНТ>` или строкой
+    `wolf_type="<ВАРИАНТ>"` или `wolf_type=enums.wolf_type.<ВАРИАНТ>`
 
     Используется в: `entity_set_wolf_type`
     """
@@ -37517,9 +37517,9 @@ class _enum_wolf_type:
 
 class enums:
     """
-    Варианты аргументов-перечислений: player.send_message("a", merging=enums.merging.SPACES).
+    Варианты аргументов-перечислений. Короче писать строкой: player.send_message("a", merging="SPACES"),
 
-    Имя группы - id аргумента. Строка "SPACES" тоже годится.
+    редактор предлагает варианты внутри кавычек. Равнозначно: merging=enums.merging.SPACES.
     """
 
     able = _enum_able

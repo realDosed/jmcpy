@@ -2,13 +2,16 @@
 from __future__ import annotations
 
 import ast
+import bisect
 import json
 import math
 import re
 import posixpath
 from collections import Counter, defaultdict
+from contextlib import contextmanager
 
 from . import nbt
+from .literals import CREATE_LIST, CREATE_MAP, MAP_FROM, builds_list, builds_map, dynamic, mentions, room
 from . import placeholders as P
 from .meta import RESERVED, RESERVED_GLOBAL, SCOPES, Action, Arg, meta, method_name, py_ident
 
@@ -128,6 +131,7 @@ class Decompiler:
     def __init__(self, data: dict, return_types=True, split="handler"):
         if split not in SPLIT_LEVELS:
             raise ValueError(f"уровень разделения: {', '.join(SPLIT_LEVELS)}")
+        self.as_is = False  # печатается содержимое готового списка
         self.split = split  # handler: каждая строка кода - свой файл; group: по префиксу имени
         self.return_types = return_types  # -> number у функций, где тип результата ясен из мира
         self.event_path = {eid: f"{cat}.{py}" for cat, g in meta().event_groups.items() for py, eid in g.items()}
@@ -406,6 +410,79 @@ class Decompiler:
         except Unrepresentable:
             return f"raw({py_lit(v)})"
 
+    @contextmanager
+    def inside(self):
+        """Внутри готового списка или словаря вложенные печатаются без list(...) и map(...)."""
+        was, self.as_is = self.as_is, True
+        try:
+            yield
+        finally:
+            self.as_is = was
+
+    def map_body(self, pairs) -> str:
+        items, seen = [], set()
+        for k, x in pairs:
+            kt = self.value(k)
+            if kt in seen:  # 2.5 и "2.5" дают один литерал: в словаре Python один ключ потеряется
+                raise Unrepresentable("map key clash")
+            seen.add(kt)
+            items.append(f"{kt}: {'_' if is_empty(x) else self.value(x)}")
+        return "{" + ", ".join(items) + "}"
+
+    def created(self, aid, values) -> str | None:
+        """Действие создания списка или словаря как [..] или {..}; None - так не записать."""
+        def cells(k):
+            v = values.get(k)
+            if is_empty(v):
+                return []
+            if isinstance(v, dict) and v.get("type") == "array" and set(v) == {"type", "values"} \
+                    and isinstance(v["values"], list):
+                return strip_trailing_empty(v["values"])
+            return None
+
+        ks, vs = cells("keys"), cells("values")
+        if not self._is_var(values.get("variable")) or ks is None or vs is None \
+                or not set(values) <= {"variable", "values", "keys"} \
+                or mentions(ks + vs, str(values["variable"]["variable"])):
+            return None
+        if aid == CREATE_LIST:
+            if ks or len(vs) > room(CREATE_LIST, "values") or not builds_list(vs):
+                return None
+            return "[" + ", ".join(self.elems(vs, None)) + "]"
+        if aid == CREATE_MAP:
+            return None if ks or vs else "{}"
+        if not ks or len(vs) > len(ks) or len(ks) > room(MAP_FROM, "keys") or any(map(is_empty, ks)) \
+                or not builds_map(ks, vs):
+            return None
+        try:
+            return self.map_body(list(zip(ks, vs + [{}] * (len(ks) - len(vs)))))
+        except Unrepresentable:
+            return None
+
+    def set_text(self, v, arg) -> str:
+        """Правая часть x = значение: готовый список - list(..), если [..] означало бы действие создания."""
+        if isinstance(v, dict) and set(v) == {"type", "values"}:
+            c = v["values"]
+            if v["type"] == "array" and isinstance(c, list) and builds_list(strip_trailing_empty(c)) \
+                    or v["type"] == "map" and isinstance(c, dict) and builds_map(list(c), list(c.values())):
+                s = self.value(v, arg)
+                return s if s.startswith(("list(", "map(", "raw(")) else \
+                    f"{'map' if v['type'] == 'map' else 'list'}({s})"
+        return self.value(v, arg)
+
+    def elems(self, vals, arg) -> list[str]:
+        """Элементы списка: пропущенный - `_`. В списке предметов `_` - пустой предмет (air), а пропуск - None."""
+        items = arg is not None and arg.type == "item"
+        out = []
+        for x in vals:
+            if items and len(vals) > 1 and x == {"type": "item", "item": nbt.EMPTY_ITEM}:
+                out.append("_")
+            elif not items and is_empty(x):
+                out.append("_")
+            else:
+                out.append(self.value(x, arg, True))
+        return out
+
     def _value(self, v, arg, elem):
         if is_empty(v):
             return "None"
@@ -436,10 +513,7 @@ class Decompiler:
             if "variable" in v or "scope" in v:
                 return f"enum({e!r}, {self.var(v.get('variable'), v.get('scope'))})"
             if enum_slot:
-                py = self.m.enum_arg_py.get(arg.id)
-                if py and arg.enum and e in arg.enum and py_ident(e):
-                    return f"enums.{py}.{e}"
-                return repr(e)
+                return repr(e)  # редактор сам предлагает варианты аргумента (Literal в api.py)
             return f"enum({e!r})"
         if t == "game_value":
             gv = v.get("game_value")
@@ -561,33 +635,31 @@ class Decompiler:
                 raise Unrepresentable("array")
             vals = strip_trailing_empty(vals)
             eltarg = arg if (arg is not None and arg.plural and not elem) else None
-            body = "[" + ", ".join(self.value(x, eltarg, True) for x in vals) + "]"
+            if eltarg is None or "custom_name" in v:
+                with self.inside():
+                    body = "[" + ", ".join(self.elems(vals, eltarg)) + "]"
+            else:
+                body = "[" + ", ".join(self.elems(vals, eltarg)) + "]"
             if "custom_name" in v:
                 if not isinstance(v["custom_name"], str):
                     raise Unrepresentable("array name")
-                return f"array({body}, name={v['custom_name']!r})"
-            return body
+                return f"list({body}, name={v['custom_name']!r})"
+            return f"list({body})" if eltarg is None and not self.as_is and dynamic(v) else body
         if t == "map":
             vals = v.get("values")
             if not isinstance(vals, dict):
                 raise Unrepresentable("map")
-            items, seen = [], set()
-            for k, x in vals.items():
-                try:
-                    kv = json.loads(k)
-                except ValueError:
-                    raise Unrepresentable("map key")
-                kt = self.value(kv)
-                if kt in seen:  # 2.5 и "2.5" дают один литерал: в словаре Python один ключ потеряется
-                    raise Unrepresentable("map key clash")
-                seen.add(kt)
-                items.append(f"{kt}: {self.value(x)}")
-            body = "{" + ", ".join(items) + "}"
+            try:
+                pairs = [(json.loads(k), x) for k, x in vals.items()]
+            except ValueError:
+                raise Unrepresentable("map key")
+            with self.inside():
+                body = self.map_body(pairs)
             if "custom_name" in v:
                 if not isinstance(v["custom_name"], str):
                     raise Unrepresentable("map name")
                 return f"map({body}, name={v['custom_name']!r})"
-            return body
+            return f"map({body})" if not self.as_is and dynamic(v) else body
         if t == "cell":
             if not isinstance(v.get("cell"), str):
                 raise Unrepresentable("cell")
@@ -669,7 +741,7 @@ class Decompiler:
                 # множественный первый аргумент: элементы массива позиционно, Player.send_message("a", "b")
                 if isinstance(v, dict) and v.get("type") == "array" and set(v) == {"type", "values"} \
                         and isinstance(v["values"], list) and strip_trailing_empty(v["values"]):
-                    parts.extend(self.value(x, a, True) for x in strip_trailing_empty(v["values"]))
+                    parts.extend(self.elems(strip_trailing_empty(v["values"]), a))
                     first = False
                     continue
                 first = False
@@ -931,7 +1003,11 @@ class Decompiler:
             if aid == "set_variable_value" and set(values) == {"variable", "value"} and not is_empty(values["value"]):
                 t = self.target(values["variable"])
                 if t != "_":
-                    return [f"{pad}{t} = {self.value(values['value'], act.arg('value'))}"], 1
+                    return [f"{pad}{t} = {self.set_text(values['value'], act.arg('value'))}"], 1
+            if aid in (CREATE_LIST, CREATE_MAP, MAP_FROM):
+                s = self.created(aid, values)
+                if s is not None:
+                    return [f"{pad}{self.target(values['variable'])} = {s}"], 1
             if aid in ("set_variable_increment", "set_variable_decrement") and set(values) == {"variable", "number"} \
                     and not is_empty(values["number"]) and self._is_var(values["variable"]):
                 t = self.target(values["variable"])
@@ -1748,8 +1824,9 @@ def polish(src: str) -> str:
     """Удобства перевода за один разбор файла:
     - game[f"team{n}$score"] или game["%player%_kills"], встреченное в файле не меньше _ALIAS_MIN раз, ->
       объявление вверху файла `score: game[f"team{n}$score"]` и короткое имя в коде;
-    - `x: local` и короткие имена, которые зависят от таких переменных или от параметров, объявляются внутри
-      функций, где они нужны: вверху файла остаётся только общее;
+    - `x: local` и короткие имена local- и line-переменных объявляются внутри функций, где они нужны;
+      вверху файла остаются game и save. Если функция только записывает переменную (её читают функции, которые
+      она вызывает), объявления нет: `local.x = 1` - иначе редактор сообщает, что имя не используется;
     - `global x, y` в начале функции, которая меняет переменные из объявлений вверху файла: для сборки это
       ничего не меняет, а редактор без неё считает такое имя переменной функции (подсказка "Unbound")."""
     try:
@@ -1773,7 +1850,6 @@ def polish(src: str) -> str:
         for x in (x for n in outer for x in ast.walk(n)):
             if isinstance(x, ast.Name):
                 local_at.pop(x.id, None)
-    shared = declared - set(local_at) | set(SCOPES) | Decompiler.METH_NOT  # имена, одинаковые для всех функций
     raw = src.encode("utf-8")  # позиции ast - в байтах строки
     offs = [0]
     for ln in raw.splitlines(keepends=True):
@@ -1784,7 +1860,8 @@ def polish(src: str) -> str:
 
     want_alias = len(re.findall(r"\b(?:line|local|game|save)\[", src)) >= _ALIAS_MIN
     uses: dict[tuple, list] = defaultdict(list)  # (область, текст имени) -> [(начало, конец, expr)]
-    inside: dict[int, set] = defaultdict(set)  # функция -> local-переменные, которые в ней встречаются
+    inside: dict[int, list] = defaultdict(list)  # функция -> [(начало, конец, имя, читается ли)] local-переменных
+    aug = {id(x.target) for x in ast.walk(tree) if isinstance(x, ast.AugAssign)}  # x += 1 читает x
     stores: dict[int, list] = defaultdict(list)  # функция -> [(позиция, имя или (область, текст имени))]
     params: dict[int, set] = {}
     taken = set(RESERVED) | set(SCOPES)
@@ -1799,7 +1876,8 @@ def polish(src: str) -> str:
             if isinstance(x, ast.Name):
                 taken.add(x.id)
                 if fid is not None and x.id in local_at and x.id not in params[fid]:
-                    inside[fid].add(x.id)
+                    inside[fid].append((pos(x.lineno, x.col_offset), pos(x.end_lineno, x.end_col_offset), x.id,
+                                        isinstance(x.ctx, ast.Load) or id(x) in aug))
                 elif fid is not None and isinstance(x.ctx, ast.Store) and x.id in declared \
                         and x.id not in params[fid]:
                     stores[fid].append(((x.lineno, x.col_offset), x.id))
@@ -1819,7 +1897,8 @@ def polish(src: str) -> str:
                 if isinstance(e, ast.JoinedStr) or isinstance(e, ast.Constant) and isinstance(e.value, str):
                     text = raw[pos(e.lineno, e.col_offset):pos(e.end_lineno, e.end_col_offset)].decode("utf-8")
                     key = (x.value.id, text)
-                    uses[key].append((pos(x.lineno, x.col_offset), pos(x.end_lineno, x.end_col_offset), e, fid))
+                    uses[key].append((pos(x.lineno, x.col_offset), pos(x.end_lineno, x.end_col_offset), e, fid,
+                                      isinstance(x.ctx, ast.Load) or id(x) in aug))
                     if fid is not None and isinstance(x.ctx, ast.Store):
                         stores[fid].append(((x.lineno, x.col_offset), key))
     uses = {k: v for k, v in uses.items() if len(v) >= _ALIAS_MIN}
@@ -1836,12 +1915,14 @@ def polish(src: str) -> str:
         base = _alias_base(expr)
         if base is None:
             continue
-        own = scope in ("line", "local") or any(isinstance(x, ast.Name) and x.id not in shared for x in ast.walk(expr))
-        if own:  # в имени есть переменная функции: объявление - в каждой функции, где имя встречается не раз
-            count = defaultdict(int)
+        own = scope in ("line", "local")
+        if own:  # объявление - в каждой функции, где имя встречается не раз
+            count, read = defaultdict(int), set()
             for sp in spots:
                 count[sp[3]] += 1
-            spots = [sp for sp in spots if sp[3] is not None and count[sp[3]] >= _ALIAS_MIN]
+                if sp[4]:
+                    read.add(sp[3])
+            spots = [sp for sp in spots if sp[3] in read and sp[3] is not None and count[sp[3]] >= _ALIAS_MIN]
             if not spots:
                 continue
         # Pylance читает обычную строку в аннотации как имя типа и разбирает её как код - поэтому f-строка.
@@ -1867,7 +1948,13 @@ def polish(src: str) -> str:
             own_keys.add((scope, text))
             for fid in dict.fromkeys(sp[3] for sp in spots):
                 own_decls[fid].append(f"{alias}: {scope}[{decl_text}]")
-        else:
+        else:  # вверху файла local-переменной нет: {x} -> {local.x}
+            if isinstance(expr, ast.JoinedStr):
+                buf, at0 = text.encode("utf-8"), pos(expr.lineno, expr.col_offset)
+                for p in sorted((pos(x.lineno, x.col_offset) - at0 for x in ast.walk(expr)
+                                 if isinstance(x, ast.Name) and x.id in local_at), reverse=True):
+                    buf = buf[:p] + b"local." + buf[p:]
+                decl_text = buf.decode("utf-8")
             decls.append(f"{alias}: {scope}[{decl_text}]")
         spans += [(sp[0], sp[1], alias) for sp in spots]
     edits = []  # (начало, конец, новый текст) в байтах
@@ -1876,17 +1963,30 @@ def polish(src: str) -> str:
         if st >= end:
             edits.append((st, en, alias))
             end = en
+    cut = sorted((st, en) for st, en, _ in edits)
+    starts = [st for st, _ in cut]
+
+    def replaced(at):
+        i = bisect.bisect_right(starts, at) - 1
+        return i >= 0 and at < cut[i][1]
+
     for fn in funcs:
         got = [nm if isinstance(nm, str) else names.get(nm) for _, nm in sorted(
             stores.get(id(fn), []), key=lambda x: x[0]) if nm not in own_keys]
         got = list(dict.fromkeys(g for g in got if g))
         lines = ["global " + ", ".join(got)] if got else []
-        lines += [f"{nm}: local" for nm in sorted(inside[id(fn)], key=lambda n: (n.lower(), n))]
+        spots = [x for x in inside[id(fn)] if not replaced(x[0])]
+        read = {nm for _, _, nm, r in spots if r}
+        for ln in own_decls[id(fn)]:  # tmp: local[f'имя {n}'] - объявление читает n
+            read |= {nm for _, _, nm, _ in inside[id(fn)] if re.search(rf"\b{re.escape(nm)}\b", ln)}
+        edits += [(st, en, f"local.{nm}") for st, en, nm, _ in spots if nm not in read]
+        lines += [f"{nm}: local" for nm in sorted(read, key=lambda n: (n.lower(), n))]
         lines += own_decls[id(fn)]
         if lines:
             b = fn.body[0]
             at = offs[b.lineno - 1]
-            edits.append((at, at, "".join(" " * b.col_offset + ln + "\n" for ln in lines)))
+            head = "".join(" " * b.col_offset + ln + "\n" for ln in lines)
+            edits.append((at, at, head + ("\n" if read or own_decls[id(fn)] else "")))
     for st in local_at.values():
         edits.append((offs[st.lineno - 1], offs[st.end_lineno], ""))
     if decls:

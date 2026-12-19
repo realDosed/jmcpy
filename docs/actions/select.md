@@ -162,7 +162,7 @@ select.add.add_entity_by_conditional(entity.is_mob())
 **Добавить цель события** - Добавляет в выборку цель, которая запустила событие.
 
 ```python
-select.add.add_event_target(enums.selection_type.DEFAULT)
+select.add.add_event_target("DEFAULT")
 ```
 
 Другие формы записи: `select.add_event_target` (краткая) · `action("select_add_event_target", ...)`.
@@ -320,7 +320,7 @@ select.creation.entity_by_conditional(entity.is_mob())
 **Выбрать цель события** - Выбирает цель, которая запустила событие.
 
 ```python
-select.creation.event_target(enums.selection_type.DEFAULT)
+select.creation.event_target("DEFAULT")
 ```
 
 Другие формы записи: `select.event_target` (краткая) · `action("select_event_target", ...)`.

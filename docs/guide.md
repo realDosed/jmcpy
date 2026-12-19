@@ -66,7 +66,7 @@ def on_join():
 | Условие | `player.is_sneaking()` | `player.if_toggleable.is_sneaking()` | `action("if_player_is_sneaking")` |
 | Событие | `@event.player_join` | `@event.player.join` | `@event("player_join")` |
 | Игровое значение | `value.location()` | `value.location_group.location()` | `value("location")` |
-| Вариант аргумента | `enums.merging.SPACES` | - | `"SPACES"` |
+| Вариант аргумента | `"SPACES"` | `enums.merging.SPACES` | `"SPACES"` |
 
 ## События
 
@@ -221,7 +221,7 @@ def on_join():
 
 ```python
 player.send_message("Привет")                                 # первый аргумент - по позиции
-player.send_message("а", "б", merging=enums.merging.SPACES)   # остальные - по имени
+player.send_message("а", "б", merging="SPACES")                 # остальные - по имени
 player.give_items(item("stone"), amount=3)
 world.set_block(block("minecraft:stone"), location(0, 64, 0))
 ```
@@ -229,6 +229,8 @@ world.set_block(block("minecraft:stone"), location(0, 64, 0))
 - Первый аргумент передаётся по позиции. Если он принимает несколько значений, они перечисляются через
   запятую (`variable.add(a, b, c)`) или передаются списком.
 - Остальные аргументы передаются по имени. Пропущенный аргумент получает значение по умолчанию.
+- Вариант аргумента записывается строкой: `merging="SPACES"`. Внутри кавычек редактор предлагает только варианты
+  этого аргумента. О неизвестном варианте компилятор предупреждает и подсказывает похожие.
 - Аргументы и варианты каждого действия перечислены в [справочнике действий](actions/README.md).
 
 ### Результат действия
@@ -305,7 +307,7 @@ select.reset()
 |:--|:--|
 | Число | `5`, `-1.5`, формула `a * 2 + 1`, `floor(x / 3)`, `len(l)`; строкой - `num("%math(a*2)")` |
 | Текст | `"..."` (разбор plain); `text("&aЦвет", "legacy")`, также `"minimessage"` и `"json"`; для всего файла - `config(text="legacy")` |
-| Вариант | `enums.merging.SPACES` или `"SPACES"`; из переменной - `enum("NORTH", facing)` |
+| Вариант | `"SPACES"` или `enums.merging.SPACES`; из переменной - `enum("NORTH", facing)` |
 | Игровое значение | `value.current_health()`, `value.location(select=target.victim_entity)` |
 | Местоположение | `location(x, y, z)`, `location(x, y, z, yaw, pitch)` |
 | Вектор | `vector(x, y, z)` |
@@ -315,9 +317,28 @@ select.reset()
 | Частица | `particle("FLAME", count=5, first_spread=0.5, second_spread=0.5, x_motion=0.1, color=..., size=...)` |
 | Зелье | `potion("minecraft:speed", amplifier=1, duration=200)` |
 | Ячейка | `cell("имя", global_=True)` |
-| Список, словарь | `[1, 2]`, `{"a": 1}`; с именем - `array([...], name="...")`, `map({...}, name="...")` |
-| Пустой слот | `None` |
+| Список, словарь | `[1, 2]`, `{"a": 1}`; с именем - `list([...], name="...")`, `map({...}, name="...")` |
+| Пропуск, пустой слот | `_`, см. [Пропуск](#пропуск) |
 | Прочее | `localized_text({"translations": {...}})`; любое значение как есть - `raw({...})` |
+
+### Пропуск
+
+Знак `_` заменяет пустое место в списке значений.
+
+```python
+from jmcpy import *
+
+@event.player_join
+def on_join():
+    player.expand_inventory_menu(item("stone"), _, _, item("diamond"))   # два пустых слота
+    marks = [_, "а", _, "б"]                                             # пропущенные элементы
+    x, _, z = variable.get_all_coordinates(value.location())             # ненужный результат
+```
+
+- В аргументе-предмете `_` - пустой предмет, то же самое, что `item("air")`.
+- В остальных списках `_` - пропущенный элемент, то же самое, что `None`.
+- В аргументах своих функций и в обычных списках тип элементов неизвестен, поэтому пустой предмет записывается
+  полностью: `item("air")`.
 
 ```python
 loc = location(0.5, 64, 0.5, yaw=90)
@@ -602,6 +623,20 @@ n = len(l)
 if 5 in l and "меч" in m.keys():
     player.send_message(f"{n} {first} {price} {a} {b}")
 ```
+
+`x = [...]` и `x = {...}` создают список и словарь, как в Python: переменные внутри заменяются своими значениями.
+
+```python
+team = []                       # то же, что variable.create_list()
+stats = {}                      # то же, что variable.create_map()
+coins = 5
+row = [coins, coins * 2]        # 5 и 10
+info = {"монеты": coins}
+```
+
+Фабрики `list([...])` и `map({...})` записывают готовое значение: содержимое не вычисляется, и переменная внутри
+остаётся ссылкой. Они нужны редко - для списка с именем (`list([1, 2], name="Мой список")`) и при декомпиляции
+миров, где значение записано именно так.
 
 ## Действия от переменной
 

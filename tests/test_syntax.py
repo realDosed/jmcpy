@@ -290,7 +290,7 @@ def j():
     ps = {x["name"]: x["value"] for x in init["values"]}["parameters"]["values"]
     assert ps[0]["name"] == "self" and ps[0]["value_type"] == "variable"
     j = d["handlers"][3]["operations"]
-    assert j[0]["values"][1]["value"]["type"] == "map"
+    assert j[0]["action"] == "set_variable_create_map_from_values"
     args = j[4]["values"][1]["value"]["values"]
     assert args['{"type":"text","text":"y","parsing":"plain"}'] == {}  # необязательный передаётся пустым
     assert args['{"type":"text","text":"self","parsing":"plain"}'] == V("q")
@@ -429,7 +429,7 @@ def test_var_methods():
     src = ev("l = [1, 2]\nl.append_value(5)\nl.append_value(6, 7)\nn = l.get_list_length()\n"
              "game['names'].sort_any_list()")
     o = ops(src)
-    assert [x["action"] for x in o] == ["set_variable_value", "set_variable_append_value",
+    assert [x["action"] for x in o] == ["set_variable_create_list", "set_variable_append_value",
                                         "set_variable_append_value", "set_variable_get_list_length",
                                         "set_variable_sort_any_list"]
     d = compile_source("from jmcpy import *\n" + src)
@@ -807,14 +807,38 @@ def test_inline_item():
 def test_list_dict_literals():
     """[] и {} - списки и словари: пустые, вложенные, с переменными, в аргументах и циклах."""
     o = ops(ev("a = []\nb = {}\nx = 1\nc = [x, 'два', [3, 4], {'k': x}]\nd = {'a': [1, 2], 'b': {'c': 1}, 3: 'x'}"))
-    v = [next(y["value"] for y in z["values"] if y["name"] == "value") for z in o]
-    assert v[0] == {"type": "array", "values": []} and v[1] == {"type": "map", "values": {}}
-    assert [t["type"] for t in v[3]["values"]] == ["variable", "text", "array", "map"]
-    assert [t["type"] for t in v[4]["values"].values()] == ["array", "map", "text"] and len(v[4]["values"]) == 3
+    assert [z["action"].removeprefix("set_variable_") for z in o] == [
+        "create_list", "create_map", "value", "create_map_from_values", "create_list", "value"]
+    assert ops(ev("x = [f'{x}']"))[-1]["action"] == "set_variable_value"  # через временную
+    v = [{y["name"]: y["value"] for y in z["values"]} for z in o]
+    assert [t["type"] for t in v[4]["values"]["values"]] == ["variable", "text", "array", "variable"]
+    assert [t["type"] for t in v[5]["value"]["values"].values()] == ["array", "map", "text"]
     assert ops(ev("l = []\nl.append_value(5)\nl = l\nfor i in []:\n    x = i"))
     src = "from jmcpy import *\n@event.player_join\ndef j():\n    a = [[], {}]\n    b = {'x': [], 'y': {}}\n    a[0] = {}\n"
     d = compile_source(src)
     assert diff(normalize(d), normalize(compile_source(decompile(d)))) is None
+
+
+def test_list_create():
+    """[..] и {..} вычисляют содержимое (действия создания), list(..) и map(..) - готовое значение."""
+    def acts(code):
+        return [o["action"].removeprefix("set_variable_") for o in ops(ev(code))]
+
+    assert ops(ev("x = []")) == ops(ev("x = variable.create_list()"))
+    assert ops(ev("x = {}")) == ops(ev("x = variable.create_map()"))
+    assert acts("x = [a, 2]") == ["create_list"] and acts("x = {'k': a}") == ["create_map_from_values"]
+    assert acts("x = list([a, 2])") == acts("x = map({'k': a})") == ["value"]
+    assert ops(ev("x = array([a], name='n')")) == ops(ev("x = list([a], name='n')"))
+    assert acts("x = [x, 1]") == ["create_list", "value"]  # сначала во временную: x ещё нужна
+    assert acts("x = [" + ", ".join(f"v{i}" for i in range(30)) + "]") == ["create_list", "append_value"]
+    assert acts("l.append_value([a, 1])") == ["create_list", "append_value"]  # вложенный тоже вычисляется
+    for code in ("x = []", "x = {}", "x = list([])", "x = map({})", "x = [a, 2]", "x = list([a, [a]])",
+                 "x = {'k': a, b: 1}", "x = map({'k': [a]})", "x = [1, 2]", "x = list([1, 2])", "x = [[1], [2]]"):
+        d = compile_source(ev(code) if "import" in ev(code) else "from jmcpy import *\n" + ev(code))
+        assert code in decompile(d), (code, decompile(d))
+    # разные записи пустого списка из игры
+    w = compile_source("from jmcpy import *\n" + ev("x = variable.list.create_list(values=[])"))
+    assert "x = []" in decompile(w) and diff(normalize(w), normalize(compile_source(decompile(w)))) is None
 
 
 def test_python_globals():
@@ -847,26 +871,34 @@ def test_python_globals():
 
 
 def test_local_in_functions():
-    """Декомпиляция: local и имена, зависящие от переменных функции, объявляются внутри функций."""
+    """Декомпиляция: local объявляются внутри функций, game и save - вверху файла."""
     src = """from jmcpy import *
 
 total: save
+points: game[f'team{local.n}$points']
 score: game[f'%player%_score']
+hp: game[f'a{k}_hp']
 
 @event.player.join
 def on_player_join():
-    global total, score
+    global points, total, score
     n: local
-    points: game[f'team{n}$points']
+    tmp: local[f'имя tmp']
+
     n = 1
+    tmp = 1
+    tmp += 1
+    local.team = n
     points = 5
     points += n
     total += 1
     score = 1
+    local.speed = 2
+    score = local.speed * 2 + 1
+    score = local.speed * 3
 
 def f(k: any):
-    global score
-    hp: game[f'a{k}_hp']
+    global hp, score
     hp = 1
     hp += 1
     score = 2
@@ -875,6 +907,39 @@ def f(k: any):
     out = decompile(d)
     assert out.strip() == src.strip(), out
     assert diff(normalize(compile_source(out)), normalize(d)) is None
+
+
+def test_enum_strings():
+    """Вариант аргумента - строка; о неизвестном варианте - предупреждение с похожими."""
+    H = "from jmcpy import *\n"
+    call_ = "    player.communication.send_message('x', merging={})\n"
+    src = H + "\n@event.player.join\ndef on_player_join():\n" + call_.format("'SPACES'")
+    d, w = compile_project([("a.py", src)])
+    assert not w and decompile(d).strip() == src.strip(), decompile(d)
+    assert d == compile_source(src.replace("'SPACES'", "enums.merging.SPACES"))
+    d, w = compile_project([("a.py", src.replace("SPACES", "SPASES"))])
+    assert len(w) == 1 and "'SPACES'" in w[0], w
+    assert d["handlers"][0]["operations"][0]["values"][-1]["value"]["enum"] == "SPASES"
+
+
+def test_skip():
+    """_ - пустой предмет в аргументе-предмете, пропущенный элемент в остальных списках."""
+    src = """from jmcpy import *
+
+@event.player.join
+def on_player_join():
+    player.inventory_menus.expand_inventory_menu(item('stone'), _, _, None, item('dirt'))
+    player.item_management.set_equipment(item("air"), slot='HEAD')
+    x = [_, 1, item("air"), _, 2]
+"""
+    d = compile_source(src)
+    got = d["handlers"][0]["operations"]
+    cells = got[0]["values"][0]["value"]["values"]
+    air = ops(ev("x = item('air')"))[0]["values"][1]["value"]
+    assert cells[1] == cells[2] == air and cells[3] == {}, cells
+    assert got[2]["values"][1]["value"]["values"][0] == {}
+    assert decompile(d).strip() == src.strip(), decompile(d)
+    assert ops(ev("player.set_equipment(_, slot='HEAD')")) == ops(ev("player.set_equipment(item('air'), slot='HEAD')"))
 
 
 if __name__ == "__main__":

@@ -17,7 +17,7 @@ __all__ = [
     # формулы (%math) и плейсхолдеры
     "sqrt", "cbrt", "root", "ceil", "floor", "sin", "cos", "sinr", "cosr", "asin", "acos", "atan2", "atanyx",
     "sign", "log", "ln", "clamp", "wrap", "PI", "E", "placeholder", "compile_time",
-    "const", "Final", "inline", "Enum", "auto",
+    "const", "Final", "inline", "Enum", "auto", "_",
 ]
 
 _T = TypeVar("_T")
@@ -207,14 +207,14 @@ class raw(_Value):
 
 
 class array(_Value, list):
-    """Список с именем: array([1, 2], name="Мой список"). Обычный список - просто [1, 2].
-    Как тип параметра функции - список."""
+    """Тип параметра функции - список. Как значение - прежнее имя list([...], name="...")."""
     def __init__(self, values: list = (), name: str | None = None):
         list.__init__(self, values)
 
 
 class map(_Value, dict):
-    """Словарь с именем: map({"a": 1}, name="..."). Обычный словарь - просто {"a": 1}.
+    """Готовый словарь: map({"a": 1}, name="..."), переменные внутри него не вычисляются.
+    Обычный словарь - просто {"a": x}, пустой - {}.
     Как тип параметра функции - словарь."""
     def __init__(self, values: dict = None, name: str | None = None):
         dict.__init__(self, values or {})
@@ -251,16 +251,22 @@ def param(default: Any = ..., *, required: bool | None = None, slot: int | None 
     return default
 
 
+_: Any = None
+"""Пропуск. В списке предметов - пустой слот (item("air")): expand_inventory_menu(item("stone"), _, _).
+В остальных списках - пропущенный элемент: sounds=[_, sound("...")]. Слева от = - ненужный результат: x, _, z = ..."""
+
+
 # ---------- переменные ----------
 
 class _ScopeMeta(type):
-    """Область переменных - и тип (`x: game`), и запись по имени (`game["x"]`, `game.x`)."""
+    """Область переменных - и тип (`x: game`), и запись по имени (`game["x"]`, `game.x`).
+    Тип результата - сама область: редактор показывает при наведении `x: game`, как у объявления."""
 
-    def __getitem__(cls, name: Any) -> Any: ...
+    def __getitem__(cls: type[_T], name: Any) -> _T: ...
 
     def __setitem__(cls, name: str, value: Any) -> None: ...
 
-    def __getattr__(cls, name: str) -> Any: ...
+    def __getattr__(cls: type[_T], name: str) -> _T: ...
 
     def __setattr__(cls, name: str, value: Any) -> None: ...
 

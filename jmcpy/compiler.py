@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import ast
 import copy
+import difflib
 import struct
 import inspect
 import json
@@ -14,6 +15,7 @@ from . import comptime, dsl, nbt
 from . import placeholders as P
 from .inline import InlineFn, InlineMixin, add_inits, constants, init_types, is_const_ann, link_enums, link_imports, \
     name as name_node, python_locals, resolve_all
+from .literals import CREATE_LIST, CREATE_MAP, MAP_FROM, builds_list, builds_map, dynamic, mentions, room
 from .wrap import WIDEST, fit_lines
 from .meta import CLASSES, CONSTRUCTORS, RESERVED_GLOBAL, SCOPES, TYPES, TEXT_PARSINGS, Action, Arg, meta, py_ident
 from .consts import EMPTY_DESC, RESULT, TEMP
@@ -425,6 +427,7 @@ class Compiler(InlineMixin):
         self.lazy_chain = {}         # временная -> член цепочки сравнений, который считается при первом сравнении
         self.calls = 0               # сколько вызовов функций-со-значением в текущей инструкции
         self.ntmp = 0
+        self.as_is = False  # внутри list(...) и map(...)
         self.var_params: set[str] = set()
         self.returning: set[str] = set()       # def, у которых есть return значение
         self.fn_params: dict[str, list] = {}   # def -> имена параметров по порядку
@@ -728,6 +731,7 @@ class Compiler(InlineMixin):
                 return {"type": "number", "number": v}
             if isinstance(v, str):
                 if arg is not None and arg.type == "enum":
+                    self.check_enum(arg, v, node)
                     return {"type": "enum", "enum": v}
                 return text(v, self.parsing)
             raise self.err(f"неподдерживаемое значение {v!r}", node)
@@ -771,25 +775,90 @@ class Compiler(InlineMixin):
             return {"type": "number", "number": self.formula_text(node)}
         var = self.variable(node)
         if var is not None:
-            if isinstance(node, ast.Name) and node.id == "_":
-                return {}
+            if isinstance(node, ast.Name) and node.id == "_":  # пропуск; у предметов пустой слот - это air
+                return {"type": "item", "item": nbt.EMPTY_ITEM} if arg is not None and arg.type == "item" else {}
             return var
         if isinstance(node, ast.List):
             eltarg = arg if (arg is not None and arg.plural and not elem) else None
-            return {"type": "array", "values": [self.value(x, eltarg, True) for x in node.elts]}
+            out = {"type": "array", "values": [self.value(x, eltarg, True) for x in node.elts]}
+            return out if eltarg is not None else self.computed(out)
         if isinstance(node, ast.Dict):
             vals = {}
             for k, x in zip(node.keys, node.values):
                 if k is None:
                     raise self.err("** в словаре не поддерживается", x)
                 vals[jdump(self.value(k))] = self.value(x)
-            return {"type": "map", "values": vals}
+            out = {"type": "map", "values": vals}
+            return out if arg is not None and arg.id == "args" else self.computed(out)  # аргументы функции
         if isinstance(node, ast.Call):
             return self.ctor(self.static_args(node), arg)
         e = self.enum_const(node)
         if e is not None:
+            if arg is not None and arg.type == "enum":
+                self.check_enum(arg, e, node)
             return {"type": "enum", "enum": e}
         raise self.err(f"не значение: {ast.unparse(node)}", node)
+
+    def computed(self, v):
+        """Список или словарь с переменными внутри - сначала во временную переменную (см. literals)."""
+        if self.as_is or not dynamic(v):
+            return v
+        t = self.tmp()
+        self.pre.extend(self.build(t, v))
+        return t
+
+    def build(self, into, v) -> list:
+        """into = [..] или {..}."""
+        def op(aid, *vals):
+            return self.make_op(aid, [{"name": "variable", "value": into}] + [
+                {"name": k, "value": x} for k, x in vals], None)
+
+        def arr(xs):
+            return {"type": "array", "values": xs}
+
+        if v["type"] == "array":
+            cells = list(v["values"])
+            while cells and cells[-1] == {}:
+                cells.pop()
+            keys = []
+            same = builds_list(cells)
+        else:
+            keys, cells = [json.loads(k) for k in v["values"]], list(v["values"].values())
+            same = builds_map(keys, cells) and {} not in keys
+        if not same:
+            return [op("set_variable_value", ("value", v))]
+        if mentions(keys + cells, str(into.get("variable"))):  # x = [x, 1]
+            t = self.tmp()
+            return self.build(t, v) + [op("set_variable_value", ("value", t))]
+        if v["type"] == "array":
+            if not cells:
+                return [op(CREATE_LIST)]
+            n = room(CREATE_LIST, "values")
+            return [op(CREATE_LIST, ("values", arr(cells[:n])))] + [
+                op("set_variable_append_value", ("values", arr(cells[i:i + n]))) for i in range(n, len(cells), n)]
+        if not keys:
+            return [op(CREATE_MAP)]
+        n = room(MAP_FROM, "keys")
+        return [op(MAP_FROM, ("keys", arr(keys[:n])), ("values", arr(cells[:n])))] + [
+            op("set_variable_set_map_value", ("map", into), ("key", arr([k])), ("value", arr([x])))
+            for k, x in zip(keys[n:], cells[n:])]
+
+    def literal_value(self, node, arg=None):
+        """Значение как есть: переменные внутри списка не вычисляются."""
+        was, self.as_is = self.as_is, True
+        try:
+            return self.value(node, arg)
+        finally:
+            self.as_is = was
+
+    def check_enum(self, arg, e, node):
+        """Неизвестный вариант - предупреждение, а не ошибка: на сервере он может быть новее данных."""
+        if not arg.enum or e in arg.enum or "%" in e:
+            return
+        near = difflib.get_close_matches(e.upper(), arg.enum, 3, 0.5)
+        hint = "возможно, " if near else "есть "
+        names = ", ".join(repr(x) for x in near or list(arg.enum)[:8]) + ("" if near or len(arg.enum) <= 8 else " и другие")
+        self.warn(f"{arg.id}: неизвестный вариант {e!r}; {hint}{names}", node)
 
     def enum_const(self, node):
         """enums.merging.SPACES -> "SPACES"."""
@@ -939,13 +1008,13 @@ class Compiler(InlineMixin):
             if not isinstance(o, dict):
                 raise self.err("Raw: нужен словарь", node)
             return o
-        if name in ("array", "map"):
-            want = ast.List if name == "array" else ast.Dict
-            inner = a[0] if a else kw.get("values", want(elts=[], ctx=ast.Load()) if name == "array"
-                                          else ast.Dict(keys=[], values=[]))
+        if name in ("list", "array", "map"):  # array - прежнее имя list
+            want = ast.Dict if name == "map" else ast.List
+            inner = a[0] if a else kw.get("values", ast.Dict(keys=[], values=[]) if name == "map"
+                                          else ast.List(elts=[], ctx=ast.Load()))
             if not isinstance(inner, want) or len(a) > 2:
                 raise self.err(f"{name}(литерал, name=...)", node)
-            out = self.value(inner, arg, False)
+            out = self.literal_value(inner, arg)
             nm = kw.get("name", a[1] if len(a) > 1 else None)
             if nm is not None:
                 out["custom_name"] = self.const_str(nm)
@@ -2086,10 +2155,23 @@ class Compiler(InlineMixin):
                                                               {"name": "value", "value": res}], None)]
         if self.is_item(vnode):
             return [self.get_item(vnode, tv)]
+        lit = vnode
+        while self.is_const_name(lit):  # g = KIT - как g = [..]
+            lit = self.consts[lit.id]
+        if isinstance(lit, (ast.List, ast.Dict)) and tv.get("type") == "variable":
+            return self.build(tv, self.parts(lit))
         act = self.m.actions["set_variable_value"]
         return [self.make_op("set_variable_value", [{"name": "variable", "value": tv},
                                                     {"name": "value", "value": self.value(vnode, act.arg("value"))}],
                              None)]
+
+    def parts(self, node):
+        """[..] или {..} без временной переменной для самого списка; вложенные вычисляются."""
+        if isinstance(node, ast.List):
+            return {"type": "array", "values": [self.value(x, None, True) for x in node.elts]}
+        if None in node.keys:
+            raise self.err("** в словаре не поддерживается", node)
+        return {"type": "map", "values": {jdump(self.value(k)): self.value(x) for k, x in zip(node.keys, node.values)}}
 
     def aug_assign(self, s):
         if self.is_item(s.target) and self.has_calls(s.target.slice):
@@ -2444,7 +2526,7 @@ class Compiler(InlineMixin):
                 ie = kw.pop("ignore_empty_values", None)
                 out["ignore_empty_values"] = "false" if (ie is not None and not self.literal(ie)) else "true"
             arg = Arg("p", vt, tk == "plural", None)
-            dv = self.value(default, arg) if (has_default and default is not None) else {}
+            dv = self.literal_value(default, arg) if (has_default and default is not None) else {}
             out["default_value"] = jdump(dv)
             if tk == "plural":
                 for key, dflt in (("slots", [i]), ("description_slots", [i + 9])):
@@ -2809,8 +2891,7 @@ class Compiler(InlineMixin):
         fields = self.class_fields(cls)
         dflt = {k: v for k, v in fields.items() if v is not None}
         mp = ast.Dict(keys=[ast.Constant(k) for k in dflt], values=list(dflt.values()))
-        ops = [self.make_op("set_variable_value", [{"name": "variable", "value": tv},
-                                                   {"name": "value", "value": self.value(mp)}], None)]
+        ops = self.build(tv, self.parts(mp))
         init = self.find_method(cls, "__init__")
         if init:
             call = ast.Call(func=ast.Name(id=init[0], ctx=ast.Load()),

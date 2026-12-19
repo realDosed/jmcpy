@@ -16,7 +16,7 @@ def on_join():
         player.give_items(item("diamond_sword", name="&bМеч героя", lore=["&7Первая строка", "&6Вторая"],
                                enchantments={"sharpness": 5}))
     elif coins >= 1000 and value.player_count() > 1:          # and / or раскладываются во вложенные if
-        player.send_message("Богач!", merging=enums.merging.SPACES, select=target.all_players)
+        player.send_message("Богач!", merging="SPACES", select=target.all_players)
     else:
         player.send_message(text("&aС возвращением", "legacy"))
     player.send_message(f"Монет: {coins}, убийств: {game['%player%_kills']}")   # подстановки %var

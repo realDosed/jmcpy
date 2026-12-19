@@ -1205,7 +1205,7 @@ world.event.clear_exploded_blocks(location(0, 64, 0), location(0, 64, 0))
 - Работает с: Событием "Игроку не удалось передвинуться"
 
 ```python
-world.event.set_event_move_allowed(enums.allowed.TRUE)
+world.event.set_event_move_allowed("TRUE")
 ```
 
 Другие формы записи: `world.set_event_move_allowed` (краткая) · `action("game_set_event_move_allowed", ...)`.
@@ -1221,7 +1221,7 @@ world.event.set_event_move_allowed(enums.allowed.TRUE)
 - Работает с: Событием "Игрок умирает", Событием "Игрок зашёл в мир", Событием "Игрок вышел из мира"
 
 ```python
-world.event.hide_event_message(enums.hide.TRUE)
+world.event.hide_event_message("TRUE")
 ```
 
 Другие формы записи: `world.hide_event_message` (краткая) · `action("game_hide_event_message", ...)`.
@@ -1285,7 +1285,7 @@ world.event.set_event_combust_duration(1)
 - Работает с: Событиями отвязывания
 
 ```python
-world.event.set_event_should_drop_leash(enums.should_drop_leash.TRUE)
+world.event.set_event_should_drop_leash("TRUE")
 ```
 
 Другие формы записи: `world.set_event_should_drop_leash` (краткая) · `action("game_set_event_should_drop_leash", ...)`.
@@ -1461,7 +1461,7 @@ world.event.set_event_items(item("stone"), item("stone"))
 - Работает с: Событием "Игрок запросил меню смены режима игры"
 
 ```python
-world.event.set_event_gamemode(enums.gamemode.SURVIVAL)
+world.event.set_event_gamemode("SURVIVAL")
 ```
 
 Другие формы записи: `world.set_event_gamemode` (краткая) · `action("game_set_event_gamemode", ...)`.
@@ -1492,7 +1492,7 @@ world.event.set_event_projectile(item("stone"))
 - Работает с: Событием "Блок не смог выбросить предмет"
 
 ```python
-world.event.set_event_should_play_effect(enums.should_play_effect.TRUE)
+world.event.set_event_should_play_effect("TRUE")
 ```
 
 Другие формы записи: `world.set_event_should_play_effect` (краткая) · `action("game_set_event_should_play_effect", ...)`.
@@ -1526,7 +1526,7 @@ world.event.set_event_death_screen_message("Привет")
 - Работает с: Событием "Игрок повреждает наковальню"
 
 ```python
-world.event.set_event_anvil_damage_state(enums.damage_state.FULL)
+world.event.set_event_anvil_damage_state("FULL")
 ```
 
 Другие формы записи: `world.set_event_anvil_damage_state` (краткая) · `action("game_set_event_anvil_damage_state", ...)`.
@@ -2005,7 +2005,7 @@ world.settings.set_world_time(1)
 **Установить выпадение блоков** - Устанавливает правило в мире на выпадение блоков при их разрушении.
 
 ```python
-world.settings.set_block_drops_enabled(enums.enable.TRUE)
+world.settings.set_block_drops_enabled("TRUE")
 ```
 
 Другие формы записи: `world.set_block_drops_enabled` (краткая) · `action("game_set_block_drops_enabled", ...)`.
@@ -2035,7 +2035,7 @@ world.settings.set_world_simulation_distance(1)
 - Оставьте аргумент "Значение" пустым, чтобы сбросить правило к значению по умолчанию.
 
 ```python
-world.settings.set_world_gamerule(enums.gamerule.DISABLE_RAIDS)
+world.settings.set_world_gamerule("DISABLE_RAIDS")
 ```
 
 Другие формы записи: `world.set_world_gamerule` (краткая) · `action("game_set_world_gamerule", ...)`.
@@ -2052,7 +2052,7 @@ world.settings.set_world_gamerule(enums.gamerule.DISABLE_RAIDS)
 - Если не указать длительность, погода не будет меняться.
 
 ```python
-world.settings.set_world_weather(enums.weather_type.CLEAR)
+world.settings.set_world_weather("CLEAR")
 ```
 
 Другие формы записи: `world.set_world_weather` (краткая) · `action("game_set_world_weather", ...)`.
@@ -2067,7 +2067,7 @@ world.settings.set_world_weather(enums.weather_type.CLEAR)
 **Установить сложность мира** - Устанавливает определённую сложность в мире.
 
 ```python
-world.settings.set_world_difficulty(enums.difficulty.PEACEFUL)
+world.settings.set_world_difficulty("PEACEFUL")
 ```
 
 Другие формы записи: `world.set_world_difficulty` (краткая) · `action("game_set_world_difficulty", ...)`.
@@ -2481,7 +2481,7 @@ world.entity.spawn_evoker_fangs(location(0, 64, 0))
 **game_set_hardcore**
 
 ```python
-world.other.set_hardcore(enums.hardcore.TRUE)
+world.other.set_hardcore("TRUE")
 ```
 
 Другие формы записи: `world.set_hardcore` (краткая) · `action("game_set_hardcore", ...)`.
@@ -2605,7 +2605,7 @@ if world.conditions.has_player("Привет", "Привет"):
 **Инструмент равен** - Проверяет, равен ли инструмент нотного блока в событии выбранному.
 
 ```python
-if world.conditions.instrument_equals(enums.instrument.PIANO):
+if world.conditions.instrument_equals("PIANO"):
     player.send_message("Да")
 ```
 
@@ -2620,7 +2620,7 @@ if world.conditions.instrument_equals(enums.instrument.PIANO):
 **Источник исцеления равен** - Проверяет, равен ли источник исцеления в событии выбранному.
 
 ```python
-if world.conditions.heal_cause_equals(enums.heal_cause.REGEN):
+if world.conditions.heal_cause_equals("REGEN"):
     player.send_message("Да")
 ```
 
@@ -2635,7 +2635,7 @@ if world.conditions.heal_cause_equals(enums.heal_cause.REGEN):
 **Источник огня равен** - Проверяет, равен ли источник огня в событии выбранному.
 
 ```python
-if world.conditions.ignite_cause_equals(enums.cause.LAVA):
+if world.conditions.ignite_cause_equals("LAVA"):
     player.send_message("Да")
 ```
 
@@ -2650,7 +2650,7 @@ if world.conditions.ignite_cause_equals(enums.cause.LAVA):
 **Источник урона события равен** - Проверяет, равна ли причина урона в событии выбранной.
 
 ```python
-if world.conditions.damage_cause_equals(enums.cause.KILL):
+if world.conditions.damage_cause_equals("KILL"):
     player.send_message("Да")
 ```
 
@@ -2667,7 +2667,7 @@ if world.conditions.damage_cause_equals(enums.cause.KILL):
 - Работает с: Событием "Игрок меняет нажатые клавиши передвижения"
 
 ```python
-if world.conditions.event_has_input(enums.input_type.FORWARD):
+if world.conditions.event_has_input("FORWARD"):
     player.send_message("Да")
 ```
 

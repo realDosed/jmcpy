@@ -327,7 +327,7 @@ x = variable.vector_group.get_vector_between_locations(location(0, 64, 0))
 **Создать случайный вектор** - Создаёт случайный вектор и присваивает результат к переменной.
 
 ```python
-x = variable.vector_group.get_random_vector(enums.normalize.TRUE)
+x = variable.vector_group.get_random_vector("TRUE")
 ```
 
 Другие формы записи: `variable.get_random_vector` (краткая) · `action("set_variable_get_random_vector", ...)`.
@@ -581,7 +581,7 @@ hit_location, hit_block_location, hit_block_face, hit_entity_uuid = variable.wor
 **Получить рецепты мира** - Получает список ID кастомных или ванильных рецептов мира и присваивает результат к переменной.
 
 ```python
-x = variable.world.get_custom_recipes(enums.is_vanilla_recipes.TRUE)
+x = variable.world.get_custom_recipes("TRUE")
 ```
 
 Другие формы записи: `variable.get_custom_recipes` (краткая) · `action("set_variable_get_custom_recipes", ...)`.

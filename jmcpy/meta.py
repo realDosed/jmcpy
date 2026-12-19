@@ -39,7 +39,7 @@ TEXT_PARSINGS = ["plain", "legacy", "minimessage", "json"]
 
 # Конструкторы значений и типы параметров.
 CONSTRUCTORS = {"text", "num", "enum", "location", "vector", "item", "block", "sound", "particle", "potion",
-                "cell", "raw", "array", "map", "enum_element", "localized_text"}
+                "cell", "raw", "array", "list", "map", "enum_element", "localized_text"}
 TYPES = {"number", "var", "any", "plural"}
 DSL_FUNCS = {"event", "function", "process", "call", "action", "config", "param", "enums", "compile_time",
              "const", "Final", "inline", "Enum", "auto",

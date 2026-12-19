@@ -141,7 +141,7 @@ player.appearance.self_disguise_as_entity(item("stone"))
 **Проиграть анимацию взмаха руки** - Проигрывает для игрока анимацию взмаха руки.
 
 ```python
-player.appearance.swing_hand(enums.hand_type.MAIN)
+player.appearance.swing_hand("MAIN")
 ```
 
 Другие формы записи: `player.swing_hand` (краткая) · `action("player_swing_hand", ...)`.
@@ -155,7 +155,7 @@ player.appearance.swing_hand(enums.hand_type.MAIN)
 **Проиграть анимацию игроку** - Проигрывает для игрока определённую анимацию.
 
 ```python
-player.appearance.play_animation_action(enums.animation.DAMAGE)
+player.appearance.play_animation_action("DAMAGE")
 ```
 
 Другие формы записи: `player.play_animation_action` (краткая) · `action("player_play_animation_action", ...)`.
@@ -223,7 +223,7 @@ player.appearance.remove_skin()
 **Установить визуальный огонь** - Устанавливает игроку эффект горения.
 
 ```python
-player.appearance.set_visual_fire(enums.visual_fire.NOT_SET)
+player.appearance.set_visual_fire("NOT_SET")
 ```
 
 Другие формы записи: `player.set_visual_fire` (краткая) · `action("player_set_visual_fire", ...)`.
@@ -251,7 +251,7 @@ player.appearance.set_bee_stingers_in_body(1)
 **Установить позу игроку** - Устанавливает игроку определённую позу.
 
 ```python
-player.appearance.set_pose(enums.pose.STANDING)
+player.appearance.set_pose("STANDING")
 ```
 
 Другие формы записи: `player.set_pose` (краткая) · `action("player_set_pose", ...)`.
@@ -549,7 +549,7 @@ player.communication.stop_sound(sound("minecraft:entity.experience_orb.pickup"),
 **Остановить звуки по источнику** - Останавливает все звуки по определённому источнику.
 
 ```python
-player.communication.stop_sounds_by_source(enums.source.MASTER)
+player.communication.stop_sounds_by_source("MASTER")
 ```
 
 Другие формы записи: `player.stop_sounds_by_source` (краткая) · `action("player_stop_sounds_by_source", ...)`.
@@ -577,7 +577,7 @@ player.communication.open_book(item("stone"))
 **Отправить достижение игроку** - Высвечивает игроку пользовательское всплывающее достижение.
 
 ```python
-player.communication.send_advancement(enums.frame.TASK)
+player.communication.send_advancement("TASK")
 ```
 
 Другие формы записи: `player.send_advancement` (краткая) · `action("player_send_advancement", ...)`.
@@ -1142,7 +1142,7 @@ player.world.set_simulation_distance(1)
 **Установить погоду** - Устанавливает погоду для игрока, не влияя на других игроков.
 
 ```python
-player.world.set_weather(enums.weather_type.DOWNFALL)
+player.world.set_weather("DOWNFALL")
 ```
 
 Другие формы записи: `player.set_weather` (краткая) · `action("player_set_weather", ...)`.
@@ -1234,7 +1234,7 @@ player.world.set_compass_target(location(0, 64, 0))
 **Отображение ника игрока** - Отобразит или скроет ник над головой.
 
 ```python
-player.settings.set_nametag_visible(enums.visible.TRUE)
+player.settings.set_nametag_visible("TRUE")
 ```
 
 Другие формы записи: `player.set_nametag_visible` (краткая) · `action("player_set_nametag_visible", ...)`.
@@ -1248,7 +1248,7 @@ player.settings.set_nametag_visible(enums.visible.TRUE)
 **Разрешить ставить и ломать блоки** - Разрешает или запрещает игроку ставить и ломать указанные блоки. Если блоки не указаны, действие применяется ко всем блокам.
 
 ```python
-player.settings.allow_placing_breaking_blocks(enums.allow.TRUE)
+player.settings.allow_placing_breaking_blocks("TRUE")
 ```
 
 Другие формы записи: `player.allow_placing_breaking_blocks` (краткая) · `action("player_allow_placing_breaking_blocks", ...)`.
@@ -1277,7 +1277,7 @@ player.settings.reset_waypoint_color()
 - Видимость игрока для отдельных игроков может быть изменена действием "Скрыть сущность от игрока".
 
 ```python
-player.settings.set_default_visible(enums.default_visible.TRUE)
+player.settings.set_default_visible("TRUE")
 ```
 
 Другие формы записи: `player.set_default_visible` (краткая) · `action("player_set_default_visible", ...)`.
@@ -1291,7 +1291,7 @@ player.settings.set_default_visible(enums.default_visible.TRUE)
 **Установить выпадение предметов** - Устанавливает, будут ли выпадать предметы игрока при смерти.
 
 ```python
-player.settings.set_death_drops(enums.death_drops.TRUE)
+player.settings.set_death_drops("TRUE")
 ```
 
 Другие формы записи: `player.set_death_drops` (краткая) · `action("player_set_death_drops", ...)`.
@@ -1305,7 +1305,7 @@ player.settings.set_death_drops(enums.death_drops.TRUE)
 **Установить мгновенное возрождение** - Устанавливает мгновенное возрождение игроку.
 
 ```python
-player.settings.set_instant_respawn(enums.instant_respawn.TRUE)
+player.settings.set_instant_respawn("TRUE")
 ```
 
 Другие формы записи: `player.set_instant_respawn` (краткая) · `action("player_set_instant_respawn", ...)`.
@@ -1333,7 +1333,7 @@ player.settings.set_spawn_point(location(0, 64, 0))
 **Установить разрешение атаковать игроков** - Устанавливает, может ли игрок атаковать других игроков и наносить им урон.
 
 ```python
-player.settings.set_pvp(enums.pvp.TRUE)
+player.settings.set_pvp("TRUE")
 ```
 
 Другие формы записи: `player.set_pvp` (краткая) · `action("player_set_pvp", ...)`.
@@ -1347,7 +1347,7 @@ player.settings.set_pvp(enums.pvp.TRUE)
 **Установить разрешение полёта** - Устанавливает разрешение полёта для игрока.
 
 ```python
-player.settings.set_allow_flying(enums.allow_flying.TRUE)
+player.settings.set_allow_flying("TRUE")
 ```
 
 Другие формы записи: `player.set_allow_flying` (краткая) · `action("player_set_allow_flying", ...)`.
@@ -1361,7 +1361,7 @@ player.settings.set_allow_flying(enums.allow_flying.TRUE)
 **Установить режим игры** - Устанавливает режим игры для игрока.
 
 ```python
-player.settings.set_gamemode(enums.gamemode.SURVIVAL)
+player.settings.set_gamemode("SURVIVAL")
 ```
 
 Другие формы записи: `player.set_gamemode` (краткая) · `action("player_set_gamemode", ...)`.
@@ -1376,7 +1376,7 @@ player.settings.set_gamemode(enums.gamemode.SURVIVAL)
 **Установить режим столкновения** - Устанавливает игроку режим столкновения с существами.
 
 ```python
-player.settings.set_collidable(enums.collidable.TRUE)
+player.settings.set_collidable("TRUE")
 ```
 
 Другие формы записи: `player.set_collidable` (краткая) · `action("player_set_collidable", ...)`.
@@ -1390,7 +1390,7 @@ player.settings.set_collidable(enums.collidable.TRUE)
 **Установить сохранение инвентаря** - Устанавливает игроку сохранение инвентаря при смерти.
 
 ```python
-player.settings.set_inventory_kept(enums.kept.TRUE)
+player.settings.set_inventory_kept("TRUE")
 ```
 
 Другие формы записи: `player.set_inventory_kept` (краткая) · `action("player_set_inventory_kept", ...)`.
@@ -1514,7 +1514,7 @@ player.parameters.set_fire_ticks(1)
 **Получить значение атрибута игрока** - Получает значение указанного атрибута игрока и присваивает результат к переменной.
 
 ```python
-x = player.parameters.get_attribute(enums.attribute_type.GENERIC_MAX_HEALTH)
+x = player.parameters.get_attribute("GENERIC_MAX_HEALTH")
 ```
 
 Другие формы записи: `player.get_attribute` (краткая) · `action("player_get_attribute", ...)`.
@@ -2081,7 +2081,7 @@ player.movement.set_rotation_by_vector(vector(0, 1, 0))
 **Установить полёт** - Устанавливает для игрока состояние полёта.
 
 ```python
-player.movement.set_flying(enums.is_flying.TRUE)
+player.movement.set_flying("TRUE")
 ```
 
 Другие формы записи: `player.set_flying` (краткая) · `action("player_set_flying", ...)`.
@@ -2095,7 +2095,7 @@ player.movement.set_flying(enums.is_flying.TRUE)
 **Установить полёт на элитрах** - Устанавливает для игрока состояние полёта на элитрах.
 
 ```python
-player.movement.set_gliding(enums.is_gliding.TRUE)
+player.movement.set_gliding("TRUE")
 ```
 
 Другие формы записи: `player.set_gliding` (краткая) · `action("player_set_gliding", ...)`.
@@ -2325,7 +2325,7 @@ player.item_management.replace_items(item("stone"), item("stone"))
 **Начать использование предмета** - Начинает использование предмета в указанной руке.
 
 ```python
-player.item_management.start_using_item(enums.equipment.MAIN_HAND)
+player.item_management.start_using_item("MAIN_HAND")
 ```
 
 Другие формы записи: `player.start_using_item` (краткая) · `action("player_start_using_item", ...)`.
@@ -2339,7 +2339,7 @@ player.item_management.start_using_item(enums.equipment.MAIN_HAND)
 **Очистить инвентарь** - Очищает инвентарь игрока.
 
 ```python
-player.item_management.clear_inventory(enums.clear_mode.ENTIRE)
+player.item_management.clear_inventory("ENTIRE")
 ```
 
 Другие формы записи: `player.clear_inventory` (краткая) · `action("player_clear_inventory", ...)`.
@@ -3110,7 +3110,7 @@ if player.if_location.in_area(location(0, 64, 0)):
 **Рядом с местоположением** - Проверяет, находится ли игрок рядом с указанным местоположением (по умолчанию в радиусе 5 блоков).
 
 ```python
-if player.if_location.is_near(enums.ignore_y_axis.TRUE):
+if player.if_location.is_near("TRUE"):
     player.send_message("Да")
 ```
 
@@ -3232,7 +3232,7 @@ if player.if_misc.has_custom_recipe_discovered("Привет", "Привет"):
 - При включённом маркере "Точность проверки" проверка на права строительства и разработки будет осуществляться, даже если игрок является оператором мира.
 
 ```python
-if player.if_misc.has_privilege(enums.privilege.BUILDER):
+if player.if_misc.has_privilege("BUILDER"):
     player.send_message("Да")
 ```
 
@@ -3279,7 +3279,7 @@ if player.if_misc.name_equals("Привет", "Привет"):
 **Клавиша передвижения нажата** - Проверяет, нажата ли выбранная кнопка передвижения у игрока.
 
 ```python
-if player.if_misc.has_input(enums.input_type.FORWARD):
+if player.if_misc.has_input("FORWARD"):
     player.send_message("Да")
 ```
 
@@ -3310,7 +3310,7 @@ if player.if_misc.is_riding_entity("Привет", "Привет"):
 **Открыт инвентарь типа** - Проверяет, открыт ли инвентарь определённого типа у игрока.
 
 ```python
-if player.if_misc.inventory_type_open(enums.inventory_type.CHEST):
+if player.if_misc.inventory_type_open("CHEST"):
     player.send_message("Да")
 ```
 
@@ -3325,7 +3325,7 @@ if player.if_misc.inventory_type_open(enums.inventory_type.CHEST):
 **Режим игры равен** - Проверяет, совпадает ли режим игры игрока с выбранным.
 
 ```python
-if player.if_misc.gamemode_equals(enums.gamemode.SURVIVAL):
+if player.if_misc.gamemode_equals("SURVIVAL"):
     player.send_message("Да")
 ```
 

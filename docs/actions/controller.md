@@ -17,7 +17,7 @@
 - Учитывает блоки "Ждать".
 
 ```python
-with controller.measure_time(enums.duration.NANOSECONDS) as x:
+with controller.measure_time("NANOSECONDS") as x:
     player.send_message("Внутри")
 ```
 
@@ -59,7 +59,7 @@ with controller.do_not_run():
 - Созданная внутри выборка будет активна лишь в рамках скобок.
 
 ```python
-with controller.isolated_selection(enums.selection_mode.DEFAULT):
+with controller.isolated_selection("DEFAULT"):
     player.send_message("Внутри")
 ```
 

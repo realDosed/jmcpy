@@ -256,7 +256,7 @@ def gen():
             if an:
                 break
         users = [a.id for a in m.actions.values() if any(g.enum and method_name(g.id) == py for g in a.args)]
-        out.append(docstring([x for x in (an,) if x] + [f"`{py}=enums.{py}.<ВАРИАНТ>` или строкой",
+        out.append(docstring([x for x in (an,) if x] + [f"`{py}=\"<ВАРИАНТ>\"` или `{py}=enums.{py}.<ВАРИАНТ>`",
                                                          "Используется в: " + ", ".join(f"`{u}`" for u in users[:12])
                                                          + (" и других" if len(users) > 12 else "")], "    "))
         out.append("\n")
@@ -268,8 +268,8 @@ def gen():
             if en:
                 out.append(docstring([en], "    "))
     out.append("\n\nclass enums:\n")
-    out.append(docstring(["Варианты аргументов-перечислений: player.send_message(\"a\", merging=enums.merging.SPACES).",
-                          "Имя группы - id аргумента. Строка \"SPACES\" тоже годится."], "    "))
+    out.append(docstring(["Варианты аргументов-перечислений. Короче писать строкой: player.send_message(\"a\", merging=\"SPACES\"),",
+                          "редактор предлагает варианты внутри кавычек. Равнозначно: merging=enums.merging.SPACES."], "    "))
     out.append("\n")
     for py in sorted(m.enums):
         out.append(f"    {py} = _enum_{py}\n")

@@ -2,13 +2,14 @@
 
 [Документация](README.md) · [Язык](guide.md) · [Действия](actions/README.md) · [События](events.md) · [Игровые значения](values.md) · **Перечисления** · [Плейсхолдеры](placeholders.md)
 
-Вариант аргумента записывается как `enums.<аргумент>.<ВАРИАНТ>` (с подсказками редактора) или строкой.
+Вариант аргумента записывается строкой: внутри кавычек редактор предлагает только подходящие варианты.
+Равнозначная форма - `enums.<аргумент>.<ВАРИАНТ>`.
 
 ```python
 @event.player_join
 def on_join():
-    player.send_message("Привет", merging=enums.merging.SPACES)
-    player.send_message("Привет", merging="SPACES")          # то же самое
+    player.send_message("Привет", merging="SPACES")
+    player.send_message("Привет", merging=enums.merging.SPACES)   # то же самое
 ```
 
 Группа названа по идентификатору аргумента и объединяет варианты всех действий с таким аргументом.

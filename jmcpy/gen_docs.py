@@ -125,9 +125,7 @@ def _compiles_to(src: str, aid: str) -> bool:
 
 def _arg_sample(m, a, g) -> str:
     if g.type == "enum" and g.enum:
-        py = m.enum_arg_py.get(g.id, method_name(g.id))
-        e = g.enum[0]
-        return f"enums.{py}.{e}" if py_ident(e) else repr(e)
+        return f'"{g.enum[0]}"'
     return SAMPLE.get(g.type, "1")
 
 
@@ -388,10 +386,11 @@ def values_page(m) -> str:
 
 def enums_page(m) -> str:
     out = ["# Перечисления", "", nav(0, "enums.md"), "",
-           "Вариант аргумента записывается как `enums.<аргумент>.<ВАРИАНТ>` (с подсказками редактора) или строкой.", "",
+           "Вариант аргумента записывается строкой: внутри кавычек редактор предлагает только подходящие варианты.",
+           "Равнозначная форма - `enums.<аргумент>.<ВАРИАНТ>`.", "",
            "```python", "@event.player_join", "def on_join():",
-           '    player.send_message("Привет", merging=enums.merging.SPACES)',
-           '    player.send_message("Привет", merging="SPACES")          # то же самое', "```", "",
+           '    player.send_message("Привет", merging="SPACES")',
+           '    player.send_message("Привет", merging=enums.merging.SPACES)   # то же самое', "```", "",
            "Группа названа по идентификатору аргумента и объединяет варианты всех действий с таким аргументом.",
            "Конкретное действие принимает только свои варианты; они перечислены в справочнике действий.", ""]
     users: dict[str, list] = {}

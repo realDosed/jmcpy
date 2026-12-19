@@ -149,6 +149,9 @@ def legacy_op(o, deep=True):
     return o
 
 
+_CREATE = {"set_variable_create_list", "set_variable_create_map", "set_variable_create_map_from_values"}
+
+
 def op(o):
     o = legacy_op(o, deep=False)  # вложенные операции op() разберёт сам
     out = {"action": o.get("action")}
@@ -169,6 +172,10 @@ def op(o):
             vals[nk] = {"type": "text", "text": canon(n.get("text"))}
         if vals.get("args") == {"type": "map", "values": []}:
             del vals["args"]
+    if a in _CREATE:  # пустой список значений - то же, что его отсутствие
+        for k in ("keys", "values"):
+            if vals.get(k) == {"type": "array", "values": []}:
+                del vals[k]
     out["values"] = vals
     if o.get("is_inverted"):
         out["is_inverted"] = True

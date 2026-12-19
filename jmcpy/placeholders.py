@@ -529,7 +529,10 @@ class PyRender:
             if isinstance(x, Ph) and x.kind == "var":
                 # голое имя в формуле - поиск по всем областям, поэтому область пишется явно
                 plain = all(isinstance(s, (str, Simple)) for s in x.arg)
-                return f"{x.scope}[{repr(to_text(x.arg)) if plain else self.name_code(x.arg)}]"
+                text = to_text(x.arg)
+                if plain and self.name_ok(text):
+                    return f"{x.scope}.{text}"
+                return f"{x.scope}[{repr(text) if plain else self.name_code(x.arg)}]"
             return self.ph(x)
         if k == "call":
             if t[1] not in MATH_FUNCS:
